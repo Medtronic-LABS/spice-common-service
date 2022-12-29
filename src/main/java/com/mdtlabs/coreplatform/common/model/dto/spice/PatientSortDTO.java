@@ -1,0 +1,20 @@
+package com.mdtlabs.coreplatform.common.model.dto.spice;
+
+import lombok.Data;
+
+/**
+ * This class contains the fields to sort the patients
+ * 
+ * @author Jeyaharini T A
+ *
+ */
+@Data
+public class PatientSortDTO {
+	private Boolean isRedRisk;
+	private Boolean isLatestAssessment;
+	private Boolean isMedicalReviewDueDate;
+	private Boolean isHighLowBp;
+	private Boolean isHighLowBg;
+	private Boolean isAssessmentDueDate;
+
+}
