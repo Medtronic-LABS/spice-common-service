@@ -30,7 +30,7 @@ public class EnrollmentRequestDTO {
 	private BioMetricsDTO bioMetrics;
 	private String cvdRiskLevel;
 	@NotNull(message = ErrorConstants.SITE_ID_NOT_NULL)
-	private Long site;
+	private Long siteId;
 	private GlucoseLog glucoseLog;
 	@Valid
 	private BioDataDTO bioData;

@@ -190,6 +190,9 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_MEDICATION_PRESCRIBED)
 	private boolean isMedicationPrescribed;
 
+	@Column(name = FieldConstants.LAST_MEDICATION_PRESCRIBED_DATE)
+	private Date lastMedicationPrescribedDate;
+
 	@Transient
 	private long totalCount;
 

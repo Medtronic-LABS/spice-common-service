@@ -1,6 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.sql.Date;
+import java.util.Date;
 
 import lombok.Data;
 /**
@@ -23,5 +23,6 @@ public class MyPatientListDTO {
 	private boolean isRedRiskPatient;
 	private Date enrollmentAt;
 	private Long patientId;
+	private Long screeningLogId;
 
 }

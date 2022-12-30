@@ -478,5 +478,7 @@ public final class FieldConstants {
 	public static final String DEVICE_ID = "device_id";
 	public static final String RSA_PUBLIC_KEY = "rsa_public_key";
 	public static final String SMS_TEMPLATE_ID = "sms_template_id";
+	public static final String CLINICIAN_NOTE = "clinician_note";
+	public static final String LAST_MEDICATION_PRESCRIBED_DATE = "last_medication_prescribed_date";
 
 }

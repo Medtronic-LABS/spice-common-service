@@ -52,8 +52,8 @@ public class PatientNutritionLifestyle extends TenantBaseEntity {
     @Column(name = FieldConstants.ASSESSED_DATE)
     private Date assessedDate;
 
-    @Column(name = FieldConstants.CLINICAL_NOTE)
-    private String clinicalNote;
+	@Column(name = FieldConstants.CLINICIAN_NOTE)
+	private String clinicianNote;
 
     @Column(name = FieldConstants.OTHER_NOTE)
     private String otherNote;

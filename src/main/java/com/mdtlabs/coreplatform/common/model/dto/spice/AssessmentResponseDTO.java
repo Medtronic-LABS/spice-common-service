@@ -43,7 +43,7 @@ public class AssessmentResponseDTO {
 
 	public void setMedicalCompliance(List<PatientMedicalCompliance> medicalCompliance) {
 		ModelMapper mapper = new ModelMapper();
-		this.symptoms = mapper.map(medicalCompliance, new TypeToken<List<PatientComplianceDTO>>() {
+		this.medicalCompliance = mapper.map(medicalCompliance, new TypeToken<List<PatientComplianceDTO>>() {
 		}.getType());
 	}
 }
