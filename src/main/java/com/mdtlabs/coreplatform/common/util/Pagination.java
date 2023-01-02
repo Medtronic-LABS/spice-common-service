@@ -16,8 +16,8 @@ import org.springframework.data.domain.Sort.Order;
 public class Pagination  {
 
 	public static Pageable setPagination(int skip, int limit, String fieldToSort, boolean sortByAscending) {
-		int pageNumber = (0 != skip) ? (skip / limit) : 0;
 		limit = 0 != limit ? limit : 10;
+		int pageNumber = (0 != skip) ? (skip / limit) : 0;
 		return PageRequest.of(pageNumber, limit,
 				(sortByAscending ? Sort.by(fieldToSort).ascending() : Sort.by(fieldToSort).descending()));
 	}

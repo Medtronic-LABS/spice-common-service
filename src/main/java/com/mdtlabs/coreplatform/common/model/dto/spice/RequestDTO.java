@@ -42,7 +42,7 @@ public class RequestDTO extends CommonRequestDTO {
 
 	private String searchId;
 
-	private boolean isSearchUserOrgPatient;
+	private Boolean isSearchUserOrgPatient;
 
 	private PatientFilterDTO patientFilterDTO;
 

@@ -3,6 +3,8 @@ package com.mdtlabs.coreplatform.common.model.entity;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.ManyToOne;
+import javax.persistence.JoinColumn;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
@@ -67,10 +69,12 @@ public class Site extends TenantBaseEntity{
     @Column(name = FieldConstants.ACCOUNT_ID)
     private Long accountId;
 
-    @Column(name = FieldConstants.OPERATING_UNIT_ID)
-    private Long operatingUnitId;
+    @ManyToOne
+    @JoinColumn(name = FieldConstants.OPERATING_UNIT_ID)
+    private Operatingunit operatingunit;
 
-    @Column(name = FieldConstants.CULTURE_ID)
-    private Long cultureId;
+    @ManyToOne
+    @JoinColumn(name = FieldConstants.CULTURE_ID)
+    private Culture culture;
 
 }

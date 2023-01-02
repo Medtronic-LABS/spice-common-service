@@ -170,6 +170,7 @@ public final class Constants {
 	public static final String API_ROLES_MAP_CLEARED = "api permission map cleared";
 	public static final String CREATE = "create";
 	public static final String UPDATE = "update";
+	public static final String UPDATED_AT = "updatedAt";
 
 	// Tenant
 	public static final String AUTHORIZATION_HEADER = "Authorization";
@@ -326,9 +327,9 @@ public final class Constants {
 	public static final String NUT = "nut";
 	public static final String HOURS_PER_WEEK = "hrs/week";
 
-	public static final String ACCOUNT = "Account";
+	public static final String ACCOUNT = "account";
 	public static final String REGION = "Country";
-	public static final String OPERATING_UNIT = "Operating Unit";
+	public static final String OPERATING_UNIT = "operatingunit";
 	public static final String COUNTRY = "country";
 	public static final String SESSSION_ALIVE = "Session alive";
 	public static final String COUNT = "count";
@@ -336,6 +337,7 @@ public final class Constants {
 	public static final String REFRESH_TOKEN = "RefreshToken";
 	public static final String EMAIL_FORM_USER = "User";
 	public static final String CREATED_AT = "createdAt";
+	public static final String SEARCH_TERM = "[^a-zA-Z0-9]*";
 
 	public static final String DIABETES_MELLITUS_TYPE_1 = "Diabetes Mellitus Type 1";
 	public static final String DIABETES_MELLITUS_TYPE_2 = "Diabetes Mellitus Type 2";
