@@ -51,4 +51,7 @@ public class AccountWorkflow extends TenantBaseEntity {
 	@NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
 	@Column(name = FieldConstants.COUNTRY_ID)
 	private Long countryId;
+
+	@Column(name = FieldConstants.IS_DEFAULT)
+	private boolean isDefault;
 }

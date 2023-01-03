@@ -17,12 +17,13 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.client.HttpClientErrorException.Unauthorized;
 import org.springframework.web.context.request.*;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.logger.SpiceLogger;
 import com.mdtlabs.coreplatform.common.util.StringUtil;
-
 
 /**
  * This class is used to handle TeleCounselorException.
@@ -57,24 +58,24 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      *
-     * @param ex the exception
+     * @param ex      the exception
      * @param headers the headers to be written to the response
-     * @param status the selected response status
+     * @param status  the selected response status
      * @param request the current request
      * @return
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
-                                                                  HttpHeaders headers, HttpStatus status,
-                                                                  WebRequest request) {
-        System.out.println("----------------------Inside MethodArgumentNotValidException handler---------------------------------------------");
+            HttpHeaders headers, HttpStatus status,
+            WebRequest request) {
         SpiceLogger.logError(StringUtil.constructString(ex.getClass().getName(),
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(ex)));
         List rejectedValues = ex.getBindingResult().getAllErrors().stream().map(a -> a.getDefaultMessage())
                 .collect(Collectors.toList());
-// to get list of field names that violates constraint
-//		String stringArg =
-//				String.valueOf(rejectedValues.stream().reduce((string1, string2) -> string1 + ", " + string2));
+        // to get list of field names that violates constraint
+        // String stringArg =
+        // String.valueOf(rejectedValues.stream().reduce((string1, string2) -> string1 +
+        // ", " + string2));
         return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.BAD_REQUEST, rejectedValues.toString()),
                 headers, status, request);
     }
@@ -88,10 +89,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataConflictException.class)
     @ResponseBody
     protected final ErrorMessage handleDataConflict(DataConflictException exception) {
-        System.out.println("----------------------Inside DataConflictException handler---------------------------------------------");
         SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
-        System.out.println("----------------------end of DataConflictException handler---------------------------------------------");
         return resolver.resolveError(HttpStatus.CONFLICT, exception.getMessage());
     }
 
@@ -104,11 +103,9 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = SpiceValidation.class)
     @ResponseBody
     protected final ErrorMessage handleSpiceValidation(ServicesException servicesException) {
-        System.out.println("----------------------Inside spice validation handler---------------------------------------------");
         SpiceLogger.logError(
                 StringUtil.constructString(servicesException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                         getErrorStackString(servicesException)));
-        System.out.println("----------------------end of spicevalidation handler---------------------------------------------");
         return resolver.resolveError(HttpStatus.BAD_REQUEST, servicesException.getMessage());
     }
 
@@ -121,12 +118,10 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = BadRequestException.class)
     @ResponseBody
     protected final ErrorMessage handleBadRequest(BadRequestException exception) {
-        System.out.println("----------------------Inside spice validation handler---------------------------------------------");
 
         SpiceLogger.logError(
-        		StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                         getErrorStackString(exception)));
-        System.out.println("----------------------end of spicevalidation handler---------------------------------------------");
         return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
@@ -139,36 +134,32 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataNotFoundException.class)
     @ResponseBody
     protected final ErrorMessage handleDataNotFoundException(DataNotFoundException exception) {
-        System.out.println(
-                "----------------------Inside DataNotFoundException handler---------------------------------------------");
         SpiceLogger.logError(
-        		StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                         getErrorStackString(exception)));
-        System.out.println(
-                "----------------------end of DataNotFoundException handler---------------------------------------------");
-
-        System.out.println("_____________________exception.getMessage()\n" + exception.getMessage());
         return resolver.resolveError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
-//    /**
-//     *
-//     * @param validationException
-//     * @return
-//     */
-//    @ResponseStatus(HttpStatus.BAD_REQUEST)
-//    @ExceptionHandler(value = ConstraintViolationException.class)
-//    @ResponseBody
-//    public ErrorMessage handleConstraintViolationException(ConstraintViolationException validationException) {
-//        System.out.println("----------------------start of ConstraintViolationException handler---------------------------------------------");
-//        SpiceLogger.logError(
-//        		StringUtil.constructString(validationException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-//                        getErrorStackString(validationException)));
-//        System.out.println("----------------------Endof ConstraintViolationException handler---------------------------------------------");
-//        return resolver.resolveError(HttpStatus.BAD_REQUEST,
-//                validationException.getConstraintViolations().stream().map(a -> a.getMessage())
-//                        .collect(Collectors.toList()).toString());
-//    }
+    // /**
+    // *
+    // * @param validationException
+    // * @return
+    // */
+    // @ResponseStatus(HttpStatus.BAD_REQUEST)
+    // @ExceptionHandler(value = ConstraintViolationException.class)
+    // @ResponseBody
+    // public ErrorMessage
+    // handleConstraintViolationException(ConstraintViolationException
+    // validationException) {
+    // SpiceLogger.logError(
+    // StringUtil.constructString(validationException.getClass().getName(),
+    // ExceptionConstants.MESSAGE_GENERIC,
+    // getErrorStackString(validationException)));
+    // return resolver.resolveError(HttpStatus.BAD_REQUEST,
+    // validationException.getConstraintViolations().stream().map(a ->
+    // a.getMessage())
+    // .collect(Collectors.toList()).toString());
+    // }
 
     /**
      *
@@ -179,11 +170,9 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = TransactionSystemException.class)
     @ResponseBody
     public ErrorMessage handleTransactionSystemException(TransactionSystemException validationException) {
-        System.out.println("----------------------start of TransactionSystemException handler---------------------------------------------");
         SpiceLogger.logError(
-        		StringUtil.constructString(validationException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                StringUtil.constructString(validationException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                         getErrorStackString(validationException)));
-        System.out.println("----------------------Endof TransactionSystemException handler---------------------------------------------");
         return resolver.resolveError(HttpStatus.BAD_REQUEST, validationException.getMessage());
     }
 
@@ -196,8 +185,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
     public ErrorMessage exceptionHandler(Exception exception) {
-    	SpiceLogger.logError(
-    			StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+        SpiceLogger.logError(
+                StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                         getErrorStackString(exception)));
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
@@ -213,4 +202,37 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         error.printStackTrace(new PrintWriter(writer));
         return writer.toString();
     }
+
+    /**
+     * This method is used to handle bad request
+     * 
+     * @param servicesException - services exception
+     * @return ErrorMessage - error trace message
+     */
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(value = ServicesException.class)
+    @ResponseBody
+    protected final ErrorMessage handleException(ServicesException servicesException) {
+        Logger.logError(StringUtil.constructString(servicesException.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(servicesException)));
+
+        return resolver.resolveError(HttpStatus.BAD_REQUEST, servicesException.getMessage());
+    }
+
+    /**
+     * This method is used to handle internal server error
+     * 
+     * @param exception- passing exception
+     * @return ErrorMessage - error trace message
+     */
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    @ExceptionHandler(value = Unauthorized.class)
+    @ResponseBody
+    public ErrorMessage authExceptionHandler(Exception exception) {
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
+
+        return resolver.resolveError(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+
 }

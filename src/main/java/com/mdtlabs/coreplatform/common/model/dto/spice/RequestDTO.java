@@ -68,4 +68,8 @@ public class RequestDTO extends CommonRequestDTO {
     
     private boolean sortByAsc = false;
 
+    public boolean isSortByAsc;
+
+    private String name;
+
 }

@@ -282,6 +282,8 @@ public final class Constants {
     public static final String HYPERTENSION = "Hypertension";
     public static final String DIABETES = "Diabetes";
     public static final String DEFAULT = "default";
+    public static final String IS_DEFAULT = "isDefault";
+
 
     public static final String IS_PRESCRIPTION = "is_prescription";
     public static final String IS_INVESTIGATION = "is_investigation";
@@ -409,7 +411,8 @@ public final class Constants {
 
     public static final String PATIENT_LIST = "patientList";
     public static final String TOTAL_COUNT = "totalCount";
-
+    public static final String MEDICATION_LIST = "medicationList";
+    public static final String PARENT_ORGANIZATION_ID = "parentOrganizationId";
     public static final String INPUT_ID = "in_id";
     public static final String INPUT_TENANT_ID = "in_tenant_id";
     public static final String UPDATE_VIRTUAL_ID = "update_virtual_id";
