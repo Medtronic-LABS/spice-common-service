@@ -10,8 +10,8 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.PatientNutritionLifest
 
 @Data
 public class PatientNutritionLifestyleRequestDTO {
-    
-    private Set<Long> lifestyle;
+
+	private Set<Long> lifestyleIds;
 
     private List<PatientNutritionLifestyle> lifestyles;
 
@@ -33,7 +33,9 @@ public class PatientNutritionLifestyleRequestDTO {
 
     private Long patientVisitId;
 
-    private String clinicalNote;
+	private String clinicianNote;
 
-    private String otherNote;
+	private String otherNote;
+
+	private boolean isNutritionHistoryRequired = false;
 }

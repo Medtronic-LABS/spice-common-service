@@ -9,5 +9,7 @@ public class PatientComplianceDTO {
 
     private String name;
 
-    private Long complianceId;
+	private Long complianceId;
+
+	private String otherCompliance;
 }

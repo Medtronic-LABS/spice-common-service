@@ -14,7 +14,9 @@ public class NutritionLifestyleResponseDTO {
 	private List<Map<String, Object>> lifestyle;
 	
 	private Map<String, Object> referredBy;
-	
+
+	private Map<String, Object> assessedBy;
+
 	private Date referredDate;
 
 }

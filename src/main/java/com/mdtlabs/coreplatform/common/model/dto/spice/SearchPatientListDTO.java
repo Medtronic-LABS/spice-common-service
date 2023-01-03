@@ -1,6 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.sql.Date;
+import java.util.Date;
 
 import lombok.Data;
 

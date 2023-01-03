@@ -25,7 +25,7 @@ public class PatientRequestDTO extends PaginateDTO {
 
 	private String phoneNumber;
 
-	private Boolean isGlobally;
+	private boolean isGlobally = false;
 
 	private Boolean isLabtestReferred;
 

@@ -44,11 +44,11 @@ public class BioDataDTO {
 
     private String insuranceType;
 
-    private Long program;
-    @NotNull(message = ErrorConstants.COUNTY_NOT_NULL, groups = {EnrollmentInfo.class})
-    private Long county;
-    @NotNull(message = ErrorConstants.COUNTRY_NOT_NULL, groups = {EnrollmentInfo.class})
-    private Long country;
-    @NotNull(message = ErrorConstants.SUB_COUNTY_NOT_NULL, groups = {EnrollmentInfo.class})
-    private Long subCounty;
+	private Long programId;
+	@NotNull(message = ErrorConstants.COUNTY_NOT_NULL, groups = { EnrollmentInfo.class })
+	private Long countyId;
+	@NotNull(message = ErrorConstants.COUNTRY_NOT_NULL, groups = { EnrollmentInfo.class })
+	private Long countryId;
+	@NotNull(message = ErrorConstants.SUB_COUNTY_NOT_NULL, groups = { EnrollmentInfo.class })
+	private Long subCountyId;
 }

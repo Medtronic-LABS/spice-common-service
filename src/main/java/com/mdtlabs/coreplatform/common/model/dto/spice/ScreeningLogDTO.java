@@ -32,19 +32,23 @@ public class ScreeningLogDTO {
 
     private GlucoseLog glucoseLog;
 
-    @NotEmpty(message = ErrorConstants.CATEGORY_NOT_NULL, groups = {ScreeningInfo.class})
+    @NotEmpty(message = ErrorConstants.CATEGORY_NOT_NULL, groups = {
+            ScreeningInfo.class })
     private String category;
 
-    @NotEmpty(message = ErrorConstants.LONGITUDE_NOT_NULL, groups = {ScreeningInfo.class})
+    @NotEmpty(message = ErrorConstants.LONGITUDE_NOT_NULL, groups = {
+            ScreeningInfo.class })
     private String longitude;
 
-    @NotEmpty(message = ErrorConstants.LATITUDE_NOT_NULL, groups = {ScreeningInfo.class})
+    @NotEmpty(message = ErrorConstants.LATITUDE_NOT_NULL, groups = {
+            ScreeningInfo.class })
     private String latitude;
 
     private String unitMeasurement;
 
     private Date dateOfBirth;
-    @NotNull(message = ErrorConstants.IS_REFER_ASSESSMENT_NOT_NULL, groups = {ScreeningInfo.class})
+    @NotNull(message = ErrorConstants.IS_REFER_ASSESSMENT_NOT_NULL, groups = {
+            ScreeningInfo.class })
     private Boolean isReferAssessment;
 
     private String cvdRiskLevel;
@@ -57,7 +61,8 @@ public class ScreeningLogDTO {
 
     private String cvdRiskScoreDisplay;
 
-    @NotNull(message = ErrorConstants.SITE_ID_NOT_NULL, groups = {ScreeningInfo.class})
+    @NotNull(message = ErrorConstants.SITE_ID_NOT_NULL, groups = {
+            ScreeningInfo.class })
     private Long siteId;
 
     private List<Map<String, Object>> customizedWorkflows;
@@ -65,7 +70,9 @@ public class ScreeningLogDTO {
     private String type;
 
     private boolean isUpdatedFromEnrollment;
-    
+
     private Date screeningDateTime;
+
+    private Long countryId;
 
 }

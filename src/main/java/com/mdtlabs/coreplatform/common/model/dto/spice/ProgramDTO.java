@@ -17,10 +17,10 @@ public class ProgramDTO {
 
     private Country country;
 
-    private long account;
+	private long accountId;
 
-    private long operatingUnit;
+	private long operatingUnitId;
 
-    private long site;
+	private long siteId;
 
 }

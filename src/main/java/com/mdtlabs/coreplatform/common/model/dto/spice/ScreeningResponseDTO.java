@@ -85,7 +85,7 @@ public class ScreeningResponseDTO {
 
     private Boolean isBeforeHtnDiagnosis;
 
-    private Long site;
+	private Long siteId;
 
     private Long operatingUnitId;
 
@@ -123,7 +123,6 @@ public class ScreeningResponseDTO {
 
     private GlucoseLogDTO glucoseLog;
 
-    private Long bpLogId;
-
+	private Long bpLogId;
 
 }

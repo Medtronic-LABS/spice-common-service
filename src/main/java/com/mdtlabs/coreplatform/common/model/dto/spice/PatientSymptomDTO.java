@@ -5,11 +5,13 @@ import lombok.Data;
 @Data
 public class PatientSymptomDTO {
 
-    private Long id;
+   private Long id;
 
-    private Long symptomId;
+   private Long symptomId;
 
-    private String name;
+   private String name;
 
-    private String type;
+   private String type;
+
+   private String otherSymptom;
 }
