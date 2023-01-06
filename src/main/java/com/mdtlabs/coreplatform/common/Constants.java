@@ -61,8 +61,8 @@ public final class Constants {
     public static final String APP_URL_EMAIL = "app_url_email";
     public static final String NEW_USER_CREATION = "User_Creation";
     public static final String FORGOT_PASSWORD_USER = "Forgot_Password";
-    public static final String NOTIFICAION_STATUS_PROCESSED = "Notification status processed";
-    public static final String NOTIFICAION_STATUS_FAILED = "Notification status failed";
+    public static final String NOTIFICATION_STATUS_PROCESSED = "Notification status processed";
+    public static final String NOTIFICATION_STATUS_FAILED = "Notification status failed";
     public static final String SAVING_EMAIL_NOTIFICATION_ERROR = "Error while saving notification for email";
     public static final String HEADER_CLIENT = "client";
 
@@ -202,7 +202,7 @@ public final class Constants {
     public static final String RAWTYPES = "rawtypes";
     public static final String UNCHECKED = "unchecked";
     public static final String UNUSED = "unused";
-    public static final String PASSWORDENCODER = "passwordEncoder";
+    public static final String PASSWORD_ENCODER = "passwordEncoder";
     public static final String TEMPLATE_MESSAGE_PROPERTY = "classpath:template_message.properties";
 
     // Date Formate
@@ -285,6 +285,7 @@ public final class Constants {
     public static final String IS_DEFAULT = "isDefault";
 
 
+    public static final String MEDICATION_LIST = "medicationList";
     public static final String IS_PRESCRIPTION = "is_prescription";
     public static final String IS_INVESTIGATION = "is_investigation";
     public static final String IS_MEDICAL_REVIEW = "is_medical_review";
@@ -342,7 +343,7 @@ public final class Constants {
     public static final String REGION = "Country";
     public static final String OPERATING_UNIT = "operatingunit";
     public static final String COUNTRY = "country";
-    public static final String SESSSION_ALIVE = "Session alive";
+    public static final String SESSION_ALIVE = "Session alive";
     public static final String COUNT = "count";
     public static final String DATA = "data";
     public static final String REFRESH_TOKEN = "RefreshToken";

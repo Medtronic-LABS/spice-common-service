@@ -63,7 +63,7 @@ public class RequestDTO extends CommonRequestDTO {
     private Long screeningId;
     
     private boolean isNutritionist;
-    
+	private boolean isSortByAsc;
     private boolean isNutritionHistoryRequired;
     
     private boolean sortByAsc = false;

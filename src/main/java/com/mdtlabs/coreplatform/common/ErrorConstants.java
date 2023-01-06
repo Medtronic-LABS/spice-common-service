@@ -78,7 +78,7 @@ public final class ErrorConstants {
     public static final String CLASSIFICATION_ID_NOT_NULL = "Classification Id should not be null";
     public static final String BRAND_ID_NOT_NULL = "Brand Id should not be null";
     public static final String DOSAGE_FORM_ID_NOT_NULL = "Dosage form Id should not be null";
-    public static final String NOTIFICAION_STATUS_FAILED = "Notification status failed";
+    public static final String NOTIFICATION_STATUS_FAILED = "Notification status failed";
 	public static final String SAME_PASSWORD = "New password cannot be same as old password";
 	public static final String PASSWORD_ERROR = "Password cannot be same as user name";
 	public static final String ERROR_USERNAME_PASSWORD_BLANK = "No Username and / or Password Provided";
@@ -98,6 +98,6 @@ public final class ErrorConstants {
 	public static final String LINK_EXPIRED = "Link has expired.";
 	public static final String SAVING_EMAIL_NOTIFICATION_ERROR = "Error while saving notification for email";
 	public static final String EMAIL_NOT_NULL = "Username/email Id should not be empty";
-	public static final String ERROR_UPDATE_PASWORD = "Error while update user password : ";
+	public static final String ERROR_UPDATE_PASSWORD = "Error while update user password : ";
 	public static final String ERROR_USER_DOESNT_ROLE = "You don't have a permission. Please contact administrator";
 }
