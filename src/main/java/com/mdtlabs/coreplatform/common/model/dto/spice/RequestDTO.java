@@ -20,8 +20,6 @@ public class RequestDTO extends CommonRequestDTO {
 
 	private int skip;
 
-	private int sortOrder;
-
 	private String sortField;
 
 	private Map<String, Object> sort;
@@ -67,5 +65,7 @@ public class RequestDTO extends CommonRequestDTO {
     private boolean isNutritionist;
     
     private boolean isNutritionHistoryRequired;
+    
+    private boolean sortByAsc = false;
 
 }

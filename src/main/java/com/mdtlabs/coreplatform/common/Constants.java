@@ -172,6 +172,8 @@ public final class Constants {
     public static final String CREATE = "create";
     public static final String UPDATE = "update";
     public static final String UPDATED_AT = "updatedAt";
+    public static final String IS_DEFAULT = "isDefault";
+    public static final String TOKENS = "tokens";
 
     // Tenant
     public static final String AUTHORIZATION_HEADER = "Authorization";
@@ -411,5 +413,6 @@ public final class Constants {
     public static final String INPUT_ID = "in_id";
     public static final String INPUT_TENANT_ID = "in_tenant_id";
     public static final String UPDATE_VIRTUAL_ID = "update_virtual_id";
+    public static final String MEDICATION_LIST = "medicationList";
 
 }
