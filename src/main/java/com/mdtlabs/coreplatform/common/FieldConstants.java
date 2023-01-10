@@ -480,5 +480,9 @@ public final class FieldConstants {
 	public static final String SMS_TEMPLATE_ID = "sms_template_id";
 	public static final String CLINICIAN_NOTE = "clinician_note";
 	public static final String LAST_MEDICATION_PRESCRIBED_DATE = "last_medication_prescribed_date";
+	
+	// FORM META UI
+	public static final String FORMNAME = "form_name";
+	public static final String COMPONENTS = "components";
 
 }
