@@ -3,11 +3,10 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 import lombok.Data;
 
 import javax.validation.constraints.*;
-import javax.validation.groups.*;
 
 import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.util.EnrollmentInfo;
-import com.mdtlabs.coreplatform.common.util.ScreeningInfo;
+import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
+import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
 
 @Data
 public class BioDataDTO {

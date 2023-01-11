@@ -6,7 +6,9 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 
+import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Role;
+import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 
 import lombok.Data;
 
@@ -31,4 +33,20 @@ public class UserProfileDTO {
 	public Set<RoleDTO> getRoles() {
 		return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
 	}
+	
+	private Timezone timezone;
+	
+	private String phoneNumber;
+	
+	private String gender;
+	
+    private String countryCode;
+    
+    private Country country;
+	
+    public TimezoneDTO getTimezone() {
+        ModelMapper modelMapper = new ModelMapper();
+        return modelMapper.map(timezone, TimezoneDTO.class);
+    }
+
 }

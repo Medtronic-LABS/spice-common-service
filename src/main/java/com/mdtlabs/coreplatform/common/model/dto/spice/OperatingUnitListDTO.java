@@ -14,7 +14,7 @@ public class OperatingUnitListDTO {
 	private String name;
 	private int siteCount;
 	private Long tenantId;
-
+	
 	public OperatingUnitListDTO(long id, String name, Long tenantId) {
 		super();
 		this.id = id;
@@ -22,4 +22,7 @@ public class OperatingUnitListDTO {
 		this.tenantId = tenantId;
 	}
 
+	public OperatingUnitListDTO() {
+	}
+	
 }

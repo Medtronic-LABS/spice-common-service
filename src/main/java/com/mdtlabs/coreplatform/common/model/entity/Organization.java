@@ -21,6 +21,17 @@ import lombok.Data;
 public class Organization extends TenantBaseEntity {
 
 	private static final long serialVersionUID = 1L;
+	
+    public Organization(String formName, String name, Long parentOrganizationId, Long tenantId) {
+        super();
+        this.formName = formName;
+        this.name = name;
+        this.parentOrganizationId = parentOrganizationId;
+        this.tenantId = tenantId;
+    }
+
+    public Organization() {
+    }
 
 	@Column(name = FieldConstants.FORM_DATA_ID)
 	private Long formDataId;
@@ -36,16 +47,4 @@ public class Organization extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.PARENT_ORGANIZATION_ID)
 	private Long parentOrganizationId;
-
-	public Organization(String formName, String name, Long parentOrganizationId, Long tenantId) {
-        super();
-        this.formName = formName;
-        this.name = name;
-        this.parentOrganizationId = parentOrganizationId;
-        this.tenantId = tenantId;
-    }
-
-    public Organization() {
-    }
-
 }

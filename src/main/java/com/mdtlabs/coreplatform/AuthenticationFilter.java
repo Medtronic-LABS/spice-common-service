@@ -258,11 +258,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		userDetail = objectMapper.readValue(rawJson, UserDTO.class);
 		userDetail.setAuthorization(jwtToken);
 		if (null != tenants) {
-			System.out.println("tenants: " + tenants);
 			if (tenants instanceof List) {
 				List<Long> tenantIds = (List<Long>) tenants;
 				UserTenantsContextHolder.set(tenantIds);
-				System.out.println("tenantIdss---------------------" + tenantIds);
 			}
 
 		}
@@ -479,7 +477,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			try {
 				String contentString = new String(content, contentEncoding);
 				boolean logInfo = true;
-				System.out.println(contentString);
 				if (contentString.startsWith("{") && contentString.endsWith("}")) {
 					JSONObject json = new JSONObject(contentString);
 					if (json.has("entityList") && json.get("entityList") instanceof JSONArray) {

@@ -26,6 +26,9 @@ public class Site extends TenantBaseEntity{
  
     @Column(name = FieldConstants.ADDRESS_TYPE)
     private String addressType;
+    
+    @Column(name = FieldConstants.ADDRESS_USE)
+    private String addressUse;
 
     @Column(name = FieldConstants.ADDRESS_1)
     private String address1;
@@ -49,7 +52,7 @@ public class Site extends TenantBaseEntity{
     private float workingHours;
 
     @Column(name = FieldConstants.POSTAL_CODE)
-    private int postalCode;
+    private long postalCode;
 
     @Column(name = FieldConstants.SITE_LEVEL)
     private String siteLevel;
@@ -64,14 +67,14 @@ public class Site extends TenantBaseEntity{
     private Long countyId;
 
     @Column(name = FieldConstants.SUB_COUNTY_ID)
-    private Long subCountryId;
+    private Long subCountyId;
 
     @Column(name = FieldConstants.ACCOUNT_ID)
     private Long accountId;
 
     @ManyToOne
     @JoinColumn(name = FieldConstants.OPERATING_UNIT_ID)
-    private Operatingunit operatingunit;
+    private Operatingunit operatingUnit;
 
     @ManyToOne
     @JoinColumn(name = FieldConstants.CULTURE_ID)

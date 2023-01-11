@@ -26,4 +26,6 @@ public class TimezoneDTO {
 
 	private String offset;
 	
+    private String description;
+
 }
