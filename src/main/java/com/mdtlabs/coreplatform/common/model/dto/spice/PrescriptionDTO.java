@@ -44,4 +44,5 @@ public class PrescriptionDTO {
 	private Boolean isDeleted;
 	private Date prescribedSince;
 	private Integer prescriptionRemainingDays;
+	private Date discontinuedOn;
 }

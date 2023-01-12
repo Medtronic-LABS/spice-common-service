@@ -7,21 +7,21 @@ import lombok.Data;
 
 @Data
 public class UserOrganizationDTO {
-	private long id;
+    private long id;
 
-	private String username;
-	
-	private String firstName;
+    private String username;
 
-	private String lastName;
+    private String firstName;
 
-	private String gender;
-	
-	private Country country;
-	
-	private String countryCode;
-	
-	private String phoneNumber;
+    private String lastName;
 
-	private Timezone timezone;
+    private String gender;
+
+    private Country country;
+
+    private String countryCode;
+
+    private String phoneNumber;
+
+    private Timezone timezone;
 }

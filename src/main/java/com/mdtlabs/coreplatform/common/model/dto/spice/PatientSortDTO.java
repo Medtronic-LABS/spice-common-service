@@ -10,11 +10,13 @@ import lombok.Data;
  */
 @Data
 public class PatientSortDTO {
-	private Boolean isRedRisk;
-	private Boolean isLatestAssessment;
-	private Boolean isMedicalReviewDueDate;
-	private Boolean isHighLowBp;
-	private Boolean isHighLowBg;
-	private Boolean isAssessmentDueDate;
+    private Boolean isRedRisk;
+    private Boolean isLatestAssessment;
+    private Boolean isMedicalReviewDueDate;
+    private Boolean isHighLowBp;
+    private Boolean isHighLowBg;
+    private Boolean isAssessmentDueDate;
+    private Boolean isUpdated;
+    private Boolean isCvdRisk;
 
 }

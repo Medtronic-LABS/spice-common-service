@@ -1,7 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import java.util.List;
-import java.util.Map;
 
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
 
@@ -10,65 +9,61 @@ import lombok.Data;
 @Data
 public class RequestDTO extends CommonRequestDTO {
 
-	private Long prescriptionId;
+    private Long prescriptionId;
 
-	private boolean isLatestRequired;
+    private boolean isLatestRequired;
 
-	private String searchTerm;
+    private String searchTerm;
 
-	private int limit;
+    private int limit;
 
-	private int skip;
+    private int skip;
 
-	private String sortField;
+    private String sortField;
 
-	private Map<String, Object> sort;
+    private Long countryId;
 
-	private Long countryId;
+    private Long operatingUnitId;
 
-	private Long operatingUnitId;
+    private Long accountId;
 
-	private Long accountId;
+    private Long siteId;
 
-	private Long siteId;
+    private boolean isPaginated;
 
-	private boolean isPaginated;
+    private String type;
 
-	private String type;
+    private String category;
 
-	private String category;
+    private String searchId;
 
-	private String searchId;
+    private Boolean isSearchUserOrgPatient;
 
-	private Boolean isSearchUserOrgPatient;
+    private PatientFilterDTO patientFilterDTO;
 
-	private PatientFilterDTO patientFilterDTO;
+    private PatientSortDTO patientSortDTO;
 
-	private PatientSortDTO patientSortDTO;
+    private boolean isAssessmentDataRequired;
 
-	private boolean isAssessmentDataRequired;
+    private List<PatientLabTest> labTest;
 
-	private List<PatientLabTest> labTest;
+    private boolean isDetailedSummaryRequired;
 
-	private boolean isDetailedSummaryRequired;
+    private String discontinuedReason;
 
-	private String discontinuedReason;
+    private Boolean isActive;
 
-	private Boolean isActive;
+    private boolean isMedicalReviewSummary;
 
-	private boolean isMedicalReviewSummary;
-
-	private Boolean isDeleted = false;
+    private Boolean isDeleted = false;
 
     private Long screeningId;
-    
-    private boolean isNutritionist;
-	private boolean isSortByAsc;
-    private boolean isNutritionHistoryRequired;
-    
-    private boolean sortByAsc = false;
 
-    public boolean isSortByAsc;
+    private boolean isNutritionist;
+
+    private boolean isNutritionHistoryRequired;
+
+    public boolean isSortByAsc = false;
 
     private String name;
 

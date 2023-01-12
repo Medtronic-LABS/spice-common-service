@@ -48,8 +48,7 @@ public final class Constants {
     public static String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ss[XXX]";
     public static String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
-    public static final List<String> NO_DATA_LIST = Arrays
-            .asList(NO_DATA_FOUND);
+    public static final List<String> NO_DATA_LIST = Arrays.asList(NO_DATA_FOUND);
 
     public static final String USER_ENTITY = "User";
     public static final String ROLE_ENTITY = "Role";
@@ -63,6 +62,7 @@ public final class Constants {
     public static final String FORGOT_PASSWORD_USER = "Forgot_Password";
     public static final String NOTIFICATION_STATUS_PROCESSED = "Notification status processed";
     public static final String NOTIFICATION_STATUS_FAILED = "Notification status failed";
+
     public static final String SAVING_EMAIL_NOTIFICATION_ERROR = "Error while saving notification for email";
     public static final String HEADER_CLIENT = "client";
 
@@ -203,6 +203,7 @@ public final class Constants {
     public static final String UNCHECKED = "unchecked";
     public static final String UNUSED = "unused";
     public static final String PASSWORD_ENCODER = "passwordEncoder";
+
     public static final String TEMPLATE_MESSAGE_PROPERTY = "classpath:template_message.properties";
 
     // Date Formate
@@ -283,7 +284,6 @@ public final class Constants {
     public static final String DIABETES = "Diabetes";
     public static final String DEFAULT = "default";
 
-
     public static final String MEDICATION_LIST = "medicationList";
     public static final String IS_PRESCRIPTION = "is_prescription";
     public static final String IS_INVESTIGATION = "is_investigation";
@@ -303,21 +303,15 @@ public final class Constants {
     public static final Integer RBS_MMOL_L = 11;
     public static final Integer FBS_MG_DL = 126;
     public static final Integer RBS_MG_DL = 198;
-    public static final Map<String, Map<String, String>> FREQUENCIES = Map.of(
-            "MEDICAL_REVIEW",
-            Map.of("TYPE", "Medical Review", "LABEL",
-                    "Medical Review Frequency", "FREQUENCY_KEY",
+    public static final Map<String, Map<String, String>> FREQUENCIES = Map.of("MEDICAL_REVIEW",
+            Map.of("TYPE", "Medical Review", "LABEL", "Medical Review Frequency", "FREQUENCY_KEY",
                     "medicalReviewFrequency"),
             "BP_CHECK",
-            Map.of("TYPE", "BP Check", "LABEL",
-                    "Blood Pressure Check Frequency", "FREQUENCY_KEY",
-                    "bpCheckFrequency"),
+            Map.of("TYPE", "BP Check", "LABEL", "Blood Pressure Check Frequency", "FREQUENCY_KEY", "bpCheckFrequency"),
             "BG_CHECK",
-            Map.of("TYPE", "BG Check", "LABEL", "Blood Glucose Check Frequency",
-                    "FREQUENCY_KEY", "bgCheckFrequency"),
+            Map.of("TYPE", "BG Check", "LABEL", "Blood Glucose Check Frequency", "FREQUENCY_KEY", "bgCheckFrequency"),
             "HBA1C_CHECK",
-            Map.of("TYPE", "Hba1c Check", "LABEL", "HbA1c Check Frequency",
-                    "FREQUENCY_KEY", "hba1cCheckFrequency"));
+            Map.of("TYPE", "Hba1c Check", "LABEL", "HbA1c Check Frequency", "FREQUENCY_KEY", "hba1cCheckFrequency"));
     public static final String MODULE = "Module";
     public static final String INPUT_FORM = "Input_form";
     public static final String CONSENT_FORM = "Consent_form";
@@ -356,10 +350,9 @@ public final class Constants {
     public static final String HYPER_TENSION = "Hypertenstion";
     public static final String PRE_HYPER_TENSION = "Pre-Hypertension";
 
-    public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(
-            PRE_DIABETES, DIABETES_MELLITUS_TYPE_1, DIABETES_MELLITUS_TYPE_2);
-    public static final List<String> HTM_CONFIRM_DIAGNOSIS = Arrays
-            .asList(HYPER_TENSION, PRE_HYPER_TENSION);
+    public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
+            DIABETES_MELLITUS_TYPE_2);
+    public static final List<String> HTM_CONFIRM_DIAGNOSIS = Arrays.asList(HYPER_TENSION, PRE_HYPER_TENSION);
 
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
     public static final String CLIENT_SPICE_WEB = "spice web";
@@ -383,8 +376,7 @@ public final class Constants {
         SPICE_MOBILE_ROLES.put(ROLE_NURSE, ROLE_NURSE);
         SPICE_MOBILE_ROLES.put(ROLE_NUTRITIONIST, ROLE_NUTRITIONIST);
         SPICE_MOBILE_ROLES.put(ROLE_PHARMACIST, ROLE_PHARMACIST);
-        SPICE_MOBILE_ROLES.put(ROLE_PHYSICIAN_PRESCRIBER,
-                ROLE_PHYSICIAN_PRESCRIBER);
+        SPICE_MOBILE_ROLES.put(ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER);
         SPICE_MOBILE_ROLES.put(ROLE_PROVIDER, ROLE_PROVIDER);
         SPICE_MOBILE_ROLES.put(ROLE_RED_RISK_USER, ROLE_RED_RISK_USER);
     }
@@ -400,8 +392,8 @@ public final class Constants {
 
     static {
         SPICE_WEB_ROLES.put(ROLE_ACCOUNT_ADMIN, ROLE_ACCOUNT_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_OPERATING_UNIT_ADMIN,
-                ROLE_OPERATING_UNIT_ADMIN);
+        SPICE_WEB_ROLES.put(ROLE_OPERATING_UNIT_ADMIN, ROLE_OPERATING_UNIT_ADMIN);
+
         SPICE_WEB_ROLES.put(ROLE_REGION_ADMIN, ROLE_REGION_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN);
@@ -411,11 +403,16 @@ public final class Constants {
 
     public static final String PATIENT_LIST = "patientList";
     public static final String TOTAL_COUNT = "totalCount";
-    public static final String MEDICATION_LIST = "medicationList";
+
     public static final String PARENT_ORGANIZATION_ID = "parentOrganizationId";
     public static final String INPUT_ID = "in_id";
     public static final String INPUT_TENANT_ID = "in_tenant_id";
     public static final String UPDATE_VIRTUAL_ID = "update_virtual_id";
+
     public static final String LABLE_NAME = "lable_name";
+    public static final String COUNTRY_ID = "countryId";
+    public static final String SEARCH_TERM_FIELD = "searchTerm";
+    public static final String IS_ACTIVE = "isActive";
+    public static final String VISIT_DATE = "visitDate";
 
 }

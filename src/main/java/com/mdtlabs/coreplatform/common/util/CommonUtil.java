@@ -1,42 +1,25 @@
 package com.mdtlabs.coreplatform.common.util;
 
-import java.io.File;
-import java.io.IOException;
-import java.text.DateFormat;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Calendar;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
-import java.util.StringJoiner;
 import java.util.StringTokenizer;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
-import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.math.NumberUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
-import com.mdtlabs.coreplatform.common.exception.ServicesException;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Role;
 
 /**
  * <p>
@@ -47,9 +30,6 @@ import com.mdtlabs.coreplatform.common.model.entity.Role;
  *
  */
 public class CommonUtil {
-
-    private static final Logger logger = LoggerFactory
-            .getLogger(CommonUtil.class);
 
     /**
      * Used to check null condition
@@ -154,7 +134,7 @@ public class CommonUtil {
             while (tokenizer.hasMoreTokens()) {
                 String value = tokenizer.nextToken();
                 if (isNumeric(value)) {
-                    listOfValues.add(new Long(value));
+                    listOfValues.add(Long.parseLong(value));
                 }
             }
         }
@@ -168,8 +148,7 @@ public class CommonUtil {
      * @param delim  - delimiter
      * @return List<Integer> - list of integer values
      */
-    public static List<Integer> getListOfIntValues(String values,
-            String delim) {
+    public static List<Integer> getListOfIntValues(String values, String delim) {
         List<Integer> listOfValues = null;
         if (!isNull(values)) {
             listOfValues = new ArrayList<>();
@@ -178,7 +157,7 @@ public class CommonUtil {
                 String value = tokenizer.nextToken();
                 value = value != null ? value.trim() : value;
                 if (isNumeric(value)) {
-                    listOfValues.add(new Integer(value));
+                    listOfValues.add(Integer.parseInt(value));
                 }
             }
         }
@@ -211,12 +190,10 @@ public class CommonUtil {
      * @param commaSepratedValues - input string
      * @return List<String> - list of string values
      */
-    public static List<String> getListOfStringValues(
-            String commaSepratedValues) {
+    public static List<String> getListOfStringValues(String commaSepratedValues) {
         List<String> listOfValues = null;
         if (!isNull(commaSepratedValues)) {
-            listOfValues = Arrays
-                    .asList(commaSepratedValues.split(Constants.SEPARATOR));
+            listOfValues = Arrays.asList(commaSepratedValues.split(Constants.SEPARATOR));
         }
         return listOfValues;
     }
@@ -273,8 +250,7 @@ public class CommonUtil {
      * @return String - timestamp
      */
     public static String getCurrentTimeStamp() {
-        return new SimpleDateFormat(Constants.CURRENT_TIMESTAMP_DATE_FORMAT)
-                .format(new Date());
+        return new SimpleDateFormat(Constants.CURRENT_TIMESTAMP_DATE_FORMAT).format(new Date());
     }
 
     /**
@@ -284,14 +260,13 @@ public class CommonUtil {
      * @return Double - converted double value
      */
     public static Double convertTimeStringToDouble(String time) {
-        return Double
-                .parseDouble(time.replace(":30", ".5").replace(":00", ".0"));
+        return Double.parseDouble(time.replace(":30", ".5").replace(":00", ".0"));
     }
 
     /**
      * <p>
-     * Get the logged in employee from the spring {@code SecurityContextHolder}
-     * and construct the string with format '[employeId - employeeCompanyId]'.
+     * Get the logged in employee from the spring {@code SecurityContextHolder} and
+     * construct the string with format '[employeId - employeeCompanyId]'.
      * </p>
      *
      * @return String - Logged in employee as string with format '[employeId -
@@ -305,8 +280,8 @@ public class CommonUtil {
             userId = String.valueOf(user.getId());
             username = user.getUsername();
         }
-        return StringUtil.constructString(Constants.OPEN_BRACKET, userId,
-                Constants.HYPHEN, username, Constants.CLOSE_BRACKET);
+        return StringUtil.constructString(Constants.OPEN_BRACKET, userId, Constants.HYPHEN, username,
+                Constants.CLOSE_BRACKET);
     }
 
     /**
@@ -322,8 +297,8 @@ public class CommonUtil {
 
     /**
      * <p>
-     * This method returns the http entity for the current user This entity is
-     * used across for calling rest services
+     * This method returns the http entity for the current user This entity is used
+     * across for calling rest services
      * </p>
      * 
      * @return HttpEntity<String> - current entity
@@ -331,8 +306,7 @@ public class CommonUtil {
     public static HttpEntity<String> getCurrentEntity() {
         HttpHeaders headers = new HttpHeaders();
         headers.add(HttpHeaders.AUTHORIZATION,
-                StringUtil.concatString(Constants.BEARER,
-                        UserContextHolder.getUserDto().getAuthorization()));
+                StringUtil.concatString(Constants.BEARER, UserContextHolder.getUserDto().getAuthorization()));
         return new HttpEntity<>(headers);
     }
 
@@ -346,9 +320,7 @@ public class CommonUtil {
     public static int createPagination(int count, int gridDisplayValue) {
         int totalPageNumber = count / gridDisplayValue;
         int remainder = count % gridDisplayValue;
-        return (remainder == Constants.ZERO)
-                ? (totalPageNumber + Constants.ZERO)
-                : (totalPageNumber + Constants.ONE);
+        return (remainder == Constants.ZERO) ? (totalPageNumber + Constants.ZERO) : (totalPageNumber + Constants.ONE);
     }
 
     /**
@@ -362,8 +334,7 @@ public class CommonUtil {
         String regex = "^[0-9a-zA-Z@._-]+$";
 
         boolean isInvalidData = values.stream()
-                .allMatch(value -> (!Objects.isNull(value) && !value.isEmpty()
-                        && !Pattern.matches(regex, value)));
+                .allMatch(value -> (!Objects.isNull(value) && !value.isEmpty() && !Pattern.matches(regex, value)));
 
         return isInvalidData;
     }
@@ -388,6 +359,7 @@ public class CommonUtil {
      * @return Boolean
      */
     public static boolean validatePhoneNumber(String phoneNo) {
+
         String regex = "^(\\+\\d{1,3}( )?)?((\\(\\d{1,3}\\))|\\d{1,3})[- .]?\\d{3,4}[- .]?\\d{4}$";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(phoneNo);
@@ -400,8 +372,7 @@ public class CommonUtil {
      * @return String
      */
     public static String getAuthToken() {
-        return Constants.BEARER
-                + UserContextHolder.getUserDto().getAuthorization();
+        return Constants.BEARER + UserContextHolder.getUserDto().getAuthorization();
     }
 
 }

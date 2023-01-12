@@ -5,15 +5,15 @@ import lombok.Data;
 @Data
 public class LabTestDTO extends CommonRequestDTO {
 
-	private String name;
+    private String name;
 
-	// private List<LabTestResult> labTestResults;
+    // private List<LabTestResult> labTestResults;
 
-	private Long countryId;
+    private Long countryId;
 
-	private Boolean isActive;
+    private boolean isActive;
 
-	private Integer displayOrder;
+    private int displayOrder;
 
-	private boolean isResultTemplate;
+    private boolean isResultTemplate;
 }

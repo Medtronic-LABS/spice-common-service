@@ -25,7 +25,7 @@ public class MedicalReviewResponseDTO {
 
     private List<PatientLabTest> investigations;
 
-    private Map<String, String> reviewerDetails;
+    private ReviewerDetailsDTO reviewerDetails;
 
     // private List<PrescriptionHistory> history;
 
@@ -37,7 +37,7 @@ public class MedicalReviewResponseDTO {
     
     public MedicalReviewResponseDTO(DiagnosisDetailsDTO patientDetails, List<PatientMedicalReviewDTO> medicalReviews,
             List<Map<String, Object>> patientReviewDates, List<PatientMedicalReviewDTO> patientMedicalReview,
-            List<Object> prescriptions, List<PatientLabTest> investigations, Map<String, String> reviewerDetails,
+            List<Object> prescriptions, List<PatientLabTest> investigations, ReviewerDetailsDTO reviewerDetails,
             Boolean isSigned, Date reviewedAt, String medicalReviewFrequency) {
         this.patientDetails = patientDetails;
         this.medicalReviews = medicalReviews;

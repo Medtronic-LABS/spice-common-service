@@ -20,20 +20,20 @@ public class PatientLabTest extends TenantBaseEntity {
 
     private static final long serialVersionUID = 1L;
 
-	@NotNull
+    @NotNull
     @Column(name = FieldConstants.LAB_TEST_ID)
     private Long labTestId;
-    
+
     @Column(name = FieldConstants.LABTEST_NAME)
     private String labTestName;
-    
+
     @Column(name = FieldConstants.RESULT_DATE)
     private Date resultDate;
-    
+
     @Column(name = FieldConstants.REFERRED_BY)
     private Long referredBy;
-    
-    //@NotNull
+
+    // @NotNull
     @Column(name = FieldConstants.IS_REVIEWED)
     private Boolean isReviewed;
 
@@ -42,17 +42,17 @@ public class PatientLabTest extends TenantBaseEntity {
 
     @Column(name = FieldConstants.IS_ABNORMAL)
     private boolean isAbnormal;
-    
+
     @NotNull
     @Column(name = FieldConstants.PATIENT_TRACK_ID)
     private Long patientTrackId;
-    
+
     @Column(name = FieldConstants.PATIENT_VISIT_ID)
     private Long patientVisitId;
-    
+
     @Column(name = FieldConstants.RESULT_UPDATE_BY)
     private Long resultUpdateBy;
 
-    @Column(name = FieldConstants.COMMENTS)
-    private String comments;
+    @Column(name = FieldConstants.COMMENT)
+    private String comment;
 }

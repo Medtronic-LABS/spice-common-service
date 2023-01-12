@@ -15,6 +15,7 @@ import javax.validation.constraints.NotNull;
 
 import org.springframework.validation.annotation.Validated;
 
+import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
@@ -27,25 +28,25 @@ import lombok.Data;
 @Table(name = TableConstants.TABLE_LAB_TEST)
 public class LabTest extends TenantBaseEntity {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@NotBlank(message = "Labtest name should not be empty")
-	@Column(name = FieldConstants.NAME)
-	private String name;
-	
-	@Column(name = FieldConstants.DISPLAY_ORDER)
-	private int displayOrder;
-	
-	@Column(name = FieldConstants.IS_RESULT_TEMPLATE)
-	private boolean isResultTemplate;
+    @NotBlank(message = ErrorConstants.LABTEST_NAME_NOT_EMPTY)
+    @Column(name = FieldConstants.NAME)
+    private String name;
 
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	@JoinColumn(name = FieldConstants.LAB_TEST_ID)
-	@Valid
-	private Set<LabTestResult> labTestResults;
+    @Column(name = FieldConstants.DISPLAY_ORDER)
+    private int displayOrder;
 
-	@NotNull(message = "CountryId should not be empty")
-	@Column(name = FieldConstants.COUNTRY_ID)
-	private Long countryId;
+    @Column(name = FieldConstants.IS_RESULT_TEMPLATE)
+    private boolean isResultTemplate;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = FieldConstants.LAB_TEST_ID)
+    @Valid
+    private Set<LabTestResult> labTestResults;
+
+    @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
 
 }
