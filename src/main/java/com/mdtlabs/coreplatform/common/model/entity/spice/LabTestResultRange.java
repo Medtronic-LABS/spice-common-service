@@ -17,7 +17,6 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_LAB_TEST_RESULT_RANGE)
-@DynamicUpdate
 public class LabTestResultRange extends TenantBaseEntity {
 
     private static final long serialVersionUID = 1L;

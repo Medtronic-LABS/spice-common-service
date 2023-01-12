@@ -9,30 +9,32 @@ import javax.validation.constraints.NotNull;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 
+/**
+ * This is DTO class for patient labtest entity
+ */
 @Data
-public class PatientLabTestDTO extends CommonRequestDTO {
+public class PatientLabTestDTO {
 
-	@NotNull(message = ErrorConstants.IS_REVIEWED_NOT_NULL)
-	private Boolean isReviewed;
+	private Long id;
 
-	@NotNull(message = ErrorConstants.LABTEST_ID_NOT_NULL)
-	private String labTestId;
+	private Long labTestId;
 
 	private String labTestName;
 
-	private Date referDateDisplay;
+	private ReviewerDetailsDTO referredBy;
 
-	private Long referredBy;
+	private Date referredDate;
 
-	private String referredByDisplay;
+	private Long patientVisitId;
+
+	private ReviewerDetailsDTO resultUpdateBy;
+
+	private Boolean isAbnormal;
+
+	private Boolean isReviewed;
 
 	private Date resultDate;
 
-//    @NotNull(message = ErrorConstants.PATIENT_TRACK_ID_NOT_NULL)
-	private Long patientTrackId;
-
-	private Boolean isDeleted = Constants.BOOLEAN_FALSE;
-
-	private Long resultUpdateBy;
+	private String resultComments;
 
 }

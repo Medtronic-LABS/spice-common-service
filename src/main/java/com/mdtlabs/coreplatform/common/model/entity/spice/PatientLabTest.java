@@ -7,6 +7,7 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 
+import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
@@ -20,7 +21,7 @@ public class PatientLabTest extends TenantBaseEntity {
 
     private static final long serialVersionUID = 1L;
 
-    @NotNull
+    @NotNull(message = ErrorConstants.LABTEST_ID_NOT_NULL)
     @Column(name = FieldConstants.LAB_TEST_ID)
     private Long labTestId;
 
@@ -33,17 +34,13 @@ public class PatientLabTest extends TenantBaseEntity {
     @Column(name = FieldConstants.REFERRED_BY)
     private Long referredBy;
 
-    // @NotNull
+    @NotNull(message = ErrorConstants.IS_REVIEWED_NOT_NULL)
     @Column(name = FieldConstants.IS_REVIEWED)
     private Boolean isReviewed;
 
-    @Column(name = FieldConstants.IS_OTHER_LABTEST)
-    private boolean isOtherLabtest;
-
     @Column(name = FieldConstants.IS_ABNORMAL)
-    private boolean isAbnormal;
-
-    @NotNull
+    private Boolean isAbnormal;
+    
     @Column(name = FieldConstants.PATIENT_TRACK_ID)
     private Long patientTrackId;
 

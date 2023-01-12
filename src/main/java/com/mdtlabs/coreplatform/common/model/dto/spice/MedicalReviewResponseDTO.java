@@ -9,6 +9,9 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
 
 import lombok.Data;
 
+/**
+ * This is DTO class for medical review response
+ */
 @Data
 @JsonInclude(value =  JsonInclude.Include.NON_NULL)
 public class MedicalReviewResponseDTO {

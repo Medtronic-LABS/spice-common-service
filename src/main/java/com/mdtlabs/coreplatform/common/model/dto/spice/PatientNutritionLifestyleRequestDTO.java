@@ -11,7 +11,7 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.PatientNutritionLifest
 @Data
 public class PatientNutritionLifestyleRequestDTO {
 
-	private Set<Long> lifestyleIds;
+	private Set<Long> lifestyle;
 
     private List<PatientNutritionLifestyle> lifestyles;
 

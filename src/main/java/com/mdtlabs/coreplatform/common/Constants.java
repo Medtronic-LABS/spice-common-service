@@ -411,8 +411,15 @@ public final class Constants {
     public static final String UPDATE_VIRTUAL_ID = "update_virtual_id";
 
     public static final String LABLE_NAME = "lable_name";
-    public static final String COUNTRY_ID = "countryId";
+    public static final String CLINICAL = "clinical";
+    public static final String COUNT_PRESCRIPTION_DAYS_COMPLETED = "prescriptionDaysCompletedCount";
+    public static final String COUNT_NUTRITION_LIFESTYLE_REVIED = "nutritionLifestyleReviewedCount";
+    public static final String COUNT_NON_REVIED_TEST ="nonReviewedTestCount";
+    public static final String ID = "id";
     public static final String VISIT_DATE = "visitDate";
+    
+
+    public static final String COUNTRY_ID = "countryId";
 
     public static final String COUNTRY_IDS = "countryIds";
     public static final String ACCOUNT_ID = "accountId";

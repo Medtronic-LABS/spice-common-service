@@ -70,4 +70,7 @@ public class MentalHealth extends TenantBaseEntity {
     @Column(name = FieldConstants.PHQ4_MENTAL_HEALTH, columnDefinition = "jsonb")
     private List<MentalHealthDetails> phq4MentalHealth;
 
+    @Column(name=FieldConstants.ASSESSMENT_TENANT_ID)
+    private Long assessmentTenantId;
+
 }

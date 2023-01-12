@@ -49,10 +49,10 @@ public class Site extends TenantBaseEntity {
     private String phoneNumber;
 
     @Column(name = FieldConstants.WORKING_HOURS)
-    private float workingHours;
+    private Float workingHours;
 
     @Column(name = FieldConstants.POSTAL_CODE)
-    private long postalCode;
+    private Long postalCode;
 
     @Column(name = FieldConstants.SITE_LEVEL)
     private String siteLevel;

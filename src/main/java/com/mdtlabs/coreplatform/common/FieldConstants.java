@@ -467,6 +467,7 @@ public final class FieldConstants {
     public static final String LAST_REFILL_DATE = "last_refill_date";
     public static final String REASON = "reason";
     public static final String ASSESSMENT_TENANT_ID = "assessment_tenant_id";
+    public static final String IS_OLD_RECORD = "is_old_record";
     public static final String BG_TAKEN_ON = "bg_taken_on";
     public static final String BP_TAKEN_ON = "bp_taken_on";
     public static final String KEY = "key";
@@ -482,6 +483,7 @@ public final class FieldConstants {
     public static final String SMS_TEMPLATE_ID = "sms_template_id";
     public static final String CLINICIAN_NOTE = "clinician_note";
     public static final String LAST_MEDICATION_PRESCRIBED_DATE = "last_medication_prescribed_date";
+    public static final String LAST_LABTEST_REFERRED_DATE = "last_labtest_referred_date";
 
     // FORM META UI
     public static final String FORMNAME = "form_name";

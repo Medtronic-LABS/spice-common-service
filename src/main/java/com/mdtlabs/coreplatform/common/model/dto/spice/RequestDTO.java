@@ -39,12 +39,12 @@ public class RequestDTO extends CommonRequestDTO {
 
     private Boolean isSearchUserOrgPatient;
 
-    private PatientFilterDTO patientFilterDTO;
-
-    private PatientSortDTO patientSortDTO;
-
     private boolean isAssessmentDataRequired;
 
+    private PatientFilterDTO patientFilter;
+
+    private PatientSortDTO patientSort;
+    
     private List<PatientLabTest> labTest;
 
     private boolean isDetailedSummaryRequired;

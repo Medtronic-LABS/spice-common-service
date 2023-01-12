@@ -76,7 +76,7 @@ public class Patient extends TenantBaseEntity {
     private String levelOfEducation;
 
     @Column(name = FieldConstants.INSURANCE_STATUS)
-    private String insuranceStatus;
+    private Boolean insuranceStatus;
 
     @Column(name = FieldConstants.INSURANCE_TYPE)
     private String insuranceType;

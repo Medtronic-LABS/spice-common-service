@@ -8,6 +8,10 @@ import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
 import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
 
+/**
+ * This DTO class handling the bio data reques
+ *   
+ */
 @Data
 public class BioDataDTO {
     @NotEmpty(message = ErrorConstants.NATIONAL_ID_NOT_NULL, groups = {ScreeningInfo.class, EnrollmentInfo.class})
@@ -39,15 +43,15 @@ public class BioDataDTO {
 
     private String insuranceId;
 
-    private String insuranceStatus;
+    private Boolean insuranceStatus;
 
     private String insuranceType;
 
 	private Long programId;
 	@NotNull(message = ErrorConstants.COUNTY_NOT_NULL, groups = { EnrollmentInfo.class })
-	private Long countyId;
+	private Long county;
 	@NotNull(message = ErrorConstants.COUNTRY_NOT_NULL, groups = { EnrollmentInfo.class })
-	private Long countryId;
+	private Long country;
 	@NotNull(message = ErrorConstants.SUB_COUNTY_NOT_NULL, groups = { EnrollmentInfo.class })
-	private Long subCountyId;
+	private Long subCounty;
 }

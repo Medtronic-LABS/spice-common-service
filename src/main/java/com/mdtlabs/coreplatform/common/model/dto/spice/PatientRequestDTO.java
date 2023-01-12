@@ -34,5 +34,5 @@ public class PatientRequestDTO extends PaginateDTO {
     private PatientFilterDTO patientFilter;
 
     private PatientSortDTO patientSort;
-
+	
 }

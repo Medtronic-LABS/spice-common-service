@@ -25,6 +25,7 @@ public class PatientTrackerDTO {
 	private boolean isRegularSmoker;
 	private Long tenantId;
 	private Long programId;
+	private Long patientId;
 	private Integer avgSystolic;
 	private Integer avgDiastolic;
 	private String glucoseUnit;
@@ -60,6 +61,6 @@ public class PatientTrackerDTO {
 	private List<BpLogDetails> bpLogDetails;
 	private GlucoseLogDTO glucoseLogDetails;
 	private PrescriberDTO prescriberDTO;
-	private PatientLifestyleDTO patientLifestyleDTO;
+	private List<LifestyleDTO> patientLifestyles;
 
 }

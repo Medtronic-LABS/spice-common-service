@@ -6,17 +6,28 @@ import java.util.Map;
 
 import lombok.Data;
 
+/**
+ * THis is DTO class for patient nutrition entity
+ */
 @Data
 public class NutritionLifestyleResponseDTO {
 	
 	private Long id;
 	
-	private List<Map<String, Object>> lifestyle;
+	private List<String> lifestyle;
 	
-	private Map<String, Object> referredBy;
-
-	private Map<String, Object> assessedBy;
-
+	private ReviewerDetailsDTO referredBy;
+	
+	private ReviewerDetailsDTO assessedBy;
+	
 	private Date referredDate;
+	
+	private Date assessedDate;
+	
+	private String clinicianNote;
+	
+	private String lifestyleAssessment;
+	
+	private String otherNote;
 
 }

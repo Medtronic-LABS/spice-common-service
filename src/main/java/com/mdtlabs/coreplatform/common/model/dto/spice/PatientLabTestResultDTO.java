@@ -18,9 +18,6 @@ public class PatientLabTestResultDTO {
     private String unit;
     private String resultStatus;
     private Boolean isAbnormal;
-    private Boolean IsUnitValid;
-    private Boolean IsResultValueValid;
     @NotNull(message = ErrorConstants.DISPLAY_ORDER_NOT_NULL)
-    @Min(value = 1,message = ErrorConstants.DISPLAY_ORDER_MIN_VALUE)
     private Integer displayOrder;
 }

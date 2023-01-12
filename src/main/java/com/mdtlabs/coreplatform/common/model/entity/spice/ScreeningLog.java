@@ -155,7 +155,7 @@ public class ScreeningLog extends TenantBaseEntity {
     private Boolean isBeforeHtnDiagnosis;
 
     @Column(name = FieldConstants.SITE_ID)
-    private Long site;
+    private Long siteId;
 
     @Column(name = FieldConstants.OPERATING_UNIT)
     private Long operatingUnitId;

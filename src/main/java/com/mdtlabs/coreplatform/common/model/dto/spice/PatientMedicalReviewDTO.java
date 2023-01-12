@@ -22,8 +22,10 @@ public class PatientMedicalReviewDTO {
 
     private Date reviewedAt;
 
+    private String clinicalNote;
+
     public PatientMedicalReviewDTO(Long id, Long patientVisitId, Set<String> physicalExams, Set<String> complaints,
-            String physicalExamComments, String compliantComments, Date reviewedAt) {
+            String physicalExamComments, String compliantComments, Date reviewedAt, String clinicalNote) {
         this.id = id;
         this.patientVisitId = patientVisitId;
         this.physicalExams = physicalExams;
@@ -31,6 +33,7 @@ public class PatientMedicalReviewDTO {
         this.physicalExamComments = physicalExamComments;
         this.compliantComments = compliantComments;
         this.reviewedAt = reviewedAt;
+        this.clinicalNote = clinicalNote;
     }
 
     

@@ -21,4 +21,6 @@ public class PatientLabTestResultRequestDTO {
     private Boolean isEmptyRanges;
     @Valid
     private List<PatientLabTestResultDTO> patientLabTestResults;
+    private Boolean isAbnormal = false;
+    private String roleName;
 }

@@ -13,4 +13,16 @@ public class SmsDTO {
 	long tenantId;
 	long formDataId;
 	long notificationId;
+
+	public SmsDTO(String toPhoneNo, String userName, long tenantId, long formDataId, long notificationId) {
+		this.toPhoneNo = toPhoneNo;
+		this.userName = userName;
+		this.tenantId = tenantId;
+		this.formDataId = formDataId;
+		this.notificationId = notificationId;
+	}
+
+	public SmsDTO() {
+	}
+
 }

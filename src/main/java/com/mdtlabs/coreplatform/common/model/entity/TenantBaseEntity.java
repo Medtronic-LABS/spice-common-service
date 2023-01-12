@@ -31,18 +31,18 @@ import lombok.Data;
 @Filter(name = Constants.TENANT_FILTER_NAME)
 @EntityListeners(TenantEntityListener.class)
 public class TenantBaseEntity extends BaseEntity{
-    
-	public TenantBaseEntity(Long id) {
-		super(id);
-		// TODO Auto-generated constructor stub
-	}
-	
-	public TenantBaseEntity() {
-	}
+
 
     private static final long serialVersionUID = 1L;
     
 	//@JsonIgnore
     @Column(name = FieldConstants.TENANT_ID)
 	protected Long tenantId;
+
+    public TenantBaseEntity(Long id) {
+        super(id);
+    }
+
+    public TenantBaseEntity() {
+    }
 }

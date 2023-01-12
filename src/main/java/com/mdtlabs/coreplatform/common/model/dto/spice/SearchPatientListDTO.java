@@ -21,7 +21,7 @@ public class SearchPatientListDTO {
 	private String lastName;
 	private String gender;
 	private int age;
-	private Boolean isInitialReview;
+	private boolean isInitialReview;
 	private String patientStatus;
 	private Boolean isRedRiskPatient;
 	private Date enrollmentAt;

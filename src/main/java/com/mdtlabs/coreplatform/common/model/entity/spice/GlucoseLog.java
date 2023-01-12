@@ -62,8 +62,11 @@ public class GlucoseLog extends TenantBaseEntity {
 	@Column(name = FieldConstants.BG_TAKEN_ON)
 	private Date bgTakenOn;
 
+	@Column(name = FieldConstants.IS_OLD_RECORD)
+	private boolean isOldRecord;
+
 	@Transient
-	private boolean isRedRiskPatient;
+	private Boolean isBeforeDiabeticDiagnosis;
 
 	@Column(name = FieldConstants.RISK_LEVEL)
 	private String riskLevel;

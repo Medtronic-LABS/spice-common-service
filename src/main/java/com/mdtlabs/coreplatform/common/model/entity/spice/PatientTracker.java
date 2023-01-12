@@ -65,8 +65,14 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.SITE_ID)
 	private Long siteId;
 
-	@Column(name = FieldConstants.PROGRAM_ID)
-	private Long programId;
+    @Column(name = FieldConstants.OPERATING_UNIT)
+    private Long operatingUnitId;
+
+    @Column(name = FieldConstants.ACCOUNT_ID)
+    private Long accountId;
+
+    @Column(name = FieldConstants.PROGRAM_ID)
+    private Long programId;
 
 	@Column(name = FieldConstants.AVG_SYSTOLIC)
 	private Integer avgSystolic;
@@ -190,8 +196,17 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_MEDICATION_PRESCRIBED)
 	private boolean isMedicationPrescribed;
 
-	@Column(name = FieldConstants.LAST_MEDICATION_PRESCRIBED_DATE)
-	private Date lastMedicationPrescribedDate;
+    @Column(name = FieldConstants.LAST_MEDICATION_PRESCRIBED_DATE)
+    private Date lastMedicationPrescribedDate;
+
+	@Column(name = FieldConstants.IS_HTN_DIAGNOSIS)
+	private Boolean isHtnDiagnosis;
+
+	@Column(name = FieldConstants.IS_DIABETES_DIAGNOSIS)
+	private Boolean isDiabetesDiagnosis;
+
+	@Column(name = FieldConstants.LAST_LABTEST_REFERRED_DATE)
+	private Date lastLabtestReferredDate;
 
 	@Transient
 	private long totalCount;
