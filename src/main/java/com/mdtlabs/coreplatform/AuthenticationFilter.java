@@ -39,6 +39,7 @@ import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -122,6 +123,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
 	@Value("${app.public-key}")
 	private String publicKey;
+	
+	@Autowired
+	private RedisTemplate<String, UserToken> redisTemplate;
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -267,11 +271,11 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		if (null != userDetail.getTimezone()) {
 			CustomDateSerializer.USER_ZONE_ID = userDetail.getTimezone().getOffset();
 		}
-
-		UserToken userToken = userTokenService.getUserToken(jwtToken);
+		UserToken userToken = redisTemplate.opsForList().range(userDetail.getAuthorization(),
+		    Constants.ZERO, Constants.ONE).get(Constants.ZERO);
 		boolean isTokenActive = false;
 
-		if (!Objects.isNull(userToken) && userToken.isActive()) {
+		if (userToken.isActive()) {
 			isTokenActive = true;
 		}
 
@@ -288,7 +292,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		}
 		userToken.setLastSessionTime(presentDate);
 		userTokenRepository.save(userToken);
-
+		redisTemplate.opsForList().leftPush(userToken.getAuthToken(), userToken);
+		
 		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
 			throw new Validation(20002);
 //			ResponseEntity<Map> userResponse = restService.exchange(

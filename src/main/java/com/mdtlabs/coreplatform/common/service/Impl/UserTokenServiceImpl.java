@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
@@ -26,6 +26,9 @@ public class UserTokenServiceImpl implements UserTokenService {
 
 	@Autowired
 	private UserTokenRepository userTokenRepository;
+	
+	@Autowired
+	private RedisTemplate<String, UserToken> redisTemplate;
 
 	@Autowired
 	private CommonRepository commonRepository;
@@ -33,18 +36,17 @@ public class UserTokenServiceImpl implements UserTokenService {
 	/**
 	 * {@inheritDoc}
 	 */
-	@Cacheable(value = "tokens", key = "#userToken.authToken")
 	public UserToken saveUserToken(UserToken userToken) {
+	    redisTemplate.opsForList().leftPush(userToken.getAuthToken(), userToken);
 		return userTokenRepository.save(userToken);
 	}
 
 	/**
-	 * {@inheritDoc}
-	 */
-	@Cacheable(value = "tokens", key = "#jwtToken")
-	public UserToken getUserToken(String jwtToken) {
-		return userTokenRepository.findByAuthToken(jwtToken);
-	}
+     * {@inheritDoc}
+     */
+    public UserToken getUserTokenFromRedis(String jwtToken) {
+        return userTokenRepository.findByAuthToken(jwtToken);
+    }
 
 	/**
 	 * {@inheritDoc}
@@ -65,9 +67,8 @@ public class UserTokenServiceImpl implements UserTokenService {
 	/**
 	 * {@inheritDoc}
 	 */
-	@CacheEvict(value = "tokens", key = "#authToken")
 	public int deleteUserTokenByToken(String authToken, Long userId) {
-
+	    redisTemplate.delete(authToken);
 		int deleted = userTokenRepository.deleteByAuthToken(authToken, userId);
 		return deleted;
 	}

@@ -22,14 +22,6 @@ public interface UserTokenService {
 	public UserToken saveUserToken(UserToken userToken);
 
 	/**
-	 * This method used to get UserToken by given auth token.
-	 *
-	 * @param jwtToken
-	 * @return UserToken
-	 */
-	UserToken getUserToken(String jwtToken);
-
-	/**
 	 * This method used to get all UserTokens by given userId.
 	 *
 	 * @param userId user Id
