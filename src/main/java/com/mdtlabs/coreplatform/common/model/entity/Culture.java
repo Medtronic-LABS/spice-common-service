@@ -14,9 +14,21 @@ import lombok.Data;
 @Table(name = TableConstants.TABLE_CULTURE)
 public class Culture extends BaseEntity {
     
+    private static final long serialVersionUID = 1L;
+
     @Column(name = FieldConstants.NAME)
     private String name;
 
     @Column(name = FieldConstants.CODE)
     private String code;
+
+    public Culture(Long id) {
+        super(id);
+        // TODO Auto-generated constructor stub
+    }
+    
+    public Culture() {
+        
+    }
+    
 }

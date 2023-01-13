@@ -87,7 +87,7 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 	private String countryCode;
 
 	@Column(name = FieldConstants.IS_BLOCKED)
-	private Boolean isBlocked;
+	private Boolean isBlocked = false;
 
 	@Column(name = FieldConstants.BLOCKED_DATE, columnDefinition = "TIMESTAMP")
 	@UpdateTimestamp
@@ -119,7 +119,7 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 	private Date invalidResetTime;
 
 	@Column(name = FieldConstants.IS_PASSWORD_RESET_ENABLED)
-	private Boolean isPasswordResetEnabled;
+	private Boolean isPasswordResetEnabled = false;
 
 	@Column(name = FieldConstants.PASSWORD_RESET_ATTEMPTS)
 	private int passwordResetAttempts;

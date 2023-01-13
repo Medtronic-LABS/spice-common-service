@@ -4,10 +4,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.mdtlabs.coreplatform.common.model.entity.spice.BpLog;
-import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
-import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealth;
-import com.mdtlabs.coreplatform.common.model.entity.spice.Patient;
 
 import lombok.Data;
 

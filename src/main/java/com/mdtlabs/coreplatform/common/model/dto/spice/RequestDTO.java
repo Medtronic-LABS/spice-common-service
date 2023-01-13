@@ -72,4 +72,7 @@ public class RequestDTO extends CommonRequestDTO {
 
     private String name;
 
+    private String reason;
+    
+    private String status;
 }

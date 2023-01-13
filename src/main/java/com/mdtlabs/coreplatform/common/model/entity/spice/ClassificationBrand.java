@@ -2,6 +2,8 @@ package com.mdtlabs.coreplatform.common.model.entity.spice;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
@@ -26,8 +28,9 @@ public class ClassificationBrand extends TenantBaseEntity {
 	@Column(name = FieldConstants.COUNTRY_ID)
 	private Long countryId;
 	
-	@Column(name = FieldConstants.BRAND_ID)
-	private Long brandId;
+	@JoinColumn(name = FieldConstants.BRAND_ID)
+	@ManyToOne
+	private Brand brand;
 	
 	@Column(name = FieldConstants.CLASSIFICATION_ID)
 	private Long classificationId;
