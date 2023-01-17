@@ -12,7 +12,7 @@ import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLog;
 import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
 import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealth;
-import com.mdtlabs.coreplatform.common.util.ScreeningInfo;
+import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
 
 import lombok.Data;
 

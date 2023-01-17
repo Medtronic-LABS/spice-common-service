@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import java.util.Date;
+
 import lombok.Data;
 
 @Data
@@ -16,4 +18,7 @@ public class LabTestDTO extends CommonRequestDTO {
     private int displayOrder;
 
     private boolean isResultTemplate;
+
+    private Date updatedAt;
+
 }

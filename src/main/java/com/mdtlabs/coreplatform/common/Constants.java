@@ -172,8 +172,10 @@ public final class Constants {
     public static final String CREATE = "create";
     public static final String UPDATE = "update";
     public static final String UPDATED_AT = "updatedAt";
-    public static final String IS_DEFAULT = "isDefault";
     public static final String TOKENS = "tokens";
+    public static final String IS_ACTIVE = "isActive";
+    public static final String SEARCH_TERM_FIELD = "searchTerm";
+    public static final String TENANT_IDS = "tenantIds";
 
     // Tenant
     public static final String AUTHORIZATION_HEADER = "Authorization";
@@ -403,7 +405,6 @@ public final class Constants {
 
     public static final String PATIENT_LIST = "patientList";
     public static final String TOTAL_COUNT = "totalCount";
-
     public static final String PARENT_ORGANIZATION_ID = "parentOrganizationId";
     public static final String INPUT_ID = "in_id";
     public static final String INPUT_TENANT_ID = "in_tenant_id";
@@ -411,8 +412,21 @@ public final class Constants {
 
     public static final String LABLE_NAME = "lable_name";
     public static final String COUNTRY_ID = "countryId";
-    public static final String SEARCH_TERM_FIELD = "searchTerm";
-    public static final String IS_ACTIVE = "isActive";
     public static final String VISIT_DATE = "visitDate";
 
+    public static final String COUNTRY_IDS = "countryIds";
+    public static final String ACCOUNT_ID = "accountId";
+    public static final String ACCOUNT_IDS = "accountIds";
+    public static final String OPERATING_UNIT_ID = "operatingUnitId";
+    public static final String OPERATING_UNIT_IDS = "operatingUnitIds";
+    public static final String LATITUDE = "Latitude";
+    public static final String LONGITUDE = "Longitude";
+
+    public static final String SITE = "site";
+    public static final String IS_DEFAULT = "isDefault";
+
+    public static final String REGION_CUSTOMIZATION_TYPES = "regionCustomizationTypes";
+    public static final String REGION_CONSENT_FORM_TYPES = "regionConsentFormTypes";
+
+    public static final String FREQ_KEY = "frequency_key";
 }

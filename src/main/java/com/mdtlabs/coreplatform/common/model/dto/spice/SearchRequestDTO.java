@@ -21,6 +21,8 @@ public class SearchRequestDTO extends PaginateDTO {
 	
 	private Long tenantId;
 
+    private String userType;
+
 	// private int offset;
 
 	// private String sortField;

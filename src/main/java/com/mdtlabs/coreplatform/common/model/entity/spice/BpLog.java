@@ -20,8 +20,8 @@ import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-import com.mdtlabs.coreplatform.common.util.EnrollmentInfo;
-import com.mdtlabs.coreplatform.common.util.ScreeningInfo;
+import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
+import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
 import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 
 import lombok.Data;

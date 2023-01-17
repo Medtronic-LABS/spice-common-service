@@ -10,8 +10,8 @@ import javax.validation.groups.Default;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
-import com.mdtlabs.coreplatform.common.util.EnrollmentInfo;
-import com.mdtlabs.coreplatform.common.util.ScreeningInfo;
+import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
+import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
 
 import lombok.Data;
 

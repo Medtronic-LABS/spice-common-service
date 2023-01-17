@@ -7,7 +7,7 @@ import java.util.Map;
 import com.mdtlabs.coreplatform.common.UnitConstants;
 import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancyRequestDTO;
 
-public class ConvertionUtil {
+public class ConversionUtil {
 
     public static void convertUnit(Map<String, Float> data, String unit) {
 
@@ -97,7 +97,7 @@ public class ConvertionUtil {
             PregnancyRequestDTO requestData, String unit) {
         float temperature = requestData.getTemperature();
         if (requestData.getUnitMeasurement().equals(UnitConstants.IMPERIAL)) {
-            temperature = ConvertionUtil
+            temperature = ConversionUtil
                     .convertTemperature(requestData.getTemperature(), unit);
         }
         return temperature;
