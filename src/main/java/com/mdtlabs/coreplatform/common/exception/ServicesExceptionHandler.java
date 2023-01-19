@@ -8,7 +8,9 @@ import java.util.stream.Collectors;
 import javax.annotation.PostConstruct;
 //import javax.validation.*;
 //import javax.validation.ConstraintViolationException;
+import javax.servlet.http.HttpServletResponse;
 
+import org.json.JSONObject;
 import org.springframework.http.*;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.validation.*;
@@ -24,6 +26,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.logger.SpiceLogger;
 import com.mdtlabs.coreplatform.common.util.StringUtil;
+
+import feign.FeignException;
 
 /**
  * This class is used to handle TeleCounselorException.
@@ -49,9 +53,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = InvalidPathException.class)
     @ResponseBody
     public ErrorMessage runtimeExceptionHandler(RuntimeException runtimeException) {
-        SpiceLogger.logError(
-                StringUtil.constructString(runtimeException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                        getErrorStackString(runtimeException)));
+        SpiceLogger.logError(StringUtil.constructString(runtimeException.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(runtimeException)));
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, runtimeException.getMessage());
     }
@@ -66,10 +69,9 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
-            HttpHeaders headers, HttpStatus status,
-            WebRequest request) {
-        SpiceLogger.logError(StringUtil.constructString(ex.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(ex)));
+            HttpHeaders headers, HttpStatus status, WebRequest request) {
+        SpiceLogger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(ex)));
         List rejectedValues = ex.getBindingResult().getAllErrors().stream().map(a -> a.getDefaultMessage())
                 .collect(Collectors.toList());
         // to get list of field names that violates constraint
@@ -103,9 +105,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = SpiceValidation.class)
     @ResponseBody
     protected final ErrorMessage handleSpiceValidation(ServicesException servicesException) {
-        SpiceLogger.logError(
-                StringUtil.constructString(servicesException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                        getErrorStackString(servicesException)));
+        SpiceLogger.logError(StringUtil.constructString(servicesException.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(servicesException)));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, servicesException.getMessage());
     }
 
@@ -119,9 +120,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ResponseBody
     protected final ErrorMessage handleBadRequest(BadRequestException exception) {
 
-        SpiceLogger.logError(
-                StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                        getErrorStackString(exception)));
+        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
@@ -134,9 +134,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataNotFoundException.class)
     @ResponseBody
     protected final ErrorMessage handleDataNotFoundException(DataNotFoundException exception) {
-        SpiceLogger.logError(
-                StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                        getErrorStackString(exception)));
+        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
@@ -170,9 +169,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = TransactionSystemException.class)
     @ResponseBody
     public ErrorMessage handleTransactionSystemException(TransactionSystemException validationException) {
-        SpiceLogger.logError(
-                StringUtil.constructString(validationException.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                        getErrorStackString(validationException)));
+        SpiceLogger.logError(StringUtil.constructString(validationException.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(validationException)));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, validationException.getMessage());
     }
 
@@ -185,9 +183,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
     public ErrorMessage exceptionHandler(Exception exception) {
-        SpiceLogger.logError(
-                StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                        getErrorStackString(exception)));
+        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
     }
@@ -233,6 +230,39 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
                 getErrorStackString(exception)));
 
         return resolver.resolveError(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(FeignException.NotFound.class)
+    @ResponseBody
+    public Map<String, Object> handleFeignNotFoundException(FeignException exception, HttpServletResponse response) {
+        response.setStatus(exception.status());
+        return new JSONObject(exception.contentUTF8()).toMap();
+    }
+
+    @ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
+    @ExceptionHandler(FeignException.NotAcceptable.class)
+    @ResponseBody
+    public Map<String, Object> handleFeignNotAcceptableException(FeignException exception,
+            HttpServletResponse response) {
+        response.setStatus(exception.status());
+        return new JSONObject(exception.contentUTF8()).toMap();
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(FeignException.BadRequest.class)
+    @ResponseBody
+    public Map<String, Object> handleFeignBadRequestException(FeignException exception, HttpServletResponse response) {
+        response.setStatus(exception.status());
+        return new JSONObject(exception.contentUTF8()).toMap();
+    }
+
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(FeignException.Conflict.class)
+    @ResponseBody
+    public Map<String, Object> handleFeignConflictException(FeignException exception, HttpServletResponse response) {
+        response.setStatus(exception.status());
+        return new JSONObject(exception.contentUTF8()).toMap();
     }
 
 }

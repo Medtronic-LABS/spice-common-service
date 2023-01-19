@@ -399,17 +399,17 @@ public class DateUtil {
      * @return date next treatment review date
      * @author Niraimathi S
      */
-    public static Date getTreatmentPlanFollowupDate(String frequencyPeriod, Integer frequencyDuration) {
+    public static Date getTreatmentPlanFollowupDate(String period, Integer duration) {
         Calendar calendar = Calendar.getInstance();
         Date date = null;
-        if (Constants.DAY.equalsIgnoreCase(frequencyPeriod)) {
-            calendar.add(Calendar.DATE, frequencyDuration);
+        if (Constants.DAY.equalsIgnoreCase(period)) {
+            calendar.add(Calendar.DATE, duration);
             date = calendar.getTime();
-        } else if (Constants.WEEK.equalsIgnoreCase(frequencyPeriod)) {
-            calendar.add(Calendar.WEEK_OF_YEAR, frequencyDuration);
+        } else if (Constants.WEEK.equalsIgnoreCase(period)) {
+            calendar.add(Calendar.WEEK_OF_YEAR, duration);
             date = calendar.getTime();
         } else {
-            calendar.add(Calendar.MONTH, frequencyDuration);
+            calendar.add(Calendar.MONTH, duration);
             date = calendar.getTime();
         }
 
