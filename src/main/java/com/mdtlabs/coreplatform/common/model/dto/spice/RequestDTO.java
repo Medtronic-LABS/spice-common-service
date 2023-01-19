@@ -70,4 +70,8 @@ public class RequestDTO extends CommonRequestDTO {
     private String reason;
     
     private String status;
+
+    private String newPassword;
+
+    private Long userId;
 }

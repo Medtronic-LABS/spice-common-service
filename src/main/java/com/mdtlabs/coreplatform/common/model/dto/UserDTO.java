@@ -30,7 +30,7 @@ public class UserDTO {
 
 	private Set<Role> roles = new HashSet<>();
 
-	private Boolean isActive;
+	private boolean isActive;
 
 	private boolean accountExpired;
 

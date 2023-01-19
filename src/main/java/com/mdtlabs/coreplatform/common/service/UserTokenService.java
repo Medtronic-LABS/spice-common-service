@@ -19,7 +19,7 @@ public interface UserTokenService {
 	 * @param userToken
 	 * @return UserToken
 	 */
-	public UserToken saveUserToken(UserToken userToken);
+	public UserToken saveUserToken(UserToken userToken, String username);
 
 	/**
 	 * This method used to get all UserTokens by given userId.
@@ -47,7 +47,7 @@ public interface UserTokenService {
 	 * @param userId    userId
 	 * @return int
 	 */
-	int deleteUserTokenByToken(String authToken, Long userId);
+	int deleteUserTokenByToken(String redisKey, String authToken, Long userId);
 
 	/**
 	 * <p>

@@ -8,6 +8,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
 import com.mdtlabs.coreplatform.common.model.entity.UserToken;
 import com.mdtlabs.coreplatform.common.repository.CommonRepository;
@@ -36,10 +37,12 @@ public class UserTokenServiceImpl implements UserTokenService {
 	/**
 	 * {@inheritDoc}
 	 */
-	public UserToken saveUserToken(UserToken userToken) {
-	    redisTemplate.opsForList().leftPush(userToken.getAuthToken(), userToken);
-		return userTokenRepository.save(userToken);
-	}
+    public UserToken saveUserToken(UserToken userToken, String username) {
+        String key = new StringBuilder().append(username).append(Constants.DOUBLE_COLON)
+                .append(userToken.getAuthToken()).toString();
+        redisTemplate.opsForList().leftPush(key, userToken);
+        return userTokenRepository.save(userToken);
+    }
 
 	/**
      * {@inheritDoc}
@@ -67,8 +70,8 @@ public class UserTokenServiceImpl implements UserTokenService {
 	/**
 	 * {@inheritDoc}
 	 */
-	public int deleteUserTokenByToken(String authToken, Long userId) {
-	    redisTemplate.delete(authToken);
+	public int deleteUserTokenByToken(String redisKey, String authToken, Long userId) {
+	    redisTemplate.delete(redisKey);
 		int deleted = userTokenRepository.deleteByAuthToken(authToken, userId);
 		return deleted;
 	}
