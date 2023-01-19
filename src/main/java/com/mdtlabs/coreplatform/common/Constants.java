@@ -336,7 +336,7 @@ public final class Constants {
 
     public static final String ACCOUNT = "account";
     public static final String REGION = "Country";
-    public static final String OPERATING_UNIT = "operatingunit";
+    public static final String OPERATING_UNIT = "operating unit";
     public static final String COUNTRY = "country";
     public static final String SESSION_ALIVE = "Session alive";
     public static final String COUNT = "count";
@@ -436,4 +436,7 @@ public final class Constants {
     public static final String REGION_CONSENT_FORM_TYPES = "regionConsentFormTypes";
 
     public static final String FREQ_KEY = "frequency_key";
+    
+    public static final String SITE_IDS = "siteIds";
+    public static final String IS_PASSWORD_SET = "isPasswordSet";
 }
