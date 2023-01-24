@@ -35,7 +35,7 @@ public final class Constants {
     public static final String AND = "and";
     public static final String HOUR_SEPERATOR = ":";
     public static final String DOT = ".";
-    public static final String DOUBLE_COLON = "::";
+    public static final String DOUBLE_COLON = "::"; 
     public static final String SUCCESS = "SUCCESS";
     public static final String ERROR = "ERROR";
     public static final String GENDER_MALE = "Male";

@@ -40,7 +40,7 @@ public class UserTokenServiceImpl implements UserTokenService {
     public UserToken saveUserToken(UserToken userToken, String username) {
         String key = new StringBuilder().append(username).append(Constants.DOUBLE_COLON)
                 .append(userToken.getAuthToken()).toString();
-        redisTemplate.opsForList().leftPush(key, userToken);
+        redisTemplate.opsForList().leftPush(key, userToken); 
         return userTokenRepository.save(userToken);
     }
 

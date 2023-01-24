@@ -47,7 +47,7 @@ public interface UserTokenService {
 	 * @param userId    userId
 	 * @return int
 	 */
-	int deleteUserTokenByToken(String redisKey, String authToken, Long userId);
+	int deleteUserTokenByToken(String redisKey, String authToken, Long userId); 
 
 	/**
 	 * <p>
