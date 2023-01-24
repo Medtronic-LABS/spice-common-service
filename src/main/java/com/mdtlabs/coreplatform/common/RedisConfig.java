@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
 import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
+import org.springframework.data.redis.connection.jedis.JedisClientConfiguration;
 import org.springframework.data.redis.connection.jedis.JedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.repository.configuration.EnableRedisRepositories;
@@ -15,6 +16,8 @@ import org.springframework.data.redis.serializer.RedisSerializationContext.Seria
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
 import com.mdtlabs.coreplatform.common.model.entity.UserToken;
+
+import redis.clients.jedis.JedisPoolConfig;
 
 
 /**
@@ -40,12 +43,20 @@ public class RedisConfig {
 
     @Bean
     public JedisConnectionFactory connectionFactory() {
-        RedisStandaloneConfiguration configuration = new RedisStandaloneConfiguration();
-        configuration.setHostName(redisHost);
-        configuration.setPort(redisPort);
-        configuration.setPassword(redisPassword);
-        return new JedisConnectionFactory(configuration);
+        RedisStandaloneConfiguration redisStandaloneconfiguration = new RedisStandaloneConfiguration();
+        redisStandaloneconfiguration.setHostName(redisHost);
+        redisStandaloneconfiguration.setPort(redisPort);
+        redisStandaloneconfiguration.setPassword(redisPassword);
+        JedisPoolConfig poolConfig = new JedisPoolConfig();
+        poolConfig.setMaxIdle(Constants.ONE);
+        poolConfig.setBlockWhenExhausted(Constants.BOOLEAN_TRUE);
+        JedisClientConfiguration.JedisPoolingClientConfigurationBuilder jedisConfig = 
+            (JedisClientConfiguration.JedisPoolingClientConfigurationBuilder) JedisClientConfiguration.builder();
+        jedisConfig.poolConfig(poolConfig);
+        JedisClientConfiguration jedisClientConfig = jedisConfig.build();
+        return new JedisConnectionFactory(redisStandaloneconfiguration, jedisClientConfig);
     }
+    
     
     @Bean
     public RedisTemplate<String, UserToken> template() {
