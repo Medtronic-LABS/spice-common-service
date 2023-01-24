@@ -141,7 +141,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 				|| request.getRequestURI().contains("/email/create")
 				|| request.getRequestURI().contains("/email/email-type")
 				|| request.getRequestURI().contains("/sms/save-outboundsms")
-				|| request.getRequestURI().contains("/sms/get-sms-template-values")) {
+				|| request.getRequestURI().contains("/sms/get-sms-template-values")
+				|| request.getRequestURI().contains("/user/verify-set-password")
+				|| request.getRequestURI().contains("/user/set-password")
+				|| request.getRequestURI().contains("/user/reset-password")) {
 			UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
 			SecurityContextHolder.getContext().setAuthentication(auth);
 			filterChain.doFilter(request, response);

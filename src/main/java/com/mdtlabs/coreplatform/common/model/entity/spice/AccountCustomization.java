@@ -41,9 +41,9 @@ public class AccountCustomization extends TenantBaseEntity {
 
 //	@NotNull
 	@Column(name = FieldConstants.ACCOUNT_ID)
-	private Long accountId;
+	private Long accountId;    // not used in recent flows
 
 	@Column(name = FieldConstants.WORKFLOW)
-	private Long workflow;
+	private String workflow;    // changed from Long type
 
 }

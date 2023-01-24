@@ -368,7 +368,7 @@ public final class Constants {
     public static final String ROLE_PHARMACIST = "PHARMACIST";
     public static final String ROLE_PHYSICIAN_PRESCRIBER = "PHYSICIAN_PRESCRIBER";
     public static final String ROLE_PROVIDER = "PROVIDER";
-    public static final String ROLE_RED_RISK_USER = "ROLE_RED_RISK";
+    public static final String ROLE_RED_RISK_USER = "RED_RISK_USER";
     public static final Map<String, String> SPICE_MOBILE_ROLES = new HashMap<>();
 
     static {
@@ -440,4 +440,7 @@ public final class Constants {
     
     public static final String SITE_IDS = "siteIds";
     public static final String IS_PASSWORD_SET = "isPasswordSet";
+    
+    public static final String EXPIRES = "?expires=";
+    public static final String RESET_PASSWORD = "&reset_password=true";
 }

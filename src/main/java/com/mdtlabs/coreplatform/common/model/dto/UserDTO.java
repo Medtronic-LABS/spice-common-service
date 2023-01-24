@@ -50,7 +50,7 @@ public class UserDTO {
 
 	private String subject;
 
-	private String phonenumber;
+	private String phoneNumber;
 
 	private Country country;
 
