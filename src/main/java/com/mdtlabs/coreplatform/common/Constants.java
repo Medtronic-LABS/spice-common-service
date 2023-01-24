@@ -449,4 +449,27 @@ public final class Constants {
     public static final String CVD_RISK_LOW = "LOW";
     public static final String CVD_RISK_MEDIUM = "MEDIUM";
     public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
+    public static final String REF_ID = "refId";
+    
+    // old screening log fields   
+    public static final String NATIONAL_ID = "national_id";
+    public static final String PHONE_NUMBER_CATEGORY = "phone_number_category";
+    public static final String LAST_NAME = "last_name";
+    public static final String PHONE_NUMBER = "phone_number";
+    public static final String MIDDLE_NAME = "middle_name";
+    public static final String LANDMARK = "landmark";
+    public static final String FIRST_NAME = "first_name";
+    public static final String AVG_SYSTOLIC = "avg_systolic";
+    public static final String AVG_DIASTOLIC = "avg_diastolic";
+    public static final String BPLOG_DETAILS = "bplog_details";
+    public static final String GLUCOSE_VALUE = "glucose_value";
+    public static final String GLUCOSE_TYPE = "glucose_type";
+    public static final String GLUCOSE_DATE_TIME = "glucose_date_time";
+    public static final String BLOOD_GLUCOSE_UNIT = "blood_glucose_unit";
+    public static final String AGE = "age";
+    public static final String HEIGHT = "height";
+    public static final String WEIGHT = "weight";
+    public static final String BMI = "bmi";
+    public static final String IS_REGULAR_SMOKER = "is_regular_smoker";
+    public static final String GENDER = "gender";
 }

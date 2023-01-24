@@ -488,5 +488,6 @@ public final class FieldConstants {
     // FORM META UI
     public static final String FORMNAME = "form_name";
     public static final String COMPONENTS = "components";
+    public static final String REF_ID = "ref_id";
 
 }

@@ -79,5 +79,8 @@ public class Site extends TenantBaseEntity {
     @ManyToOne
     @JoinColumn(name = FieldConstants.CULTURE_ID)
     private Culture culture;
+    
+    @Column(name = FieldConstants.REF_ID)
+    private String refId;
 
 }

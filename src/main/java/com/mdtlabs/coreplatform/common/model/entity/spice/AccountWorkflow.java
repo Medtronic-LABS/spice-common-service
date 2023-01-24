@@ -54,4 +54,7 @@ public class AccountWorkflow extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.IS_DEFAULT)
 	private boolean isDefault;
+	
+    @Column(name = FieldConstants.REF_ID)
+    private String refId;
 }

@@ -51,4 +51,7 @@ public class DeviceDetails extends BaseEntity {
 	
 	@Column(name = FieldConstants.LAST_LOGGED_IN)
 	private Date lastLoggedIn;
+	
+	@Column(name = FieldConstants.REF_ID)
+	private String refId;
 }
