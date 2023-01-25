@@ -271,7 +271,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		if (null != userDetail.getTimezone()) {
 			CustomDateSerializer.USER_ZONE_ID = userDetail.getTimezone().getOffset();
 		}
-		UserToken userToken = redisTemplate.opsForList().range(userDetail.getAuthorization(),
+		String key = new StringBuilder().append(userDetail.getUsername()).append(Constants.DOUBLE_COLON)
+		    .append(userDetail.getAuthorization()).toString();
+		UserToken userToken = redisTemplate.opsForList().range(key,
 		    Constants.ZERO, Constants.ONE).get(Constants.ZERO);
 		boolean isTokenActive = false;
 
@@ -292,7 +294,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		}
 		userToken.setLastSessionTime(presentDate);
 		userTokenRepository.save(userToken);
-		redisTemplate.opsForList().leftPush(userToken.getAuthToken(), userToken);
+		redisTemplate.opsForList().leftPush(key, userToken);
 		
 		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
 			throw new Validation(20002);
