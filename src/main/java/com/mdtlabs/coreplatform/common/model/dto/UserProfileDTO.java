@@ -33,6 +33,8 @@ public class UserProfileDTO {
 	public Set<RoleDTO> getRoles() {
 		return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
 	}
+
+	private Long tenantId;
 	
 	private Timezone timezone;
 	

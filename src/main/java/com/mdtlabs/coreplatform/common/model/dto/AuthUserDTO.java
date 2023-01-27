@@ -85,5 +85,4 @@ public class AuthUserDTO {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(country, CountryDTO.class);
     }
-
 }

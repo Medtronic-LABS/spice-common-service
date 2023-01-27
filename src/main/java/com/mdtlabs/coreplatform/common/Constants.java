@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +47,7 @@ public final class Constants {
     public static final String CURRENT_TIMESTAMP_DATE_FORMAT = "yyyy.MM.dd.HH.mm.ss";
     public static final String DATE = "DATE";
     public static final String DATE_FORMAT_YYYY_MM_DD = "yyyy-MM-dd";
-    public static String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ss[XXX]";
+    public static String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ssxxx";
     public static String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
     public static final List<String> NO_DATA_LIST = Arrays.asList(NO_DATA_FOUND);
@@ -443,4 +444,9 @@ public final class Constants {
     
     public static final String EXPIRES = "?expires=";
     public static final String RESET_PASSWORD = "&reset_password=true";
+
+    public static final String CVD_RISK_HIGH = "HIGH";
+    public static final String CVD_RISK_LOW = "LOW";
+    public static final String CVD_RISK_MEDIUM = "MEDIUM";
+    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
 }

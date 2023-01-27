@@ -68,9 +68,6 @@ public class GlucoseLog extends TenantBaseEntity {
 	@Transient
 	private Boolean isBeforeDiabeticDiagnosis;
 
-	@Column(name = FieldConstants.RISK_LEVEL)
-	private String riskLevel;
-
 	@Transient
 	private Long glucoseLogId;
 

@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -79,6 +80,9 @@ public class UserDTO {
 
 	public CountryDTO getCountry() {
 		ModelMapper modelMapper = new ModelMapper();
+		if (Objects.isNull(country)) {
+			return null;
+		}
 		return modelMapper.map(country, CountryDTO.class);
 	}
 

@@ -25,7 +25,7 @@ public class PatientLabTest extends TenantBaseEntity {
     @Column(name = FieldConstants.LAB_TEST_ID)
     private Long labTestId;
 
-    @Column(name = FieldConstants.LABTEST_NAME)
+    @Column(name = FieldConstants.LAB_TEST_NAME)
     private String labTestName;
 
     @Column(name = FieldConstants.RESULT_DATE)
