@@ -5,7 +5,6 @@ import java.util.Date;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 
 import lombok.Data;
@@ -31,22 +30,25 @@ public class UserSuperAdminDto {
 
     private Date updatedAt;
 
-    private Country country;
-
     private Timezone timezone;
 
     private String countryCode;
 
     private Long timezoneId;
 
+    private String username;
+
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(timezone, TimezoneDTO.class);
     }
 
-    public CountryDTO getCountry() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(country, CountryDTO.class);
+    public String getEmail() {
+        return this.username;
+    }
+
+    public void setEmail(String email) {
+        this.email = this.username;
     }
 
 }

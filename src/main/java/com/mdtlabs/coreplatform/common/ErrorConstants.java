@@ -119,10 +119,12 @@ public final class ErrorConstants {
     public static final String OPERATING_UNIT_NOT_NULL = "Operating unit should not be empty";
     public static final String CULTURE_NOT_NULL = "Culture should not be empty";
     public static final String USER_MIN_SIZE = "Site should have atleast one user";
+
     public static final String RANGE_MIN_VALUE_NOT_NULL = "Labtest result range minimum value should not be empty";
     public static final String RANGE_MAX_VALUE_NOT_NULL = "Labtest result range maximum value should not be empty";
     public static final String RANGE_UNIT_NOT_NULL = "Labtest result range unit should not be empty";
     public static final String RANGE_UNIT_ID_NOT_NULL = "Labtest result range unit id should not empty";
     public static final String RANGE_DISPLAY_ORDER_NOT_NULL = "Labtest result range display order should not be empty";
     public static final String RANGE_DISPLAY_NAME_NOT_EMPTY = "Labtest result range display name should not be empty";
+    public static final String TIMEZONE_NOT_NULL = "Timezone should not be empty";
 }
