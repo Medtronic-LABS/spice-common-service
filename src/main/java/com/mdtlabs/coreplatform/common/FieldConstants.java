@@ -332,7 +332,7 @@ public final class FieldConstants {
     public static final String COMPLIANT_COMMENTS = "complaint_comments";
 
     // Patient Lab Test fields
-    public static final String LABTEST_NAME = "labtest_name";
+    public static final String LABTEST_NAME = "lab_test_name";
     public static final String RESULT_DATE = "result_date";
     public static final String REFERRED_BY = "referred_by";
     public static final String IS_OTHER_LABTEST = "is_other_labtest";

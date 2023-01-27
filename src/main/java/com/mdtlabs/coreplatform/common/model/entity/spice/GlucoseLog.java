@@ -72,6 +72,6 @@ public class GlucoseLog extends TenantBaseEntity {
 	private String riskLevel;
 
 	@Transient
-	private Long glocoseLogId;
+	private Long glucoseLogId;
 
 }
