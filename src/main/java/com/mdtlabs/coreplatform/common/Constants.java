@@ -41,6 +41,7 @@ public final class Constants {
     public static final String ERROR = "ERROR";
     public static final String GENDER_MALE = "Male";
     public static final String GENDER_FEMALE = "Female";
+    public static final String COLON = ":";
 
     // Date Formate
     public static final String JSON_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
@@ -472,4 +473,6 @@ public final class Constants {
     public static final String BMI = "bmi";
     public static final String IS_REGULAR_SMOKER = "is_regular_smoker";
     public static final String GENDER = "gender";
+    public static final String SPICE = "spice";
+    public static final String LOGIN = "login";
 }
