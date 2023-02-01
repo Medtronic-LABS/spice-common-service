@@ -28,7 +28,7 @@ public class SiteDetailsDTO {
 
     private String phoneNumber;
 
-    private int postalCode;
+    private Integer postalCode;
 
     private Map<String, Object> siteLevel;
 

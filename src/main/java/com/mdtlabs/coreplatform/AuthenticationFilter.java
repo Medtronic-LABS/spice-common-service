@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 import javax.servlet.FilterChain;
@@ -63,11 +63,7 @@ import com.mdtlabs.coreplatform.common.exception.Validation;
 import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
-import com.mdtlabs.coreplatform.common.model.entity.UserToken;
 import com.mdtlabs.coreplatform.common.repository.CommonRepository;
-import com.mdtlabs.coreplatform.common.repository.GenericRepository;
-import com.mdtlabs.coreplatform.common.repository.UserTokenRepository;
-import com.mdtlabs.coreplatform.common.service.UserTokenService;
 import com.mdtlabs.coreplatform.common.util.DateUtil;
 import com.nimbusds.jose.EncryptionMethod;
 import com.nimbusds.jose.JOSEException;
@@ -110,22 +106,13 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	public CommonRepository commonRepository;
 	
 	@Autowired
-	public UserTokenRepository userTokenRepository;
-
-	@Autowired
-	public GenericRepository<UserToken> genericRepository;
-
-	@Autowired
 	private DiscoveryClient discoveryClient;
-
-	@Autowired
-	private UserTokenService userTokenService;
 
 	@Value("${app.public-key}")
 	private String publicKey;
 	
 	@Autowired
-	private RedisTemplate<String, UserToken> redisTemplate;
+	private RedisTemplate<String, String> redisTemplate;
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -274,30 +261,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		if (null != userDetail.getTimezone()) {
 			CustomDateSerializer.USER_ZONE_ID = userDetail.getTimezone().getOffset();
 		}
-		String key = new StringBuilder().append(userDetail.getUsername()).append(Constants.DOUBLE_COLON)
-		    .append(userDetail.getAuthorization()).toString();
-		UserToken userToken = redisTemplate.opsForList().range(key,
-		    Constants.ZERO, Constants.ONE).get(Constants.ZERO);
-		boolean isTokenActive = false;
-
-		if (userToken.isActive()) {
-			isTokenActive = true;
+        String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON)
+                .append(Constants.LOGIN).append(Constants.COLON).append(userDetail.getUsername())
+                .append(Constants.COLON).append(userDetail.getAuthorization()).toString();
+		List<String> redisKeyList = redisTemplate.opsForList().range(key, Constants.ZERO, Constants.ONE);
+		if(redisKeyList.isEmpty()) {
+		    throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
 		}
-
-		if (!isTokenActive) {
-//			userTokenService.deleteUserTokenByToken(jwtToken, userToken.getUserId());
-			throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
-		}
-		
-		Date expDate = DateUtil.formatDate(userToken.getLastSessionTime().toString());
-		Date presentDate = DateUtil.formatDate(new Date());
-		long expiryTimeInMinutes = DateUtil.getDateDiffInMinutes(expDate, presentDate);
-		if(expiryTimeInMinutes > Constants.AUTH_TOKEN_EXPIRY_MINUTES) {
-			throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
-		}
-		userToken.setLastSessionTime(presentDate);
-		userTokenRepository.save(userToken);
-		redisTemplate.opsForList().leftPush(key, userToken);
+		redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
 		
 		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
 			throw new Validation(20002);
@@ -587,21 +558,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		jwt.encrypt(encrypter);
 		return Constants.BEARER.concat(jwt.serialize());
 	}
-
-	/**
-	 * To create user token
-	 * 
-	 * @param userId          - id of the user
-	 * @param jwtToken        - jwt token of the logged in user
-	 * @param jwtRefreshToken - refresh token of the logged in user
-	 */
-//	private void createUserToken(long userId, String jwtToken, String jwtRefreshToken) {
-//		UserToken usertoken = new UserToken();
-//		usertoken.setUserId(userId);
-//		usertoken.setAuthToken(jwtToken);
-//		usertoken.setRefreshToken(jwtRefreshToken);
-//		genericRepository.save(usertoken);
-//	}
 
 	/**
 	 * <p>

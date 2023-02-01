@@ -41,6 +41,7 @@ public final class Constants {
     public static final String ERROR = "ERROR";
     public static final String GENDER_MALE = "Male";
     public static final String GENDER_FEMALE = "Female";
+    public static final String COLON = ":";
 
     // Date Formate
     public static final String JSON_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
@@ -338,7 +339,7 @@ public final class Constants {
 
     public static final String ACCOUNT = "account";
     public static final String REGION = "Country";
-    public static final String OPERATING_UNIT = "operating unit";
+    public static final String OPERATING_UNIT = "operatingunit";
     public static final String COUNTRY = "country";
     public static final String SESSION_ALIVE = "Session alive";
     public static final String COUNT = "count";
@@ -382,7 +383,6 @@ public final class Constants {
         SPICE_MOBILE_ROLES.put(ROLE_PHARMACIST, ROLE_PHARMACIST);
         SPICE_MOBILE_ROLES.put(ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER);
         SPICE_MOBILE_ROLES.put(ROLE_PROVIDER, ROLE_PROVIDER);
-        SPICE_MOBILE_ROLES.put(ROLE_RED_RISK_USER, ROLE_RED_RISK_USER);
     }
 
     public static final String ROLE_ACCOUNT_ADMIN = "ACCOUNT_ADMIN";
@@ -472,4 +472,6 @@ public final class Constants {
     public static final String BMI = "bmi";
     public static final String IS_REGULAR_SMOKER = "is_regular_smoker";
     public static final String GENDER = "gender";
+    public static final String SPICE = "spice";
+    public static final String LOGIN = "login";
 }
