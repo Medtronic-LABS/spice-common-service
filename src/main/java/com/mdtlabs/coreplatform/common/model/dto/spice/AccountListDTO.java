@@ -10,9 +10,20 @@ import lombok.Data;
  */
 @Data
 public class AccountListDTO {
-	private long id;
-	private String name;
-	private int OUCount;
-	private int siteCount;
-	private Long tenantId;
+    public AccountListDTO(long id, String name, Long tenantId) {
+        super();
+        this.id = id;
+        this.name = name;
+        this.tenantId = tenantId;
+    }
+
+    public AccountListDTO() {
+        super();
+    }
+
+    private long id;
+    private String name;
+    private int OUCount;
+    private int siteCount;
+    private Long tenantId;
 }

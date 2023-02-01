@@ -447,9 +447,8 @@ public final class Constants {
     public static final String CVD_RISK_HIGH = "HIGH";
     public static final String CVD_RISK_LOW = "LOW";
     public static final String CVD_RISK_MEDIUM = "MEDIUM";
-    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW,
-            new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")),
-            CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
+    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, 
+        new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
     public static final String REF_ID = "refId";
 
     // old screening log fields
@@ -478,4 +477,8 @@ public final class Constants {
 
     public static final String PATIENT_TRACK_ID = "patientTrackId";
     public static final String PATIENT_VISIT_ID = "patientVisitId";
+    public static final String ACTIVATE = "Activate";
+    public static final String DEACTIVATE = "Deactivate";
+    public static final String LIST_ARRAY = "list-array";
+    public static final String COLUMN_DEFINITION_TEXT = "text[]";
 }

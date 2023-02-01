@@ -26,7 +26,8 @@ public class AccountWorkflowDTO {
 	
     @NotNull(message = ErrorConstants.CLINICAL_WORKFLOW_NOT_NULL)
 	private List<Long> clinicalWorkflow;
-    
+   
+    @NotNull(message = ErrorConstants.CUSTOMIZED_WORKFLOW_NOT_NULL)
 	private List<Long> customizedWorkflow;
 	
 	private String reason;

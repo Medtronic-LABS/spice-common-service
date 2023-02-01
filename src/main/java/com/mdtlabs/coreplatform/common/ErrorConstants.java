@@ -23,6 +23,7 @@ public final class ErrorConstants {
     public static final String ACCOUNT_NAME_NOT_NULL = "Account name should not be empty";
     public static final String CLINICAL_WORKFLOW_NOT_NULL = "Clinical workflows should not be null ";
     public static final String CLINICAL_WORKFLOW_SIZE = "Clinical workflows should contains minimum one value";
+    public static final String CUSTOMIZED_WORKFLOW_NOT_NULL = "Customized workflows should not be null";
 
     public static final String AVG_SYSTOLIC_NOT_NULL = "Average systolic should not be empty";
     public static final String AVG_DIASTOLIC_NOT_NULL = "Average diastolic should not be empty";

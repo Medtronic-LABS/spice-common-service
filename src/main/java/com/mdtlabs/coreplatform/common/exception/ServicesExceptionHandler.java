@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.client.HttpClientErrorException.Unauthorized;
-import org.springframework.web.context.request.*;
+import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.mdtlabs.coreplatform.common.logger.Logger;
@@ -44,9 +44,10 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * This method handles the invalid path exception.
      *
-     * @param runtimeException
-     * @return
+     * @param runtimeException - RuntimeException
+     * @return Error message
      */
     @ResponseStatus(HttpStatus.PRECONDITION_FAILED)
     @ExceptionHandler(value = InvalidPathException.class)
@@ -59,12 +60,13 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * Handles the invalid method Argument exception.
      *
      * @param ex      the exception
      * @param headers the headers to be written to the response
      * @param status  the selected response status
      * @param request the current request
-     * @return
+     * @return Error message
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
@@ -73,18 +75,15 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
                 getErrorStackString(ex)));
         List rejectedValues = ex.getBindingResult().getAllErrors().stream().map(a -> a.getDefaultMessage())
                 .collect(Collectors.toList());
-        // to get list of field names that violates constraint
-        // String stringArg =
-        // String.valueOf(rejectedValues.stream().reduce((string1, string2) -> string1 +
-        // ", " + string2));
         return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.BAD_REQUEST, rejectedValues.toString()),
                 headers, status, request);
     }
 
     /**
+     * This method is used to handle Data Conflict Exception.
      *
-     * @param exception
-     * @return
+     * @param exception DataConflicException
+     * @return Error message
      */
     @ResponseStatus(HttpStatus.CONFLICT)
     @ExceptionHandler(value = DataConflictException.class)
@@ -96,9 +95,25 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * Handles data not acceptable exception.
+     * 
+     * @param exception - DatanotAcceptable Exception
+     * @return ErrorMessage
+     */
+    @ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
+    @ExceptionHandler(value = DataNotAcceptableException.class)
+    @ResponseBody
+    protected final ErrorMessage handleDataNotAcceptable(DataNotAcceptableException exception) {
+        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
+    }
+
+    /**
+     * Handles custom exception class, SpiceValidation.
      *
-     * @param servicesException
-     * @return
+     * @param servicesException - SpiceValidation exception.
+     * @return ErrorMessage
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = SpiceValidation.class)
@@ -110,9 +125,10 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * This method handles BadRequest Exception.
      *
-     * @param exception
-     * @return
+     * @param exception - BadRequestException
+     * @return ErrorMessage
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = BadRequestException.class)
@@ -125,8 +141,9 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * This method handles DataNotFoundException.
      *
-     * @param exception
+     * @param exception - DataNotFoundException
      * @return
      */
     @ResponseStatus(HttpStatus.NOT_FOUND)
@@ -138,31 +155,11 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return resolver.resolveError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
-    // /**
-    // *
-    // * @param validationException
-    // * @return
-    // */
-    // @ResponseStatus(HttpStatus.BAD_REQUEST)
-    // @ExceptionHandler(value = ConstraintViolationException.class)
-    // @ResponseBody
-    // public ErrorMessage
-    // handleConstraintViolationException(ConstraintViolationException
-    // validationException) {
-    // Logger.logError(
-    // StringUtil.constructString(validationException.getClass().getName(),
-    // ExceptionConstants.MESSAGE_GENERIC,
-    // getErrorStackString(validationException)));
-    // return resolver.resolveError(HttpStatus.BAD_REQUEST,
-    // validationException.getConstraintViolations().stream().map(a ->
-    // a.getMessage())
-    // .collect(Collectors.toList()).toString());
-    // }
-
     /**
+     * This method handles TransactionSystemException.
      *
-     * @param validationException
-     * @return
+     * @param validationException - TransactionSystemException
+     * @return ErrorMessage
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = TransactionSystemException.class)
@@ -174,9 +171,11 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * This method is responsible for handling all InternalServerError occurs
+     * throughout the whole application.
      *
-     * @param exception
-     * @return
+     * @param exception - Exception
+     * @return Error Message
      */
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(value = Exception.class)
@@ -189,9 +188,10 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * This method is used to get error stack for an exception.
      *
-     * @param error
-     * @return
+     * @param error - Exception object
+     * @return error Stack
      */
     private String getErrorStackString(Exception error) {
         StringWriter writer = new StringWriter();

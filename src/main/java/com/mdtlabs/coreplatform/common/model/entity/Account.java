@@ -21,44 +21,49 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.AccountWorkflow;
 
 import lombok.Data;
 
+/**
+ * This class is an entity containing Account details.
+ * 
+ * @author Jeyaharini T A 
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_ACCOUNT)
 public class Account extends TenantBaseEntity {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@NotBlank(message = ErrorConstants.ACCOUNT_NAME_NOT_NULL)
-	@Column(name = FieldConstants.NAME, unique = true)
-	private String name;
-	
-	@Column(name = FieldConstants.MAX_NO_OF_USERS)
-	private int maxNoOfUsers;
+    @NotBlank(message = ErrorConstants.ACCOUNT_NAME_NOT_NULL)
+    @Column(name = FieldConstants.NAME, unique = true)
+    private String name;
 
-	@Column(name = FieldConstants.IS_USERS_RESTRICTED)
-	private boolean isUsersRestricted;
-	
-	@NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
-	@ManyToOne
-	@JoinColumn(name = FieldConstants.COUNTRY_ID)
-	private Country country;
+    @Column(name = FieldConstants.MAX_NO_OF_USERS)
+    private int maxNoOfUsers;
 
-	@NotNull(message = ErrorConstants.CLINICAL_WORKFLOW_NOT_NULL)
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	// @Fetch(FetchMode.SELECT)
-	@JoinTable(name = TableConstants.TABLE_ACCOUNT_CLINICAL_WORKFLOW, joinColumns = {
-			@JoinColumn(name = FieldConstants.ACCOUNT_ID) }, inverseJoinColumns = { @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
-	private List<AccountWorkflow> clinicalWorkflows;
+    @Column(name = FieldConstants.IS_USERS_RESTRICTED)
+    private boolean isUsersRestricted;
 
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	// @Fetch(FetchMode.SELECT)
-	@JoinTable(name = TableConstants.TABLE_ACCOUNT_CUSTOMIZED_WORKFLOW, joinColumns = {
-			@JoinColumn(name = FieldConstants.ACCOUNT_ID) }, inverseJoinColumns = { @JoinColumn(name = FieldConstants.CUSTOMIZED_WORFKLOW_ID) })
-	private List<AccountWorkflow> customizedWorkflows;
-	
-	@Column(name = FieldConstants.REASON)
-	private String reason;
-	
-	@Column(name = FieldConstants.STATUS)
-	private String status;
+    @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
+    @ManyToOne
+    @JoinColumn(name = FieldConstants.COUNTRY_ID)
+    private Country country;
+
+    @NotNull(message = ErrorConstants.CLINICAL_WORKFLOW_NOT_NULL)
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinTable(name = TableConstants.TABLE_ACCOUNT_CLINICAL_WORKFLOW, joinColumns = {
+            @JoinColumn(name = FieldConstants.ACCOUNT_ID) }, inverseJoinColumns = {
+                    @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
+    private List<AccountWorkflow> clinicalWorkflows;
+
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinTable(name = TableConstants.TABLE_ACCOUNT_CUSTOMIZED_WORKFLOW, joinColumns = {
+            @JoinColumn(name = FieldConstants.ACCOUNT_ID) }, inverseJoinColumns = {
+                    @JoinColumn(name = FieldConstants.CUSTOMIZED_WORFKLOW_ID) })
+    private List<AccountWorkflow> customizedWorkflows;
+
+    @Column(name = FieldConstants.REASON)
+    private String reason;
+
+    @Column(name = FieldConstants.STATUS)
+    private String status;
 }
