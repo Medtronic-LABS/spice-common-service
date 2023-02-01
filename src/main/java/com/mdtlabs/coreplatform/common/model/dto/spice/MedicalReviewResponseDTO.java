@@ -24,13 +24,11 @@ public class MedicalReviewResponseDTO {
 
     private List<PatientMedicalReviewDTO> patientMedicalReview;
 
-    private Object prescriptions;
+    private List<PrescriptionResponseDTO> prescriptions;
 
     private List<PatientLabTest> investigations;
 
     private ReviewerDetailsDTO reviewerDetails;
-
-    // private List<PrescriptionHistory> history;
 
     private Boolean isSigned;
 
@@ -40,7 +38,7 @@ public class MedicalReviewResponseDTO {
     
     public MedicalReviewResponseDTO(DiagnosisDetailsDTO patientDetails, List<PatientMedicalReviewDTO> medicalReviews,
             List<Map<String, Object>> patientReviewDates, List<PatientMedicalReviewDTO> patientMedicalReview,
-            List<Object> prescriptions, List<PatientLabTest> investigations, ReviewerDetailsDTO reviewerDetails,
+            List<PrescriptionResponseDTO> prescriptions, List<PatientLabTest> investigations, ReviewerDetailsDTO reviewerDetails,
             Boolean isSigned, Date reviewedAt, String medicalReviewFrequency) {
         this.patientDetails = patientDetails;
         this.medicalReviews = medicalReviews;

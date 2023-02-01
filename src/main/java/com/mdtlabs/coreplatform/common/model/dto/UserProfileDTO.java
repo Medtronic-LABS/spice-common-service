@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.common.model.entity.Country;
+import com.mdtlabs.coreplatform.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.common.model.entity.Role;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 
@@ -34,6 +35,8 @@ public class UserProfileDTO {
 		return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
 	}
 
+	private Set<Organization> organizations;
+
 	private Long tenantId;
 	
 	private Timezone timezone;
@@ -50,5 +53,4 @@ public class UserProfileDTO {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(timezone, TimezoneDTO.class);
     }
-
 }
