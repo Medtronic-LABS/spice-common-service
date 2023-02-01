@@ -265,10 +265,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 .append(Constants.LOGIN).append(Constants.COLON).append(userDetail.getUsername())
                 .append(Constants.COLON).append(userDetail.getAuthorization()).toString();
 		List<String> redisKeyList = redisTemplate.opsForList().range(key, Constants.ZERO, Constants.ONE);
-		if(null == redisKeyList) {
+		if(redisKeyList.isEmpty()) {
 		    throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
 		}
-		redisTemplate.opsForList().leftPush(key, userDetail.getAuthorization());
 		redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
 		
 		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
