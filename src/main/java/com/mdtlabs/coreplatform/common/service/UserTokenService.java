@@ -30,15 +30,6 @@ public interface UserTokenService {
 	Optional<List<UserToken>> getUserTokenByUserID(Long userId);
 
 	/**
-	 * This method used to get the UserToken by user id and refresh token
-	 * 
-	 * @param userId
-	 * @param refreshToken
-	 * @return UserToken
-	 */
-	public UserToken validateRefreshToken(long userId, String refreshToken);
-
-	/**
 	 * <p>
 	 * This method used to delete all UserTokens by given authToken.
 	 * </p>

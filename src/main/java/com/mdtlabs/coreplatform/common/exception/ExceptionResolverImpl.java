@@ -1,10 +1,8 @@
 package com.mdtlabs.coreplatform.common.exception;
 
-import org.springframework.http.HttpStatus;
-
-import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.logger.Logger;
+import org.springframework.http.HttpStatus;
 
 import java.time.ZonedDateTime;
 
@@ -23,16 +21,13 @@ public class ExceptionResolverImpl implements ExceptionResolver {
 	 */
 	public ErrorMessage resolveError(final HttpStatus statusCode, final String msg) {
 		Logger.logInfo(ErrorConstants.RESOLVER_ERROR + msg);
-		final ErrorMessage.Builder builder = new ErrorMessage.Builder();
-		builder.setDateTime(ZonedDateTime.now().toInstant().toEpochMilli());
-
-		Logger.logInfo(ErrorConstants.RESOLVER_ERROR + msg);
-
-		builder.setErrorCode(statusCode.value());
-		builder.setMessage(msg);
-		builder.setException(msg);
-		builder.setStatus(Boolean.FALSE);
-		return builder.build();
+		return ErrorMessage.builder()
+				.dateTime(ZonedDateTime.now().toInstant().toEpochMilli())
+				.errorCode(statusCode.value())
+				.message(msg)
+				.exception(msg)
+				.status(Boolean.FALSE)
+				.build();
 	}
 
 }

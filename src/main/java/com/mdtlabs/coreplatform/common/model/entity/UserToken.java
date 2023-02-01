@@ -38,9 +38,6 @@ public class UserToken extends BaseEntity implements Serializable {
 	@Column(name = FieldConstants.AUTH_TOKEN)
 	private String authToken;
 
-	@Column(name = FieldConstants.REFRESH_TOKEN)
-	private String refreshToken;
-
 	@Column(name = FieldConstants.LAST_SESSION_TIME, columnDefinition = "TIMESTAMP")
 	@UpdateTimestamp
 	@Temporal(TemporalType.TIMESTAMP)

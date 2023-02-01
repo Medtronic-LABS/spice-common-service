@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.exception;
 
+import lombok.Builder;
+
 import java.util.Objects;
 
 /**
@@ -7,6 +9,7 @@ import java.util.Objects;
  * 
  * @author Vigneshkumar Created on 30 Jun 2022
  */
+@Builder
 public class ErrorMessage {
 
 	private final long dateTime;
@@ -49,9 +52,8 @@ public class ErrorMessage {
 		if (this == o) {
 			return Boolean.TRUE;
 		}
-		if (o instanceof ErrorMessage) {
-			final ErrorMessage error = (ErrorMessage) o;
-			return Objects.equals(getStatus(), error.getStatus()) && getErrorCode() == error.getErrorCode()
+		if (o instanceof final ErrorMessage error) {
+			return Objects.equals(getStatus(), error.getStatus()) && getErrorCode().equals(error.getErrorCode())
 					&& Objects.equals(getMessage(), error.getMessage()) && Objects.equals(getException(), error.getException());
 		}
 
@@ -66,48 +68,7 @@ public class ErrorMessage {
 
 	@Override
 	public String toString() {
-		return new StringBuilder().append(getStatus()).toString();
-	}
-
-	public static class Builder {
-
-		private long dateTime;
-		private Boolean status;
-		private Integer errorCode;
-		private String message;
-		private String exception;
-
-		public Builder() {
-		}
-
-		public Builder setDateTime(final long dateTime) {
-			this.dateTime = dateTime;
-			return this;
-		}
-
-		public Builder setStatus(final Boolean status) {
-			this.status = status;
-			return this;
-		}
-
-		public Builder setErrorCode(final Integer errorCode) {
-			this.errorCode = errorCode;
-			return this;
-		}
-
-		public Builder setMessage(final String message) {
-			this.message = message;
-			return this;
-		}
-
-		public Builder setException(final String exception) {
-			this.exception = exception;
-			return this;
-		}
-
-		public ErrorMessage build() {
-			return new ErrorMessage(this.dateTime, this.status, this.errorCode, this.message, this.exception);
-		}
+		return String.valueOf(getStatus());
 	}
 
 }

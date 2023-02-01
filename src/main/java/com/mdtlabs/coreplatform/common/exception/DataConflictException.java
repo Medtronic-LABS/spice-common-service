@@ -1,6 +1,6 @@
 package com.mdtlabs.coreplatform.common.exception;
 
-import java.util.*;
+import java.util.List;
 
 public class DataConflictException extends ServicesException {
     public DataConflictException() {

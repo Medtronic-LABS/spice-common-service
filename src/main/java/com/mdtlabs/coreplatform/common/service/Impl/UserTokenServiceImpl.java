@@ -63,13 +63,6 @@ public class UserTokenServiceImpl implements UserTokenService {
 	/**
 	 * {@inheritDoc}
 	 */
-	public UserToken validateRefreshToken(long userId, String refreshToken) {
-		return userTokenRepository.findByUserIdAndRefreshToken(userId, refreshToken);
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
 	public int deleteUserTokenByToken(String redisKey, String authToken, Long userId) {
 	    redisTemplate.delete(redisKey);
 		int deleted = userTokenRepository.deleteByAuthToken(authToken, userId);

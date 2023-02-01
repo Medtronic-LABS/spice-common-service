@@ -4,8 +4,8 @@ import org.springframework.http.HttpStatus;
 
 /**
  * <p>
- * This an interface class for exception resolver you can implemented this class
- * in any class.
+ * This an interface class for exception resolver you can implement this with
+ * any class.
  * </p>
  * 
  * @author VigneshKumar created on Jun 30, 2022

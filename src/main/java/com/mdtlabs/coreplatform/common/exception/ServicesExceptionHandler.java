@@ -1,33 +1,31 @@
 package com.mdtlabs.coreplatform.common.exception;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
-import java.util.*;
-import java.util.stream.Collectors;
-
-import javax.annotation.PostConstruct;
-//import javax.validation.*;
-//import javax.validation.ConstraintViolationException;
-import javax.servlet.http.HttpServletResponse;
-
+import com.mdtlabs.coreplatform.common.logger.Logger;
+import com.mdtlabs.coreplatform.common.logger.SpiceLogger;
+import com.mdtlabs.coreplatform.common.util.StringUtil;
+import feign.FeignException;
 import org.json.JSONObject;
-import org.springframework.http.*;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.TransactionSystemException;
-import org.springframework.validation.*;
-import org.springframework.web.bind.*;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.client.HttpClientErrorException.Unauthorized;
-import org.springframework.web.context.request.*;
+import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-import com.mdtlabs.coreplatform.common.logger.Logger;
-import com.mdtlabs.coreplatform.common.logger.SpiceLogger;
-import com.mdtlabs.coreplatform.common.util.StringUtil;
-
-import feign.FeignException;
+import javax.annotation.PostConstruct;
+import javax.servlet.http.HttpServletResponse;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * This class is used to handle TeleCounselorException.
@@ -72,7 +70,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers, HttpStatus status, WebRequest request) {
         SpiceLogger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                 getErrorStackString(ex)));
-        List rejectedValues = ex.getBindingResult().getAllErrors().stream().map(a -> a.getDefaultMessage())
+        List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage)
                 .collect(Collectors.toList());
         // to get list of field names that violates constraint
         // String stringArg =
@@ -138,27 +136,6 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
-
-    // /**
-    // *
-    // * @param validationException
-    // * @return
-    // */
-    // @ResponseStatus(HttpStatus.BAD_REQUEST)
-    // @ExceptionHandler(value = ConstraintViolationException.class)
-    // @ResponseBody
-    // public ErrorMessage
-    // handleConstraintViolationException(ConstraintViolationException
-    // validationException) {
-    // SpiceLogger.logError(
-    // StringUtil.constructString(validationException.getClass().getName(),
-    // ExceptionConstants.MESSAGE_GENERIC,
-    // getErrorStackString(validationException)));
-    // return resolver.resolveError(HttpStatus.BAD_REQUEST,
-    // validationException.getConstraintViolations().stream().map(a ->
-    // a.getMessage())
-    // .collect(Collectors.toList()).toString());
-    // }
 
     /**
      *
