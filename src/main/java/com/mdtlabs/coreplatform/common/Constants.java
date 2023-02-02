@@ -52,6 +52,7 @@ public final class Constants {
     public static String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
     public static final List<String> NO_DATA_LIST = Arrays.asList(NO_DATA_FOUND);
+    public static final String GMT = "GMT";
 
     public static final String USER_ENTITY = "User";
     public static final String ROLE_ENTITY = "Role";
@@ -474,11 +475,11 @@ public final class Constants {
     public static final String GENDER = "gender";
     public static final String SPICE = "spice";
     public static final String LOGIN = "login";
-
     public static final String PATIENT_TRACK_ID = "patientTrackId";
     public static final String PATIENT_VISIT_ID = "patientVisitId";
     public static final String ACTIVATE = "Activate";
     public static final String DEACTIVATE = "Deactivate";
     public static final String LIST_ARRAY = "list-array";
     public static final String COLUMN_DEFINITION_TEXT = "text[]";
+    public static final int MINUS_ONE = -1;
 }
