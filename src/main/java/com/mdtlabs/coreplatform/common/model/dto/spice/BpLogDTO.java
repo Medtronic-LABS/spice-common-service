@@ -1,19 +1,17 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-import java.util.List;
-
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.validation.groups.Default;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
 import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
 import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
-
 import lombok.Data;
+
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.validation.groups.Default;
+import java.util.Date;
+import java.util.List;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_EMPTY)

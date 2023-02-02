@@ -1,10 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
-
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 public class RequestDTO extends CommonRequestDTO {

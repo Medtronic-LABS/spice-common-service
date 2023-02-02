@@ -1,35 +1,18 @@
 package com.mdtlabs.coreplatform.common.util;
 
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Map;
-
 import com.mdtlabs.coreplatform.common.UnitConstants;
 import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancyRequestDTO;
 
+import java.util.Calendar;
+import java.util.Date;
+
 public class ConversionUtil {
-
-    public static void convertUnit(Map<String, Float> data, String unit) {
-
-        // for (String field : UnitConstants.FIELDS) {
-        // if (unit == UnitConstants.IMPERIAL) {
-        // float imperialValue = convertMetricToImperial(data[field], field);
-        // data[field] = Number(imperialValue);
-        // } else if (unit === UnitConstants.METRIC) {
-        // const metricValue = AppUtils.convertImperialToMetric(data[field],
-        // field);
-        // data[field] = Number(metricValue);
-        // }
-
-        // }
-
-    }
 
     /**
      * Convert Imperial unit height(in) to Metric unit height(cm) and vice versa
      *
      * @param value Imperial height value
-     * @param unit  Height unit name
+     * @param convertUnit  Height unit name
      * @returns value metric height or value imperial height
      * 
      */
@@ -48,7 +31,7 @@ public class ConversionUtil {
      * vice versa
      *
      * @param value Imperial temperature value
-     * @param unit  Temperature unit name
+     * @param convertUnit  Temperature unit name
      * @returns value metric temperature or imperiar temperature
      * 
      */
@@ -67,7 +50,7 @@ public class ConversionUtil {
      * versa
      *
      * @param value Weight value
-     * @param unit  Weight unit name
+     * @param convertUnit  Weight unit name
      * @returns value metric weight or imperial weight
      * @author Shrikanth
      */

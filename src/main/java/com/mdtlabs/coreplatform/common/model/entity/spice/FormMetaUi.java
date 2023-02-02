@@ -1,19 +1,16 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import java.util.List;
-import java.util.Map;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
+import lombok.Data;
+import org.hibernate.annotations.Type;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
-
-import org.hibernate.annotations.Type;
-
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
-
-import lombok.Data;
+import java.util.List;
+import java.util.Map;
 
 @Data
 @Entity

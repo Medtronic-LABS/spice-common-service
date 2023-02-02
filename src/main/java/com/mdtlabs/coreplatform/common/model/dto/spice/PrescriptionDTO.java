@@ -1,12 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-
+import com.mdtlabs.coreplatform.common.ErrorConstants;
 import lombok.Data;
 
-import javax.validation.constraints.*;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.util.Date;
 
 /**
  * DTO class for prescription

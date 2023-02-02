@@ -1,16 +1,15 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.validation.constraints.NotNull;
-
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-
 import lombok.Data;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
 
 /**
  * this class is used to get PatientTreatmentPlan Entity.
@@ -43,7 +42,6 @@ public class PatientTreatmentPlan extends TenantBaseEntity {
     @Column(name = FieldConstants.RISK_LEVEL)
     private String riskLevel;
 
-//    @NotNull(message = ErrorConstants.PATIENT_VISIT_ID_NOT_NULL)
     @Column(name = FieldConstants.PATIENT_VISIT_ID)
     private Long patientVisitId;
 

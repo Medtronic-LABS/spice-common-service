@@ -1,14 +1,13 @@
 package com.mdtlabs.coreplatform.common.model.dto;
 
-import java.io.Serializable;
-import java.util.List;
-
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.model.entity.EmailTemplate;
 import com.mdtlabs.coreplatform.common.model.entity.EmailTemplateValue;
 import com.mdtlabs.coreplatform.common.model.entity.Notification;
-
 import lombok.Data;
+
+import java.io.Serializable;
+import java.util.List;
 
 /**
  * This is a DTO class for email entity.

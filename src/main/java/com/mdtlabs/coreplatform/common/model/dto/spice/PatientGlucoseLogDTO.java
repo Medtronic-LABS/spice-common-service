@@ -1,12 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import lombok.Data;
+
 import java.util.List;
 import java.util.Map;
-
-import com.mdtlabs.coreplatform.common.model.dto.spice.GlucoseLogDTO;
-import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
-
-import lombok.Data;
 
 @Data
 public class PatientGlucoseLogDTO {

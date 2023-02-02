@@ -1,15 +1,13 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import lombok.Data;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-
-import lombok.Data;
+import java.util.List;
 
 @Data
 public class AccountOrganizationDTO {

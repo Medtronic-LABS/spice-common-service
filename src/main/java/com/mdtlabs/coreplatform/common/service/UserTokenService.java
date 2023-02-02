@@ -1,9 +1,8 @@
 package com.mdtlabs.coreplatform.common.service;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
+
+import java.util.List;
 
 /**
  * This an interface class for UserToken entity
@@ -15,8 +14,7 @@ public interface UserTokenService {
 	/**
 	 * To save the UserToken
 	 * 
-	 * @param userToken
-	 * @return UserToken
+	 * @param authToken
 	 */
 	public void saveUserToken(String authToken, String username);
 
@@ -26,8 +24,8 @@ public interface UserTokenService {
 	 * </p>
 	 *
 	 * @param authToken
-	 * @param userId    userId
-	 * @return int
+	 * @param userId
+	 * @param redisKey
 	 */
 	void deleteUserTokenByToken(String redisKey, String authToken, Long userId); 
 

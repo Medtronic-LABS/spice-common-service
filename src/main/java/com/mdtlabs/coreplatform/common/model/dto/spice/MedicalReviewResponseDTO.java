@@ -1,13 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
+import lombok.Data;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
-
-import lombok.Data;
 
 /**
  * This is DTO class for medical review response

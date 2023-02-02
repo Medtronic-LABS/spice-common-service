@@ -1,13 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-
-import org.modelmapper.ModelMapper;
-
 import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-
 import lombok.Data;
+import org.modelmapper.ModelMapper;
+
+import java.util.Date;
 
 @Data
 public class UserSuperAdminDto {

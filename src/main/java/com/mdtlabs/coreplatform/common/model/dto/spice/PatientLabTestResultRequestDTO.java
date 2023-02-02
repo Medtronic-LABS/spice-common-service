@@ -2,7 +2,7 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import lombok.Data;
 
-import javax.validation.*;
+import javax.validation.Valid;
 import java.util.Date;
 import java.util.List;
 

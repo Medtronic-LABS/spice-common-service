@@ -1,9 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import lombok.Data;
-import org.hibernate.annotations.Type;
-
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
+import lombok.Data;
 
 import java.util.Date;
 import java.util.List;

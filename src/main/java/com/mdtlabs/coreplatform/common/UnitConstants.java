@@ -1,9 +1,6 @@
 package com.mdtlabs.coreplatform.common;
 
-import java.util.ArrayList;
 import java.util.Map;
-
-import org.springframework.data.geo.Metric;
 
 public final class UnitConstants {
 

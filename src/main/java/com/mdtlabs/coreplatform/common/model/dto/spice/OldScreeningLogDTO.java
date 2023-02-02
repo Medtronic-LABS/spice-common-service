@@ -1,18 +1,15 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
+import lombok.Data;
+import org.json.simple.JSONObject;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-
-import org.json.simple.JSONObject;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
-
-import lombok.Data;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 /**
  * This class is an Request DTO class for screeninglog.

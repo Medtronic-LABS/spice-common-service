@@ -1,13 +1,12 @@
 package com.mdtlabs.coreplatform.common.repository;
 
-import java.util.List;
-
+import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
+import com.mdtlabs.coreplatform.common.model.entity.Audit;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
-import com.mdtlabs.coreplatform.common.model.entity.Audit;
+import java.util.List;
 
 /**
  * <p>

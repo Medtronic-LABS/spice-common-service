@@ -1,15 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import java.io.Serializable;
-
-import javax.validation.constraints.NotNull;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
-
 import lombok.Data;
 
+import javax.validation.constraints.NotNull;
+import java.io.Serializable;
+
 @Data
-// @Table(name = TableConstants.TABLE_BP_LOG_DETAILS)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BpLogDetails implements Serializable{
     
@@ -30,7 +27,5 @@ public class BpLogDetails implements Serializable{
     }
 
     public BpLogDetails() {}
-
-
 
 }

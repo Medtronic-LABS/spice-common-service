@@ -1,14 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
+import lombok.Data;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
-
-import lombok.Data;
+import java.util.List;
 
 /**
  * This DTO class handles the request for patientlabtest
