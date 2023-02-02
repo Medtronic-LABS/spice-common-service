@@ -1,15 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity.telecounselor;
 
-import java.util.Date;
-
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
-
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.CustomDateSerializer;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
@@ -17,8 +8,14 @@ import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.Answered;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.InterestLevel;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.OtherEnrolledPlan;
 import com.mdtlabs.coreplatform.common.telecounselor.TelecounselorConstants;
-
 import lombok.Data;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+import java.util.Date;
 
 /**
  * <p>

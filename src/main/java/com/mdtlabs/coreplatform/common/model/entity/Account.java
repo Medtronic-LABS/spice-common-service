@@ -1,6 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
-import java.util.List;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.spice.AccountWorkflow;
+import lombok.Data;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -13,13 +17,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.spice.AccountWorkflow;
-
-import lombok.Data;
+import java.util.List;
 
 @Data
 @Entity
@@ -45,13 +43,11 @@ public class Account extends TenantBaseEntity {
 
 	@NotNull(message = ErrorConstants.CLINICAL_WORKFLOW_NOT_NULL)
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	// @Fetch(FetchMode.SELECT)
 	@JoinTable(name = TableConstants.TABLE_ACCOUNT_CLINICAL_WORKFLOW, joinColumns = {
 			@JoinColumn(name = FieldConstants.ACCOUNT_ID) }, inverseJoinColumns = { @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
 	private List<AccountWorkflow> clinicalWorkflows;
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	// @Fetch(FetchMode.SELECT)
 	@JoinTable(name = TableConstants.TABLE_ACCOUNT_CUSTOMIZED_WORKFLOW, joinColumns = {
 			@JoinColumn(name = FieldConstants.ACCOUNT_ID) }, inverseJoinColumns = { @JoinColumn(name = FieldConstants.CUSTOMIZED_WORFKLOW_ID) })
 	private List<AccountWorkflow> customizedWorkflows;

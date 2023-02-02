@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-
 import lombok.Data;
+
+import java.util.Date;
 
 /**
  * Fields needs to be listed while searching a patient.

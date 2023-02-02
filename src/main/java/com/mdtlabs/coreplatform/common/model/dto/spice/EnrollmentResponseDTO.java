@@ -1,11 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.Data;
+
 import java.util.List;
 import java.util.Map;
-
-import com.fasterxml.jackson.annotation.JsonInclude;
-
-import lombok.Data;
 
 /**
  * This class is a data transfer objects for enrollment response.

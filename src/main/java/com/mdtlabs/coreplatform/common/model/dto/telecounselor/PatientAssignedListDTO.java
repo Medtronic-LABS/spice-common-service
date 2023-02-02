@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.mdtlabs.coreplatform.common.CustomDateSerializer;
 import com.mdtlabs.coreplatform.common.model.entity.telecounselor.PatientChaselist;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.PatientCategory;
-
 import lombok.Data;
 
 import java.util.Date;

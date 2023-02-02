@@ -1,7 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import com.mdtlabs.coreplatform.common.model.entity.Country;
-
 import lombok.Data;
 
 @Data

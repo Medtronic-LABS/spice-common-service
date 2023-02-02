@@ -9,7 +9,6 @@ import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.PatientCa
 import com.mdtlabs.coreplatform.common.telecounselor.PatientProfileDateSerializer;
 import com.mdtlabs.coreplatform.common.telecounselor.TelecounselorConstants;
 import com.mdtlabs.coreplatform.common.util.DateUtil;
-
 import lombok.Data;
 
 import java.util.Date;

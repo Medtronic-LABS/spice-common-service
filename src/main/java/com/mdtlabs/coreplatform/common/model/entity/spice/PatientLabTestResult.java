@@ -1,15 +1,14 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+import lombok.Data;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
-
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-
-import lombok.Data;
 
 @Data
 @Table(name = TableConstants.TABLE_PATIENT_LAB_TEST_RESULT)

@@ -1,7 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity.telecounselor;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.CustomDateSerializer;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
@@ -9,14 +8,13 @@ import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.CurrentCa
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.LastCallStatus;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.PatientCategory;
 import com.mdtlabs.coreplatform.common.telecounselor.TelecounselorConstants;
-
 import lombok.Data;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Enumerated;
 import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import javax.persistence.Table;
 import java.util.Date;
 
 /**

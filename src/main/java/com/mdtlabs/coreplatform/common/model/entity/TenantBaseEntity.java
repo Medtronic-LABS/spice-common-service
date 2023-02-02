@@ -1,19 +1,16 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
-import javax.persistence.Column;
-import javax.persistence.EntityListeners;
-import javax.persistence.MappedSuperclass;
-
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.listeners.TenantEntityListener;
+import lombok.Data;
 import org.hibernate.annotations.Filter;
 import org.hibernate.annotations.FilterDef;
 import org.hibernate.annotations.ParamDef;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.listeners.TenantEntityListener;
-
-import lombok.Data;
+import javax.persistence.Column;
+import javax.persistence.EntityListeners;
+import javax.persistence.MappedSuperclass;
 
 /**
  * <p>
@@ -34,8 +31,7 @@ public class TenantBaseEntity extends BaseEntity{
 
 
     private static final long serialVersionUID = 1L;
-    
-	//@JsonIgnore
+
     @Column(name = FieldConstants.TENANT_ID)
 	protected Long tenantId;
 

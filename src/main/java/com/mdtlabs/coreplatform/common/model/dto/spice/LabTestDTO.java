@@ -9,8 +9,6 @@ public class LabTestDTO extends CommonRequestDTO {
 
     private String name;
 
-    // private List<LabTestResult> labTestResults;
-
     private Long countryId;
 
     private boolean isActive;

@@ -7,7 +7,6 @@ import com.mdtlabs.coreplatform.common.model.entity.telecounselor.PatientChaseli
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.Answered;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.InterestLevel;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.OtherEnrolledPlan;
-
 import lombok.Data;
 
 import java.util.Date;

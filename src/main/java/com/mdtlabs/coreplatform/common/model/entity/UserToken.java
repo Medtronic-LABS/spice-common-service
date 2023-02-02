@@ -1,22 +1,19 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
-import java.io.Serializable;
-import java.util.Date;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.mdtlabs.coreplatform.common.CustomDateSerializer;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import lombok.Data;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
-
-import org.hibernate.annotations.UpdateTimestamp;
-
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.mdtlabs.coreplatform.common.CustomDateSerializer;
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-
-import lombok.Data;
+import java.io.Serializable;
+import java.util.Date;
 
 /**
  * <p>

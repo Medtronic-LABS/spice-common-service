@@ -1,14 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Set;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.model.entity.Country;
+import lombok.Data;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.model.entity.Country;
-
-import lombok.Data;
+import java.util.Set;
 
 @Data
 public class ProgramRequestDTO {

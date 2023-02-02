@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Map;
-
 import lombok.Data;
+
+import java.util.Map;
 
 @Data
 public class PaginateDTO {

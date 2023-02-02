@@ -1,12 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import lombok.Data;
-
-import javax.validation.constraints.*;
-
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
 import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
+import lombok.Data;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 /**
  * This DTO class handling the bio data reques

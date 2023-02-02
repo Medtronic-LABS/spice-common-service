@@ -1,16 +1,13 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import javax.validation.constraints.NotNull;
-
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import lombok.Data;
 import org.springframework.validation.annotation.Validated;
 
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-
-import lombok.Data;
+import javax.validation.constraints.NotNull;
 
 @Data
 @Validated
-// @JsonInclude(JsonInclude.)
 public class ComplianceDTO {
 
 	private Long id;

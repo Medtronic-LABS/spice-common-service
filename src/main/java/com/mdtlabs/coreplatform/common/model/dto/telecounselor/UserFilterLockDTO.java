@@ -1,8 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.telecounselor;
 
-import org.json.simple.JSONObject;
-
 import lombok.Data;
+import org.json.simple.JSONObject;
 
 /**
  * This is a DTO class for patient filter entity.

@@ -23,8 +23,4 @@ public class DiagnosisDetailsDTO {
     public DiagnosisDetailsDTO() {
     }
 
-    
-
-    
-
 }

@@ -1,12 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import javax.validation.constraints.NotEmpty;
-
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-
 import lombok.Data;
+
+import javax.validation.constraints.NotEmpty;
 
 @Data
 public class UserOrganizationDTO {

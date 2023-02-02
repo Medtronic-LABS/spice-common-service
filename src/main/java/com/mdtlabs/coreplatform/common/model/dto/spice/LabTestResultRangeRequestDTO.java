@@ -1,13 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.io.Serializable;
-import java.util.List;
-
-import javax.validation.Valid;
-
+import lombok.Data;
 import org.springframework.validation.annotation.Validated;
 
-import lombok.Data;
+import javax.validation.Valid;
+import java.io.Serializable;
+import java.util.List;
 
 @Data
 @Validated

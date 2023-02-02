@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import javax.validation.constraints.NotNull;
-
 import lombok.Data;
+
+import javax.validation.constraints.NotNull;
 
 @Data
 public class CustomizationDTO {

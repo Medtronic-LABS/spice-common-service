@@ -1,8 +1,5 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-import java.util.Map;
-
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.County;
 import com.mdtlabs.coreplatform.common.model.entity.Program;
@@ -17,8 +14,10 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.Reason;
 import com.mdtlabs.coreplatform.common.model.entity.spice.SideMenu;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Symptom;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Unit;
-
 import lombok.Data;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * 

@@ -12,8 +12,6 @@ import lombok.Data;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class MedicalReviewSummaryDTO {
-    
-//    private PatientDetailsDTO patientDetails;
 
     private List<PatientMedicalReviewDTO> medicalReviews;
 
@@ -34,7 +32,6 @@ public class MedicalReviewSummaryDTO {
     public MedicalReviewSummaryDTO(List<PatientMedicalReviewDTO> medicalReviews,
             List<Object> prescriptions, List<PatientLabTest> investigations, ReviewerDetailsDTO reviewerDetails,
             boolean isSigned, Date reviewedAt, String medicalReviewFrequency) {
-//        this.patientDetails = patientDetails;
         this.medicalReviews = medicalReviews;
         this.prescriptions = prescriptions;
         this.investigations = investigations;
@@ -44,11 +41,6 @@ public class MedicalReviewSummaryDTO {
         this.medicalReviewFrequency = medicalReviewFrequency;
     }
 
-    public MedicalReviewSummaryDTO() {
-    }
+    public MedicalReviewSummaryDTO() { }
 
-    
-    
-
- 
 }

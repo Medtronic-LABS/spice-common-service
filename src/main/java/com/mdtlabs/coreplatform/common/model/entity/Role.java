@@ -1,12 +1,14 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
 import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-
-import javax.persistence.*;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.persistence.Transient;
 import java.io.Serializable;
 
 /**
@@ -26,9 +28,6 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 
 	@Column(name = FieldConstants.NAME)
 	private String name;
-
-	// @Column(name = FieldConstants.DESCRIPTION)
-	// private String description;
 
 	@Column(name = FieldConstants.LEVEL)
 	private String level;

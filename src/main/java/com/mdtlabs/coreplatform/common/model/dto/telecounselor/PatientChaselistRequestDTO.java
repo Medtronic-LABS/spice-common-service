@@ -1,9 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.telecounselor;
 
+import lombok.Data;
+
 import java.util.List;
 import java.util.Map;
-
-import lombok.Data;
 
 /**
  * This is a DTO class for patient chaselist request entity.

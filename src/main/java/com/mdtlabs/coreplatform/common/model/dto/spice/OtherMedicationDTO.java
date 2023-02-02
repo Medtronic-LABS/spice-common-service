@@ -1,7 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import lombok.Data;
-import lombok.ToString;
 
 @Data
 public class OtherMedicationDTO {

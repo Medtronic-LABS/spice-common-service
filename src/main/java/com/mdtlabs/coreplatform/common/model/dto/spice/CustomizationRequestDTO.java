@@ -18,5 +18,4 @@ public class CustomizationRequestDTO {
 
 	@NotNull
 	private Long accountId;
-	// private long tenantId;
 }
