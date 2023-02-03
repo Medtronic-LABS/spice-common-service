@@ -1,6 +1,5 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -18,9 +17,11 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealth;
 import lombok.Data;
 
 /**
+ * <p>
  * This class is an Request DTO class for assessment.
+ * </p>
  *
- * @author Karthick M
+ * @author Jeyaharini T A created on Jun 30, 2022
  */
 @Data
 @Validated

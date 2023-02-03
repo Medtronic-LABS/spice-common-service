@@ -5,15 +5,20 @@ import java.util.List;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 
-import com.mdtlabs.coreplatform.common.model.entity.spice.BpLog;
-import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
-import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealth;
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientMedicalCompliance;
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientSymptom;
-import com.mdtlabs.coreplatform.common.model.entity.spice.PatientTracker;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * Assessment Response DTO class is used to get the Assessment response DTO information.
+ * This is the response structure of Asessment information
+ * </p>
+ *
+ * @author Jeyaharini T A created on Jun 30, 2022
+ *
+ */
 @Data
 public class AssessmentResponseDTO {
 

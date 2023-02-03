@@ -482,4 +482,12 @@ public final class Constants {
     public static final String LIST_ARRAY = "list-array";
     public static final String COLUMN_DEFINITION_TEXT = "text[]";
     public static final int MINUS_ONE = -1;
+    public static final String CATEGORY_TWO = "category2";
+    public static final String CATEGORY_THREE = "category3";
+    public static final String CATEGORY_FOUR = "category4";
+    public static final String CATEGORY_FIVE = "category5";
+    public static final String CATEGORY_TWO_COUNT = "category2count";
+    public static final String CATEGORY_THREE_COUNT = "category3count";
+    public static final String CATEGORY_FOUR_COUNT = "category4count";
+    public static final String CATEGORY_FIVE_COUNT = "category5count";
 }
