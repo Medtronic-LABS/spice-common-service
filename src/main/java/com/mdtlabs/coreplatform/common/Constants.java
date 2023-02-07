@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+
+import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
+import com.mdtlabs.coreplatform.common.model.entity.spice.NutritionLifestyle;
+import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
+
 import java.util.HashMap;
 
 /**
@@ -482,6 +487,9 @@ public final class Constants {
     public static final String LIST_ARRAY = "list-array";
     public static final String COLUMN_DEFINITION_TEXT = "text[]";
     public static final int MINUS_ONE = -1;
+    public static List<Complaints> COMPLAINTS = new ArrayList<>();
+    public static List<NutritionLifestyle> NUTRITION_LIFESTYLES = new ArrayList<>();
+	public static List<PhysicalExamination> PHYSICALEXAMINATIONS = new ArrayList<>();
     public static final String CATEGORY_TWO = "category2";
     public static final String CATEGORY_THREE = "category3";
     public static final String CATEGORY_FOUR = "category4";
