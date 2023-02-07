@@ -8,8 +8,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * Bp log details is used to handle bp log details information.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
-// @Table(name = TableConstants.TABLE_BP_LOG_DETAILS)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BpLogDetails implements Serializable{
     
