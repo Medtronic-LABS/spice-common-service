@@ -1,12 +1,11 @@
 package com.mdtlabs.coreplatform.common.exception;
 
+import java.time.ZonedDateTime;
+
 import org.springframework.http.HttpStatus;
 
-import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.logger.Logger;
-
-import java.time.ZonedDateTime;
 
 /**
  * <p>
@@ -18,21 +17,21 @@ import java.time.ZonedDateTime;
  */
 public class ExceptionResolverImpl implements ExceptionResolver {
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public ErrorMessage resolveError(final HttpStatus statusCode, final String msg) {
-		Logger.logInfo(ErrorConstants.RESOLVER_ERROR + msg);
-		final ErrorMessage.Builder builder = new ErrorMessage.Builder();
-		builder.setDateTime(ZonedDateTime.now().toInstant().toEpochMilli());
+    /**
+     * {@inheritDoc}
+     */
+    public ErrorMessage resolveError(final HttpStatus statusCode, final String msg) {
+        Logger.logInfo(ErrorConstants.RESOLVER_ERROR + msg);
+        final ErrorMessage.Builder builder = new ErrorMessage.Builder();
+        builder.setDateTime(ZonedDateTime.now().toInstant().toEpochMilli());
 
-		Logger.logInfo(ErrorConstants.RESOLVER_ERROR + msg);
+        Logger.logInfo(ErrorConstants.RESOLVER_ERROR + msg);
 
-		builder.setErrorCode(statusCode.value());
-		builder.setMessage(msg);
-		builder.setException(msg);
-		builder.setStatus(Boolean.FALSE);
-		return builder.build();
-	}
+        builder.setErrorCode(statusCode.value());
+        builder.setMessage(msg);
+        builder.setException(msg);
+        builder.setStatus(Boolean.FALSE);
+        return builder.build();
+    }
 
 }

@@ -20,7 +20,7 @@ public final class Constants {
     }
 
     public static final String PACKAGE_CORE_PLATFORM = "com.mdtlabs.coreplatform";
-    public static final String SPICE_LOGGER = "SpiceLogger";
+    public static final String SPICE_LOGGER = "Logger";
     public static final int INACTIVE_SESSION_EXPIRE_HOURS = 5;
 
     // Common Symbols & Strings
@@ -36,7 +36,7 @@ public final class Constants {
     public static final String AND = "and";
     public static final String HOUR_SEPERATOR = ":";
     public static final String DOT = ".";
-    public static final String DOUBLE_COLON = "::"; 
+    public static final String DOUBLE_COLON = "::";
     public static final String SUCCESS = "SUCCESS";
     public static final String ERROR = "ERROR";
     public static final String GENDER_MALE = "Male";
@@ -416,10 +416,9 @@ public final class Constants {
     public static final String CLINICAL = "clinical";
     public static final String COUNT_PRESCRIPTION_DAYS_COMPLETED = "prescriptionDaysCompletedCount";
     public static final String COUNT_NUTRITION_LIFESTYLE_REVIED = "nutritionLifestyleReviewedCount";
-    public static final String COUNT_NON_REVIED_TEST ="nonReviewedTestCount";
+    public static final String COUNT_NON_REVIED_TEST = "nonReviewedTestCount";
     public static final String ID = "id";
     public static final String VISIT_DATE = "visitDate";
-    
 
     public static final String COUNTRY_ID = "countryId";
 
@@ -438,20 +437,22 @@ public final class Constants {
     public static final String REGION_CONSENT_FORM_TYPES = "regionConsentFormTypes";
 
     public static final String FREQ_KEY = "frequency_key";
-    
+
     public static final String SITE_IDS = "siteIds";
     public static final String IS_PASSWORD_SET = "isPasswordSet";
-    
+
     public static final String EXPIRES = "?expires=";
     public static final String RESET_PASSWORD = "&reset_password=true";
 
     public static final String CVD_RISK_HIGH = "HIGH";
     public static final String CVD_RISK_LOW = "LOW";
     public static final String CVD_RISK_MEDIUM = "MEDIUM";
-    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
+    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW,
+            new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")),
+            CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
     public static final String REF_ID = "refId";
-    
-    // old screening log fields   
+
+    // old screening log fields
     public static final String NATIONAL_ID = "national_id";
     public static final String PHONE_NUMBER_CATEGORY = "phone_number_category";
     public static final String LAST_NAME = "last_name";
@@ -474,4 +475,7 @@ public final class Constants {
     public static final String GENDER = "gender";
     public static final String SPICE = "spice";
     public static final String LOGIN = "login";
+
+    public static final String PATIENT_TRACK_ID = "patientTrackId";
+    public static final String PATIENT_VISIT_ID = "patientVisitId";
 }
