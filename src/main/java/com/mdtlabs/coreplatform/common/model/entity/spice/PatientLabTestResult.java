@@ -11,6 +11,13 @@ import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
 
+/**
+ * 
+ * This patient lab test result is used to access lab test result.
+ * 
+ * @author ArunKarthik created on Jun 30, 2022
+ *
+ */
 @Data
 @Table(name = TableConstants.TABLE_PATIENT_LAB_TEST_RESULT)
 @Entity

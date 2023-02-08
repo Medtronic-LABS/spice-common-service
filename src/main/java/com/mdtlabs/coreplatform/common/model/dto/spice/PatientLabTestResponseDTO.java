@@ -6,8 +6,15 @@ import java.util.Map;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * Patient lab test response DTO is used to store response of patient
+ * lab test.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
-//@JsonSerialize(using = CustomDateSerializer.class)
 public class PatientLabTestResponseDTO implements Serializable {
 
 	private static final long serialVersionUID = 4342728027730218148L;

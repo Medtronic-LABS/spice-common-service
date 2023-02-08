@@ -482,4 +482,5 @@ public final class Constants {
     public static final String LIST_ARRAY = "list-array";
     public static final String COLUMN_DEFINITION_TEXT = "text[]";
     public static final int MINUS_ONE = -1;
+    public static final long MINUS_ONE_LONG = -1;
 }

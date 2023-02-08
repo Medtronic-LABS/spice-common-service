@@ -22,7 +22,7 @@ import lombok.Data;
  * 
  * This LabTest Class is used to get LabTest Entity.
  * 
- * @author ArunKarthik
+ * @author ArunKarthik created on Jun 30, 2022
  *
  */
 @Data

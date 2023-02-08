@@ -14,6 +14,13 @@ import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * Patient lab test entity is used to hold lab test information.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_PATIENT_LAB_TEST)

@@ -11,7 +11,9 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
 import lombok.Data;
 
 /**
- * This DTO class handles the request for patientlabtest
+ * This DTO class handles the request for patient lab test.
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
  */
 @Data
 public class PatientLabTestRequestDTO {
