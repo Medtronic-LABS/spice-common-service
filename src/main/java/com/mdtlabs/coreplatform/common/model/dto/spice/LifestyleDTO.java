@@ -3,7 +3,9 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 import lombok.Data;
 
 /**
- * This is DTO class for patient lifestyle entity
+ * This is DTO class for patient lifestyle entity.
+ * 
+ * @author Jeyahairini T A created Feb 07, 2023
  */
 @Data
 public class LifestyleDTO {
@@ -23,8 +25,7 @@ public class LifestyleDTO {
         this.lifestyleAnswer = lifestyleAnswer;
     }
 
-    public LifestyleDTO() {}
-
-
+    public LifestyleDTO() {
+    }
 
 }

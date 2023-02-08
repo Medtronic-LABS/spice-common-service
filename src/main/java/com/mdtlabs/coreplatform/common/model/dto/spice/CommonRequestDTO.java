@@ -4,6 +4,8 @@ import lombok.Data;
 
 /**
  * This DTO class handles the common requests
+ * 
+ * @author Karthick M created on Feb 07, 2023
  */
 @Data
 public class CommonRequestDTO {

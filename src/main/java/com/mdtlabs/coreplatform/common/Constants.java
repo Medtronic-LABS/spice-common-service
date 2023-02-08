@@ -498,4 +498,5 @@ public final class Constants {
     public static final String CATEGORY_THREE_COUNT = "category3count";
     public static final String CATEGORY_FOUR_COUNT = "category4count";
     public static final String CATEGORY_FIVE_COUNT = "category5count";
+    public static final String COLUMN_DEFINITION_VARCHAR = "varchar[]";
 }

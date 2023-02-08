@@ -104,7 +104,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataNotAcceptableException.class)
     @ResponseBody
     protected final ErrorMessage handleDataNotAcceptable(DataNotAcceptableException exception) {
-        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(),
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
     }

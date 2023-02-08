@@ -11,6 +11,7 @@ import javax.validation.constraints.NotNull;
 import org.hibernate.annotations.Type;
 import org.hibernate.annotations.TypeDef;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
@@ -18,15 +19,21 @@ import com.vladmihalcea.hibernate.type.array.ListArrayType;
 
 import lombok.Data;
 
+/**
+ * This class is an Entity for manipulation patient pregnancy details.
+ * 
+ * @author Niraimathi S created on Feb 07, 2023
+ *
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_PATIENT_PREGNANCY_DETAILS)
-@TypeDef(name = "list-array", typeClass = ListArrayType.class)
+@TypeDef(name = Constants.LIST_ARRAY, typeClass = ListArrayType.class)
 public class PatientPregnancyDetails extends TenantBaseEntity {
 
     private static final long serialVersionUID = 1L;
 
-	@Column(name = FieldConstants.PREGNANCY_FETUSES_NUMBER)
+    @Column(name = FieldConstants.PREGNANCY_FETUSES_NUMBER)
     private int pregnancyFetusesNumber;
 
     @Column(name = FieldConstants.GRAVIDA)
@@ -50,8 +57,8 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     @Column(name = FieldConstants.DIAGNOSIS_TIME)
     private Date diagnosisTime;
 
-    @Column(name = FieldConstants.DIAGNOSIS, columnDefinition = "varchar[]")
-    @Type(type = "list-array")
+    @Column(name = FieldConstants.DIAGNOSIS, columnDefinition = Constants.COLUMN_DEFINITION_VARCHAR)
+    @Type(type = Constants.LIST_ARRAY)
     private List<String> diagnosis;
 
     @NotNull
