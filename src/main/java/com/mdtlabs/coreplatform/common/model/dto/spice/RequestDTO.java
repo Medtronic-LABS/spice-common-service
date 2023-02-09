@@ -6,6 +6,12 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
 
 import lombok.Data;
 
+/**
+ * This is an DTO which contains fields related to common request. 
+ * 
+ * @author VigneshKumar created on Jun 20, 2022
+ *
+ */
 @Data
 public class RequestDTO extends CommonRequestDTO {
 

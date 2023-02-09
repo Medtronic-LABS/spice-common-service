@@ -552,4 +552,5 @@ public final class Constants {
 	public static final String CATEGORY = "category";
 	public static final String FORM_LAYOUT = "formLayout";
 	public static final String FAMILY = "family";
+    public static final String SITE_ID = "siteId";
 }

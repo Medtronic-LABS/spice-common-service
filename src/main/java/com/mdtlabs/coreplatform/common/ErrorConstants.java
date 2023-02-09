@@ -116,8 +116,9 @@ public final class ErrorConstants {
     public static final String SITE_NOT_NULL = "Site should not be empty";
     public static final String POSTAL_CODE_NOT_NULL = "Postal code should not be empty";
     public static final String SITE_TYPE_NOT_NULL = "Site type should not be empty";
-    public static final String ACCOUNT_ID_NOT_NULL = "Account Id should not be empty";
+    public static final String ACCOUNT_ID_NOT_NULL = "Account ID should not be empty";
     public static final String OPERATING_UNIT_NOT_NULL = "Operating unit should not be empty";
+    public static final String OPERATING_UNIT_ID_NOT_NULL = "Operating unit ID should not be empty";
     public static final String CULTURE_NOT_NULL = "Culture should not be empty";
     public static final String USER_MIN_SIZE = "Site should have atleast one user";
 
@@ -129,4 +130,6 @@ public final class ErrorConstants {
     public static final String RANGE_DISPLAY_NAME_NOT_EMPTY = "Labtest result range display name should not be empty";
     public static final String TIMEZONE_NOT_NULL = "Timezone should not be empty";
     public static final String REQUEST_NOT_EMPTY = "Request should not be empty.";
+    public static final String CITY_NOT_NULL = "City should not be Empty";
+    public static final String SITE_LEVEL_NOT_NULL = "Site Level should not be empty";
 }

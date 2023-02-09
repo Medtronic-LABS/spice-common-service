@@ -32,8 +32,13 @@ public class Organization extends TenantBaseEntity {
 
     public Organization() {
     }
+    
+    public Organization(Long id, String name) {
+        super(id);
+        this.name = name;
+    }
 
-	@Column(name = FieldConstants.FORM_DATA_ID)
+    @Column(name = FieldConstants.FORM_DATA_ID)
 	private Long formDataId;
 
 	@Column(name = FieldConstants.FORM_NAME)

@@ -8,6 +8,12 @@ import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 
 import lombok.Data;
 
+/**
+ * This class is an DTO used to represent users on a Site.
+ * 
+ * @author VigneshKumar created on Jun 20, 2022
+ *
+ */
 @Data
 public class SiteUserDTO {
 

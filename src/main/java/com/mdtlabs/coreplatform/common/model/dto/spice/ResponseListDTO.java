@@ -14,7 +14,7 @@ import lombok.Data;
 public class ResponseListDTO {
     private Object data;
     
-    private int totalCount;
+    private Long totalCount;
     
     public List<Object> getData() {
         return (List<Object>) data;
