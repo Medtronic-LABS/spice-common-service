@@ -13,23 +13,39 @@ import lombok.Data;
 @Data
 public class SearchPatientListDTO {
 
-	private Long id;
-	private String nationalId;
-	private Long programId;
-	private String firstName;
-	private String middleName;
-	private String lastName;
-	private String gender;
-	private int age;
-	private boolean isInitialReview;
-	private String patientStatus;
-	private Boolean isRedRiskPatient;
-	private Date enrollmentAt;
-	private Boolean isRegularSmoker;
-	private Boolean isConfirmDiagnosis;
-	private Float bmi;
-	private Float weight;
-	private Float height;
-	private Long screeningLogId;
+    private Long id;
 
+    private String nationalId;
+
+    private Long programId;
+
+    private String firstName;
+
+    private String middleName;
+
+    private String lastName;
+
+    private String gender;
+
+    private int age;
+
+    private boolean isInitialReview;
+
+    private String patientStatus;
+
+    private Boolean isRedRiskPatient;
+
+    private Date enrollmentAt;
+
+    private Boolean isRegularSmoker;
+
+    private Boolean isConfirmDiagnosis;
+
+    private Float bmi;
+
+    private Float weight;
+
+    private Float height;
+
+    private Long screeningLogId;
 }

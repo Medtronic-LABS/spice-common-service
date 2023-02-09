@@ -6,11 +6,16 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 import lombok.Data;
 
+/**
+ * This class contains fields needed for patient details. It is an DTO for
+ * Patient entity.
+ * 
+ * @author Niraimathi S created on Feb 07, 2023
+ *
+ */
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PatientDetailDTO {
-
-    
     private Long id;
 
     private String nationalId;
@@ -90,17 +95,12 @@ public class PatientDetailDTO {
     private Date enrollmentDate;
 
     private Long virutualId;
-    
+
     private Float height;
-    
+
     private Float weight;
-    
+
     private Float bmi;
-    
+
     private Long patientTrackId;
-
-    
-    
-    
-
 }
