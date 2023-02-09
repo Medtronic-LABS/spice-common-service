@@ -48,6 +48,7 @@ public final class Constants {
     public static final String GENDER_MALE = "Male";
     public static final String GENDER_FEMALE = "Female";
     public static final String COLON = ":";
+    public static final String UNDER_SCORE = "_";
 
     // Date Formate
     public static final String JSON_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
@@ -503,7 +504,7 @@ public final class Constants {
     public static final String CATEGORY_FIVE_COUNT = "category5count";
 
     public static final String COLUMN_DEFINITION_VARCHAR = "varchar[]";
-
+    
     public static final String MEDICAL_REVIEW_START_DATE = "medicalReviewStartDate";
     public static final String MEDICAL_REVIEW_END_DATE = "medicalReviewEndDate";
     public static final String ASSESSMENT_START_DATE = "assessmentStartDate";
@@ -547,4 +548,5 @@ public final class Constants {
     
     public static final String SCREEN_TYPES = "screenTypes";
     public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
+	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
 }
