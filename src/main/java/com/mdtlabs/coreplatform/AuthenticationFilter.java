@@ -14,14 +14,9 @@ import com.mdtlabs.coreplatform.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.common.repository.CommonRepository;
 import com.mdtlabs.coreplatform.common.util.DateUtil;
-import com.nimbusds.jose.EncryptionMethod;
 import com.nimbusds.jose.JOSEException;
-import com.nimbusds.jose.JWEAlgorithm;
-import com.nimbusds.jose.JWEHeader;
 import com.nimbusds.jose.crypto.RSADecrypter;
-import com.nimbusds.jose.crypto.RSAEncrypter;
 import com.nimbusds.jwt.EncryptedJWT;
-import com.nimbusds.jwt.JWTClaimsSet;
 import io.jsonwebtoken.ExpiredJwtException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -29,8 +24,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.client.ServiceInstance;
-import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -45,6 +38,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
 
+import javax.annotation.PostConstruct;
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -52,28 +46,24 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.security.KeyFactory;
-import java.security.NoSuchAlgorithmException;
 import java.security.interfaces.RSAPrivateKey;
-import java.security.interfaces.RSAPublicKey;
-import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
-import java.security.spec.X509EncodedKeySpec;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.ZonedDateTime;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 /**
- * Used to do internal filter on token validation
+ * <p>
+ *     Used to do internal filter on token validation
+ * </p>
  * 
  * @author Prabu created on Oct 06, 2022
  */
@@ -83,8 +73,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	private RSAPrivateKey privateRsaKey = null;
 
 	private String apiRequest = Constants.EMPTY;
-
-	public RSAPublicKey publicRsaKey;
 
 	public Map<String, Map<String, List<String>>> apiPermissionMap = new HashMap<>();
 
@@ -100,34 +88,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
 	@Autowired
 	public CommonRepository commonRepository;
-	
-	@Autowired
-	private DiscoveryClient discoveryClient;
 
-	@Value("${app.public-key}")
-	private String publicKey;
-	
 	@Autowired
 	private RedisTemplate<String, String> redisTemplate;
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
-		if (request.getRequestURI().contains("/user/forgot-password")
-				|| request.getRequestURI().contains("/user/update-password")
-				|| request.getRequestURI().contains("/user/login-limit-exceed")
-				|| request.getRequestURI().contains("/user/is-forget-password-limit-exceed")
-				|| request.getRequestURI().contains("/user/is-reset-password-limit-exceed")
-				|| request.getRequestURI().contains("/webjars/swagger-ui")
-				|| request.getRequestURI().contains("/v3/api-docs")
-				|| request.getRequestURI().contains("/auth/generate-token")
-				|| request.getRequestURI().contains("/email/create")
-				|| request.getRequestURI().contains("/email/email-type")
-				|| request.getRequestURI().contains("/sms/save-outboundsms")
-				|| request.getRequestURI().contains("/sms/get-sms-template-values")
-				|| request.getRequestURI().contains("/user/verify-set-password")
-				|| request.getRequestURI().contains("/user/set-password")
-				|| request.getRequestURI().contains("/user/reset-password")) {
+		if (isOpenUri(request)) {
 			UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
 			SecurityContextHolder.getContext().setAuthentication(auth);
 			filterChain.doFilter(request, response);
@@ -135,60 +103,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			String token = request.getHeader(HttpHeaders.AUTHORIZATION);
 			if (StringUtils.isNotBlank(token) && token.startsWith(Constants.BEARER)) {
 				String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
-				UserDTO userDto = null;
+				UserDTO userDto;
 				try {
-					userDto = validateAspect(token.substring(Constants.BEARER.length(), token.length()), response);
-					if (null != userDto.getAuthorization()) {
-						String username = userDto.getUsername();
-						if (username != null) {
-							UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(username,
-									null, null);
-							SecurityContextHolder.getContext().setAuthentication(auth);
-						}
-					}
-
-					if (StringUtils.isNotBlank(tenantId) && tenantId.matches("[0-9]+")) {
-						List<Long> userTenants = UserTenantsContextHolder.get();
-						/*
-						 * if (!userTenants.contains(Long.parseLong(tenantId)) &&
-						 * !userDto.getIsSuperUser()) { throw new Validation(20003); }
-						 */
-						UserSelectedTenantContextHolder.set(Long.parseLong(tenantId));
-					}
-					if (apiPermissionMap.isEmpty()) {
-						commonRepository.getApiRolePermission().stream().forEach(api -> {
-							if (StringUtils.isNotBlank(api.getRoles())) {
-								Map<String, List<String>> apiRoleMap = new HashMap<>();
-								if (apiPermissionMap.get(api.getMethod()) == null) {
-									apiRoleMap = new HashMap<>();
-								} else {
-									apiRoleMap = apiPermissionMap.get(api.getMethod());
-								}
-								apiRoleMap.put(api.getApi(), Arrays.asList(api.getRoles().split("\\s*,\\s*")));
-								apiPermissionMap.put(api.getMethod(), apiRoleMap);
-							}
-						});
-					}
-
-					boolean isExist = false;
-					if (userDto.getIsSuperUser()) {
-						isExist = true;
-					} else {
-						Set<String> requestTypeSet = apiPermissionMap.get(request.getMethod()).keySet();
-						requestTypeSet.stream().forEach(requestType -> {
-							if (request.getRequestURI().contains(requestType)) {
-								apiRequest = requestType;
-							}
-						});
-
-						for (RoleDTO role : userDto.getRoles()) {
-							if (apiPermissionMap.get(request.getMethod()).get(apiRequest).contains(role.getName())) {
-								isExist = true;
-								break;
-							}
-
-						}
-					}
+					userDto = validateAspect(token.substring(Constants.BEARER.length()));
+					setAuthenticationInSecurityContext(userDto, tenantId);
+					setApiRolesAgainstMethod();
+					boolean isExist = isValidRoleExist(userDto, request);
 					if (isExist) {
 						doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
 					} else {
@@ -205,15 +125,15 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * used to validate the authentication token
-	 * 
+	 * <p>
+	 *     Used to validate the authentication token
+	 * </p>
 	 * @param jwtToken - jwt token of the logged in user
 	 * @return UserDTO - user information
 	 * @throws ParseException
 	 * @throws JsonProcessingException
 	 */
-
-	public UserDTO validateAspect(String jwtToken, HttpServletResponse response)
+	public UserDTO validateAspect(String jwtToken)
 			throws ParseException, JsonProcessingException {
 
 		if (StringUtils.isBlank(jwtToken)) {
@@ -257,103 +177,48 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		if (null != userDetail.getTimezone()) {
 			CustomDateSerializer.USER_ZONE_ID = userDetail.getTimezone().getOffset();
 		}
-        String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON)
-                .append(Constants.LOGIN).append(Constants.COLON).append(userDetail.getUsername())
-                .append(Constants.COLON).append(userDetail.getAuthorization()).toString();
+        String key = Constants.SPICE + Constants.COLON +
+				Constants.LOGIN + Constants.COLON + userDetail.getUsername() +
+				Constants.COLON + userDetail.getAuthorization();
 		List<String> redisKeyList = redisTemplate.opsForList().range(key, Constants.ZERO, Constants.ONE);
-		if(redisKeyList.isEmpty()) {
+		if(null == redisKeyList || redisKeyList.isEmpty()) {
 		    throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
 		}
 		redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
 		
 		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
 			throw new Validation(20002);
-//			ResponseEntity<Map> userResponse = restService.exchange(
-//					getUserInfo() + "/user-service/user/getRefreshToken/" + userDetail.getId(), HttpMethod.GET, null,
-//					Map.class);
-//			User loggedInUser = modelMapper.map(userResponse.getBody().get(Constants.ENTITY), User.class);
-//			String refreshToken = loggedInUser.getRefreshToken();
-//
-//			EncryptedJWT jwtRefresh;
-//			try {
-//				jwtRefresh = EncryptedJWT
-//						.parse(refreshToken.substring(Constants.BEARER.length(), refreshToken.length()));
-//			} catch (ParseException e) {
-//				Logger.logError(e);
-//				throw new Validation(3013);
-//			}
-//			try {
-//				jwtRefresh.decrypt(decrypter);
-//			} catch (JOSEException e) {
-//				Logger.logError(e);
-//				throw new Validation(3013);
-//			}
-//			Date expDateRefresh = pstFormat
-//					.parse(pstFormat.format(jwtRefresh.getJWTClaimsSet().getClaim(Constants.EXP)));
-//
-//			if ((expDateJwt.getTime() - currentDate.getTime()) / (Constants.SIXTY * Constants.THOUSAND) < Constants.ZERO
-//					&& (expDateRefresh.getTime() - currentDate.getTime()) / Constants.THOUSAND < Constants.ZERO) {
-////				userTokenService.deleteUserTokenByToken(jwtToken, userToken.getUserId());
-//				throw new ExpiredJwtException(null, null, Constants.TOKEN_EXPIRED);
-//			} else {
-////				Map<String, Object> userInfo = new ObjectMapper().convertValue(userDetail, Map.class);
-////				try {
-////					generateKey();
-////					newAuthToken = authTokenCreation(userDetail, userInfo);
-////					newRefreshToken = refreshTokenCreation(userDetail);
-////				updateUserToken(userDetail.getId(), newAuthToken, newRefreshToken);
-//				updateUserToken(userDetail.getId(), jwtToken);
-////				} catch (JOSEException e) {
-////					Logger.logError(Constants.JOSE_EXCEPTION + e);
-////				} catch (Exception e) {
-////					Logger.logError(Constants.EXCEPTION_DURING_TOKEN_UTIL, e);
-////				}
-//			}
-//			response.setHeader(org.springframework.http.HttpHeaders.AUTHORIZATION, newAuthToken);
-//			response.setHeader(Constants.REFRESH_TOKEN, newRefreshToken);
 
 		} else {
 			UserContextHolder.setUserDto(userDetail);
 			return userDetail;
 		}
-//		return userDetail;
-	}
-
-	/**
-	 * This method is used to generate key
-	 * 
-	 * @throws IOException
-	 * @throws NoSuchAlgorithmException
-	 * @throws InvalidKeySpecException
-	 */
-	private void generateKey() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
-		Resource resource = new ClassPathResource(publicKey);
-		byte[] bdata = FileCopyUtils.copyToByteArray(resource.getInputStream());
-		X509EncodedKeySpec spec = new X509EncodedKeySpec(bdata);
-		KeyFactory kf = KeyFactory.getInstance(Constants.RSA);
-		publicRsaKey = (RSAPublicKey) kf.generatePublic(spec);
 	}
 
 	/**
 	 * <p>
-	 * Decrypt given jwe token using private key.
+	 * 		Decrypt given jwe token using private key.
 	 * </p>
 	 */
+	@PostConstruct
 	private void tokenDecrypt() {
 		try {
+			logger.info("test post construct method");
 			Resource resource = new ClassPathResource(privateKey);
 			byte[] bdata = FileCopyUtils.copyToByteArray(resource.getInputStream());
 			PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(bdata);
 			KeyFactory kf = KeyFactory.getInstance(Constants.RSA);
 			this.privateRsaKey = (RSAPrivateKey) kf.generatePrivate(privateKeySpec);
-		} catch (Exception execption) {
-			Logger.logError(ErrorConstants.EXCEPTION_DURING_TOKEN_UTIL, execption);
+		} catch (Exception exception) {
+			Logger.logError(ErrorConstants.EXCEPTION_DURING_TOKEN_UTIL, exception);
 		}
 
 	}
 
 	/**
-	 * This method is used to log request and response of api
+	 * <p>
+	 *     This method is used to log request and response of api.
+	 * </p>
 	 * 
 	 * @param request     - api request
 	 * @param response    - api response
@@ -373,7 +238,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to log the request details of api
+	 * <p>
+	 *     This method is used to log the request details of api.
+	 * </p>
 	 * 
 	 * @param request  - api request
 	 * @param response - api response
@@ -385,7 +252,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to log the response details of api
+	 * <p>
+	 *     This method is used to log the response details of api.
+	 * </p>
 	 * 
 	 * @param request  - api request
 	 * @param response - api response
@@ -397,7 +266,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to log request header details of api
+	 * <p>
+	 *     This method is used to log request header details of api.
+	 * </p>
 	 * 
 	 * @param request - api request
 	 * @param prefix  - prefix text in log
@@ -411,7 +282,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to log request body details of api
+	 * <p>
+	 *     This method is used to log request body details of api.
+	 * </p>
 	 * 
 	 * @param request - api request
 	 * @param prefix  - prefix text in log
@@ -424,7 +297,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to log response details of api
+	 * <p>
+	 *     This method is used to log response details of api.
+	 * </p>
 	 * 
 	 * @param response - api response
 	 * @param prefix   - prefix text in log
@@ -440,7 +315,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to print log on console
+	 * <p>
+	 *     This method is used to print log on console.
+	 * </p>
 	 * 
 	 * @param content         - log content
 	 * @param contentType     - content type
@@ -475,7 +352,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to collect the request details of api
+	 * <p>
+	 *     This method is used to collect the request details of api
+	 * </p>
 	 * 
 	 * @param request - api request
 	 * @return ContentCachingRequestWrapper - request wrapper
@@ -489,7 +368,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to collect the response details of api
+	 * <p>
+	 *     This method is used to collect the response details of api
+	 * </p>
 	 * 
 	 * @param response - api response
 	 * @return ContentCachingResponseWrapper - response wrapper
@@ -503,81 +384,98 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * This method is used to create authorization token
-	 * 
-	 * @param user     - user information is passed through DTO
-	 * @param userInfo - user data is passed in map format
-	 * @return - String - jwt encrypted authorization token
-	 * @throws JOSEException
+	 * <p>
+	 *     This method is used to set api roles.
+	 * </p>
 	 */
-	private String authTokenCreation(UserDTO user, Map<String, Object> userInfo) throws JOSEException {
-		JWTClaimsSet.Builder claimsSet = new JWTClaimsSet.Builder();
-		claimsSet.issuer(Constants.TOKEN_ISSUER);
-		claimsSet.subject(Constants.AUTH_TOKEN_SUBJECT);
-
-		claimsSet.claim(Constants.USER_ID_PARAM, user.getId());
-		claimsSet.claim(Constants.USER_DATA, userInfo);
-		claimsSet.claim(Constants.APPLICATION_TYPE, Constants.WEB);
-
-		claimsSet.expirationTime(
-				Date.from(ZonedDateTime.now().plusMinutes(Constants.AUTH_TOKEN_EXPIRY_MINUTES).toInstant()));
-		claimsSet.notBeforeTime(new Date());
-		claimsSet.jwtID(UUID.randomUUID().toString());
-
-		JWEHeader header = new JWEHeader(JWEAlgorithm.RSA_OAEP_256, EncryptionMethod.A128GCM);
-		EncryptedJWT jwt = new EncryptedJWT(header, claimsSet.build());
-		RSAEncrypter encrypter = new RSAEncrypter(publicRsaKey);
-		jwt.encrypt(encrypter);
-		return Constants.BEARER.concat(jwt.serialize());
-	}
-
-	/**
-	 * This method is used to create refresh token
-	 * 
-	 * @param user - user information is passed through DTO
-	 * @return - String - jwt encrypted refresh token
-	 * @throws JOSEException
-	 */
-	private String refreshTokenCreation(UserDTO user) throws JOSEException {
-		JWTClaimsSet.Builder claimsSet = new JWTClaimsSet.Builder();
-		claimsSet.issuer(Constants.TOKEN_ISSUER);
-		claimsSet.subject(Constants.REFRESH_TOKEN_SUBJECT);
-		claimsSet.claim(Constants.USER_ID_PARAM, user.getId());
-		claimsSet.claim(Constants.APPLICATION_TYPE, Constants.WEB);
-		claimsSet.expirationTime(
-				Date.from(ZonedDateTime.now().plusMinutes(Constants.REFRESH_TOKEN_EXPIRY_HOURS).toInstant()));
-		claimsSet.notBeforeTime(new Date());
-		claimsSet.jwtID(UUID.randomUUID().toString());
-		JWEHeader header = new JWEHeader(JWEAlgorithm.RSA_OAEP_256, EncryptionMethod.A128GCM);
-		EncryptedJWT jwt = new EncryptedJWT(header, claimsSet.build());
-		RSAEncrypter encrypter = new RSAEncrypter(publicRsaKey);
-		jwt.encrypt(encrypter);
-		return Constants.BEARER.concat(jwt.serialize());
+	private void setApiRolesAgainstMethod() {
+		if (apiPermissionMap.isEmpty()) {
+			commonRepository.getApiRolePermission().parallelStream().forEach(api -> {
+				if (StringUtils.isNotBlank(api.getRoles())) {
+					Map<String, List<String>> apiRoleMap;
+					if (null != apiPermissionMap.get(api.getMethod())) {
+						apiRoleMap = apiPermissionMap.get(api.getMethod());
+						apiRoleMap.put(api.getApi(), Arrays.asList(api.getRoles().split("\\s*,\\s*")));
+						apiPermissionMap.put(api.getMethod(), apiRoleMap);
+					}
+				}
+			});
+		}
 	}
 
 	/**
 	 * <p>
-	 * This method is used to get the user.
+	 *     This is method is used to check whether valid role exist or not.
 	 * </p>
-	 * service URL from service discovery.
-	 * 
-	 * @return String
+	 * @param userDto
+	 * @param request
+	 * @return
 	 */
-	private String getUserInfo() {
-		String ipInfo = Constants.EMPTY;
-		ServiceInstance instance = null;
-		try {
-			List<ServiceInstance> instanceList = discoveryClient.getInstances(Constants.TOKEN_ISSUER.toUpperCase());
-			if (!instanceList.isEmpty()) {
-				instance = instanceList.get(Constants.ZERO);
+	private boolean isValidRoleExist(UserDTO userDto, HttpServletRequest request) {
+		if (userDto.getIsSuperUser()) {
+			return true;
+		} else {
+			Set<String> requestTypeSet = apiPermissionMap.get(request.getMethod()).keySet();
+			for (String requestType : requestTypeSet) {
+				if (request.getRequestURI().contains(requestType)) {
+					apiRequest = requestType;
+					break;
+				}
 			}
-			if (null != instance) {
-				ipInfo = instance.getUri().toString();
+
+			for (RoleDTO role : userDto.getRoles()) {
+				if (apiPermissionMap.get(request.getMethod()).get(apiRequest).contains(role.getName())) {
+					return true;
+				}
 			}
-		} catch (Exception e) {
-			e.getMessage();
 		}
-		return ipInfo;
+		return false;
 	}
 
+	/**
+	 * <p>
+	 *     Used to find open uri to access directly without authorization.
+	 * </p>
+	 * @param request
+	 * @return
+	 */
+	private boolean isOpenUri(HttpServletRequest request) {
+		return request.getRequestURI().contains("/user/forgot-password")
+				|| request.getRequestURI().contains("/user/update-password")
+				|| request.getRequestURI().contains("/user/login-limit-exceed")
+				|| request.getRequestURI().contains("/user/is-forget-password-limit-exceed")
+				|| request.getRequestURI().contains("/user/is-reset-password-limit-exceed")
+				|| request.getRequestURI().contains("/webjars/swagger-ui")
+				|| request.getRequestURI().contains("/v3/api-docs")
+				|| request.getRequestURI().contains("/auth/generate-token")
+				|| request.getRequestURI().contains("/email/create")
+				|| request.getRequestURI().contains("/email/email-type")
+				|| request.getRequestURI().contains("/sms/save-outboundsms")
+				|| request.getRequestURI().contains("/sms/get-sms-template-values")
+				|| request.getRequestURI().contains("/user/verify-set-password")
+				|| request.getRequestURI().contains("/user/set-password")
+				|| request.getRequestURI().contains("/user/reset-password");
+	}
+
+	/**
+	 * <p>
+	 *     Used to set authentication in the security context.
+	 * </p>
+	 * @param userDto
+	 * @param tenantId
+	 */
+	private void setAuthenticationInSecurityContext(UserDTO userDto, String tenantId) {
+		if (null != userDto.getAuthorization()) {
+			String username = userDto.getUsername();
+			if (username != null) {
+				UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(username,
+						null, null);
+				SecurityContextHolder.getContext().setAuthentication(auth);
+			}
+		}
+
+		if (StringUtils.isNotBlank(tenantId) && tenantId.matches("[0-9]+")) {
+			UserSelectedTenantContextHolder.set(Long.parseLong(tenantId));
+		}
+	}
 }
