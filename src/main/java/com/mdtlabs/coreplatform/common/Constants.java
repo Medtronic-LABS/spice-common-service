@@ -23,6 +23,7 @@ public final class Constants {
 
     private Constants() {
     }
+    
 
     public static final String PACKAGE_CORE_PLATFORM = "com.mdtlabs.coreplatform";
     public static final String SPICE_LOGGER = "Logger";
@@ -465,10 +466,10 @@ public final class Constants {
     public static final String MIDDLE_NAME = "middle_name";
     public static final String LANDMARK = "landmark";
     public static final String FIRST_NAME = "first_name";
-    public static final String AVG_SYSTOLIC = "avg_systolic";
+    public static final String AVG_SYSTOLIC = "avgSystolic";
     public static final String AVG_DIASTOLIC = "avg_diastolic";
     public static final String BPLOG_DETAILS = "bplog_details";
-    public static final String GLUCOSE_VALUE = "glucose_value";
+    public static final String GLUCOSE_VALUE = "glucoseValue";
     public static final String GLUCOSE_TYPE = "glucose_type";
     public static final String GLUCOSE_DATE_TIME = "glucose_date_time";
     public static final String BLOOD_GLUCOSE_UNIT = "blood_glucose_unit";
@@ -482,6 +483,7 @@ public final class Constants {
     public static final String LOGIN = "login";
     public static final String PATIENT_TRACK_ID = "patientTrackId";
     public static final String PATIENT_VISIT_ID = "patientVisitId";
+
     public static final String ACTIVATE = "Activate";
     public static final String DEACTIVATE = "Deactivate";
     public static final String LIST_ARRAY = "list-array";
@@ -499,5 +501,48 @@ public final class Constants {
     public static final String CATEGORY_THREE_COUNT = "category3count";
     public static final String CATEGORY_FOUR_COUNT = "category4count";
     public static final String CATEGORY_FIVE_COUNT = "category5count";
+
     public static final String COLUMN_DEFINITION_VARCHAR = "varchar[]";
+
+    public static final String MEDICAL_REVIEW_START_DATE = "medicalReviewStartDate";
+    public static final String MEDICAL_REVIEW_END_DATE = "medicalReviewEndDate";
+    public static final String ASSESSMENT_START_DATE = "assessmentStartDate";
+    public static final String ASSESSMENT_END_DATE = "assessmentEndDate";
+    public static final String PATIENT_STATUS_NOT_SCREENED = "patientStatusNotScreened";
+    public static final String PATIENT_STATUS_ENROLLED = "patientStatusEnrolled";
+    public static final String PATIENT_STATUS_NOT_ENROLLED = "patientStatusNotEnrolled";
+    public static final String NEXT_MEDICAL_REVIEW_START_DATE = "nextMedicalReviewStartDate";
+    public static final String NEXT_MEDICAL_REVIEW_END_DATE = "nextMedicalReviewEndDate";
+    public static final String LAST_ASSESSMENT_START_DATE = "lastAssessmentStartDate";
+    public static final String LAST_ASSESSMENT_END_DATE = "lastAssessmentEndDate";
+    public static final String IS_RED_RISK_PATIENT = "isRedRiskPatient";
+    public static final String SCREENING_REFERRAL = "screeningReferral";
+    public static final String IS_LAB_TEST_REFERRED = "isLabTestReferred";
+    public static final String IS_MEDICATION_PRESCRIBED = "isMedicationPrescribed";
+    public static final String PARAM_FIRST_NAME = "firstName";
+    public static final String PARAM_LAST_NAME = "lastName";
+    public static final String PARAM_PHONE_NUMBER = "phoneNumber";
+    public static final String CVD_RISK_LEVEL = "cvdRiskLevel";
+    public static final String PARAM_NATIONAL_ID = "nationalId";
+    public static final String PROGRAM_ID = "programId";
+    public static final String IS_DELETED = "isDeleted";
+    public static final String LAST_ASSESSMENT_DATE = "lastAssessmentDate";
+    public static final String NEXT_MEDICAL_REVIEW_DATE = "nextMedicalReviewDate";
+    public static final String NEXT_BP_ASSESSMENT_DATE = "nextBpAssessmentDate";
+    public static final String CVD_RISK_SCORE = "cvdRiskScore";  
+    
+      
+    public static final String TODAY = "today";
+    public static final String TODAY_START_DATE = "todayStartDate";
+    public static final String TODAY_END_DATE = "todayEndDate";
+    public static final String TOMORROW = "tomorrow";
+    public static final String TOMORROW_START_DATE = "tomorrowStartDate";
+    public static final String TOMORROW_END_DATE = "tomorrowEndDate";
+    
+    public static final String ZONED_UTC_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx";
+    public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
+    public static final String NUMBER_REGEX = "[0-9]+";
+    public static final String EMAIL_REGEX = "^(.+)@(.+)$";
+    public static final String PHONE_NUMBER_REGEX = "^(\\\\+\\\\d{1,3}( )?)?((\\\\(\\\\d{1,3}\\\\))|\\\\d{1,3})[- .]?\\\\d{3,4}[- .]?\\\\d{4}$";
+    
 }
