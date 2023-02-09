@@ -298,9 +298,9 @@ public final class Constants {
     public static final String DEFAULT = "default";
 
     public static final String MEDICATION_LIST = "medicationList";
-    public static final String IS_PRESCRIPTION = "is_prescription";
-    public static final String IS_INVESTIGATION = "is_investigation";
-    public static final String IS_MEDICAL_REVIEW = "is_medical_review";
+    public static final String IS_PRESCRIPTION = "isPrescription";
+    public static final String IS_INVESTIGATION = "isInvestigation";
+    public static final String IS_MEDICAL_REVIEW = "isMedicalReview";
 
     public static final String MG_DL = "mg/dL";
     public static final String MMOL_L = "mmol/L";
@@ -549,4 +549,7 @@ public final class Constants {
     public static final String SCREEN_TYPES = "screenTypes";
     public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
 	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
+    
+    public static final String START_DATE = "startDate";
+    public static final String END_DATE = "endDate";
 }
