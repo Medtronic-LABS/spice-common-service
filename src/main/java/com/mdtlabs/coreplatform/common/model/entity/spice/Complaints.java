@@ -26,5 +26,11 @@ public class Complaints extends BaseEntity {
 
     @Column(name = FieldConstants.DISPLAY_ORDER)
     private int displayOrder;
+    
+    @Column(name = FieldConstants.CULTURE_VALUE)
+    private String cultureValue;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
 
 }

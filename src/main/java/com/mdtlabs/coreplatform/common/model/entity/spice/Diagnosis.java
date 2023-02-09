@@ -31,5 +31,11 @@ public class Diagnosis extends BaseEntity{
 
     @Column(name = FieldConstants.GENDER)
     private String gender;
+    
+    @Column(name = FieldConstants.CULTURE_VALUE)
+    private String cultureValue;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
 
 }

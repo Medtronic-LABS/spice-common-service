@@ -44,4 +44,10 @@ public class ModelQuestions extends BaseEntity {
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JoinColumn(name = FieldConstants.QUESTION_ID)
     private List<ModelAnswers> modelAnswers;
+    
+    @Column(name = FieldConstants.CULTURE_VALUE)
+    private String cultureValue;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
 }

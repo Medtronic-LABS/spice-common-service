@@ -39,4 +39,10 @@ public class Symptom extends BaseEntity {
 	@Type(type = "jsonb")
 	@Column(name = FieldConstants.CATEGORIES, columnDefinition = "jsonb")
 	private Map<String, Boolean> categories;
+	
+    @Column(name = FieldConstants.CULTURE_VALUE)
+    private String cultureValue;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
 }

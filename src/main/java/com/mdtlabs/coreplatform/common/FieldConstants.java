@@ -491,6 +491,8 @@ public final class FieldConstants {
     public static final String FORMNAME = "form_name";
     public static final String COMPONENTS = "components";
     public static final String REF_ID = "ref_id";
+    
+    public static final String CULTURE_VALUE = "culture_value";
 
     // PATIENT TRANSFER
     public static final String TRANSFER_TO = "transfer_to";

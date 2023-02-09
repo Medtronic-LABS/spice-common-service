@@ -31,4 +31,10 @@ public class MedicalCompliance extends BaseEntity {
     
     @Column(name = FieldConstants.PARENT_COMPLIANCE_ID)
     private Long parentComplianceId;
+    
+    @Column(name = FieldConstants.CULTURE_VALUE)
+    private String cultureValue;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
 }
