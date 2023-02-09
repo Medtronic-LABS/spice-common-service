@@ -128,4 +128,5 @@ public final class ErrorConstants {
     public static final String RANGE_DISPLAY_ORDER_NOT_NULL = "Labtest result range display order should not be empty";
     public static final String RANGE_DISPLAY_NAME_NOT_EMPTY = "Labtest result range display name should not be empty";
     public static final String TIMEZONE_NOT_NULL = "Timezone should not be empty";
+    public static final String REQUEST_NOT_EMPTY = "Request should not be empty.";
 }

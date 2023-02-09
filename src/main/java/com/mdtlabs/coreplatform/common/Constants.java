@@ -545,4 +545,6 @@ public final class Constants {
     public static final String EMAIL_REGEX = "^(.+)@(.+)$";
     public static final String PHONE_NUMBER_REGEX = "^(\\\\+\\\\d{1,3}( )?)?((\\\\(\\\\d{1,3}\\\\))|\\\\d{1,3})[- .]?\\\\d{3,4}[- .]?\\\\d{4}$";
     
+    public static final String SCREEN_TYPES = "screenTypes";
+    public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
 }
