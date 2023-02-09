@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
+import java.util.List;
 import java.util.Map;
 
 import javax.persistence.Column;
@@ -21,8 +22,8 @@ import lombok.Data;
 @Table(name = TableConstants.TABLE_RISK_ALGORITHM)
 @TypeDef(name = "jsonb", typeClass = JsonBinaryType.class)
 public class RiskAlgorithm extends TenantBaseEntity {
-	
-	private static final long serialVersionUID = 1L;
+
+    private static final long serialVersionUID = 1L;
 
 	@Column(name = FieldConstants.RISK_ALGORITHM, columnDefinition = "jsonb")
 	@Type(type = "jsonb")

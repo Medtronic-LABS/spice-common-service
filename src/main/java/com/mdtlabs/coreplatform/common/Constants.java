@@ -502,6 +502,7 @@ public final class Constants {
     public static final String CATEGORY_FOUR_COUNT = "category4count";
     public static final String CATEGORY_FIVE_COUNT = "category5count";
     public static final String COLUMN_DEFINITION_VARCHAR = "varchar[]";
+
     public static final String MEDICAL_REVIEW_START_DATE = "medicalReviewStartDate";
     public static final String MEDICAL_REVIEW_END_DATE = "medicalReviewEndDate";
     public static final String ASSESSMENT_START_DATE = "assessmentStartDate";
@@ -553,4 +554,6 @@ public final class Constants {
 	public static final String FORM_LAYOUT = "formLayout";
 	public static final String FAMILY = "family";
     public static final String SITE_ID = "siteId";
+    public static final String LOGOUT_MESSAGE = "Logout Successfully";
+    public static final String IGNORE_TENANT = "ignoreTenantId";
 }

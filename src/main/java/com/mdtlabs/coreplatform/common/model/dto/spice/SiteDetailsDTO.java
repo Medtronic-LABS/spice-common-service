@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 public class SiteDetailsDTO {
+    
     private Long id;
 
     private String name;
@@ -28,7 +29,7 @@ public class SiteDetailsDTO {
 
     private String phoneNumber;
 
-    private Integer postalCode;
+    private Long postalCode;
 
     private Map<String, Object> siteLevel;
 

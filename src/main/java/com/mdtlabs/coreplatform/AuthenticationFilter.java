@@ -13,6 +13,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
@@ -45,6 +46,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.util.FileCopyUtils;
+import org.springframework.util.StreamUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
@@ -151,9 +153,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                     if (StringUtils.isNotBlank(tenantId) && tenantId.matches("[0-9]+")) {
                         List<Long> userTenants = UserTenantsContextHolder.get();
 
-                        if (!userTenants.contains(Long.parseLong(tenantId)) && !userDto.getIsSuperUser()) {
-                            throw new BadRequestException(20003);
-                        }
+                        // if (!userTenants.contains(Long.parseLong(tenantId)) && !userDto.getIsSuperUser()) {
+                        //     throw new BadRequestException(20003);
+                        // }
                         UserSelectedTenantContextHolder.set(Long.parseLong(tenantId));
                     }
                     if (apiPermissionMap.isEmpty()) {

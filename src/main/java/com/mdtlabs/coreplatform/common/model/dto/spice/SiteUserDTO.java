@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import com.mdtlabs.coreplatform.common.model.entity.Country;
@@ -35,7 +36,7 @@ public class SiteUserDTO {
     
     private String countryCode;
     
-    private Set<Role> roles;
+    private Set<Role> roles = new HashSet<>();
     
     private boolean isRedRisk;
     
