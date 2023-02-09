@@ -266,58 +266,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
         }
         redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
-
-        if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
-            throw new Validation(20002);
-//			ResponseEntity<Map> userResponse = restService.exchange(
-//					getUserInfo() + "/user-service/user/getRefreshToken/" + userDetail.getId(), HttpMethod.GET, null,
-//					Map.class);
-//			User loggedInUser = modelMapper.map(userResponse.getBody().get(Constants.ENTITY), User.class);
-//			String refreshToken = loggedInUser.getRefreshToken();
-//
-//			EncryptedJWT jwtRefresh;
-//			try {
-//				jwtRefresh = EncryptedJWT
-//						.parse(refreshToken.substring(Constants.BEARER.length(), refreshToken.length()));
-//			} catch (ParseException e) {
-//				Logger.logError(e);
-//				throw new Validation(3013);
-//			}
-//			try {
-//				jwtRefresh.decrypt(decrypter);
-//			} catch (JOSEException e) {
-//				Logger.logError(e);
-//				throw new Validation(3013);
-//			}
-//			Date expDateRefresh = pstFormat
-//					.parse(pstFormat.format(jwtRefresh.getJWTClaimsSet().getClaim(Constants.EXP)));
-//
-//			if ((expDateJwt.getTime() - currentDate.getTime()) / (Constants.SIXTY * Constants.THOUSAND) < Constants.ZERO
-//					&& (expDateRefresh.getTime() - currentDate.getTime()) / Constants.THOUSAND < Constants.ZERO) {
-////				userTokenService.deleteUserTokenByToken(jwtToken, userToken.getUserId());
-//				throw new ExpiredJwtException(null, null, Constants.TOKEN_EXPIRED);
-//			} else {
-////				Map<String, Object> userInfo = new ObjectMapper().convertValue(userDetail, Map.class);
-////				try {
-////					generateKey();
-////					newAuthToken = authTokenCreation(userDetail, userInfo);
-////					newRefreshToken = refreshTokenCreation(userDetail);
-////				updateUserToken(userDetail.getId(), newAuthToken, newRefreshToken);
-//				updateUserToken(userDetail.getId(), jwtToken);
-////				} catch (JOSEException e) {
-////					Logger.logError(Constants.JOSE_EXCEPTION + e);
-////				} catch (Exception e) {
-////					Logger.logError(Constants.EXCEPTION_DURING_TOKEN_UTIL, e);
-////				}
-//			}
-//			response.setHeader(org.springframework.http.HttpHeaders.AUTHORIZATION, newAuthToken);
-//			response.setHeader(Constants.REFRESH_TOKEN, newRefreshToken);
-
-        } else {
-            UserContextHolder.setUserDto(userDetail);
-            return userDetail;
-        }
-//		return userDetail;
+        UserContextHolder.setUserDto(userDetail);
+        return userDetail;
     }
 
     /**

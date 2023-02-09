@@ -41,7 +41,7 @@ public class UserTokenServiceImpl implements UserTokenService {
     /**
      * {@inheritDoc}
      */
-    public void deleteUserTokenByToken(String redisKey, String authToken, Long userId) {
+    public void deleteUserTokenByToken(String redisKey) {
         redisTemplate.delete(redisKey);
     }
 
