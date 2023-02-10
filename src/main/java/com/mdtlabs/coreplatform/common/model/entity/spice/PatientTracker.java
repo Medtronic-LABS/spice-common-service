@@ -210,5 +210,16 @@ public class PatientTracker extends TenantBaseEntity {
 
 	@Transient
 	private long totalCount;
+	
+	@Column(name = FieldConstants.DELETE_REASON)
+	private String deleteReason;
+	
+	@Column(name = FieldConstants.DELETE_OTHER_REASON)
+	private String deleteOtherReason;
 
+    public PatientTracker() {
+    }
+    public PatientTracker(Long id) {
+      super(id);
+    }
 }

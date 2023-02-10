@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import java.util.List;
+
 import lombok.Data;
 
 /**
@@ -13,6 +15,12 @@ public class CommonRequestDTO {
     private Long id;
 
     private Long patientTrackId;
+
+    private Long countryId;
+
+    private List<String> roleNames;
+	
+    private String searchTerm;
 
     private Long patientVisitId;
 

@@ -566,5 +566,24 @@ public final class Constants {
     public static final String PRESCRIPTION_REQUEST = "prescriptionRequest";
     public static final String SIGNATURE_FILE = "signatureFile";
     public static final String PRESCRIPTION_FORMAT = "prescsign.jpeg";
+    // Patient transfer
+    public static final String INCOMINGPATIENTLIST = "incomingPatientList";
+    public static final String OUTGOINGPATIENTLIST = "outgoingPatientList";
+    public static final String TRANSFERSTATUS = "transferStatus";
+    public static final String TRANSFERREASON = "transferReason";
+    public static final String PATIENT = "patient";
+    public static final String TRANSFERBY = "transferBy";
+    public static final String TRANSFERTO = "transferTo";
+    public static final String OLDSITE = "oldSite";
+    public static final String TRANSFERSITE = "transferSite";
+    public static final String PROVISIONALDIAGNOSIS = "provisionalDiagnosis";
+    public static final String CONFIRMDIAGNOSIS = "confirmDiagnosis";
+    public static final String CVDRISKLEVEL = "cvdRiskLevel";
+    public static final String CVDRISKSCORE = "cvdRiskScore";
+    public static final String ISREDRISKPATIENT = "isRedRiskPatient";
+    public static final String ENROLLMENTAT = "enrollmentAt";
+    public static final String LASTMENSTRUALPERIODDATE = "lastMenstrualPeriodDate";
+    public static final String ESTIMATEDDELIVERYDATE = "estimatedDeliveryDate";
+    public static final String PREGNANCYDETAILS = "pregnancyDetails";
 
 }

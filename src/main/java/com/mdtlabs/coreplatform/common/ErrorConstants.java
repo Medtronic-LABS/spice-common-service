@@ -135,4 +135,10 @@ public final class ErrorConstants {
     public static final String SIGNATURE_REQUIRED = "Signature required to proceed";
     public static final String LABTEST_NOT_FOUND = "No LabTest found for this ID - ";
     public static final String OU_NOT_FOUND = "No Operating Unit found for this ID - ";
+    public static final String TRANSFER_TO_NOT_NULL = "Patient transfer to should not be null";
+    public static final String TRANSFER_SITE_NOT_NULL = "Patient transfer site should not be null";
+    public static final String OLD_SITE_NOT_NULL = "Old site should not be null";
+    public static final String TRANSFER_REASON_NOT_NULL = "Patient transfer reason should not be null";
+    public static final String TRANSFER_STATUS_NOT_NULL = "Patient transfer status should not be null";
+    public static final String TRANSFER_ID_NOT_NULL = "Patient transfer ID should not be null";
 }

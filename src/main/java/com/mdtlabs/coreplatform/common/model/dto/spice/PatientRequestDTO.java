@@ -33,6 +33,14 @@ public class PatientRequestDTO extends PaginateDTO {
 
     private PatientFilterDTO patientFilter;
 
+    private Long id;
+	
+    private Long patientTrackId;
+
+    private String deleteReason;
+    
+    private String deleteOtherReason;
+    
     private PatientSortDTO patientSort;
 
 }

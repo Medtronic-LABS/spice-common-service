@@ -433,6 +433,8 @@ public final class FieldConstants {
     public static final String ER_VISIT_FREQUENCY = "er_visit_frequency";
     public static final String EMR_NUMBER = "emr_number";
     public static final String IS_ER_VISIT_HISTORY = "is_er_visit_history";
+    public static final String DELETE_REASON = "delete_reason";
+    public static final String DELETE_OTHER_REASON = "delete_other_reason";
 
     // screeninglog
     public static final String BP_ARM = "bp_arm";
@@ -490,4 +492,14 @@ public final class FieldConstants {
     public static final String COMPONENTS = "components";
     public static final String REF_ID = "ref_id";
 
+    // PATIENT TRANSFER
+    public static final String TRANSFER_TO = "transfer_to";
+    public static final String TRANSFER_BY = "transfer_by";
+    public static final String TRANSFER_SITE = "transfer_site";
+    public static final String OLD_SITE = "old_site";
+    public static final String TRANSFER_REASON = "transfer_reason";
+    public static final String TRANSFER_REJECT_REASON = "reject_reason";
+    public static final String TRANSFER_STATUS = "transfer_status";
+    public static final String IS_SHOW = "is_show";
+    public static final String OLD_PROGRAM_ID = "old_program_id";
 }

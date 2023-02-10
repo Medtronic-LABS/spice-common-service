@@ -213,4 +213,7 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
         return false;
     }
 
+  public User(Long id) {
+    super(id);
+  }
 }
