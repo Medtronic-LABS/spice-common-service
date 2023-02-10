@@ -134,4 +134,5 @@ public final class ErrorConstants {
     public static final String SITE_LEVEL_NOT_NULL = "Site Level should not be empty";   
     public static final String SIGNATURE_REQUIRED = "Signature required to proceed";
     public static final String LABTEST_NOT_FOUND = "No LabTest found for this ID - ";
+    public static final String OU_NOT_FOUND = "No Operating Unit found for this ID - ";
 }
