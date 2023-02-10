@@ -24,7 +24,6 @@ public class Culture extends BaseEntity {
 
     public Culture(Long id) {
         super(id);
-        // TODO Auto-generated constructor stub
     }
     
     public Culture() {

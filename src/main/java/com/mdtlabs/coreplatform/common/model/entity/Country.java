@@ -39,7 +39,6 @@ public class Country extends TenantBaseEntity {
 	
 	public Country(Long countryId) {
 		super(countryId);
-		// TODO Auto-generated constructor stub
 	}
 
 	public Country() {}

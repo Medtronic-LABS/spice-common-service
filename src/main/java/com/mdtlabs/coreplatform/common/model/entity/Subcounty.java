@@ -9,6 +9,13 @@ import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 
+/**
+ * <p>
+ * This class is an entity class for sub county table.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 2022
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_SUB_COUNTY)

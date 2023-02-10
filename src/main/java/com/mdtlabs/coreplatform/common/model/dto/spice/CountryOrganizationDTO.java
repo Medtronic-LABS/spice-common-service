@@ -6,6 +6,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Size;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 
 import lombok.Data;
@@ -13,16 +14,13 @@ import lombok.Data;
 /**
  * This is an DTO class for Country entity.
  * 
- * @author Niraimathi S
+ * @author Niraimathi S created on Jun 2022
  *
  */
 @Data
 public class CountryOrganizationDTO {
-    private long id;
 
-//	private boolean isDeleted;
-//
-//	private boolean isActive;
+    private long id;
 
     @NotEmpty(message = ErrorConstants.COUNTRY_NAME_NOT_NULL)
     private String name;
@@ -33,7 +31,7 @@ public class CountryOrganizationDTO {
     @NotEmpty(message = ErrorConstants.UNIT_MEASUREMENT_NOT_NULL)
     private String unitMeasurement;
 
-    @Size(min = 1, message = ErrorConstants.USER_MIN_SIZE)
+    @Size(min = Constants.ONE, message = ErrorConstants.USER_MIN_SIZE)
     @Valid
     private List<UserOrganizationDTO> users;
 
