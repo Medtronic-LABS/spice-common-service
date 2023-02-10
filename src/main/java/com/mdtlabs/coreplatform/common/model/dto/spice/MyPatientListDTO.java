@@ -8,50 +8,51 @@ import com.mdtlabs.coreplatform.common.util.ConversionUtil;
 import lombok.Data;
 
 /**
+ * <p>
  * Fields needs to be listed in the My patients list.
- *
+ * </p>
+ * 
  * @author Jeyaharini T A created on Feb 07, 2023
  *
  */
 @Data
 public class MyPatientListDTO {
-    private Long id;
+
+	private Long id;
 
 	private String nationalId;
-	
+
 	private Long programId;
 
-    private String firstName;
+	private String firstName;
 
-    private String lastName;
+	private String lastName;
 
-    private String gender;
+	private String gender;
 
-    private int age;
+	private int age;
 
-    private boolean isInitialReview;
+	private boolean isInitialReview;
 
-    private String patientStatus;
+	private String patientStatus;
 
-    private boolean isRedRiskPatient;
+	private boolean isRedRiskPatient;
 
-    private Date enrollmentAt;
+	private Date enrollmentAt;
 
-    private Long patientId;
+	private Long patientId;
 
-    private Long screeningLogId;
-    
+	private Long screeningLogId;
+
 	private Date createdAt;
-	
-    public void setAge(int age) {
-        this.age = age;
-        if (!Objects.isNull(this.enrollmentAt)) {
-            this.age = ConversionUtil.calculatePatientAge(this.age, this.enrollmentAt);
-        } else if (!Objects.isNull(this.createdAt)) {
-            this.age = ConversionUtil.calculatePatientAge(this.age, this.createdAt);
-        }
-    }
 
+	public void setAge(int age) {
+		this.age = age;
+		if (!Objects.isNull(this.enrollmentAt)) {
+			this.age = ConversionUtil.calculatePatientAge(this.age, this.enrollmentAt);
+		} else if (!Objects.isNull(this.createdAt)) {
+			this.age = ConversionUtil.calculatePatientAge(this.age, this.createdAt);
+		}
+	}
 
-    
 }
