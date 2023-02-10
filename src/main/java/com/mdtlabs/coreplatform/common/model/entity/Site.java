@@ -2,9 +2,10 @@ package com.mdtlabs.coreplatform.common.model.entity;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import javax.persistence.FetchType;
 import javax.persistence.Table;
+import javax.persistence.ManyToOne;
+import javax.persistence.JoinColumn;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
@@ -104,11 +105,16 @@ public class Site extends TenantBaseEntity {
     private Operatingunit operatingUnit;
 
     @NotNull(message = ErrorConstants.CULTURE_NOT_NULL)
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = FieldConstants.CULTURE_ID)
     private Culture culture;
 
     @Column(name = FieldConstants.REF_ID)
     private String refId;
 
+    public Site() {
+    }
+    public Site(Long id) {
+      super(id);
+    }
 }

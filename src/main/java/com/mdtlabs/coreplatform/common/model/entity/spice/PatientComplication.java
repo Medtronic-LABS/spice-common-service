@@ -48,5 +48,9 @@ public class PatientComplication extends TenantBaseEntity {
         this.complicationId = complicationId;
         this.otherComplication = otherComplication;
     }
+
+    public PatientComplication() {
+
+    }
     
 }

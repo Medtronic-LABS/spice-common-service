@@ -56,4 +56,7 @@ public class PatientCurrentMedication extends TenantBaseEntity {
         this.allergiesComment = allergiesComment;
     }
     
+    public PatientCurrentMedication() {
+
+    }
 }
