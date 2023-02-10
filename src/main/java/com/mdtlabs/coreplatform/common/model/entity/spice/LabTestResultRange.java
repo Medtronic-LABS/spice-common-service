@@ -6,14 +6,20 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
-import org.hibernate.annotations.DynamicUpdate;
-
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * This class contains the necessary field for Lab test result range operations.
+ * </p>
+ * 
+ * @author Jeyaharini T A created on Feb 08, 2023
+ *
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_LAB_TEST_RESULT_RANGE)
