@@ -133,5 +133,5 @@ public final class ErrorConstants {
     public static final String CITY_NOT_NULL = "City should not be Empty";
     public static final String SITE_LEVEL_NOT_NULL = "Site Level should not be empty";   
     public static final String SIGNATURE_REQUIRED = "Signature required to proceed";
-
+    public static final String LABTEST_NOT_FOUND = "No LabTest found for this ID - ";
 }

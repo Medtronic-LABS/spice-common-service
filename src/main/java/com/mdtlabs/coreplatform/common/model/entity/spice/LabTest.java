@@ -22,6 +22,14 @@ import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * This class is an Entity represent LabTest fields.
+ * </p>
+ *
+ * @author VigneshKumar created on Jun 30, 2022
+ *
+ */
 @Data
 @Entity
 @Validated
@@ -48,5 +56,4 @@ public class LabTest extends TenantBaseEntity {
     @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
-
 }
