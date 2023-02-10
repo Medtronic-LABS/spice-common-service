@@ -548,12 +548,23 @@ public final class Constants {
 	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
     public static final String START_DATE = "startDate";
     public static final String END_DATE = "endDate";
+
     public static final String FORM = "form";
 	public static final String DISPLAY_ORDER = "displayOrder";
 	public static final String CATEGORY = "category";
 	public static final String FORM_LAYOUT = "formLayout";
 	public static final String FAMILY = "family";
     public static final String SITE_ID = "siteId";
+
     public static final String LOGOUT_MESSAGE = "Logout Successfully";
     public static final String IGNORE_TENANT = "ignoreTenantId";
+
+    public static final String IDS = "ids";
+    public static final String REMAINING_PRESCRIPTION_DAYS = "remainingPrescriptionDays";
+    public static final String PRESCRIPTION_FILLED_DAYS = "prescriptionFilledDays";
+    public static final String PRESCRIPTION_ID  = "prescriptionId";
+    public static final String PRESCRIPTION_REQUEST = "prescriptionRequest";
+    public static final String SIGNATURE_FILE = "signatureFile";
+    public static final String PRESCRIPTION_FORMAT = "prescsign.jpeg";
+
 }

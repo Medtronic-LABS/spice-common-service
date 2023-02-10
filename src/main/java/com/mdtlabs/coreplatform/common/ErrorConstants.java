@@ -131,5 +131,7 @@ public final class ErrorConstants {
     public static final String TIMEZONE_NOT_NULL = "Timezone should not be empty";
     public static final String REQUEST_NOT_EMPTY = "Request should not be empty.";
     public static final String CITY_NOT_NULL = "City should not be Empty";
-    public static final String SITE_LEVEL_NOT_NULL = "Site Level should not be empty";
+    public static final String SITE_LEVEL_NOT_NULL = "Site Level should not be empty";   
+    public static final String SIGNATURE_REQUIRED = "Signature required to proceed";
+
 }

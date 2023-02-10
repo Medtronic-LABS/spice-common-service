@@ -69,7 +69,7 @@ public class Prescription extends TenantBaseEntity {
 	@Column(name = FieldConstants.END_DATE, columnDefinition = "TIMESTAMP")
 	private Date endDate;
 
-	@Column(name = FieldConstants.INSTRUCTION_NOTE)
+    @Column(name = FieldConstants.INSTRUCTION_NOTE)
 	private String instructionNote;
 
 	@NotNull
@@ -90,5 +90,5 @@ public class Prescription extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.REASON)
 	private String reason;
-
+	
 }
