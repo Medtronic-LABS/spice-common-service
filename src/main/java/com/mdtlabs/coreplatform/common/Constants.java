@@ -542,7 +542,7 @@ public final class Constants {
     public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
     public static final String NUMBER_REGEX = "[0-9]+";
     public static final String EMAIL_REGEX = "^(.+)@(.+)$";
-    public static final String PHONE_NUMBER_REGEX = "^(\\\\+\\\\d{1,3}( )?)?((\\\\(\\\\d{1,3}\\\\))|\\\\d{1,3})[- .]?\\\\d{3,4}[- .]?\\\\d{4}$";
+    public static final String PHONE_NUMBER_REGEX = "[0-9]+";
     public static final String SCREEN_TYPES = "screenTypes";
     public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
 	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
