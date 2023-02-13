@@ -203,7 +203,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	@PostConstruct
 	private void tokenDecrypt() {
 		try {
-			logger.info("test post construct method");
 			Resource resource = new ClassPathResource(privateKey);
 			byte[] bdata = FileCopyUtils.copyToByteArray(resource.getInputStream());
 			PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(bdata);

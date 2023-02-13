@@ -11,6 +11,14 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+/**
+ * <p>
+ * This class contains the necessary field for Lab test result range operations.
+ * </p>
+ * 
+ * @author Jeyaharini T A created on Feb 08, 2023
+ *
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_LAB_TEST_RESULT_RANGE)

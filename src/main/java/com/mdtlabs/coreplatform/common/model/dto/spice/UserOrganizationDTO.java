@@ -1,12 +1,23 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 import lombok.Data;
+import org.modelmapper.ModelMapper;
 
 import javax.validation.constraints.NotEmpty;
+import java.util.Objects;
 
+
+/**
+ * <p>
+ *     This class is an POJO for representing users under an Organization.
+ * </p>
+ * 
+ * @author Niraimathi S
+ */
 @Data
 public class UserOrganizationDTO {
     private long id;
@@ -30,4 +41,18 @@ public class UserOrganizationDTO {
     private String phoneNumber;
 
     private Timezone timezone;
+
+    public TimezoneDTO getTimezone() {
+        ModelMapper modelMapper = new ModelMapper();
+        return modelMapper.map(timezone, TimezoneDTO.class);
+    }
+
+    public CountryDTO getCountry() {
+        ModelMapper modelMapper = new ModelMapper();
+        if (Objects.isNull(country)) {
+            return null;
+        }
+        return modelMapper.map(country, CountryDTO.class);
+    }
+
 }

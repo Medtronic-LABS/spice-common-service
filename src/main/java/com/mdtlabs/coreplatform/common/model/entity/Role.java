@@ -32,6 +32,9 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 	@Column(name = FieldConstants.LEVEL)
 	private String level;
 
+	@Column(name = FieldConstants.ID)
+	private Long id;
+	
 	/** 
 	 * @return the name property (getAuthority required by Acegi's GrantedAuthority
 	 *         interface)

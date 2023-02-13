@@ -19,6 +19,14 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.util.Set;
 
+/**
+ * <p>
+ * This class is an Entity represent LabTest fields.
+ * </p>
+ *
+ * @author VigneshKumar created on Jun 30, 2022
+ *
+ */
 @Data
 @Entity
 @Validated
@@ -45,5 +53,4 @@ public class LabTest extends TenantBaseEntity {
     @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
-
 }

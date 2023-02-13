@@ -6,6 +6,14 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * <p>
+ * Patient lab test response DTO is used to store response of patient
+ * lab test.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
 public class PatientLabTestResponseDTO implements Serializable {
 

@@ -12,6 +12,13 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
 
+/**
+ * <p>
+ * Patient lab test entity is used to hold lab test information.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_PATIENT_LAB_TEST)

@@ -32,12 +32,6 @@ public class Pagination {
         int pageNumber;
         limit = 0 != limit ? limit : 10;
         pageNumber = skip / limit;
-        // if (skip != 0) {
-        // pageNumber = skip / limit;
-        // } else {
-        // pageNumber = 0;
-        // }
-        // pageNumber = 0 != pageNumber ? pageNumber : 0;
         return PageRequest.of(pageNumber, limit);
     }
 

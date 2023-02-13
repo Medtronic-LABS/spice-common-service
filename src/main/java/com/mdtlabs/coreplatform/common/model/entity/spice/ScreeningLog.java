@@ -189,7 +189,7 @@ public class ScreeningLog extends TenantBaseEntity {
     private String otherIdType;
     
     @Column(name = FieldConstants.IS_FAMILY_DIABETES_HISTORY)
-    private boolean isFamilyDiabetesHistory;
+    private Boolean isFamilyDiabetesHistory;
 
     @Column(name = FieldConstants.PREFERRED_NAME)
     private String preferredName;

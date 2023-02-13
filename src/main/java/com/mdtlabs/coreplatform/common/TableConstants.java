@@ -120,4 +120,5 @@ public final class TableConstants {
 	public static final String TABLE_CLASSIFICATION_BRAND = "classification_brand";
 	public static final String TABLE_FORM_META_UI = "form_meta_ui";
 	public static final String TABLE_DELETED_SITE_PROGRAM = "deleted_site_program";
+    public static final String TABLE_PATIENT_TRANSFER = "patient_transfer";
 }

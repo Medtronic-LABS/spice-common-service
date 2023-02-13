@@ -20,7 +20,7 @@ public class SuccessMessage<T> {
 	private boolean status;
 	private List<T> entityList;
 	private Integer responseCode;
-	private Integer totalCount;
+	private Long totalCount;
 
 	/**
 	 * <h1>Success message.</h1>
@@ -34,7 +34,7 @@ public class SuccessMessage<T> {
 	 * @param totalCount   - total count is passed in this attribute.
 	 */
 	public SuccessMessage(boolean status, String message, Object entity, List<T> entityList, Integer responseCode,
-			Integer totalCount) {
+			Long totalCount) {
 		this.setMessage(message);
 		this.setEntity(entity);
 		this.setEntityList(entityList);
@@ -83,11 +83,11 @@ public class SuccessMessage<T> {
 		this.responseCode = responseCode;
 	}
 
-	public Integer getTotalCount() {
+	public Long getTotalCount() {
 		return totalCount;
 	}
 
-	public void setTotalCount(Integer totalCount) {
+	public void setTotalCount(Long totalCount) {
 		this.totalCount = totalCount;
 	}
 

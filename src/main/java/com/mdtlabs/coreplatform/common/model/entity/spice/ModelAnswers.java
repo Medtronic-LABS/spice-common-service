@@ -34,4 +34,10 @@ public class ModelAnswers extends BaseEntity {
     @Column(name = FieldConstants.VALUE)
     private int value;
     
+    @Column(name = FieldConstants.CULTURE_VALUE)
+    private String cultureValue;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
+    
 }

@@ -13,6 +13,13 @@ import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
 
+/**
+ * This class is an Model which holds the values of Patient details.
+ * 
+ * @author Niraimathi S created on Feb 07, 2023
+ *
+ */
+
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_PATIENT)
@@ -20,7 +27,7 @@ public class Patient extends TenantBaseEntity {
 
     private static final long serialVersionUID = 1L;
 
-	@Column(name = FieldConstants.NATIONAL_ID)
+    @Column(name = FieldConstants.NATIONAL_ID)
     private String nationalId;
 
     @Column(name = FieldConstants.FIRST_NAME)
@@ -137,5 +144,4 @@ public class Patient extends TenantBaseEntity {
 
     @Column(name = FieldConstants.ZIP_CODE)
     private Long zipCode;
-
 }

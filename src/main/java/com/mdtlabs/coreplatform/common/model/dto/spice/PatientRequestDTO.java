@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * Fields needed to search a patient
  * 
- * @author Jeyaharini T A
+ * @author Jeyaharini T A created on Feb 07, 2023
  *
  */
 @Data
@@ -33,6 +33,14 @@ public class PatientRequestDTO extends PaginateDTO {
 
     private PatientFilterDTO patientFilter;
 
-    private PatientSortDTO patientSort;
+    private Long id;
 	
+    private Long patientTrackId;
+
+    private String deleteReason;
+    
+    private String deleteOtherReason;
+    
+    private PatientSortDTO patientSort;
+
 }

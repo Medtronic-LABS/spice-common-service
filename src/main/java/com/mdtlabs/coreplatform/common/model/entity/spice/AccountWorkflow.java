@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
@@ -19,40 +20,46 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.List;
 
+/**
+ * This class represents AccountWorkflows for an account.
+ * 
+ * @author Niraimathi S
+ *
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_ACCOUNT_WORKFLOW, uniqueConstraints = {
-		@UniqueConstraint(name = TableConstants.NAME_AND_COUNTRY_ID, columnNames = { FieldConstants.NAME,
-				FieldConstants.COUNTRY_ID }) })
-@TypeDef(name = "list-array", typeClass = ListArrayType.class)
+        @UniqueConstraint(name = TableConstants.NAME_AND_COUNTRY_ID, columnNames = { FieldConstants.NAME,
+                FieldConstants.COUNTRY_ID }) })
+@TypeDef(name = Constants.LIST_ARRAY, typeClass = ListArrayType.class)
 @DynamicUpdate
 public class AccountWorkflow extends TenantBaseEntity {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@NotBlank(message = ErrorConstants.ACCOUNT_WORKFLOW_NAME_NOT_EMPTY)
-	@Column(name = FieldConstants.NAME)
-	private String name;
+    @NotBlank(message = ErrorConstants.ACCOUNT_WORKFLOW_NAME_NOT_EMPTY)
+    @Column(name = FieldConstants.NAME)
+    private String name;
 
-	@NotNull(message = ErrorConstants.ACCOUNT_WORKFLOW_VIEWSCREEN_NOT_NULL)
-	@Size(min = 1,message = ErrorConstants.ACCOUNT_WORKFLOW_VIEWSCREEN_NOT_NULL)
-	@Type(type = "list-array")
-	@Column(name = FieldConstants.VIEW_SCREENS, columnDefinition = "text[]")
-	private List<String> viewScreens;
+    @NotNull(message = ErrorConstants.ACCOUNT_WORKFLOW_VIEWSCREEN_NOT_NULL)
+    @Size(min = 1, message = ErrorConstants.ACCOUNT_WORKFLOW_VIEWSCREEN_NOT_NULL)
+    @Type(type = Constants.LIST_ARRAY)
+    @Column(name = FieldConstants.VIEW_SCREENS, columnDefinition = Constants.COLUMN_DEFINITION_TEXT)
+    private List<String> viewScreens;
 
-	@Column(name = FieldConstants.WORKFLOW)
-	private String workflow;
+    @Column(name = FieldConstants.WORKFLOW)
+    private String workflow;
 
-	@Column(name = FieldConstants.MODULE_TYPE)
-	private String moduleType;
+    @Column(name = FieldConstants.MODULE_TYPE)
+    private String moduleType;
 
-	@NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
-	@Column(name = FieldConstants.COUNTRY_ID)
-	private Long countryId;
+    @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
 
-	@Column(name = FieldConstants.IS_DEFAULT)
-	private boolean isDefault;
-	
+    @Column(name = FieldConstants.IS_DEFAULT)
+    private boolean isDefault;
+
     @Column(name = FieldConstants.REF_ID)
     private String refId;
 }

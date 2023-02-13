@@ -1,7 +1,7 @@
 package com.mdtlabs.coreplatform.common.exception;
 
+
 import com.mdtlabs.coreplatform.common.logger.Logger;
-import com.mdtlabs.coreplatform.common.logger.SpiceLogger;
 import com.mdtlabs.coreplatform.common.util.StringUtil;
 import feign.FeignException;
 import org.json.JSONObject;
@@ -43,133 +43,154 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
+     * This method handles the invalid path exception.
      *
-     * @param runtimeException
-     * @return
+     * @param runtimeException - RuntimeException
+     * @return Error message
      */
     @ResponseStatus(HttpStatus.PRECONDITION_FAILED)
     @ExceptionHandler(value = InvalidPathException.class)
     @ResponseBody
     public ErrorMessage runtimeExceptionHandler(RuntimeException runtimeException) {
-        SpiceLogger.logError(StringUtil.constructString(runtimeException.getClass().getName(),
+        Logger.logError(StringUtil.constructString(runtimeException.getClass().getName(),
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(runtimeException)));
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, runtimeException.getMessage());
     }
 
     /**
+     * Handles the invalid method Argument exception.
      *
      * @param ex      the exception
      * @param headers the headers to be written to the response
      * @param status  the selected response status
      * @param request the current request
-     * @return
+     * @return Error message
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
             HttpHeaders headers, HttpStatus status, WebRequest request) {
-        SpiceLogger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+        Logger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                 getErrorStackString(ex)));
         List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage)
                 .collect(Collectors.toList());
-        // to get list of field names that violates constraint
-        // String stringArg =
-        // String.valueOf(rejectedValues.stream().reduce((string1, string2) -> string1 +
-        // ", " + string2));
         return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.BAD_REQUEST, rejectedValues.toString()),
                 headers, status, request);
     }
 
     /**
+     * This method is used to handle Data Conflict Exception.
      *
-     * @param exception
-     * @return
+     * @param exception DataConflicException
+     * @return Error message
      */
     @ResponseStatus(HttpStatus.CONFLICT)
     @ExceptionHandler(value = DataConflictException.class)
     @ResponseBody
     protected final ErrorMessage handleDataConflict(DataConflictException exception) {
-        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.CONFLICT, exception.getMessage());
     }
 
     /**
+     * Handles data not acceptable exception.
+     * 
+     * @param exception - DatanotAcceptable Exception
+     * @return ErrorMessage
+     */
+    @ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
+    @ExceptionHandler(value = DataNotAcceptableException.class)
+    @ResponseBody
+    protected final ErrorMessage handleDataNotAcceptable(DataNotAcceptableException exception) {
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
+    }
+
+    /**
+     * Handles custom exception class, SpiceValidation.
      *
-     * @param servicesException
-     * @return
+     * @param servicesException - SpiceValidation exception.
+     * @return ErrorMessage
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = SpiceValidation.class)
     @ResponseBody
     protected final ErrorMessage handleSpiceValidation(ServicesException servicesException) {
-        SpiceLogger.logError(StringUtil.constructString(servicesException.getClass().getName(),
+        Logger.logError(StringUtil.constructString(servicesException.getClass().getName(),
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(servicesException)));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, servicesException.getMessage());
     }
 
     /**
+     * This method handles BadRequest Exception.
      *
-     * @param exception
-     * @return
+     * @param exception - BadRequestException
+     * @return ErrorMessage
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = BadRequestException.class)
     @ResponseBody
     protected final ErrorMessage handleBadRequest(BadRequestException exception) {
 
-        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
     /**
+     * This method handles DataNotFoundException.
      *
-     * @param exception
+     * @param exception - DataNotFoundException
      * @return
      */
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(value = DataNotFoundException.class)
     @ResponseBody
     protected final ErrorMessage handleDataNotFoundException(DataNotFoundException exception) {
-        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
         return resolver.resolveError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
     /**
+     * This method handles TransactionSystemException.
      *
-     * @param validationException
-     * @return
+     * @param validationException - TransactionSystemException
+     * @return ErrorMessage
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(value = TransactionSystemException.class)
     @ResponseBody
     public ErrorMessage handleTransactionSystemException(TransactionSystemException validationException) {
-        SpiceLogger.logError(StringUtil.constructString(validationException.getClass().getName(),
+        Logger.logError(StringUtil.constructString(validationException.getClass().getName(),
                 ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(validationException)));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, validationException.getMessage());
     }
 
     /**
+     * This method is responsible for handling all InternalServerError occurs
+     * throughout the whole application.
      *
-     * @param exception
-     * @return
+     * @param exception - Exception
+     * @return Error Message
      */
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
     public ErrorMessage exceptionHandler(Exception exception) {
-        SpiceLogger.logError(StringUtil.constructString(exception.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
     }
 
     /**
+     * This method is used to get error stack for an exception.
      *
-     * @param error
-     * @return
+     * @param error - Exception object
+     * @return error Stack
      */
     private String getErrorStackString(Exception error) {
         StringWriter writer = new StringWriter();

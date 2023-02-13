@@ -14,9 +14,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
+ * <p>
  * This class is an Request DTO class for assessment.
+ * </p>
  *
- * @author Karthick M
+ * @author Jeyaharini T A created on Jun 30, 2022
  */
 @Data
 @Validated

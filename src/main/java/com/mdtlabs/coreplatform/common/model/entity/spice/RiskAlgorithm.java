@@ -18,8 +18,8 @@ import java.util.Map;
 @Table(name = TableConstants.TABLE_RISK_ALGORITHM)
 @TypeDef(name = "jsonb", typeClass = JsonBinaryType.class)
 public class RiskAlgorithm extends TenantBaseEntity {
-	
-	private static final long serialVersionUID = 1L;
+
+    private static final long serialVersionUID = 1L;
 
 	@Column(name = FieldConstants.RISK_ALGORITHM, columnDefinition = "jsonb")
 	@Type(type = "jsonb")

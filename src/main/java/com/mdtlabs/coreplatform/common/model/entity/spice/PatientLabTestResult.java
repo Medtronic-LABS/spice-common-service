@@ -10,6 +10,14 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 
+/**
+ * <p>
+ *     This patient lab test result is used to access lab test result.
+ * </p>
+ * 
+ * @author ArunKarthik created on Jun 30, 2022
+ *
+ */
 @Data
 @Table(name = TableConstants.TABLE_PATIENT_LAB_TEST_RESULT)
 @Entity

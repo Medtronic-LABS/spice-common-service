@@ -45,9 +45,25 @@ public class Program extends TenantBaseEntity {
     
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)
-    @JoinTable(name = TableConstants.TABLE_DELETED_SITE_PROGRAM , joinColumns = {
-            @JoinColumn(name = FieldConstants.PROGRAM_ID) }, inverseJoinColumns = {
-                    @JoinColumn(name = FieldConstants.SITE_ID) })
+    @JoinTable(name = TableConstants.TABLE_DELETED_SITE_PROGRAM, joinColumns = {
+        @JoinColumn(name = FieldConstants.PROGRAM_ID)}, inverseJoinColumns = {
+        @JoinColumn(name = FieldConstants.SITE_ID)})
     private Set<Site> deletedSites;
+    
+    /**
+     * Default constructor.
+     */
+    public Program() {
+        
+    }
+    
+    /**
+     * Parametrized constructor.
+     */
+    public Program(String name, Long tenantId, Country country) {
+        this.name = name;
+        this.tenantId = tenantId;
+        this.country = country;
+    }
 
 }

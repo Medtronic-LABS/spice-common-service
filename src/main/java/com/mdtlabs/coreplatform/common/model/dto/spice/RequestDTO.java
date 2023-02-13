@@ -5,6 +5,15 @@ import lombok.Data;
 
 import java.util.List;
 
+
+/**
+ * <p>
+ *     This is an DTO which contains fields related to common request.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 20, 2022
+ *
+ */
 @Data
 public class RequestDTO extends CommonRequestDTO {
 

@@ -12,36 +12,44 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
+/**
+ * <p>
+ * This class contains the necessary field for AccountCustomization operations.
+ * </p>
+ * 
+ * @author Jeyaharini T A created on Feb 08, 2023
+ *
+ */
 @Entity
 @Data
 @Table(name = TableConstants.TABLE_ACCOUNT_CUSTOMIZATION)
 public class AccountCustomization extends TenantBaseEntity {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@NotBlank(message = ErrorConstants.TYPE_NOT_NULL)
-	@Column(name = FieldConstants.TYPE)
-	private String type;
+    @NotBlank(message = ErrorConstants.TYPE_NOT_NULL)
+    @Column(name = FieldConstants.TYPE)
+    private String type;
 
-	@NotBlank(message = ErrorConstants.CATEGORY_NOT_NULL)
-	@Column(name = FieldConstants.CATEGORY)
-	private String category;
+    @NotBlank(message = ErrorConstants.CATEGORY_NOT_NULL)
+    @Column(name = FieldConstants.CATEGORY)
+    private String category;
 
-	@NotBlank(message = ErrorConstants.FORM_INPUT_NOT_NULL)
-	@Column(name = FieldConstants.FORM_INPUT)
-	private String formInput;
+    @NotBlank(message = ErrorConstants.FORM_INPUT_NOT_NULL)
+    @Column(name = FieldConstants.FORM_INPUT)
+    private String formInput;
 
-	@NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
-	@Column(name = FieldConstants.COUNTRY_ID)
-	private Long countryId;
+    @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
 
-	@Column(name = FieldConstants.CLINICAL_WORFKLOW_ID)
-	private Long clinicalWorkflowId;
+    @Column(name = FieldConstants.CLINICAL_WORFKLOW_ID)
+    private Long clinicalWorkflowId;
 
-	@Column(name = FieldConstants.ACCOUNT_ID)
-	private Long accountId;    // not used in recent flows
+    @Column(name = FieldConstants.ACCOUNT_ID)
+    private Long accountId; // not used in recent flows
 
-	@Column(name = FieldConstants.WORKFLOW)
-	private String workflow;    // changed from Long type
+    @Column(name = FieldConstants.WORKFLOW)
+    private String workflow; // changed from Long type
 
 }

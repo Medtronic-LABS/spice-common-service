@@ -273,12 +273,9 @@ public class CommonUtil {
      */
     public static String getLoggedInEmployeeLog() {
         UserDTO user = getLoggedInUser();
-        String userId = Constants.EMPTY;
-        String username = Constants.EMPTY;
-        if (null != user) {
-            userId = String.valueOf(user.getId());
-            username = user.getUsername();
-        }
+        String userId = String.valueOf(user.getId());
+        String username = user.getUsername();
+        
         return StringUtil.constructString(Constants.OPEN_BRACKET, userId, Constants.HYPHEN, username,
                 Constants.CLOSE_BRACKET);
     }
@@ -329,13 +326,8 @@ public class CommonUtil {
      * @return Boolean
      */
     public static boolean validatePatientSearchData(List<String> values) {
-
-        String regex = "^[0-9a-zA-Z@._-]+$";
-
-        boolean isInvalidData = values.stream()
-                .allMatch(value -> (!Objects.isNull(value) && !value.isEmpty() && !Pattern.matches(regex, value)));
-
-        return isInvalidData;
+        return values.stream()
+                .allMatch(value -> (!Objects.isNull(value) && !value.isEmpty() && !Pattern.matches(Constants.PATIENT_SEARCH_REGEX, value)));
     }
 
     /**
@@ -345,8 +337,7 @@ public class CommonUtil {
      * @return Boolean
      */
     public static boolean validateEmail(String email) {
-        String regex = "^(.+)@(.+)$";
-        Pattern pattern = Pattern.compile(regex);
+        Pattern pattern = Pattern.compile(Constants.EMAIL_REGEX);
         Matcher matcher = pattern.matcher(email);
         return matcher.matches();
     }
@@ -358,9 +349,7 @@ public class CommonUtil {
      * @return Boolean
      */
     public static boolean validatePhoneNumber(String phoneNo) {
-
-        String regex = "^(\\+\\d{1,3}( )?)?((\\(\\d{1,3}\\))|\\d{1,3})[- .]?\\d{3,4}[- .]?\\d{4}$";
-        Pattern pattern = Pattern.compile(regex);
+        Pattern pattern = Pattern.compile(Constants.PHONE_NUMBER_REGEX);
         Matcher matcher = pattern.matcher(phoneNo);
         return matcher.matches();
     }

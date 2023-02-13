@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
@@ -12,9 +13,11 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 
 /**
- * this class is used to get PatientTreatmentPlan Entity.
- * 
- * @author Niraimathi S
+ * <p>
+ * This class is used to get PatientTreatmentPlan Entity.
+ * </p>
+ *
+ * @author Niraimathi S  created on Jun 30, 2022
  *
  */
 @Data
@@ -37,7 +40,7 @@ public class PatientTreatmentPlan extends TenantBaseEntity {
     private String hba1cCheckFrequency;
 
     @Column(name = FieldConstants.IS_PROVISIONAL)
-    private Boolean isProvisional = false;
+    private Boolean isProvisional = Constants.BOOLEAN_FALSE;
 
     @Column(name = FieldConstants.RISK_LEVEL)
     private String riskLevel;

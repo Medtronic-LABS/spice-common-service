@@ -1,5 +1,9 @@
 package com.mdtlabs.coreplatform.common;
 
+import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
+import com.mdtlabs.coreplatform.common.model.entity.spice.NutritionLifestyle;
+import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -18,9 +22,10 @@ public final class Constants {
 
     private Constants() {
     }
+    
 
     public static final String PACKAGE_CORE_PLATFORM = "com.mdtlabs.coreplatform";
-    public static final String SPICE_LOGGER = "SpiceLogger";
+    public static final String SPICE_LOGGER = "Logger";
     public static final int INACTIVE_SESSION_EXPIRE_HOURS = 5;
 
     // Common Symbols & Strings
@@ -36,12 +41,13 @@ public final class Constants {
     public static final String AND = "and";
     public static final String HOUR_SEPERATOR = ":";
     public static final String DOT = ".";
-    public static final String DOUBLE_COLON = "::"; 
+    public static final String DOUBLE_COLON = "::";
     public static final String SUCCESS = "SUCCESS";
     public static final String ERROR = "ERROR";
     public static final String GENDER_MALE = "Male";
     public static final String GENDER_FEMALE = "Female";
     public static final String COLON = ":";
+    public static final String UNDER_SCORE = "_";
 
     // Date Formate
     public static final String JSON_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
@@ -52,6 +58,7 @@ public final class Constants {
     public static String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
     public static final List<String> NO_DATA_LIST = Arrays.asList(NO_DATA_FOUND);
+    public static final String GMT = "GMT";
 
     public static final String USER_ENTITY = "User";
     public static final String ROLE_ENTITY = "Role";
@@ -290,9 +297,9 @@ public final class Constants {
     public static final String DEFAULT = "default";
 
     public static final String MEDICATION_LIST = "medicationList";
-    public static final String IS_PRESCRIPTION = "is_prescription";
-    public static final String IS_INVESTIGATION = "is_investigation";
-    public static final String IS_MEDICAL_REVIEW = "is_medical_review";
+    public static final String IS_PRESCRIPTION = "isPrescription";
+    public static final String IS_INVESTIGATION = "isInvestigation";
+    public static final String IS_MEDICAL_REVIEW = "isMedicalReview";
 
     public static final String MG_DL = "mg/dL";
     public static final String MMOL_L = "mmol/L";
@@ -411,15 +418,13 @@ public final class Constants {
     public static final String INPUT_ID = "in_id";
     public static final String INPUT_TENANT_ID = "in_tenant_id";
     public static final String UPDATE_VIRTUAL_ID = "update_virtual_id";
-
     public static final String LABLE_NAME = "lable_name";
     public static final String CLINICAL = "clinical";
     public static final String COUNT_PRESCRIPTION_DAYS_COMPLETED = "prescriptionDaysCompletedCount";
     public static final String COUNT_NUTRITION_LIFESTYLE_REVIED = "nutritionLifestyleReviewedCount";
-    public static final String COUNT_NON_REVIED_TEST ="nonReviewedTestCount";
+    public static final String COUNT_NON_REVIED_TEST = "nonReviewedTestCount";
     public static final String ID = "id";
     public static final String VISIT_DATE = "visitDate";
-    
 
     public static final String COUNTRY_ID = "countryId";
 
@@ -438,20 +443,21 @@ public final class Constants {
     public static final String REGION_CONSENT_FORM_TYPES = "regionConsentFormTypes";
 
     public static final String FREQ_KEY = "frequency_key";
-    
+
     public static final String SITE_IDS = "siteIds";
     public static final String IS_PASSWORD_SET = "isPasswordSet";
-    
+
     public static final String EXPIRES = "?expires=";
     public static final String RESET_PASSWORD = "&reset_password=true";
 
     public static final String CVD_RISK_HIGH = "HIGH";
     public static final String CVD_RISK_LOW = "LOW";
     public static final String CVD_RISK_MEDIUM = "MEDIUM";
-    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
+    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, 
+        new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
     public static final String REF_ID = "refId";
-    
-    // old screening log fields   
+
+    // old screening log fields
     public static final String NATIONAL_ID = "national_id";
     public static final String PHONE_NUMBER_CATEGORY = "phone_number_category";
     public static final String LAST_NAME = "last_name";
@@ -459,10 +465,10 @@ public final class Constants {
     public static final String MIDDLE_NAME = "middle_name";
     public static final String LANDMARK = "landmark";
     public static final String FIRST_NAME = "first_name";
-    public static final String AVG_SYSTOLIC = "avg_systolic";
+    public static final String AVG_SYSTOLIC = "avgSystolic";
     public static final String AVG_DIASTOLIC = "avg_diastolic";
     public static final String BPLOG_DETAILS = "bplog_details";
-    public static final String GLUCOSE_VALUE = "glucose_value";
+    public static final String GLUCOSE_VALUE = "glucoseValue";
     public static final String GLUCOSE_TYPE = "glucose_type";
     public static final String GLUCOSE_DATE_TIME = "glucose_date_time";
     public static final String BLOOD_GLUCOSE_UNIT = "blood_glucose_unit";
@@ -474,4 +480,109 @@ public final class Constants {
     public static final String GENDER = "gender";
     public static final String SPICE = "spice";
     public static final String LOGIN = "login";
+    public static final String PATIENT_TRACK_ID = "patientTrackId";
+    public static final String PATIENT_VISIT_ID = "patientVisitId";
+
+    public static final String ACTIVATE = "Activate";
+    public static final String DEACTIVATE = "Deactivate";
+    public static final String LIST_ARRAY = "list-array";
+    public static final String COLUMN_DEFINITION_TEXT = "text[]";
+    public static final int MINUS_ONE = -1;
+    public static final long MINUS_ONE_LONG = -1;
+    public static List<Complaints> COMPLAINTS = new ArrayList<>();
+    public static List<NutritionLifestyle> NUTRITION_LIFESTYLES = new ArrayList<>();
+	public static List<PhysicalExamination> PHYSICALEXAMINATIONS = new ArrayList<>();
+    public static final String CATEGORY_TWO = "category2";
+    public static final String CATEGORY_THREE = "category3";
+    public static final String CATEGORY_FOUR = "category4";
+    public static final String CATEGORY_FIVE = "category5";
+    public static final String CATEGORY_TWO_COUNT = "category2count";
+    public static final String CATEGORY_THREE_COUNT = "category3count";
+    public static final String CATEGORY_FOUR_COUNT = "category4count";
+    public static final String CATEGORY_FIVE_COUNT = "category5count";
+    public static final String COLUMN_DEFINITION_VARCHAR = "varchar[]";
+
+    public static final String MEDICAL_REVIEW_START_DATE = "medicalReviewStartDate";
+    public static final String MEDICAL_REVIEW_END_DATE = "medicalReviewEndDate";
+    public static final String ASSESSMENT_START_DATE = "assessmentStartDate";
+    public static final String ASSESSMENT_END_DATE = "assessmentEndDate";
+    public static final String PATIENT_STATUS_NOT_SCREENED = "patientStatusNotScreened";
+    public static final String PATIENT_STATUS_ENROLLED = "patientStatusEnrolled";
+    public static final String PATIENT_STATUS_NOT_ENROLLED = "patientStatusNotEnrolled";
+    public static final String NEXT_MEDICAL_REVIEW_START_DATE = "nextMedicalReviewStartDate";
+    public static final String NEXT_MEDICAL_REVIEW_END_DATE = "nextMedicalReviewEndDate";
+    public static final String LAST_ASSESSMENT_START_DATE = "lastAssessmentStartDate";
+    public static final String LAST_ASSESSMENT_END_DATE = "lastAssessmentEndDate";
+    public static final String IS_RED_RISK_PATIENT = "isRedRiskPatient";
+    public static final String SCREENING_REFERRAL = "screeningReferral";
+    public static final String IS_LAB_TEST_REFERRED = "isLabTestReferred";
+    public static final String IS_MEDICATION_PRESCRIBED = "isMedicationPrescribed";
+    public static final String PARAM_FIRST_NAME = "firstName";
+    public static final String PARAM_LAST_NAME = "lastName";
+    public static final String PARAM_PHONE_NUMBER = "phoneNumber";
+    public static final String CVD_RISK_LEVEL = "cvdRiskLevel";
+    public static final String PARAM_NATIONAL_ID = "nationalId";
+    public static final String PROGRAM_ID = "programId";
+    public static final String IS_DELETED = "isDeleted";
+    public static final String LAST_ASSESSMENT_DATE = "lastAssessmentDate";
+    public static final String NEXT_MEDICAL_REVIEW_DATE = "nextMedicalReviewDate";
+    public static final String NEXT_BP_ASSESSMENT_DATE = "nextBpAssessmentDate";
+    public static final String CVD_RISK_SCORE = "cvdRiskScore";  
+    
+      
+    public static final String TODAY = "today";
+    public static final String TODAY_START_DATE = "todayStartDate";
+    public static final String TODAY_END_DATE = "todayEndDate";
+    public static final String TOMORROW = "tomorrow";
+    public static final String TOMORROW_START_DATE = "tomorrowStartDate";
+    public static final String TOMORROW_END_DATE = "tomorrowEndDate";
+    
+    public static final String ZONED_UTC_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx";
+    public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
+    public static final String NUMBER_REGEX = "[0-9]+";
+    public static final String EMAIL_REGEX = "^(.+)@(.+)$";
+    public static final String PHONE_NUMBER_REGEX = "^(\\\\+\\\\d{1,3}( )?)?((\\\\(\\\\d{1,3}\\\\))|\\\\d{1,3})[- .]?\\\\d{3,4}[- .]?\\\\d{4}$";
+    public static final String SCREEN_TYPES = "screenTypes";
+    public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
+	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
+    public static final String START_DATE = "startDate";
+    public static final String END_DATE = "endDate";
+
+    public static final String FORM = "form";
+	public static final String DISPLAY_ORDER = "displayOrder";
+	public static final String CATEGORY = "category";
+	public static final String FORM_LAYOUT = "formLayout";
+	public static final String FAMILY = "family";
+    public static final String SITE_ID = "siteId";
+
+    public static final String LOGOUT_MESSAGE = "Logout Successfully";
+    public static final String IGNORE_TENANT = "ignoreTenantId";
+
+    public static final String IDS = "ids";
+    public static final String REMAINING_PRESCRIPTION_DAYS = "remainingPrescriptionDays";
+    public static final String PRESCRIPTION_FILLED_DAYS = "prescriptionFilledDays";
+    public static final String PRESCRIPTION_ID  = "prescriptionId";
+    public static final String PRESCRIPTION_REQUEST = "prescriptionRequest";
+    public static final String SIGNATURE_FILE = "signatureFile";
+    public static final String PRESCRIPTION_FORMAT = "prescsign.jpeg";
+    // Patient transfer
+    public static final String INCOMINGPATIENTLIST = "incomingPatientList";
+    public static final String OUTGOINGPATIENTLIST = "outgoingPatientList";
+    public static final String TRANSFERSTATUS = "transferStatus";
+    public static final String TRANSFERREASON = "transferReason";
+    public static final String PATIENT = "patient";
+    public static final String TRANSFERBY = "transferBy";
+    public static final String TRANSFERTO = "transferTo";
+    public static final String OLDSITE = "oldSite";
+    public static final String TRANSFERSITE = "transferSite";
+    public static final String PROVISIONALDIAGNOSIS = "provisionalDiagnosis";
+    public static final String CONFIRMDIAGNOSIS = "confirmDiagnosis";
+    public static final String CVDRISKLEVEL = "cvdRiskLevel";
+    public static final String CVDRISKSCORE = "cvdRiskScore";
+    public static final String ISREDRISKPATIENT = "isRedRiskPatient";
+    public static final String ENROLLMENTAT = "enrollmentAt";
+    public static final String LASTMENSTRUALPERIODDATE = "lastMenstrualPeriodDate";
+    public static final String ESTIMATEDDELIVERYDATE = "estimatedDeliveryDate";
+    public static final String PREGNANCYDETAILS = "pregnancyDetails";
+
 }

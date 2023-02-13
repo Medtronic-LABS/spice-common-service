@@ -11,6 +11,13 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
+/**
+ * <p>
+ * This class is an entity class for sub county table.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 2022
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_SUB_COUNTY)

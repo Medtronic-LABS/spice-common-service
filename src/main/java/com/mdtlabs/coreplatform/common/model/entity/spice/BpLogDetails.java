@@ -6,6 +6,13 @@ import lombok.Data;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
+/**
+ * <p>
+ * Bp log details is used to handle bp log details information.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BpLogDetails implements Serializable{

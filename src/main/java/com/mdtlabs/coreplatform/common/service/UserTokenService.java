@@ -27,7 +27,7 @@ public interface UserTokenService {
 	 * @param userId
 	 * @param redisKey
 	 */
-	void deleteUserTokenByToken(String redisKey, String authToken, Long userId); 
+	void deleteUserTokenByToken(String redisKey); 
 
 	/**
 	 * This method used to get the api's with role which has permissions to access

@@ -16,31 +16,31 @@ import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 /**
- * 
- * This LabTest Class is used to get LabTest Entity.
- * 
- * @author ArunKarthik
+ * <p>
+ * This Class is used to get LabTest Result Entity.
+ * </p>
  *
+ * @author ArunKarthik created on Jun 30, 2022
  */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_LAB_TEST_RESULT)
 @Validated
 public class LabTestResult extends TenantBaseEntity {
-	
-	private static final long serialVersionUID = -6234779218896037042L;
 
-	@NotBlank(message = "LabTest Result name should not be empty")
-	@Column(name = FieldConstants.NAME)
-	private String name; 
+    private static final long serialVersionUID = -6234779218896037042L;
 
-	@Column(name = FieldConstants.LAB_TEST_ID)
-	private Long labTestId;
+    @NotBlank(message = "LabTest Result name should not be empty")
+    @Column(name = FieldConstants.NAME)
+    private String name;
 
-	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = FieldConstants.LAB_TEST_RESULT_ID)
-	private List<LabTestResultRange> labTestResultRanges;
+    @Column(name = FieldConstants.LAB_TEST_ID)
+    private Long labTestId;
 
-	@Column(name = FieldConstants.DISPLAY_ORDER)
-	private int displayOrder;
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = FieldConstants.LAB_TEST_RESULT_ID)
+    private List<LabTestResultRange> labTestResultRanges;
+
+    @Column(name = FieldConstants.DISPLAY_ORDER)
+    private int displayOrder;
 }

@@ -13,6 +13,13 @@ import javax.validation.groups.Default;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * <p>
+ * Bp log is used to handle bp log information.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class BpLogDTO {
@@ -111,20 +118,4 @@ public class BpLogDTO {
         this.avgPulse = avgPulse;
         this.createdAt = createdAt;
     }
-
-
-//	public BpLogDTO(Long id, @NotNull(message = ErrorConstants.MISSING, groups = { Default.class,
-//			main.java.com.mdtlabs.coreplatform.common.model.dto.spice.ScreeningInfo.class,
-//			main.java.com.mdtlabs.coreplatform.common.model.dto.spice.EnrollmentInfo.class }) Integer avgSystolic,
-//			@NotNull(message = MISSING, groups = { Default.class,
-//					main.java.com.mdtlabs.coreplatform.common.model.dto.spice.ScreeningInfo.class,
-//					main.java.com.mdtlabs.coreplatform.common.model.dto.spice.EnrollmentInfo.class }) Integer avgDiastolic,
-//			Integer avgPulse, Date createdAt) {
-//		super();
-//		this.id = id;
-//		this.avgSystolic = avgSystolic;
-//		this.avgDiastolic = avgDiastolic;
-//		this.avgPulse = avgPulse;
-//		this.createdAt = createdAt;
-//	}
 }

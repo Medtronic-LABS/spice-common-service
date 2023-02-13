@@ -23,6 +23,13 @@ import javax.validation.groups.Default;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * <p>
+ * Bp log is used to handle bp log information.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 30, 2022
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_BP_LOG)
@@ -67,7 +74,6 @@ public class BpLog extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_LATEST)
 	private boolean isLatest;
 
-//	@NotNull(message = ErrorConstants.IS_REGULAR_SMOKER)
 	@Column(name = FieldConstants.IS_REGULAR_SMOKER)
 	private boolean isRegularSmoker;
 

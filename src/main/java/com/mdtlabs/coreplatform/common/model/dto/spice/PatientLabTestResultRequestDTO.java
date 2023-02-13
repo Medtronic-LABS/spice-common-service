@@ -7,20 +7,29 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * This class is a DTO used to get request for PatientLabtestResult entity operations.
+ * This class is a DTO used to get request for patient lab test result entity operations.
  *
- * @author Niraimathi S
+ * @author Niraimathi S created on Jun 30, 2022
  */
 @Data
 public class PatientLabTestResultRequestDTO {
+    
     private Long patientLabTestId;
+    
     private Long tenantId;
+    
     private Boolean isReviewed;
+    
     private Date testedOn;
+    
     private String comment;
+    
     private Boolean isEmptyRanges;
+    
     @Valid
     private List<PatientLabTestResultDTO> patientLabTestResults;
+    
     private Boolean isAbnormal = false;
+    
     private String roleName;
 }

@@ -1,7 +1,7 @@
 package com.mdtlabs.coreplatform.common.util;
 
 import com.mdtlabs.coreplatform.common.UnitConstants;
-import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancyRequestDTO;
+import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancyDetailsDTO;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -18,7 +18,7 @@ public class ConversionUtil {
      */
     public static float convertHeight(float value, String convertUnit) {
         float height = 0.0f;
-        if (convertUnit == UnitConstants.IMPERIAL) {
+        if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             height = (value * UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
         } else {
             height = (value / UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
@@ -27,8 +27,8 @@ public class ConversionUtil {
     }
 
     /**
-     * Convert Imperial unit temperature(F) to Metric unit temperature(C) and
-     * vice versa
+     * Convert Imperial unit temperature(F) to Metric unit temperature(C) and vice
+     * versa
      *
      * @param value Imperial temperature value
      * @param convertUnit  Temperature unit name
@@ -37,7 +37,7 @@ public class ConversionUtil {
      */
     public static float convertTemperature(float value, String convertUnit) {
         float temperature = 0.0f;
-        if (convertUnit == UnitConstants.IMPERIAL) {
+        if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             temperature = (((value - 32) * 5) / 9);
         } else {
             temperature = ((value * 9) / 5 + 32);
@@ -46,8 +46,7 @@ public class ConversionUtil {
     }
 
     /**
-     * Convert Imperial unit weight(pounds) to Metric unit weight(kg) and vice
-     * versa
+     * Convert Imperial unit weight(pounds) to Metric unit weight(kg) and vice versa
      *
      * @param value Weight value
      * @param convertUnit  Weight unit name
@@ -56,7 +55,7 @@ public class ConversionUtil {
      */
     public static float convertWeight(float value, String convertUnit) {
         float weight = 0.0f;
-        if (convertUnit == UnitConstants.IMPERIAL) {
+        if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             weight = (value / UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
         } else {
             weight = (value * UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
@@ -76,12 +75,10 @@ public class ConversionUtil {
      * @return converted temperature
      * @author Niraimathi S
      */
-    public static float convertTemperatureUnitForPregnancy(
-            PregnancyRequestDTO requestData, String unit) {
+    public static float convertTemperatureUnitForPregnancy(PregnancyDetailsDTO requestData, String unit) {
         float temperature = requestData.getTemperature();
         if (requestData.getUnitMeasurement().equals(UnitConstants.IMPERIAL)) {
-            temperature = ConversionUtil
-                    .convertTemperature(requestData.getTemperature(), unit);
+            temperature = ConversionUtil.convertTemperature(requestData.getTemperature(), unit);
         }
         return temperature;
     }

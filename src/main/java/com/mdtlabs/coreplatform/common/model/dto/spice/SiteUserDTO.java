@@ -5,8 +5,17 @@ import com.mdtlabs.coreplatform.common.model.entity.Role;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 import lombok.Data;
 
+import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * <p>
+ *     This class is an DTO used to represent users on a Site.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 20, 2022
+ *
+ */
 @Data
 public class SiteUserDTO {
 
@@ -28,7 +37,7 @@ public class SiteUserDTO {
     
     private String countryCode;
     
-    private Set<Role> roles;
+    private Set<Role> roles = new HashSet<>();
     
     private boolean isRedRisk;
     

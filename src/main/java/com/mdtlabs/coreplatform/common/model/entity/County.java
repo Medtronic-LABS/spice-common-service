@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
@@ -12,6 +13,13 @@ import javax.validation.constraints.Min;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
+/**
+ * <p>
+ * This class is an entity class for county table.
+ * </p>
+ * 
+ * @author VigneshKumar created on Jun 2022
+ */
 @Entity
 @Data
 @Table(name = TableConstants.TABLE_COUNTY)
@@ -21,7 +29,7 @@ public class County extends BaseEntity {
   @Column(name = FieldConstants.NAME)
   private String name;
 
-  @Min(value = 1, message = ErrorConstants.DISPLAY_ORDER_MIN_VALUE)
+  @Min(value = Constants.ONE, message = ErrorConstants.DISPLAY_ORDER_MIN_VALUE)
   @NotNull(message = ErrorConstants.DISPLAY_ORDER_NOT_NULL)
   @Column(name = FieldConstants.DISPLAY_ORDER)
   private int displayOrder;

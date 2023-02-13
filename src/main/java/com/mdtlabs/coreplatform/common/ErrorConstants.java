@@ -23,6 +23,7 @@ public final class ErrorConstants {
     public static final String ACCOUNT_NAME_NOT_NULL = "Account name should not be empty";
     public static final String CLINICAL_WORKFLOW_NOT_NULL = "Clinical workflows should not be null ";
     public static final String CLINICAL_WORKFLOW_SIZE = "Clinical workflows should contains minimum one value";
+    public static final String CUSTOMIZED_WORKFLOW_NOT_NULL = "Customized workflows should not be null";
 
     public static final String AVG_SYSTOLIC_NOT_NULL = "Average systolic should not be empty";
     public static final String AVG_DIASTOLIC_NOT_NULL = "Average diastolic should not be empty";
@@ -115,8 +116,9 @@ public final class ErrorConstants {
     public static final String SITE_NOT_NULL = "Site should not be empty";
     public static final String POSTAL_CODE_NOT_NULL = "Postal code should not be empty";
     public static final String SITE_TYPE_NOT_NULL = "Site type should not be empty";
-    public static final String ACCOUNT_ID_NOT_NULL = "Account Id should not be empty";
+    public static final String ACCOUNT_ID_NOT_NULL = "Account ID should not be empty";
     public static final String OPERATING_UNIT_NOT_NULL = "Operating unit should not be empty";
+    public static final String OPERATING_UNIT_ID_NOT_NULL = "Operating unit ID should not be empty";
     public static final String CULTURE_NOT_NULL = "Culture should not be empty";
     public static final String USER_MIN_SIZE = "Site should have atleast one user";
 
@@ -127,4 +129,16 @@ public final class ErrorConstants {
     public static final String RANGE_DISPLAY_ORDER_NOT_NULL = "Labtest result range display order should not be empty";
     public static final String RANGE_DISPLAY_NAME_NOT_EMPTY = "Labtest result range display name should not be empty";
     public static final String TIMEZONE_NOT_NULL = "Timezone should not be empty";
+    public static final String REQUEST_NOT_EMPTY = "Request should not be empty.";
+    public static final String CITY_NOT_NULL = "City should not be Empty";
+    public static final String SITE_LEVEL_NOT_NULL = "Site Level should not be empty";   
+    public static final String SIGNATURE_REQUIRED = "Signature required to proceed";
+    public static final String LABTEST_NOT_FOUND = "No LabTest found for this ID - ";
+    public static final String OU_NOT_FOUND = "No Operating Unit found for this ID - ";
+    public static final String TRANSFER_TO_NOT_NULL = "Patient transfer to should not be null";
+    public static final String TRANSFER_SITE_NOT_NULL = "Patient transfer site should not be null";
+    public static final String OLD_SITE_NOT_NULL = "Old site should not be null";
+    public static final String TRANSFER_REASON_NOT_NULL = "Patient transfer reason should not be null";
+    public static final String TRANSFER_STATUS_NOT_NULL = "Patient transfer status should not be null";
+    public static final String TRANSFER_ID_NOT_NULL = "Patient transfer ID should not be null";
 }

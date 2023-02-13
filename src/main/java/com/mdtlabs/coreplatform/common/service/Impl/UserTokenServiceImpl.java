@@ -19,38 +19,36 @@ import java.util.concurrent.TimeUnit;
  * @author Jeyaharini T A
  */
 @Service("commonUserTokenService")
-//@Slf4j
 public class UserTokenServiceImpl implements UserTokenService {
 
-	@Autowired
-	private RedisTemplate<String, String> redisTemplate;
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
 
-	@Autowired
-	private CommonRepository commonRepository;
+    @Autowired
+    private CommonRepository commonRepository;
 
-	/**
-	 * {@inheritDoc}
-	 */
+    /**
+     * {@inheritDoc}
+     */
     public void saveUserToken(String authToken, String username) {
-        String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON)
-                .append(Constants.LOGIN).append(Constants.COLON).append(username)
-                .append(Constants.COLON).append(authToken).toString();
+        String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
+                .append(Constants.COLON).append(username).append(Constants.COLON).append(authToken).toString();
         redisTemplate.opsForList().leftPush(key, authToken);
         redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
     }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public void deleteUserTokenByToken(String redisKey, String authToken, Long userId) {
-	    redisTemplate.delete(redisKey);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    public void deleteUserTokenByToken(String redisKey) {
+        redisTemplate.delete(redisKey);
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Cacheable("apiRolePermissions")
-	public List<ApiRolePermission> getApiRolePermissions() {
-		return commonRepository.getApiRolePermission();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Cacheable("apiRolePermissions")
+    public List<ApiRolePermission> getApiRolePermissions() {
+        return commonRepository.getApiRolePermission();
+    }
 }

@@ -29,5 +29,4 @@ public class ExceptionResolverImpl implements ExceptionResolver {
 				.status(Boolean.FALSE)
 				.build();
 	}
-
 }

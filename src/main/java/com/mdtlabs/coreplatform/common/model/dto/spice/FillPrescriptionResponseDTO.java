@@ -10,19 +10,32 @@ public class FillPrescriptionResponseDTO implements Serializable {
 
 	private static final long serialVersionUID = -5831078400623272997L;
 
-	Long id;
-	String medicationName;
-	String dosageUnitName;
-	String dosageUnitValue;
-	String dosageFormName;
-	String dosageFrequencyName;
-	String instructionNote;
-	Date endDate;
-	int remainingPrescriptionDays;
-	long tenantId;
-	long prescription;
-	Date createdAt;
-	String classificationName;
-	String brandName;
+    private Long id;
+	
+    private String medicationName;
+    
+    private String dosageUnitName;
+    
+    private String dosageUnitValue;
+    
+    private String dosageFormName;
+    
+    private String dosageFrequencyName;
+    
+    private String instructionNote;
+    
+    private Date endDate;
+    
+    private int remainingPrescriptionDays;
+    
+    private long tenantId;
+    
+    private long prescription;
+    
+    private Date createdAt;
+    
+    private String classificationName;
+    
+    private String brandName;
 
 }

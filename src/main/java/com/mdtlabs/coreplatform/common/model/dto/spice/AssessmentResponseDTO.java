@@ -8,6 +8,15 @@ import org.modelmapper.TypeToken;
 
 import java.util.List;
 
+/**
+ * <p>
+ * Assessment Response DTO class is used to get the Assessment response DTO information.
+ * This is the response structure of Asessment information
+ * </p>
+ *
+ * @author Jeyaharini T A created on Jun 30, 2022
+ *
+ */
 @Data
 public class AssessmentResponseDTO {
 

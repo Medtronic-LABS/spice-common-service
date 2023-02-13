@@ -9,7 +9,7 @@ import java.util.List;
 @Data
 public class PrescriptionHistoryResponse {
 
-	List<PrescriptionHistory> patientPrescription;
-	List<Date> prescriptionHistoryDates;
+	private List<PrescriptionHistory> patientPrescription;
+	private List<Date> prescriptionHistoryDates;
 
 }

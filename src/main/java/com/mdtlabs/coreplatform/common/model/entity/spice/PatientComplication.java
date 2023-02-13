@@ -12,7 +12,7 @@ import javax.persistence.Table;
 /**
  * Entity class for patient complication table
  * 
- * @author Karthick Murugesan 
+ * @author Karthick Murugesan
  */
 @Data
 @Entity
@@ -21,32 +21,35 @@ public class PatientComplication extends TenantBaseEntity {
 
     private static final long serialVersionUID = 1L;
 
-	@Column(name = FieldConstants.PATIENT_TRACK_ID)
+    @Column(name = FieldConstants.PATIENT_TRACK_ID)
     private Long patientTrackId;
 
     @Column(name = FieldConstants.PATIENT_VISIT_ID)
-    private Long patinetVisitId;
-    
+    private Long patientVisitId;
+
     @Column(name = FieldConstants.COMPLICATION_ID)
     private Long complicationId;
 
     @Column(name = FieldConstants.OTHER_COMPLICATION)
     private String otherComplication;
-    
-    
-    public void setIds(Long tenantId, Long patientTrackId, Long patinetVisitId) {
+
+    public void setIds(Long tenantId, Long patientTrackId, Long patientVisitId) {
         this.tenantId = tenantId;
         this.patientTrackId = patientTrackId;
-        this.patinetVisitId = patinetVisitId;
+        this.patientVisitId = patientVisitId;
     }
-    
-    public PatientComplication(Long tenantId, Long patientTrackId, Long patinetVisitId, Long complicationId,
+
+    public PatientComplication(Long tenantId, Long patientTrackId, Long patientVisitId, Long complicationId,
             String otherComplication) {
         this.tenantId = tenantId;
         this.patientTrackId = patientTrackId;
-        this.patinetVisitId = patinetVisitId;
+        this.patientVisitId = patientVisitId;
         this.complicationId = complicationId;
         this.otherComplication = otherComplication;
+    }
+
+    public PatientComplication() {
+
     }
     
 }
