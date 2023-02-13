@@ -9,6 +9,14 @@ import com.mdtlabs.coreplatform.common.TableConstants;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * This class is an entity for culture.
+ * </p>
+ * 
+ * @author Karthick M created on Jun 20, 2022
+ *
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_CULTURE)
@@ -27,7 +35,6 @@ public class Culture extends BaseEntity {
     }
     
     public Culture() {
-        
     }
     
 }

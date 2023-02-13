@@ -12,6 +12,7 @@ import lombok.Data;
  */
 @Data
 public class ResponseListDTO {
+    
     private Object data;
     
     private Long totalCount;
