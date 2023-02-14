@@ -7,8 +7,8 @@ public final class UnitConstants {
     private UnitConstants() {
     };
 
-    public static final Float DEFAULT_WEIGHT_UNIT_VALUE = 2.205f;
-    public static final Float DEFAULT_HEIGHT_UNIT_VALUE = 2.54f;
+    public static final Double DEFAULT_WEIGHT_UNIT_VALUE = 2.205d;
+    public static final Double DEFAULT_HEIGHT_UNIT_VALUE = 2.54d;
 
     public static final String METRIC = "metric";
     public static final String IMPERIAL = "imperial";

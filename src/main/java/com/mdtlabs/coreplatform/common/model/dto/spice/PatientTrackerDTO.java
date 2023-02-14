@@ -32,11 +32,11 @@ public class PatientTrackerDTO {
 
     private String phoneNumberCategory;
 
-    private Float height;
+    private Double height;
 
-    private Float weight;
+    private Double weight;
 
-    private Float bmi;
+    private Double bmi;
 
     private boolean isRegularSmoker;
 

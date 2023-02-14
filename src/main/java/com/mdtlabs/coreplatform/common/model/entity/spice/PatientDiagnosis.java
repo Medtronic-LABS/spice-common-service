@@ -27,10 +27,10 @@ public class PatientDiagnosis extends TenantBaseEntity {
 	private Long patientVisitId;
 
 	@Column(name = FieldConstants.HTN_YEAR_OF_DIAGNOSIS)
-	private int htnYearOfDiagnosis;
+	private Integer htnYearOfDiagnosis;
 
 	@Column(name = FieldConstants.DIABETES_YEAR_OF_DIAGNOSIS)
-	private int diabetesYearOfDiagnosis;
+	private Integer diabetesYearOfDiagnosis;
 
 	@Column(name = FieldConstants.HTN_PATIENT_TYPE)
 	private String htnPatientType;

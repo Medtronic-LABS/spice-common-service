@@ -12,13 +12,13 @@ public class GlucoseLogDTO {
 
 	private Long id;
 
-	private Float hba1c;
+	private Double hba1c;
 
 	private String hba1cUnit;
 
 	private String glucoseType;
 
-	private Float glucoseValue;
+	private Double glucoseValue;
 
 	private Date lastMealTime;
 
@@ -46,7 +46,7 @@ public class GlucoseLogDTO {
     
     private List<String> symptomList;
 
-	public GlucoseLogDTO(String glucoseType, Float glucoseValue, Date lastMealTime, Date glucoseDateTime,
+	public GlucoseLogDTO(String glucoseType, Double glucoseValue, Date lastMealTime, Date glucoseDateTime,
 							String glucoseUnit) {
 		this.glucoseType = glucoseType;
 		this.glucoseValue = glucoseValue;
@@ -55,7 +55,7 @@ public class GlucoseLogDTO {
 		this.glucoseUnit = glucoseUnit;
 	}
 
-	public GlucoseLogDTO(String glucoseType, Float glucoseValue, String glucoseUnit) {
+	public GlucoseLogDTO(String glucoseType, Double glucoseValue, String glucoseUnit) {
 		this.glucoseType = glucoseType;
 		this.glucoseValue = glucoseValue;
 		this.glucoseUnit = glucoseUnit;
@@ -64,7 +64,7 @@ public class GlucoseLogDTO {
 	public GlucoseLogDTO() {
 	}
 
-	public GlucoseLogDTO(Long id, Float hba1c, String hba1cUnit, String glucoseType, Float glucoseValue,
+	public GlucoseLogDTO(Long id, Double hba1c, String hba1cUnit, String glucoseType, Double glucoseValue,
 			Date glucoseDateTime, String glucoseUnit, Date createdAt) {
 		this.id = id;
 		this.hba1c = hba1c;

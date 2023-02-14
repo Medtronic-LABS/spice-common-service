@@ -16,14 +16,14 @@ public class ConversionUtil {
      * @returns value metric height or value imperial height
      * 
      */
-    public static float convertHeight(float value, String convertUnit) {
-        float height = 0.0f;
+    public static double convertHeight(double value, String convertUnit) {
+        Double height = 0.0d;
         if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             height = (value * UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
         } else {
             height = (value / UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
         }
-        return Float.parseFloat(String.format("%.2f", height));
+        return Double.parseDouble(String.format("%.2d", height));
     }
 
     /**
@@ -53,18 +53,18 @@ public class ConversionUtil {
      * @returns value metric weight or imperial weight
      * @author Shrikanth
      */
-    public static float convertWeight(float value, String convertUnit) {
-        float weight = 0.0f;
+    public static double convertWeight(double value, String convertUnit) {
+        double weight = 0.0d;
         if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             weight = (value / UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
         } else {
             weight = (value * UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
         }
-        return Float.parseFloat(String.format("%.2f", weight));
+        return Double.parseDouble(String.format("%.2d", weight));
     }
 
-    public static float convertMgDlToMmol(float value) {
-        return Float.parseFloat(String.format("%.2f", (value / 18)));
+    public static double convertMgDlToMmol(double value) {
+        return Double.parseDouble(String.format("%.2d", (value / 18)));
     }
 
     /**

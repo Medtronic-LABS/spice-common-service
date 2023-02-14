@@ -19,13 +19,13 @@ public class GlucoseLog extends TenantBaseEntity {
 	private static final long serialVersionUID = 1L;
 
 	@Column(name = FieldConstants.HBA1C)
-	private Float hba1c;
+	private Double hba1c;
 
 	@Column(name = FieldConstants.GLUCOSE_TYPE)
 	private String glucoseType;
 
 	@Column(name = FieldConstants.GLUCOSE_VALUE)
-	private Float glucoseValue;
+	private Double glucoseValue;
 
 	@Column(name = FieldConstants.LAST_MEAL_TIME)
 	private Date lastMealTime;

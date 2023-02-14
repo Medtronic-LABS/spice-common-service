@@ -75,13 +75,13 @@ public class ScreeningLog extends TenantBaseEntity {
     private Integer age;
 
     @Column(name = FieldConstants.HEIGHT)
-    private Float height;
+    private Double height;
 
     @Column(name = FieldConstants.WEIGHT)
-    private Float weight;
+    private Double weight;
 
     @Column(name = FieldConstants.BMI)
-    private Float bmi;
+    private Double bmi;
 
     @NotNull
     @Column(name = FieldConstants.IS_REGULAR_SMOKER)
@@ -115,7 +115,7 @@ public class ScreeningLog extends TenantBaseEntity {
     private String glucoseType;
 
     @Column(name = FieldConstants.GLUCOSE_VALUE)
-    private Float glucoseValue;
+    private Double glucoseValue;
 
     @Column(name = FieldConstants.GLUCOSE_UNIT)
     private String glucoseUnit;

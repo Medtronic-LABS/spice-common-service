@@ -45,13 +45,13 @@ public class PatientTracker extends TenantBaseEntity {
 	private String phoneNumber;
 
 	@Column(name = FieldConstants.HEIGHT)
-	private Float height;
+	private Double height;
 
 	@Column(name = FieldConstants.WEIGHT)
-	private Float weight;
+	private Double weight;
 
 	@Column(name = FieldConstants.BMI)
-	private Float bmi;
+	private Double bmi;
 
 	@Column(name = FieldConstants.IS_REGULAR_SMOKER)
 	private boolean isRegularSmoker;
@@ -87,7 +87,7 @@ public class PatientTracker extends TenantBaseEntity {
 	private String glucoseType;
 
 	@Column(name = FieldConstants.GLUCOSE_VALUE)
-	private Float glucoseValue;
+	private Double glucoseValue;
 
 	@Column(name = FieldConstants.CVD_RISK_LEVEL)
 	private String cvdRiskLevel;

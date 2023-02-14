@@ -11,7 +11,7 @@ public class RiskAlgorithmDTO {
     
     private String glucoseType;
 
-    private Float glucoseValue;
+    private Double glucoseValue;
 
     private Integer avgDiastolic;
 

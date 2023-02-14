@@ -36,11 +36,11 @@ public class ScreeningResponseDTO {
 
     private Integer age;
 
-    private Float height;
+    private Double height;
 
-    private Float weight;
+    private Double weight;
 
-    private Float bmi;
+    private Double bmi;
 
     private boolean isRegularSmoker;
 

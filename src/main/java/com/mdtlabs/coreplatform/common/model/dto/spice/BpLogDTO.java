@@ -36,11 +36,11 @@ public class BpLogDTO {
 
     private Integer avgPulse;
 
-    private Float height;
+    private Double height;
 
-    private Float weight;
+    private Double weight;
 
-    private Float bmi;
+    private Double bmi;
 
     private Integer temperature;
 
@@ -89,7 +89,7 @@ public class BpLogDTO {
     public BpLogDTO(
             Integer avgSystolic,
              Integer avgDiastolic,
-             Float bmi, String cvdRiskLevel, Integer cvdRiskScore) {
+             Double bmi, String cvdRiskLevel, Integer cvdRiskScore) {
          this.avgSystolic = avgSystolic;
          this.avgDiastolic = avgDiastolic;
          this.bmi = bmi;
@@ -103,7 +103,7 @@ public class BpLogDTO {
      public BpLogDTO(
               Integer avgSystolic,
              Integer avgDiastolic,
-             Float bmi) {
+             Double bmi) {
          this.avgSystolic = avgSystolic;
          this.avgDiastolic = avgDiastolic;
          this.bmi = bmi;

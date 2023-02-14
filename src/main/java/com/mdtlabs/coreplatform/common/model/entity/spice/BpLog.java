@@ -54,13 +54,13 @@ public class BpLog extends TenantBaseEntity {
 	private Integer avgPulse;
 
 	@Column(name = FieldConstants.HEIGHT)
-	private Float height;
+	private Double height;
 
 	@Column(name = FieldConstants.WEIGHT)
-	private Float weight;
+	private Double weight;
 
 	@Column(name = FieldConstants.BMI)
-	private Float bmi;
+	private Double bmi;
 
 	@Column(name = FieldConstants.TEMPERATURE)
 	private Float temperature;
