@@ -355,7 +355,7 @@ public final class Constants {
     public static final String REFRESH_TOKEN = "RefreshToken";
     public static final String EMAIL_FORM_USER = "User";
     public static final String CREATED_AT = "createdAt";
-    public static final String SEARCH_TERM = "[^a-zA-Z0-9]*";
+    public static final String SEARCH_TERM = "[^a-zA-Z0-9\\s]*";
 
     public static final String DIABETES_MELLITUS_TYPE_1 = "Diabetes Mellitus Type 1";
     public static final String DIABETES_MELLITUS_TYPE_2 = "Diabetes Mellitus Type 2";
