@@ -585,5 +585,11 @@ public final class Constants {
     public static final String LASTMENSTRUALPERIODDATE = "lastMenstrualPeriodDate";
     public static final String ESTIMATEDDELIVERYDATE = "estimatedDeliveryDate";
     public static final String PREGNANCYDETAILS = "pregnancyDetails";
+    
+    public static final String FORM_DATA_ID = "formDataId";
+    public static final String FORM_NAME = "formName";
+    public static final String NAME = "name";
+    public static final String STATUS = "status";
+    public static final String CHILD_ORG_IDS = "childOrgIds";
 
 }
