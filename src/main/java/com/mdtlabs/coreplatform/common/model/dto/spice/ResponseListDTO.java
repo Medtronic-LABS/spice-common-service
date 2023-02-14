@@ -20,4 +20,19 @@ public class ResponseListDTO {
     public List<Object> getData() {
         return (List<Object>) data;
     }
+
+    public ResponseListDTO(Object data, Long totalCount) {
+        this.data = data;
+        this.totalCount = totalCount;
+    }
+
+    public ResponseListDTO() {
+        
+    }
+
+    
+
+    
+
+
 }
