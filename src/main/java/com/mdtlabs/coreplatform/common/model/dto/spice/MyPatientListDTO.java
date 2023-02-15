@@ -29,7 +29,7 @@ public class MyPatientListDTO {
 
 	private String gender;
 
-	private int age;
+	private Integer age;
 
 	private boolean isInitialReview;
 
@@ -45,7 +45,7 @@ public class MyPatientListDTO {
 
 	private Date createdAt;
 
-	public void setAge(int age) {
+	public void setAge(Integer age) {
 		this.age = age;
 		if (!Objects.isNull(this.enrollmentAt)) {
 			this.age = ConversionUtil.calculatePatientAge(this.age, this.enrollmentAt);

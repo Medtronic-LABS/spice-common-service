@@ -20,7 +20,7 @@ public class SiteListDTO {
 
 	private String operatingUnitName;
 
-	private String culture;
+	private String cultureName;
 
 	private String siteLevel;
 

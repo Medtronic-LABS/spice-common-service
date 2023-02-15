@@ -8,6 +8,14 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
+/**
+ * <p>
+ * This class is an entity for culture.
+ * </p>
+ * 
+ * @author Karthick M created on Jun 20, 2022
+ *
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_CULTURE)
@@ -26,7 +34,6 @@ public class Culture extends BaseEntity {
     }
     
     public Culture() {
-        
     }
     
 }

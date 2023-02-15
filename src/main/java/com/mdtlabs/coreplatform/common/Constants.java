@@ -1,6 +1,8 @@
 package com.mdtlabs.coreplatform.common;
 
 import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Frequency;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Lifestyle;
 import com.mdtlabs.coreplatform.common.model.entity.spice.NutritionLifestyle;
 import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
 
@@ -354,7 +356,7 @@ public final class Constants {
     public static final String REFRESH_TOKEN = "RefreshToken";
     public static final String EMAIL_FORM_USER = "User";
     public static final String CREATED_AT = "createdAt";
-    public static final String SEARCH_TERM = "[^a-zA-Z0-9]*";
+    public static final String SEARCH_TERM = "[^a-zA-Z0-9\\s]*";
 
     public static final String DIABETES_MELLITUS_TYPE_1 = "Diabetes Mellitus Type 1";
     public static final String DIABETES_MELLITUS_TYPE_2 = "Diabetes Mellitus Type 2";
@@ -541,7 +543,7 @@ public final class Constants {
     public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
     public static final String NUMBER_REGEX = "[0-9]+";
     public static final String EMAIL_REGEX = "^(.+)@(.+)$";
-    public static final String PHONE_NUMBER_REGEX = "^(\\\\+\\\\d{1,3}( )?)?((\\\\(\\\\d{1,3}\\\\))|\\\\d{1,3})[- .]?\\\\d{3,4}[- .]?\\\\d{4}$";
+    public static final String PHONE_NUMBER_REGEX = "[0-9]+";
     public static final String SCREEN_TYPES = "screenTypes";
     public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
 	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
@@ -583,6 +585,13 @@ public final class Constants {
     public static final String ENROLLMENTAT = "enrollmentAt";
     public static final String LASTMENSTRUALPERIODDATE = "lastMenstrualPeriodDate";
     public static final String ESTIMATEDDELIVERYDATE = "estimatedDeliveryDate";
-    public static final String PREGNANCYDETAILS = "pregnancyDetails";
-
+    public static final String PREGNANCYDETAILS = "pregnancyDetails";    
+    public static final String FORM_DATA_ID = "formDataId";
+    public static final String FORM_NAME = "formName";
+    public static final String NAME = "name";
+    public static final String STATUS = "status";
+    public static final String CHILD_ORG_IDS = "childOrgIds";
+    public static List<Frequency> FREQUENCY_LIST = new ArrayList<>();
+    public static List<Lifestyle> LIFESTYLES = new ArrayList<>();
+  
 }

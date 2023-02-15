@@ -59,7 +59,7 @@ public class Site extends TenantBaseEntity {
     @Column(name = FieldConstants.LONGITUDE)
     private String longitude;
 
-    @NotBlank(message = ErrorConstants.CITY_NOT_NULL)
+    @NotNull(message = ErrorConstants.CITY_NOT_NULL)
     @Column(name = FieldConstants.CITY)
     private String city;
 
