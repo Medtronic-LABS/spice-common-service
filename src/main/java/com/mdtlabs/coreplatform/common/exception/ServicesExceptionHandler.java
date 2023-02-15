@@ -24,7 +24,6 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.mdtlabs.coreplatform.common.logger.Logger;
-import com.mdtlabs.coreplatform.common.logger.SpiceLogger;
 import com.mdtlabs.coreplatform.common.util.StringUtil;
 
 import feign.FeignException;
