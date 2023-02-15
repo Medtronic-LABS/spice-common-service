@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Frequency;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Lifestyle;
 import com.mdtlabs.coreplatform.common.model.entity.spice.NutritionLifestyle;
 import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
 
@@ -584,12 +586,13 @@ public final class Constants {
     public static final String ENROLLMENTAT = "enrollmentAt";
     public static final String LASTMENSTRUALPERIODDATE = "lastMenstrualPeriodDate";
     public static final String ESTIMATEDDELIVERYDATE = "estimatedDeliveryDate";
-    public static final String PREGNANCYDETAILS = "pregnancyDetails";
-    
+    public static final String PREGNANCYDETAILS = "pregnancyDetails";    
     public static final String FORM_DATA_ID = "formDataId";
     public static final String FORM_NAME = "formName";
     public static final String NAME = "name";
     public static final String STATUS = "status";
     public static final String CHILD_ORG_IDS = "childOrgIds";
-
+    public static List<Frequency> FREQUENCY_LIST = new ArrayList<>();
+    public static List<Lifestyle> LIFESTYLES = new ArrayList<>();
+  
 }
