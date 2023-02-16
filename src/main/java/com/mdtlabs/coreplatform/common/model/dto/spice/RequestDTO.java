@@ -80,4 +80,10 @@ public class RequestDTO extends CommonRequestDTO {
     private String newPassword;
 
     private Long userId;
+    
+    private String email;
+    
+    private Long parentOrganizationId;
+    
+    private Long ignoreTenantId;
 }
