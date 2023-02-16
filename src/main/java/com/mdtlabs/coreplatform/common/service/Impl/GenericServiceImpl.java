@@ -1,14 +1,15 @@
 package com.mdtlabs.coreplatform.common.service.Impl;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
 
 import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.repository.GenericRepository;
 import com.mdtlabs.coreplatform.common.service.GenericService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Optional;
 
 /**
  * <p>
@@ -53,6 +54,15 @@ public class GenericServiceImpl<T extends BaseEntity> implements GenericService<
 	public T save(T entity) throws Exception {
 		try {
 			return genericRepository.save(entity);
+		} catch (Exception exception) {
+			Logger.logError(exception);
+			throw exception;
+		}
+	}
+
+	public List<T> findAll(Sort sort) throws Exception {
+		try {
+			return genericRepository.findAll(sort);
 		} catch (Exception exception) {
 			Logger.logError(exception);
 			throw exception;

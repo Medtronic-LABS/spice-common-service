@@ -1,16 +1,28 @@
 package com.mdtlabs.coreplatform.common;
 
-import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
-import com.mdtlabs.coreplatform.common.model.entity.spice.Frequency;
-import com.mdtlabs.coreplatform.common.model.entity.spice.Lifestyle;
-import com.mdtlabs.coreplatform.common.model.entity.spice.NutritionLifestyle;
-import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import com.mdtlabs.coreplatform.common.model.entity.spice.Comorbidity;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Complication;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Diagnosis;
+import com.mdtlabs.coreplatform.common.model.entity.spice.DosageForm;
+import com.mdtlabs.coreplatform.common.model.entity.spice.DosageFrequency;
+import com.mdtlabs.coreplatform.common.model.entity.spice.FormMetaUi;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Frequency;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Lifestyle;
+import com.mdtlabs.coreplatform.common.model.entity.spice.MedicalCompliance;
+import com.mdtlabs.coreplatform.common.model.entity.spice.ModelQuestions;
+import com.mdtlabs.coreplatform.common.model.entity.spice.NutritionLifestyle;
+import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Reason;
+import com.mdtlabs.coreplatform.common.model.entity.spice.RiskAlgorithm;
+import com.mdtlabs.coreplatform.common.model.entity.spice.SideMenu;
+import com.mdtlabs.coreplatform.common.model.entity.spice.Symptom;
 
 /**
  * <p>
@@ -59,7 +71,7 @@ public final class Constants {
     public static String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ssxxx";
     public static String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
-    public static final List<String> NO_DATA_LIST = Arrays.asList(NO_DATA_FOUND);
+    public static final List<Object> NO_DATA_LIST = new ArrayList<>();
     public static final String GMT = "GMT";
 
     public static final String USER_ENTITY = "User";
@@ -420,7 +432,7 @@ public final class Constants {
     public static final String INPUT_ID = "in_id";
     public static final String INPUT_TENANT_ID = "in_tenant_id";
     public static final String UPDATE_VIRTUAL_ID = "update_virtual_id";
-    public static final String LABLE_NAME = "lable_name";
+    public static final String LABLE_NAME = "label_name";
     public static final String CLINICAL = "clinical";
     public static final String COUNT_PRESCRIPTION_DAYS_COMPLETED = "prescriptionDaysCompletedCount";
     public static final String COUNT_NUTRITION_LIFESTYLE_REVIED = "nutritionLifestyleReviewedCount";
@@ -593,5 +605,25 @@ public final class Constants {
     public static final String CHILD_ORG_IDS = "childOrgIds";
     public static List<Frequency> FREQUENCY_LIST = new ArrayList<>();
     public static List<Lifestyle> LIFESTYLES = new ArrayList<>();
-  
+    public static final List<String> IGNORE_LOGS = List.of("/static-data", "/timezone", "/static-data/medical-review");
+    public static final String METHOD_POST = "POST";
+    public static final String METHOD_PUT = "PUT";
+    public static final String METHOD_PATCH = "PATCH";
+    public static final String METHOD_GET = "GET";
+    public static final String METHOD_DELETE = "DELETE";
+    public static String DATE_FORMAT_OLD_SCREENING_LOG = "yyyy-MM-dd'T'HH:mm:ss";
+    public static List<DosageForm> DOSAGE_FORMS = new ArrayList<>();
+    public static List<Diagnosis> DIAGNOSIS = new ArrayList<>();
+    public static List<DosageFrequency> DOSAGE_FREQUENCIES = new ArrayList<>();
+    public static List<MedicalCompliance> MEDICAL_COMPLIANCES = new ArrayList<>();
+    public static List<ModelQuestions> MODEL_QUESTIONS = new ArrayList<>();
+    public static List<RiskAlgorithm> RISK_ALGORITHMS = new ArrayList<>();
+    public static List<Reason> REASONS = new ArrayList<>();
+    public static List<Symptom> SYMPTOMS = new ArrayList<>();
+    public static List<SideMenu> SIDE_MENUS = new ArrayList<>();
+    public static List<Comorbidity> COMORBIDITIES = new ArrayList<>();
+    public static List<Complication> COMPLICATIONS = new ArrayList<>();
+    public static List<FormMetaUi> FORM_META_UIS = new ArrayList<>();
+
+
 }

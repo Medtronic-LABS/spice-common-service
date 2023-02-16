@@ -72,8 +72,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
 	private RSAPrivateKey privateRsaKey = null;
 
-	private String apiRequest = Constants.EMPTY;
-
 	public Map<String, Map<String, List<String>>> apiPermissionMap = new HashMap<>();
 
 	private static final List<MediaType> VISIBLE_TYPES = Arrays.asList(MediaType.valueOf(Constants.TEXT),
@@ -188,11 +186,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		
 		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
 			throw new Validation(20002);
-
-		} else {
-			UserContextHolder.setUserDto(userDetail);
-			return userDetail;
 		}
+		UserContextHolder.setUserDto(userDetail);
+		return userDetail;
 	}
 
 	/**
@@ -228,10 +224,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	protected void doLogApi(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response,
 			FilterChain filterChain) throws ServletException, IOException {
 		try {
-			beforeRequest(request, response);
+			// beforeRequest(request, response);
 			filterChain.doFilter(request, response);
 		} finally {
-			afterRequest(request, response);
+			// afterRequest(request, response);
 			response.copyBodyToResponse();
 		}
 	}
@@ -361,9 +357,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	private static ContentCachingRequestWrapper wrapRequest(HttpServletRequest request) {
 		if (request instanceof ContentCachingRequestWrapper) {
 			return (ContentCachingRequestWrapper) request;
-		} else {
-			return new ContentCachingRequestWrapper(request);
 		}
+		return new ContentCachingRequestWrapper(request);
 	}
 
 	/**
@@ -377,9 +372,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	private static ContentCachingResponseWrapper wrapResponse(HttpServletResponse response) {
 		if (response instanceof ContentCachingResponseWrapper) {
 			return (ContentCachingResponseWrapper) response;
-		} else {
-			return new ContentCachingResponseWrapper(response);
 		}
+		return new ContentCachingResponseWrapper(response);
 	}
 
 	/**
@@ -389,14 +383,16 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 */
 	private void setApiRolesAgainstMethod() {
 		if (apiPermissionMap.isEmpty()) {
-			commonRepository.getApiRolePermission().parallelStream().forEach(api -> {
+			commonRepository.getApiRolePermission().stream().forEach(api -> {
 				if (StringUtils.isNotBlank(api.getRoles())) {
-					Map<String, List<String>> apiRoleMap;
-					if (null != apiPermissionMap.get(api.getMethod())) {
+					Map<String, List<String>> apiRoleMap = new HashMap<>();
+					if (apiPermissionMap.get(api.getMethod()) == null) {
+						apiRoleMap = new HashMap<>();
+					} else {
 						apiRoleMap = apiPermissionMap.get(api.getMethod());
-						apiRoleMap.put(api.getApi(), Arrays.asList(api.getRoles().split("\\s*,\\s*")));
-						apiPermissionMap.put(api.getMethod(), apiRoleMap);
 					}
+					apiRoleMap.put(api.getApi(), Arrays.asList(api.getRoles().split("\\s*,\\s*")));
+					apiPermissionMap.put(api.getMethod(), apiRoleMap);
 				}
 			});
 		}
@@ -411,6 +407,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * @return
 	 */
 	private boolean isValidRoleExist(UserDTO userDto, HttpServletRequest request) {
+		String apiRequest = Constants.EMPTY;
 		if (userDto.getIsSuperUser()) {
 			return true;
 		} else {
