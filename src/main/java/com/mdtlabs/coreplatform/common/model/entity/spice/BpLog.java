@@ -1,20 +1,5 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import java.util.Date;
-import java.util.List;
-
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Transient;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.validation.groups.Default;
-
-import org.hibernate.annotations.Type;
-import org.hibernate.annotations.TypeDef;
-import org.springframework.validation.annotation.Validated;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
@@ -23,8 +8,20 @@ import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
 import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
 import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
-
 import lombok.Data;
+import org.hibernate.annotations.Type;
+import org.hibernate.annotations.TypeDef;
+import org.springframework.validation.annotation.Validated;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.validation.groups.Default;
+import java.util.Date;
+import java.util.List;
 
 /**
  * <p>

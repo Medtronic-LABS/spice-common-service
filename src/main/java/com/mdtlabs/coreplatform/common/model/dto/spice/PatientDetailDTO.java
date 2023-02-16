@@ -1,10 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
-
 import lombok.Data;
+
+import java.util.Date;
 
 /**
  * This class contains fields needed for patient details. It is an DTO for

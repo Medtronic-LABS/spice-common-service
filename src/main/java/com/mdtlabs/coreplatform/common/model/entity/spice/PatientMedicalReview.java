@@ -1,6 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import java.util.Set;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+import lombok.Data;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -10,12 +13,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-
-import lombok.Data;
+import java.util.Set;
 
 /**
  * Entity class for medical review table
@@ -36,13 +34,11 @@ public class PatientMedicalReview extends TenantBaseEntity {
     private Long patientVisitId;
     
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	// @Fetch(FetchMode.SELECT)
 	@JoinTable(name = TableConstants.TABLE_PATIENT_MEDICAL_REVIEW_PHYSICAL_EXAMINATION, joinColumns = {
 			@JoinColumn(name = FieldConstants.PATIENT_MEDICAL_REVIEW_ID) }, inverseJoinColumns = { @JoinColumn(name = FieldConstants.PHYSICAL_EXAM_ID) })
     private Set<PhysicalExamination> physicalExams;
 
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	// @Fetch(FetchMode.SELECT)
 	@JoinTable(name = TableConstants.TABLE_PATIENT_MEDICAL_REVIEW_COMPLAINTS, joinColumns = {
 			@JoinColumn(name = FieldConstants.PATIENT_MEDICAL_REVIEW_ID) }, inverseJoinColumns = { @JoinColumn(name = FieldConstants.COMPLIANT_ID) })
     private Set<Complaints> complaints;

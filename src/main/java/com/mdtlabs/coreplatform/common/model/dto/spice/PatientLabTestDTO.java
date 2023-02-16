@@ -4,11 +4,6 @@ import lombok.Data;
 
 import java.util.Date;
 
-import javax.validation.constraints.NotNull;
-
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-
 /**
  * This is DTO class for patient labtest entity
  */

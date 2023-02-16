@@ -3,8 +3,9 @@
  */
 package com.mdtlabs.coreplatform.common.model.entity;
 
-import java.io.Serializable;
-import java.util.List;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import lombok.Data;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -14,11 +15,8 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-
-import lombok.Data;
+import java.io.Serializable;
+import java.util.List;
 
 /**
  * The persistent class for the Email Template table in the database.

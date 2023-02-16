@@ -1,16 +1,17 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Role;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-
 import lombok.Data;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
- * This class is an DTO used to represent users on a Site.
+ * <p>
+ *     This class is an DTO used to represent users on a Site.
+ * </p>
  * 
  * @author VigneshKumar created on Jun 20, 2022
  *

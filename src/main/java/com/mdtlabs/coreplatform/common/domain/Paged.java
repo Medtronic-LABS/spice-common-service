@@ -6,30 +6,30 @@ import java.util.List;
  * <p>
  * Paged Interface
  * </p>
- * 
+ *
  * @author Vigneshkumar created on Oct 16, 2020
  */
 public interface Paged<T> {
 
-	/**
-	 * Get list of generic object T.
-	 * 
-	 * @return List - list of entity
-	 */
-	List<T> getList();
+    /**
+     * Get list of generic object T.
+     *
+     * @return List - list of entity
+     */
+    List<T> getList();
 
-	/**
-	 * Total count
-	 * 
-	 * @return - count as a long type
-	 */
-	long getCount();
+    /**
+     * Total count
+     *
+     * @return - count as a long type
+     */
+    long getCount();
 
-	/**
-	 * gets Generic object T
-	 * 
-	 * @return Object T - entity object
-	 */
-	T getObject();
+    /**
+     * gets Generic object T
+     *
+     * @return Object T - entity object
+     */
+    T getObject();
 
 }

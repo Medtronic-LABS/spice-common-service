@@ -1,13 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 
 import java.util.List;
 import java.util.Map;
-
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.mdtlabs.coreplatform.common.model.entity.spice.BpLog;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)

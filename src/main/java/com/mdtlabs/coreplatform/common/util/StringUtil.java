@@ -1,9 +1,8 @@
 package com.mdtlabs.coreplatform.common.util;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.mdtlabs.coreplatform.common.Constants;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;

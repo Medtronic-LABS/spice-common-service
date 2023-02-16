@@ -1,13 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-
-import org.modelmapper.ModelMapper;
-
 import com.google.common.reflect.TypeToken;
 import com.mdtlabs.coreplatform.common.model.entity.spice.AccountWorkflow;
-
 import lombok.Data;
+import org.modelmapper.ModelMapper;
+
+import java.util.List;
 
 /**
  * This class is an Data transfer object for Account Entity.

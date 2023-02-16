@@ -1,14 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import org.modelmapper.ModelMapper;
-
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Site;
-
 import lombok.Data;
+import org.modelmapper.ModelMapper;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Data
 public class ProgramDetailsDTO {

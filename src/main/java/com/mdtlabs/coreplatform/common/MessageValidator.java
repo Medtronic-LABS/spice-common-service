@@ -1,12 +1,12 @@
 package com.mdtlabs.coreplatform.common;
 
+import com.mdtlabs.coreplatform.common.logger.Logger;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.MessageFormat;
 import java.util.List;
 import java.util.Properties;
-
-import com.mdtlabs.coreplatform.common.logger.Logger;
 
 /**
  * <p>

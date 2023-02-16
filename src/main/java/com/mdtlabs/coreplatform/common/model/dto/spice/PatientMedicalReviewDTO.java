@@ -1,9 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import lombok.Data;
+
 import java.util.Date;
 import java.util.Set;
-
-import lombok.Data;
 
 @Data
 public class PatientMedicalReviewDTO {

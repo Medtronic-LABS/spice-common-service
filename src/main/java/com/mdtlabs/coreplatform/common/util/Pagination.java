@@ -1,11 +1,11 @@
 package com.mdtlabs.coreplatform.common.util;
 
-import java.util.List;
-
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Order;
+
+import java.util.List;
 
 /**
  * Common class for pagination

@@ -1,11 +1,18 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.mdtlabs.coreplatform.common.CustomAuthorityDeserializer;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.util.spice.UserInfo;
+import lombok.Data;
+import org.hibernate.annotations.ColumnTransformer;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -20,22 +27,12 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 import javax.validation.constraints.NotEmpty;
-
-import org.hibernate.annotations.ColumnTransformer;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.mdtlabs.coreplatform.common.CustomAuthorityDeserializer;
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.util.spice.UserInfo;
-
-import lombok.Data;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * <p>
@@ -90,7 +87,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private Boolean isBlocked = false;
 
     @Column(name = FieldConstants.BLOCKED_DATE, columnDefinition = "TIMESTAMP")
-//    @UpdateTimestamp
     @Temporal(TemporalType.TIMESTAMP)
     private Date blockedDate;
 
@@ -98,7 +94,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private String forgetPasswordToken;
 
     @Column(name = FieldConstants.FORGET_PASSWORD_TIME, columnDefinition = "TIMESTAMP")
-//    @UpdateTimestamp
     @Temporal(TemporalType.TIMESTAMP)
     private Date forgetPasswordTime;
 
@@ -106,7 +101,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private int forgetPasswordCount;
 
     @Column(name = FieldConstants.INVALID_LOGIN_TIME, columnDefinition = "TIMESTAMP")
-//    @UpdateTimestamp
     @Temporal(TemporalType.TIMESTAMP)
     private Date invalidLoginTime;
 
@@ -114,7 +108,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private int invalidLoginAttempts;
 
     @Column(name = FieldConstants.INVALID_RESET_TIME, columnDefinition = "TIMESTAMP")
-//    @UpdateTimestamp
     @Temporal(TemporalType.TIMESTAMP)
     private Date invalidResetTime;
 
@@ -166,9 +159,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
         this.password = password;
     }
 
-    // @Column(name = FieldConstants.IS_ACTIVE, columnDefinition = "TINYINT(1)")
-    // private Boolean isActive;
-
     @Override
     public boolean isEnabled() {
         return super.isActive();
@@ -176,7 +166,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 
     public void setEnabled(boolean isActive) {
         super.setActive(isActive);
-        // this.isActive = isActive;
     }
 
     /**

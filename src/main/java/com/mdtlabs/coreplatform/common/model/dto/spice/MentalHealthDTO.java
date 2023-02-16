@@ -1,11 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealthDetails;
-
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)

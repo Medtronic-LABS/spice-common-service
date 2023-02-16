@@ -1,14 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-
+import com.mdtlabs.coreplatform.common.model.entity.spice.PatientMedicalCompliance;
+import com.mdtlabs.coreplatform.common.model.entity.spice.PatientSymptom;
+import lombok.Data;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 
-import com.mdtlabs.coreplatform.common.model.entity.spice.PatientMedicalCompliance;
-import com.mdtlabs.coreplatform.common.model.entity.spice.PatientSymptom;
-
-import lombok.Data;
+import java.util.List;
 
 /**
  * <p>

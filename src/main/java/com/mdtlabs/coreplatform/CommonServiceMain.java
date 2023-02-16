@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
@@ -10,8 +11,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
-
-import com.mdtlabs.coreplatform.common.Constants;
 
 /**
  * Used to access common service based operations

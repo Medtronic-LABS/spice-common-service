@@ -13,5 +13,4 @@ public class MentalHealthDetailsDTO {
 
     private int score;
 
-
 }

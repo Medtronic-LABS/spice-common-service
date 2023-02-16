@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import java.io.Serializable;
-
 import lombok.Data;
+
+import java.io.Serializable;
 
 @Data
 public class MentalHealthDetails implements Serializable {

@@ -1,15 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import lombok.Data;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
-
-import org.springframework.web.multipart.MultipartFile;
-
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-
-import lombok.Data;
+import java.util.List;
 
 @Data
 public class PrescriptionRequestDTO {

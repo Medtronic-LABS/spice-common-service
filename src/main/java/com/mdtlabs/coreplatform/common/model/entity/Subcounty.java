@@ -1,13 +1,15 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
-import lombok.Data;
-
-import javax.persistence.*;
-import javax.validation.constraints.*;
-
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
+import lombok.Data;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 /**
  * <p>

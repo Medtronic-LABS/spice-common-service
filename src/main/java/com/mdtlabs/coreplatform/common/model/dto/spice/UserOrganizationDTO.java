@@ -1,20 +1,20 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Objects;
-
-import javax.validation.constraints.NotEmpty;
-
-import org.modelmapper.ModelMapper;
-
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-
 import lombok.Data;
+import org.modelmapper.ModelMapper;
+
+import javax.validation.constraints.NotEmpty;
+import java.util.Objects;
+
 
 /**
- * This class is an POJO for representing users under an Organization.
+ * <p>
+ *     This class is an POJO for representing users under an Organization.
+ * </p>
  * 
  * @author Niraimathi S
  */

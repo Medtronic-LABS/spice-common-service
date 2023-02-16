@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * This class is a Data transfer object for Site entity.

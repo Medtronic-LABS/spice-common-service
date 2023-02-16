@@ -1,13 +1,12 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-
 import lombok.Data;
 
+import java.util.Date;
+import java.util.List;
+
 /**
- * THis is DTO class for patient nutrition entity
+ * This is DTO class for patient nutrition entity
  */
 @Data
 public class NutritionLifestyleResponseDTO {

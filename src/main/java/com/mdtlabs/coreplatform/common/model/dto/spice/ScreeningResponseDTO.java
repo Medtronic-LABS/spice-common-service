@@ -1,12 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-import java.util.List;
-
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
 import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealthDetails;
-
 import lombok.Data;
+
+import java.util.Date;
+import java.util.List;
 
 @Data
 public class ScreeningResponseDTO {

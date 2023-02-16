@@ -1,12 +1,11 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.mdtlabs.coreplatform.common.model.entity.spice.PatientNutritionLifestyle;
 import lombok.Data;
 
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
-
-import com.mdtlabs.coreplatform.common.model.entity.spice.PatientNutritionLifestyle;
 
 @Data
 public class PatientNutritionLifestyleRequestDTO {

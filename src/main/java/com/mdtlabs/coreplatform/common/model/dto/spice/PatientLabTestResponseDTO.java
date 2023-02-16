@@ -1,10 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import lombok.Data;
+
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
-
-import lombok.Data;
 
 /**
  * <p>

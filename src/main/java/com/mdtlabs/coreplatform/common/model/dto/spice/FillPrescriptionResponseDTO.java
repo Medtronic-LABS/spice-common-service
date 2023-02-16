@@ -1,9 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import lombok.Data;
+
 import java.io.Serializable;
 import java.util.Date;
-
-import lombok.Data;
 
 @Data
 public class FillPrescriptionResponseDTO implements Serializable {

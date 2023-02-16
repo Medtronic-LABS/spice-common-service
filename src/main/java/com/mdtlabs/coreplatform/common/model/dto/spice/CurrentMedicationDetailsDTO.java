@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Set;
-
 import lombok.Data;
+
+import java.util.Set;
 
 @Data
 public class CurrentMedicationDetailsDTO {

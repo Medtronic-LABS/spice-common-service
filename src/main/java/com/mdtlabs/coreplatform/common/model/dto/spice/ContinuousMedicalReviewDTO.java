@@ -1,11 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Set;
-
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientComorbidity;
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientComplication;
-
 import lombok.Data;
+
+import java.util.Set;
 
 @Data
 public class ContinuousMedicalReviewDTO extends CommonRequestDTO {

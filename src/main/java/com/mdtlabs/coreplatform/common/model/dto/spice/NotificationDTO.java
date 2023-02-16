@@ -1,9 +1,5 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import javax.persistence.Column;
-
-import com.mdtlabs.coreplatform.common.FieldConstants;
-
 import lombok.Data;
 
 @Data

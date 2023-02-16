@@ -1,11 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
+import lombok.Data;
+
 import java.util.Date;
 import java.util.List;
-
-import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
-
-import lombok.Data;
 
 /**
  * This class is a DTO for PatientTracker entity.

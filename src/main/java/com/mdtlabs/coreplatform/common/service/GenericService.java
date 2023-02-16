@@ -1,8 +1,8 @@
 package com.mdtlabs.coreplatform.common.service;
 
-import java.util.List;
-
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
+
+import java.util.List;
 
 /**
  * <p>

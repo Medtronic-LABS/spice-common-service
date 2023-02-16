@@ -1,11 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.mdtlabs.coreplatform.common.util.ConversionUtil;
+import lombok.Data;
+
 import java.util.Date;
 import java.util.Objects;
-
-import com.mdtlabs.coreplatform.common.util.ConversionUtil;
-
-import lombok.Data;
 
 /**
  * Fields needs to be listed while searching a patient.

@@ -1,10 +1,10 @@
 package com.mdtlabs.coreplatform.common.telecounselor;
 
-import java.util.List;
-
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.PatientCategory;
+
+import java.util.List;
 
 /**
  * <p>

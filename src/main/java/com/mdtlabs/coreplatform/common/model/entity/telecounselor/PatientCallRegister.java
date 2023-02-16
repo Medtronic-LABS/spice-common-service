@@ -4,7 +4,6 @@ import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.LastCallStatus;
 import com.mdtlabs.coreplatform.common.model.enumeration.telecounselor.PatientCategory;
 import com.mdtlabs.coreplatform.common.telecounselor.PatientProfileConstants;
-
 import lombok.Data;
 
 import javax.persistence.CascadeType;

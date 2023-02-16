@@ -1,17 +1,16 @@
 package com.mdtlabs.coreplatform.common.service.Impl;
 
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
+import com.mdtlabs.coreplatform.common.repository.CommonRepository;
+import com.mdtlabs.coreplatform.common.service.UserTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
-import com.mdtlabs.coreplatform.common.repository.CommonRepository;
-import com.mdtlabs.coreplatform.common.service.UserTokenService;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 

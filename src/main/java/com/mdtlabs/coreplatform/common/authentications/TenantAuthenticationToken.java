@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * TenantAuthenticationToken is used to authenticate tenan token
- * 
+ *
  * @author Vigneshkumar Created on 30 Jun 2022
  */
 public class TenantAuthenticationToken extends AbstractAuthenticationToken {

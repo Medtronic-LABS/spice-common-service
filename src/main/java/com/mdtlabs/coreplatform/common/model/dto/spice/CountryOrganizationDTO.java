@@ -1,15 +1,13 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import lombok.Data;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Size;
-
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-
-import lombok.Data;
+import java.util.List;
 
 /**
  * This is an DTO class for Country entity.

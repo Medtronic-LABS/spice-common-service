@@ -1,16 +1,15 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-import java.util.Map;
-
 import com.mdtlabs.coreplatform.common.model.entity.spice.Comorbidity;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Complication;
 import com.mdtlabs.coreplatform.common.model.entity.spice.CurrentMedication;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Lifestyle;
 import com.mdtlabs.coreplatform.common.model.entity.spice.PhysicalExamination;
-
 import lombok.Data;
+
+import java.util.List;
+import java.util.Map;
 
 @Data
 public class MedicalReviewStaticDataDTO {

@@ -75,7 +75,6 @@ public final class FieldConstants {
     public static final String PHONENUMBER = "phonenumber";
     public static final String MIDDLE_NAME = "middle_name";
     public static final String AUTH_TOKEN = "auth_token";
-    public static final String REFRESH_TOKEN = "RefreshToken";
     public static final String FORGET_PASSWORD_TOKEN = "forget_password_token";
     public static final String FORGET_PASSWORD_TIME = "forget_password_time";
     public static final String FORGET_PASSWORD_COUNT = "forget_password_count";

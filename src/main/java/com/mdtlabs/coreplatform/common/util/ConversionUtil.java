@@ -1,10 +1,10 @@
 package com.mdtlabs.coreplatform.common.util;
 
-import java.util.Calendar;
-import java.util.Date;
-
 import com.mdtlabs.coreplatform.common.UnitConstants;
 import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancyDetailsDTO;
+
+import java.util.Calendar;
+import java.util.Date;
 
 public class ConversionUtil {
 
@@ -12,7 +12,7 @@ public class ConversionUtil {
      * Convert Imperial unit height(in) to Metric unit height(cm) and vice versa
      *
      * @param value Imperial height value
-     * @param unit  Height unit name
+     * @param convertUnit  Height unit name
      * @returns value metric height or value imperial height
      * 
      */
@@ -31,7 +31,7 @@ public class ConversionUtil {
      * versa
      *
      * @param value Imperial temperature value
-     * @param unit  Temperature unit name
+     * @param convertUnit  Temperature unit name
      * @returns value metric temperature or imperiar temperature
      * 
      */
@@ -49,7 +49,7 @@ public class ConversionUtil {
      * Convert Imperial unit weight(pounds) to Metric unit weight(kg) and vice versa
      *
      * @param value Weight value
-     * @param unit  Weight unit name
+     * @param convertUnit  Weight unit name
      * @returns value metric weight or imperial weight
      * @author Shrikanth
      */

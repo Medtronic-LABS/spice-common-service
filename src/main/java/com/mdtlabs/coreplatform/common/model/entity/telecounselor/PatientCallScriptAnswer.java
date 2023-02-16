@@ -2,7 +2,6 @@ package com.mdtlabs.coreplatform.common.model.entity.telecounselor;
 
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.telecounselor.PatientProfileConstants;
-
 import lombok.Data;
 
 import javax.persistence.Column;

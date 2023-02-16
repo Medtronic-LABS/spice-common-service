@@ -1,13 +1,15 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.List;
-
 import com.mdtlabs.coreplatform.common.model.entity.spice.PatientLabTest;
-
 import lombok.Data;
 
+import java.util.List;
+
+
 /**
- * This is an DTO which contains fields related to common request. 
+ * <p>
+ *     This is an DTO which contains fields related to common request.
+ * </p>
  * 
  * @author VigneshKumar created on Jun 20, 2022
  *
