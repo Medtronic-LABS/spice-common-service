@@ -2,9 +2,7 @@ package com.mdtlabs.coreplatform.common.util.spice;
 
 import java.util.Objects;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
+import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLog;
 import com.mdtlabs.coreplatform.common.util.ConversionUtil;
 
@@ -15,8 +13,6 @@ import com.mdtlabs.coreplatform.common.util.ConversionUtil;
  */
 public class SpiceUtil {
     
-    public static Logger logger = LogManager.getLogger(SpiceUtil.class);
-    
     /**
      * Converts bp log values with respect to the unit given.
      *
@@ -25,7 +21,7 @@ public class SpiceUtil {
      * @return BpLog - entity
      */
     public static BpLog convertBpLogUnits(BpLog bpLog, String unit) {
-        logger.info("In BpLogServiceImpl, convert bp log units");
+        Logger.logInfo("In BpLogServiceImpl, convert bp log units");
         if (!Objects.isNull(bpLog.getHeight())) {
             bpLog.setHeight(ConversionUtil.convertHeight(bpLog.getHeight(), unit));
         }
