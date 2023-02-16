@@ -24,7 +24,7 @@ public class GenericTenantServiceImpl<T extends TenantBaseEntity> implements Gen
 	private GenericTenantRepository<T> genericTenantRepository;
 
 	@Override
-	public List<T> findAll() throws Exception {
+	public List<T> findAll(){
 		try {
 			return genericTenantRepository.findAll();
 		} catch (Exception exception) {
@@ -34,7 +34,7 @@ public class GenericTenantServiceImpl<T extends TenantBaseEntity> implements Gen
 	}
 
 	@Override
-	public T findById(Long id) throws Exception {
+	public T findById(Long id) {
 		try {
 			Optional<T> entity = genericTenantRepository.findById(id);
 			if (!entity.isEmpty()) {
@@ -49,7 +49,7 @@ public class GenericTenantServiceImpl<T extends TenantBaseEntity> implements Gen
 	}
 
 	@Override
-	public T save(T entity) throws Exception {
+	public T save(T entity) {
 		try {
 			return genericTenantRepository.save(entity);
 		} catch (Exception exception) {

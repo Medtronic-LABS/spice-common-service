@@ -26,7 +26,7 @@ public class GenericServiceImpl<T extends BaseEntity> implements GenericService<
 	private GenericRepository<T> genericRepository;
 
 	@Override
-	public List<T> findAll() throws Exception {
+	public List<T> findAll() {
 		try {
 			return genericRepository.findAll();
 		} catch (Exception exception) {
@@ -36,7 +36,7 @@ public class GenericServiceImpl<T extends BaseEntity> implements GenericService<
 	}
 
 	@Override
-	public T findById(Long id) throws Exception {
+	public T findById(Long id) {
 		try {
 			Optional<T> entity = genericRepository.findById(id);
 			if (!entity.isEmpty()) {
@@ -51,7 +51,7 @@ public class GenericServiceImpl<T extends BaseEntity> implements GenericService<
 	}
 
 	@Override
-	public T save(T entity) throws Exception {
+	public T save(T entity) {
 		try {
 			return genericRepository.save(entity);
 		} catch (Exception exception) {
@@ -60,7 +60,7 @@ public class GenericServiceImpl<T extends BaseEntity> implements GenericService<
 		}
 	}
 
-	public List<T> findAll(Sort sort) throws Exception {
+	public List<T> findAll(Sort sort)  {
 		try {
 			return genericRepository.findAll(sort);
 		} catch (Exception exception) {

@@ -29,7 +29,7 @@ public class ClassificationBrand extends TenantBaseEntity {
 	
 	@JoinColumn(name = FieldConstants.BRAND_ID)
 	@ManyToOne
-	private Brand brand;
+	private transient Brand brand;
 	
 	@Column(name = FieldConstants.CLASSIFICATION_ID)
 	private Long classificationId;

@@ -5,6 +5,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Order;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.List;
 
 /**
@@ -13,6 +16,7 @@ import java.util.List;
  * @author Jeyaharini T A
  *
  */
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class Pagination {
 
     public static Pageable setPagination(int skip, int limit, String fieldToSort, boolean sortByAscending) {
@@ -39,13 +43,6 @@ public class Pagination {
         int pageNumber;
         limit = 0 != limit ? limit : 10;
         pageNumber = skip / limit;
-        // if (skip != 0) {
-        // pageNumber = skip / limit;
-        // } else {
-        // pageNumber = 0;
-        // }
-        // pageNumber = 0 != pageNumber ? pageNumber : 0;
-
         return PageRequest.of(pageNumber, limit, sort);
     }
 

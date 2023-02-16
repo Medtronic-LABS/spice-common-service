@@ -34,7 +34,7 @@ public class Lifestyle extends BaseEntity {
 
     @Type(type = "jsonb")
     @Column(name = FieldConstants.ANSWERS, columnDefinition = "jsonb")
-    private List<Map<String, Object>> answers;
+    private transient List<Map<String, Object>> answers;
 
     @Column(name = FieldConstants.IS_ANSWER_DEPENDENT)
     private boolean isAnswerDependent;

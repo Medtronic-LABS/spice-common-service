@@ -6,6 +6,9 @@ import org.slf4j.LoggerFactory;
 
 import com.mdtlabs.coreplatform.common.Constants;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * <p>
  * Logger information

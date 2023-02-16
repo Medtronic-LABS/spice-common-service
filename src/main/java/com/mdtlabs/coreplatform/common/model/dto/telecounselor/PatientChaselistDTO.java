@@ -168,7 +168,7 @@ public class PatientChaselistDTO {
 	 * if age is 0 then it tries to determine the age by date of birth.
 	 */
 	public int getAge() {
-		int ageCalculation = Constants.ZERO;
+		int ageCalculation;
 
 		if (age != Constants.ZERO) {
 			ageCalculation = DateUtil.yearsSincePast(enrolledDate) + age;

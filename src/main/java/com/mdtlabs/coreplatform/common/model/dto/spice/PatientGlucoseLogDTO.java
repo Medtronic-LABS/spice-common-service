@@ -16,8 +16,6 @@ public class PatientGlucoseLogDTO {
 
 	private List<GlucoseLogDTO> glucoseLogList;
 
-	// private List<String> symptomList;
-
 	private GlucoseLogDTO latestGlucoseLog;
 
 	private List<Map<String, Object>> glucoseThreshold;

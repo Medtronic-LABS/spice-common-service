@@ -72,8 +72,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers, HttpStatus status, WebRequest request) {
         Logger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                 getErrorStackString(ex)));
-        List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage)
-                .collect(Collectors.toList());
+        List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream()
+                .map(DefaultMessageSourceResolvable::getDefaultMessage).toList();
         return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.BAD_REQUEST, rejectedValues.toString()),
                 headers, status, request);
     }
@@ -108,20 +108,6 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
     }
 
-    /**
-     * Handles custom exception class, SpiceValidation.
-     *
-     * @param servicesException - SpiceValidation exception.
-     * @return ErrorMessage
-     */
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(value = SpiceValidation.class)
-    @ResponseBody
-    protected final ErrorMessage handleSpiceValidation(ServicesException servicesException) {
-        Logger.logError(StringUtil.constructString(servicesException.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(servicesException)));
-        return resolver.resolveError(HttpStatus.BAD_REQUEST, servicesException.getMessage());
-    }
 
     /**
      * This method handles BadRequest Exception.
@@ -205,7 +191,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
      * @return ErrorMessage - error trace message
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(value = ServicesException.class)
+    @ExceptionHandler(value = { ServicesException.class,
+            SpiceValidation.class })
     @ResponseBody
     protected final ErrorMessage handleException(ServicesException servicesException) {
         Logger.logError(StringUtil.constructString(servicesException.getClass().getName(),

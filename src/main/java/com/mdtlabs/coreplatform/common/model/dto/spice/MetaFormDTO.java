@@ -12,7 +12,7 @@ public class MetaFormDTO {
 	
 	private String formName;
 	
-	private List components;
+	private List<Map<String, Object>> components;
 	
 	public MetaFormDTO() {
 		

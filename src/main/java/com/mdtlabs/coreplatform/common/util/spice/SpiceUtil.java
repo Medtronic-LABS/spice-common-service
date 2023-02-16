@@ -6,11 +6,15 @@ import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLog;
 import com.mdtlabs.coreplatform.common.util.ConversionUtil;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * This is used to set the bp log details.
  *
  * @author Prabu Created on 07 Feb 2023
  */
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class SpiceUtil {
     
     /**

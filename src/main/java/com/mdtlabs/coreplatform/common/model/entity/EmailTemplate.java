@@ -28,30 +28,30 @@ import java.util.List;
 @Table(name = TableConstants.TABLE_EMAIL_TEMPLATE)
 public class EmailTemplate implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@Id
-	@Column(name = FieldConstants.ID)
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
+    @Id
+    @Column(name = FieldConstants.ID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
 
-	@Column(name = FieldConstants.TYPE)
-	private String type;
+    @Column(name = FieldConstants.TYPE)
+    private String type;
 
-	@Column(name = FieldConstants.VM_CONTENT)
-	private String vmContent;
+    @Column(name = FieldConstants.VM_CONTENT)
+    private String vmContent;
 
-	@Column(name = FieldConstants.BODY)
-	private String body;
+    @Column(name = FieldConstants.BODY)
+    private String body;
 
-	@Column(name = FieldConstants.TITLE)
-	private String title;
+    @Column(name = FieldConstants.TITLE)
+    private String title;
 
-	@Column(name = FieldConstants.APP_URL)
-	private String appUrl;
+    @Column(name = FieldConstants.APP_URL)
+    private String appUrl;
 
-	@OneToMany
-	@JoinColumn(name = FieldConstants.EMAIL_TEMPLATE_ID)
-	private List<EmailTemplateValue> emailTemplateValues;
+    @OneToMany
+    @JoinColumn(name = FieldConstants.EMAIL_TEMPLATE_ID)
+    private transient List<EmailTemplateValue> emailTemplateValues;
 
 }

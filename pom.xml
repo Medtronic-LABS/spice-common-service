@@ -31,7 +31,6 @@
 		<lombok-version>1.18.24</lombok-version>
 		<jackson-core-version>2.13.3</jackson-core-version>
 		<spring-web.version>5.3.21</spring-web.version>
-		<!-- <spring-cloud.version>Greenwich.SR1</spring-cloud.version> -->
 		<spring-cloud.version>2021.0.3</spring-cloud.version>
 		<spring-cloud-starter-openfeign.version>4.0.1</spring-cloud-starter-openfeign.version>
 		<spring-cloud-openfeign-core>4.0.1</spring-cloud-openfeign-core>

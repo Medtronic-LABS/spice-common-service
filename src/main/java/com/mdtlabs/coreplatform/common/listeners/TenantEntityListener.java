@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.common.listeners;
 
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+import java.util.Objects;
 import com.mdtlabs.coreplatform.common.contexts.UserSelectedTenantContextHolder;
 
 import javax.persistence.EntityNotFoundException;
@@ -19,18 +20,15 @@ public class TenantEntityListener {
     @PrePersist
     @PreUpdate
     public void prePersistAndUpdate(Object object) {
-        if (object instanceof TenantBaseEntity) {
-        	if (((TenantBaseEntity) object).getTenantId() != null) {
-        		
-        	} else {
-        		((TenantBaseEntity) object).setTenantId(UserSelectedTenantContextHolder.get());
-        	}
+        if (object instanceof TenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == null) {
+            ((TenantBaseEntity) object).setTenantId(UserSelectedTenantContextHolder.get());
         }
     }
 
     @PreRemove
     public void preRemove(Object object) {
-        if (object instanceof TenantBaseEntity && ((TenantBaseEntity) object).getTenantId() != UserSelectedTenantContextHolder.get()) {
+        if (object instanceof TenantBaseEntity
+                && !Objects.equals(((TenantBaseEntity) object).getTenantId(), UserSelectedTenantContextHolder.get())) {
             throw new EntityNotFoundException();
         }
     }

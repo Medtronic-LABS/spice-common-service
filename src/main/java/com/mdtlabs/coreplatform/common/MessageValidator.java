@@ -86,7 +86,7 @@ public class MessageValidator {
 		final Properties configProp = new Properties();
 		String arguments = null;
 		try {
-			InputStream in = getClass().getResourceAsStream(SUCCESS_PROPERTIES);
+			InputStream in = getClass().getResourceAsStream(getPropertyFileByType(type));
 			configProp.load(in);
 			arguments = MessageFormat.format(configProp.getProperty(messageKey), arg);
 		} catch (IOException ioe) {
@@ -109,7 +109,7 @@ public class MessageValidator {
 		String arguments = null;
 		String[] stringArg = arg.toArray(new String[0]);
 		try {
-			InputStream in = getClass().getResourceAsStream(SUCCESS_PROPERTIES);
+			InputStream in = getClass().getResourceAsStream(getPropertyFileByType(type));
 			configProp.load(in);
 			arguments = MessageFormat.format(configProp.getProperty(messageKey), stringArg);
 		} catch (IOException ioe) {

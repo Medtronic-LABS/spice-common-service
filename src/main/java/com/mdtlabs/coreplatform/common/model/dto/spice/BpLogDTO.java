@@ -1,17 +1,24 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
-import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
-import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
-import lombok.Data;
+import java.util.Date;
+import java.util.List;
 
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.validation.groups.Default;
-import java.util.Date;
-import java.util.List;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
+import com.mdtlabs.coreplatform.common.util.spice.EnrollmentInfo;
+import com.mdtlabs.coreplatform.common.util.spice.ScreeningInfo;
+import lombok.Data;
 
 /**
  * <p>
@@ -27,7 +34,18 @@ public class BpLogDTO {
 	private Long id;
 
     private Long tenantId; 
+    
+    private Long createdBy = getUserValue();
+    
+    private Long updatedBy = getUserValue();
 
+    @UpdateTimestamp
+    private Date updatedAt;
+    
+    private boolean isActive;
+    
+    private boolean isDeleted;
+    
     @NotNull(message = ErrorConstants.AVG_SYSTOLIC_NOT_NULL, groups = {Default.class, ScreeningInfo.class, EnrollmentInfo.class})
     private Integer avgSystolic;
 
@@ -47,6 +65,8 @@ public class BpLogDTO {
     private String cvdRiskLevel;
 
     private Integer cvdRiskScore;
+    
+    private boolean isLatest;
 
     private Boolean isRegularSmoker;
 
@@ -62,6 +82,8 @@ public class BpLogDTO {
 
     private String riskLevel;
 
+    private boolean isUpdatedFromEnrollment;
+    
     private String bpArm;
 
     private String bpPosition;
@@ -82,6 +104,19 @@ public class BpLogDTO {
 
     private String otherInsurance;
     
+    private Date bpTakenOn;
+    
+    private Long assessmentTenantId;
+    
+    private boolean isRedRiskPatient;
+    
+    private Boolean isBeforeHtnDiagnosis;
+    
+    private String unitMeasurement;
+    
+    private boolean isOldRecord;
+    
+    @CreationTimestamp
     private Date createdAt;
     
     private List<String> symptoms;
@@ -117,5 +152,18 @@ public class BpLogDTO {
         this.avgDiastolic = avgDiastolic;
         this.avgPulse = avgPulse;
         this.createdAt = createdAt;
+    }
+	
+	/**
+     * This method is used to get user value
+     * 
+     * @return String - user value
+     */
+    @JsonIgnore
+    public long getUserValue() {
+        if (null != UserContextHolder.getUserDto()) {
+            return UserContextHolder.getUserDto().getId();
+        }
+        return Constants.ZERO;
     }
 }

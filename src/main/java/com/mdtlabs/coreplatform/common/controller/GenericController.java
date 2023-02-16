@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +39,7 @@ public class GenericController<T extends BaseEntity> {
 		try {
 			return new ResponseEntity<>(genericService.save(entity), HttpStatus.OK);
 		} catch (Exception e) {
-			return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 
@@ -47,11 +49,11 @@ public class GenericController<T extends BaseEntity> {
 	 * @return ResponseEntity<T> - entity object
 	 */
 	@GetMapping
-	public ResponseEntity<T> findAll() {
+	public ResponseEntity<List<T>> findAll() {
 		try {
-			return new ResponseEntity(genericService.findAll(), HttpStatus.OK);
+			return new ResponseEntity<>(genericService.findAll(), HttpStatus.OK);
 		} catch (Exception e) {
-			return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 
@@ -66,12 +68,12 @@ public class GenericController<T extends BaseEntity> {
 		try {
 			T entity = genericService.findById(id);
 			if (entity != null) {
-				return new ResponseEntity(entity, HttpStatus.OK);
+				return new ResponseEntity<>(entity, HttpStatus.OK);
 			} else {
-				return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+				return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 			}
 		} catch (Exception e) {
-			return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 

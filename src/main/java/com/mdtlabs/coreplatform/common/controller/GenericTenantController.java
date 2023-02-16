@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +38,7 @@ public class GenericTenantController<T extends TenantBaseEntity> {
 		try {
 			return new ResponseEntity<>(genericTenantService.save(entity), HttpStatus.OK);
 		} catch (Exception e) {
-			return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 
@@ -46,11 +48,11 @@ public class GenericTenantController<T extends TenantBaseEntity> {
 	 * @return ResponseEntity<T> - entity object
 	 */
 	@GetMapping
-	public ResponseEntity<T> findAll() {
+	public ResponseEntity<List<T>> findAll() {
 		try {
-			return new ResponseEntity(genericTenantService.findAll(), HttpStatus.OK);
+			return new ResponseEntity<>(genericTenantService.findAll(), HttpStatus.OK);
 		} catch (Exception e) {
-			return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 
@@ -65,12 +67,12 @@ public class GenericTenantController<T extends TenantBaseEntity> {
 		try {
 			T entity = genericTenantService.findById(id);
 			if (entity != null) {
-				return new ResponseEntity(entity, HttpStatus.OK);
+				return new ResponseEntity<>(entity, HttpStatus.OK);
 			} else {
-				return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+				return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 			}
 		} catch (Exception e) {
-			return new ResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 }

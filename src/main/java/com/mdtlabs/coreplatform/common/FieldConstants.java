@@ -30,7 +30,6 @@ public final class FieldConstants {
     public static final String ABBREVIATION = "abbreviation";
     public static final String OFFSET = "\"offset\"";
     public static final String TIMEZONE_ID = "timezone_id";
-    // public static final String MEDICATION_NAME = "medication_name";
     public static final String DESCRIPTION = "description";
     public static final String OTHER_SYMPTOM = "other_symptom";
     public static final String SYMPTOM_ID = "symptom_id";
@@ -206,16 +205,6 @@ public final class FieldConstants {
     // region customization fields
     public static final String FORM_INPUT = "form_input";
     public static final String COUNTY = "county_id";
-    // Program fields
-    // public static final String OPERATING_UNIT = "operating_unit_id";
-    // public static final String ACCOUNT = "account_id";
-    // public static final String SITE = "site_id";
-    // public static final String QUESTION_ID = "question_id";
-    // public static final String ANSWER_ID = "answer_id";
-    // public static final String SCORE = "score";
-    // public static final String MENTAL_HEALTH_DETAILS_ID =
-    // "mental_health_details_id";
-    // public static final String PATIENT_VISIT_ID = "patient_visit_id";
     public static final String IS_PROVISIONAL = "is_provisional";
     public static final String ANTENATAL_CHECK_FREQUENCY = "antenatal_check_frequency";
     public static final String DIABETIC_FOOT_CHECK_FREQUENCY = "diabetic_foot_check_frequency";
@@ -224,23 +213,10 @@ public final class FieldConstants {
     public static final String BG_CHECK_FREQUENCY = "bg_check_frequency";
     public static final String BP_CHECK_FREQUENCY = "bp_check_frequency";
     public static final String MEDICAL_REVIEW_FREQUENCY = "medical_review_frequency";
-    // public static final String = "";
     public static final String FREQUENCY_NAME = "frequency_name";
     public static final String FREQUENCY_TYPE = "frequency_type";
     public static final String DURATION = "duration";
     public static final String PERIOD = "period";
-    // public static final String COMORBIDITY_ID = "comorbidity_id";
-    // public static final String OTHER_COMORBIDITY = "other_comorbidity";
-    // public static final String IS_DIABETES_DIAGNOSIS = "is_diabetes_diagnosis";
-    // public static final String DIABETES_DIAG_CONTROLLED_TYPE =
-    // "diabetes_diag_controlled_type";
-    // public static final String DIABETES_PATIENT_TYPE = "diabetes_patient_type";
-    // public static final String HTN_PATIENT_TYPE = "htn_patient_type";
-    // public static final String DIABETES_DIAGNOSIS = "diabetes_diagnosis";
-    // public static final String IS_HTN_DIAGNOSIS = "is_htn_diagnosis";
-    // public static final String DIABETES_YEAR_OF_DIAGNOSIS =
-    // "diabetes_year_of_diagnosis";
-    // public static final String HTN_YEAR_OF_DIAGNOSIS = "htn_year_of_diagnosis";
     public static final String NEXT_BP_ASSESSMENT_DATE = "next_bp_assesment_date";
     public static final String NEXT_BG_ASSESSMENT_DATE = "next_bg_assesment_date";
     // account fields
@@ -254,8 +230,6 @@ public final class FieldConstants {
     public static final String WORKFLOW = "workflow";
     public static final String CLINICAL = "clinical";
     public static final String CUSTOMIZED = "customized";
-    public static final Map<String, String> CLINICAL_WORKFLOW_TYPE = Map.of(CLINICAL, "clinical", CUSTOMIZED,
-            "customized");
     // Site fields
     public static final String ADDRESS_TYPE = "address_type";
     public static final String ADDRESS_USE = "address_use";
@@ -276,7 +250,6 @@ public final class FieldConstants {
     public static final String UNIT = "unit";
     public static final String DISPLAY_NAME = "display_name";
     public static final String UNIT_ID = "unit_id";
-    // public static final String LAB_TEST_RESULT_ID = "lab_test_result_id";
 
     // Program fields
     public static final String OPERATING_UNIT = "operating_unit_id";
@@ -397,7 +370,6 @@ public final class FieldConstants {
     public static final String ASSESSED_DATE = "assessed_date";
     public static final String ASSESSED_BY = "assessed_by";
     public static final String REFERRED_DATE = "referred_date";
-    // public static final String REFERRED_BY = "referred_by";
     public static final String CLINICAL_NOTE = "clinical_note";
     public static final String OTHER_NOTE = "other_note";
     public static final String IS_VIEWED = "is_viewed";

@@ -23,8 +23,4 @@ public class SearchRequestDTO extends PaginateDTO {
 
     private String userType;
 
-	// private int offset;
-
-	// private String sortField;
-
 }

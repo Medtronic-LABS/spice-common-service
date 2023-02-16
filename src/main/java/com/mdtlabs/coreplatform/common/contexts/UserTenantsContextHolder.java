@@ -2,6 +2,9 @@ package com.mdtlabs.coreplatform.common.contexts;
 
 import java.util.List;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * The end user tenant id are stored in this context.
  * 
@@ -25,7 +28,7 @@ import java.util.List;
  * 
  * @author VigneshKumar created on Jun 30, 2022
  */
-
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class UserTenantsContextHolder {
 
 	private static final ThreadLocal<List<Long>> USER_TENANTS_CONTEXT = new ThreadLocal<>();

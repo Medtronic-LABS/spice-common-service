@@ -44,7 +44,7 @@ public class EmailDTO implements Serializable {
 
 	private List<String> fileNames;
 
-	private List<EmailTemplateValue> emailTemplateValues;
+	private transient List<EmailTemplateValue> emailTemplateValues;
 
 	private String vmContent;
 	

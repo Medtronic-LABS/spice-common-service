@@ -21,6 +21,7 @@ import io.jsonwebtoken.ExpiredJwtException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -165,13 +166,11 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		ObjectMapper objectMapper = new ObjectMapper();
 		userDetail = objectMapper.readValue(rawJson, UserDTO.class);
 		userDetail.setAuthorization(jwtToken);
-		if (null != tenants) {
-			if (tenants instanceof List) {
-				List<Long> tenantIds = (List<Long>) tenants;
-				UserTenantsContextHolder.set(tenantIds);
-			}
+        if (null != tenants && tenants instanceof List) {
+            List<Long> tenantIds = (List<Long>) tenants;
+            UserTenantsContextHolder.set(tenantIds);
 
-		}
+        }
 		if (null != userDetail.getTimezone()) {
 			CustomDateSerializer.USER_ZONE_ID = userDetail.getTimezone().getOffset();
 		}
@@ -326,15 +325,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			try {
 				String contentString = new String(content, contentEncoding);
 				boolean logInfo = true;
-				if (contentString.startsWith("{") && contentString.endsWith("}")) {
-					JSONObject json = new JSONObject(contentString);
-					if (json.has("entityList") && json.get("entityList") instanceof JSONArray) {
-						JSONArray entityList = (JSONArray) json.get("entityList");
-						if (entityList.length() > 1) {
-							logInfo = false;
-						}
-					}
-				}
+				logInfo = setLogInfo(contentString, logInfo);
 				if (logInfo) {
 					Stream.of(contentString.split(Constants.SPLIT_CONTENT)).forEach(line -> log.info("{}", line));
 				}
@@ -345,6 +336,29 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			log.info("{} [{} bytes content]", prefix, content.length);
 		}
 	}
+
+    /**
+     * <p>
+     * Sets log information value based on content string.
+     * </p>
+     *
+     * @param contentString - content string
+     * @param logInfo - true or false
+     * @return boolean - true or false
+     * @throws JSONException
+     */
+    private boolean setLogInfo(String contentString, boolean logInfo) throws JSONException {
+        if (contentString.startsWith("{") && contentString.endsWith("}")) {
+        	JSONObject json = new JSONObject(contentString);
+        	if (json.has(Constants.ENTITY_LIST) && json.get(Constants.ENTITY_LIST) instanceof JSONArray) {
+        		JSONArray entityList = (JSONArray) json.get(Constants.ENTITY_LIST);
+        		if (entityList.length() > 1) {
+        			logInfo = false;
+        		}
+        	}
+        }
+        return logInfo;
+    }
 
 	/**
 	 * <p>

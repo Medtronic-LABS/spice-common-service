@@ -19,6 +19,6 @@ public class LabTestResultRangeRequestDTO extends CommonRequestDTO implements Se
     private Long labTestResultId;
 
     @Valid
-    private List<LabTestResultRangeDTO> labTestResultRanges;
+    private transient List<LabTestResultRangeDTO> labTestResultRanges;
 
 }

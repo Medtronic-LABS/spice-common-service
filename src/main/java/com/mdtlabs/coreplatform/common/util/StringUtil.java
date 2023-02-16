@@ -1,6 +1,10 @@
 package com.mdtlabs.coreplatform.common.util;
 
 import com.mdtlabs.coreplatform.common.Constants;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,6 +27,7 @@ import java.util.stream.Collectors;
  * @author Prabu created on Nov 02, 2022
  *
  */
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class StringUtil {
 	
 	private static final Logger logger = LoggerFactory.getLogger(StringUtil.class);

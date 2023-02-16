@@ -39,7 +39,6 @@ public class TenantAspect {
             entityManager
                     .unwrap(Session.class)
                     .enableFilter(Constants.TENANT_FILTER_NAME)
-                    //.setParameterList(Constants.TENANT_PARAMETER_NAME, UserTenantsContextHolder.get());
                     .setParameter(Constants.TENANT_PARAMETER_NAME, UserSelectedTenantContextHolder.get());
         }
     }

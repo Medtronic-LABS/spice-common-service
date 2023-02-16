@@ -19,7 +19,7 @@ public class PatientLabTestResponseDTO implements Serializable {
 
 	private static final long serialVersionUID = 4342728027730218148L;
 
-	private List<PatientLabTestDTO> patientLabTest;
+	private transient List<PatientLabTestDTO> patientLabTest;
 
-	private List<Map> patientLabtestDates;
+	private transient List patientLabtestDates;
 }

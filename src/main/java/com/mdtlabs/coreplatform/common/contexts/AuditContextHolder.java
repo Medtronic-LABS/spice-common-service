@@ -4,6 +4,9 @@ import java.util.List;
 
 import com.mdtlabs.coreplatform.common.model.entity.Audit;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * The audit information created before create or update the entity. That created 
  * information stored in this context. Once the operation will executed the audit 
@@ -30,9 +33,10 @@ import com.mdtlabs.coreplatform.common.model.entity.Audit;
  * @author VigneshKumar created on Jun 30, 2022
  */
 
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class AuditContextHolder {
 
-	private static final ThreadLocal<List<Audit>> AUDIT_CONTEXT = new ThreadLocal<>();
+    private static final ThreadLocal<List<Audit>> AUDIT_CONTEXT = new ThreadLocal<>();
 
 	public static void set(List<Audit> audit) {
 		AUDIT_CONTEXT.set(audit);

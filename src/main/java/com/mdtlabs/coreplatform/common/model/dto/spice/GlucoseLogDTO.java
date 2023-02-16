@@ -1,10 +1,17 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
+
 import lombok.Data;
 
 import java.util.Date;
 import java.util.List;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -13,7 +20,18 @@ public class GlucoseLogDTO {
 	private Long id;
 
 	private Double hba1c;
-
+	
+	private Long createdBy = getUserValue();
+	
+	private Long updatedBy = getUserValue();
+	
+	@UpdateTimestamp
+	private Date updatedAt;
+	
+	private boolean isActive;
+	
+	private boolean isDeleted;
+	
 	private String hba1cUnit;
 
 	private String glucoseType;
@@ -40,11 +58,22 @@ public class GlucoseLogDTO {
 	
 	private Long screeningId;
 	
+	private Long assessmentTenantId;
+	
+	private Date bgTakenOn;
+	
+	private boolean isOldRecord;
+	
 	private Long tenantId;
 
+	@CreationTimestamp
 	private Date createdAt;
     
     private List<String> symptoms;
+    
+    private Long glucoseLogId;
+    
+    private Boolean isBeforeDiabeticDiagnosis;
 
 	public GlucoseLogDTO(String glucoseType, Double glucoseValue, Date lastMealTime, Date glucoseDateTime,
 							String glucoseUnit) {
@@ -74,6 +103,19 @@ public class GlucoseLogDTO {
 		this.glucoseDateTime = glucoseDateTime;
 		this.glucoseUnit = glucoseUnit;
 		this.createdAt = createdAt;
-	}   
+	}  
+	
+	/**
+     * This method is used to get user value
+     * 
+     * @return String - user value
+     */
+    @JsonIgnore
+    public long getUserValue() {
+        if (null != UserContextHolder.getUserDto()) {
+            return UserContextHolder.getUserDto().getId();
+        }
+        return Constants.ZERO;
+    }
 
 }

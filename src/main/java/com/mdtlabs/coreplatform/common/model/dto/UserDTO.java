@@ -1,18 +1,24 @@
 package com.mdtlabs.coreplatform.common.model.dto;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.modelmapper.ModelMapper;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.model.dto.spice.CountryDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.common.model.entity.Role;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-
+import java.util.Collections;
 import lombok.Data;
 
 /**
@@ -26,14 +32,56 @@ import lombok.Data;
 public class UserDTO {
 
 	private long id;
+	
+	private Long createdBy = getUserValue();
+	
+	private Long updatedBy = getUserValue();
+	
+	@CreationTimestamp
+	private Date createdAt;
+	
+	@UpdateTimestamp
+	private Date updatedAt;
+	
+	private boolean isActive;
+	
+	private boolean isDeleted;
 
 	private String username;
+	
+	private String password;
 
 	private String gender;
 
 	private Set<Role> roles = new HashSet<>();
 
 	private boolean active; 
+	
+	private Date blockedDate;
+	
+	private String forgetPasswordToken;
+	
+    private Date forgetPasswordTime;
+
+    private int forgetPasswordCount;
+
+    private Date invalidLoginTime;
+
+    private int invalidLoginAttempts;
+    
+    private Date invalidResetTime;
+
+    private Boolean isPasswordResetEnabled;
+
+    private int passwordResetAttempts;
+
+    private boolean isLicenseAcceptance;
+    
+    private Date lastLoggedIn;
+
+    private Date lastLoggedOut;
+	
+	private String address;
 
 	private boolean accountExpired;
 
@@ -73,10 +121,16 @@ public class UserDTO {
 
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();
+		if (Objects.isNull(timezone)) {
+            return null;
+        }
 		return modelMapper.map(timezone, TimezoneDTO.class);
 	}
 	
 	public Set<RoleDTO> getRoles() {
+	    if (Objects.isNull(roles)) {
+            return Collections.emptySet();
+        }
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
 	}
 
@@ -87,5 +141,18 @@ public class UserDTO {
 		}
 		return modelMapper.map(country, CountryDTO.class);
 	}
+	
+	 /**
+     * This method is used to get user value
+     * 
+     * @return String - user value
+     */
+    @JsonIgnore
+    public long getUserValue() {
+        if (null != UserContextHolder.getUserDto()) {
+            return UserContextHolder.getUserDto().getId();
+        }
+        return Constants.ZERO;
+    }
 
 }

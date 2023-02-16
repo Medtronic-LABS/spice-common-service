@@ -36,24 +36,25 @@ public class ApiPermissionValidation {
     private ObjectMapper mapper = new ObjectMapper();
 
     @Before("@annotation(com.mdtlabs.coreplatform.common.annotations.ApiValidation)  && args(.., @RequestBody body)")
-    public void validateAspect(JoinPoint joinPoint, final Object body) throws Throwable {
+    public void validateAspect(JoinPoint joinPoint, final Object body) {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
                 .getRequest();
         List<Long> userTenants = UserTenantsContextHolder.get();
         UserDTO user = UserContextHolder.getUserDto();
-        if (Constants.METHOD_POST.equalsIgnoreCase(request.getMethod()) ||
-                Constants.METHOD_PUT.equalsIgnoreCase(request.getMethod()) ||
-                Constants.METHOD_DELETE.equalsIgnoreCase(request.getMethod()) ||
-                Constants.METHOD_PATCH.equalsIgnoreCase(request.getMethod())) {
-            if (!user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_USER)) && !user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_ADMIN))) {
-                Map<String, Object> requestBody = mapper.convertValue(body, Map.class);
-                if (requestBody.containsKey(Constants.TENANT_PARAMETER_NAME)) {
-                    if (!userTenants.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
-                        throw new Validation(20005);
-                    }
-                } else {
-                    throw new Validation(20006);
+        if (Constants.METHOD_POST.equalsIgnoreCase(request.getMethod())
+                || Constants.METHOD_PUT.equalsIgnoreCase(request.getMethod())
+                || Constants.METHOD_DELETE.equalsIgnoreCase(request.getMethod())
+                || Constants.METHOD_PATCH.equalsIgnoreCase(request.getMethod())
+                        && !user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_USER))
+                        && !user.getRoles().stream()
+                                .anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_ADMIN))) {
+            Map<String, Object> requestBody = mapper.convertValue(body, Map.class);
+            if (requestBody.containsKey(Constants.TENANT_PARAMETER_NAME)) {
+                if (!userTenants.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+                    throw new Validation(20005);
                 }
+            } else {
+                throw new Validation(20006);
             }
         }
     }

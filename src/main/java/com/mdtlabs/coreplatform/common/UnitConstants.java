@@ -21,27 +21,5 @@ public final class UnitConstants {
 
     public static final Map<String, String> METRIC_UNITS = Map.of(WEIGHT, "kg", HEIGHT, "cm", TEMPERATURE, "C"); 
     public static final Map<String, String> IMPERIAL_UNITS = Map.of(WEIGHT, "pounds", HEIGHT, "in", TEMPERATURE, "F"); 
-
     
-    /*
-     * DEFAULT_WEIGHT_UNIT_VALUE: 2.205,
-  DEFAULT_HEIGHT_UNIT_VALUE: 2.54,
-  METRIC: 'metric',
-  METRIC_UNITS: {
-    WEIGHT: 'kg',
-    HEIGHT: 'cm',
-    TEMPERATURE: 'C'
-  },
-  IMPERIAL: 'imperial',
-  IMPERIAL_UNITS: {
-    WEIGHT: 'pounds',
-    HEIGHT: 'in',
-    TEMPERATURE: 'F'
-  },
-  FIELDS: {
-    HEIGHT: 'height',
-    WEIGHT: 'weight',
-    TEMPERATURE: 'temperature'
-  }
-     */
 }

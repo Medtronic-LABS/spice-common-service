@@ -19,8 +19,6 @@ public class PatientBpLogsDTO {
 
 	private List<BpLogDTO> bpLogList;
 
-//	private List<String> symptomList;
-
 	private BpLogDTO latestBpLog;
 
 	private Map<String, Integer> bpThreshold;

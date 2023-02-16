@@ -2,6 +2,9 @@ package com.mdtlabs.coreplatform.common.contexts;
 
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * When the end user submits the any request after successful login, the jwt
  * token is required to determine which user currently logged in. This used to
@@ -28,6 +31,7 @@ import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
  * @author VigneshKumar created on Jun 30, 2022
  */
 
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class UserContextHolder {
 
 	private static final ThreadLocal<UserDTO> USER_CONTEXT = new ThreadLocal<>();

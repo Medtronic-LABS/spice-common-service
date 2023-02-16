@@ -1,5 +1,8 @@
 package com.mdtlabs.coreplatform.common.contexts;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * When the end user submits the any request after successful login, the jwe
  * token is required to determine which user currently logged in. This used to
@@ -26,6 +29,7 @@ package com.mdtlabs.coreplatform.common.contexts;
  * @author VigneshKumar created on Jun 30, 2022
  */
 
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class UserSelectedTenantContextHolder {
 
 	private static final ThreadLocal<Long> USER_TENANT_CONTEXT = new ThreadLocal<>();

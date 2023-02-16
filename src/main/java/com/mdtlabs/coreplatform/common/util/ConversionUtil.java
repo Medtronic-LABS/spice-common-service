@@ -3,9 +3,13 @@ package com.mdtlabs.coreplatform.common.util;
 import com.mdtlabs.coreplatform.common.UnitConstants;
 import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancyDetailsDTO;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.Calendar;
 import java.util.Date;
 
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class ConversionUtil {
 
     /**
@@ -17,7 +21,7 @@ public class ConversionUtil {
      * 
      */
     public static double convertHeight(double value, String convertUnit) {
-        Double height = 0.0d;
+        Double height;
         if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             height = (value * UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
         } else {
@@ -36,7 +40,7 @@ public class ConversionUtil {
      * 
      */
     public static float convertTemperature(float value, String convertUnit) {
-        float temperature = 0.0f;
+        float temperature;
         if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             temperature = (((value - 32) * 5) / 9);
         } else {
@@ -54,7 +58,7 @@ public class ConversionUtil {
      * @author Shrikanth
      */
     public static double convertWeight(double value, String convertUnit) {
-        double weight = 0.0d;
+        double weight;
         if (convertUnit.equals(UnitConstants.IMPERIAL)) {
             weight = (value / UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
         } else {

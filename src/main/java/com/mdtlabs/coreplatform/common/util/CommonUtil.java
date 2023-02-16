@@ -3,6 +3,10 @@ package com.mdtlabs.coreplatform.common.util;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.math.NumberUtils;
 import org.springframework.http.HttpEntity;
@@ -28,6 +32,7 @@ import java.util.regex.Pattern;
  * @author Vigneshkumar created on Jun 30, 2022
  *
  */
+@NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class CommonUtil {
 
     /**

@@ -29,7 +29,7 @@ public class CustomizedModule extends TenantBaseEntity {
 	@NotNull
     @Column(name = FieldConstants.MODULE_VALUE, columnDefinition = "jsonb")
     @Type(type = "jsonb")
-    private Map<String, Object> moduleValue;
+    private transient Map<String, Object> moduleValue;
 
     @NotBlank
     @Column(name = FieldConstants.SCREEN_TYPE)

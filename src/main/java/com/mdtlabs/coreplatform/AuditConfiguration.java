@@ -60,10 +60,10 @@ public class AuditConfiguration {
 					throws CallbackException {
 				Audit audit = new Audit();
 				if (entity.getClass().getSimpleName().equals(Constants.AUDIT)) {
-					return true;
+					return false;
 				} else {
 					try {
-						createAudit(entity, audit, id);
+						createAudit(entity, audit);
 					} catch (IllegalAccessException | InvocationTargetException e) {
 						Logger.logError(e);
 					}
@@ -80,7 +80,7 @@ public class AuditConfiguration {
 			 * @throws IllegalAccessException
 			 * @throws InvocationTargetException
 			 */
-			private void createAudit(Object entity, Audit audit, Serializable id)
+			private void createAudit(Object entity, Audit audit)
 					throws IllegalAccessException, InvocationTargetException {
 				if (!entity.getClass().getSimpleName().equals(Constants.AUDIT)) {
 					Class userClass = entity.getClass();
@@ -99,13 +99,11 @@ public class AuditConfiguration {
 								audit.setColumnName(userClassMethod.getName().substring(Constants.NUMBER_THREE));
 								audit.setEntity(entity.getClass().getSimpleName());
 								audit.setNewValue(userClassValue.toString());
-								//audit.setEntityId(baseEntity.getId());
 								auditListToBeSaved.add(audit);
 							}
 						}
 					}
 					AuditContextHolder.set(auditListToBeSaved);
-					//authenticationFilter().commonRepository.saveAll(auditListToBeSaved);
 				}
 
 			}
@@ -113,13 +111,12 @@ public class AuditConfiguration {
 			@Override
 			public boolean onFlushDirty(Object entity, Serializable id, Object[] currentState, Object[] previousState,
 					String[] propertyNames, Type[] types) {
-				Audit audit = new Audit();
 				List<Audit> updateAuditListToBeSaved = new ArrayList<>();
 				for (int iterator = Constants.ZERO; iterator < currentState.length; iterator++) {
 					if (!Objects.deepEquals(currentState[iterator], previousState[iterator])
 							&& Objects.nonNull(currentState[iterator])
 							&& (Objects.nonNull(currentState[iterator]) && Objects.nonNull(previousState[iterator]))) {
-						audit = new Audit();
+						Audit audit = new Audit();
 						audit.setAction(Constants.UPDATE.toUpperCase());
 						audit.setColumnName(propertyNames[iterator]);
 						audit.setEntity(entity.getClass().getSimpleName());
@@ -130,10 +127,10 @@ public class AuditConfiguration {
 					}
 				}
 				AuditContextHolder.set(updateAuditListToBeSaved);
-				//authenticationFilter().commonRepository.saveAll(updateAuditListToBeSaved);
 				return true;
 			}
 			
+			@Override
 			public void postFlush(Iterator iterator) {
                 long entityId = 0;
                 List<Audit> auditList = AuditContextHolder.get();

@@ -8,7 +8,7 @@ package com.mdtlabs.coreplatform.common;
  * @author Niraimathi S created on Nov 16, 2022
  */
 public final class ErrorConstants {
-    public ErrorConstants() {
+    private ErrorConstants() {
     }
 
     public static final String COUNTRY_ID_NOT_NULL = "Country id must not be null";

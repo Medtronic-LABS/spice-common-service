@@ -202,7 +202,7 @@ public class ScreeningLog extends TenantBaseEntity {
     private List<BpLogDetails> bpLogDetails;
 
     @Transient
-    private GlucoseLogDTO glucoseLog;
+    private transient GlucoseLogDTO glucoseLog;
 
     @Transient
     private Long bpLogId;
