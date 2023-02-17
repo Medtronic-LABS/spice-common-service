@@ -503,4 +503,5 @@ public final class FieldConstants {
     public static final String TRANSFER_STATUS = "transfer_status";
     public static final String IS_SHOW = "is_show";
     public static final String OLD_PROGRAM_ID = "old_program_id";
+    public static final String CULTURE_VALUE_ANSWERS = "culture_value_answers";
 }

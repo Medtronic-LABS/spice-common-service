@@ -47,5 +47,9 @@ public class Lifestyle extends BaseEntity {
     
     @Column(name = FieldConstants.CULTURE_ID)
     private Long cultureId;
+    
+    @Type(type = "jsonb")
+    @Column(name = FieldConstants.CULTURE_VALUE_ANSWERS, columnDefinition = "jsonb")
+    private String cultureValueAnswers;
 
 }
