@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import com.mdtlabs.coreplatform.common.model.entity.spice.UserToken;
+import com.mdtlabs.coreplatform.common.repository.UserTokenRepository;
 
 /**
  * 
@@ -26,22 +28,33 @@ public class UserTokenServiceImpl implements UserTokenService {
 
     @Autowired
     private CommonRepository commonRepository;
+    
+    @Autowired
+    private UserTokenRepository userTokenRepository;
 
     /**
      * {@inheritDoc}
      */
-    public void saveUserToken(String authToken, String username) {
+    public void saveUserToken(String authToken, String username, String client, long userId) {
         String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
                 .append(Constants.COLON).append(username).append(Constants.COLON).append(authToken).toString();
         redisTemplate.opsForList().leftPush(key, authToken);
         redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
+        UserToken usertoken = new UserToken();
+        usertoken.setAuthToken(authToken);
+        usertoken.setClient(client);
+        usertoken.setUserId(userId);
+        userTokenRepository.save(usertoken);
     }
 
     /**
      * {@inheritDoc}
      */
-    public void deleteUserTokenByToken(String redisKey) {
+    public void deleteUserTokenByToken(String redisKey, String token) {
         redisTemplate.delete(redisKey);
+        UserToken userToken = userTokenRepository.findByAuthToken(token);
+        userToken.setActive(Constants.BOOLEAN_FALSE);
+        userTokenRepository.save(userToken);
     }
 
     /**
