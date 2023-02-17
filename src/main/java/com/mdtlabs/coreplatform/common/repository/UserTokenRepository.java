@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import com.mdtlabs.coreplatform.common.model.entity.spice.UserToken;
+import com.mdtlabs.coreplatform.common.model.entity.UserToken;
 
 /**
  * <p>

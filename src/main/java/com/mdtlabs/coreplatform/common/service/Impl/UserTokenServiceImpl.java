@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import com.mdtlabs.coreplatform.common.model.entity.spice.UserToken;
+import com.mdtlabs.coreplatform.common.model.entity.UserToken;
 import com.mdtlabs.coreplatform.common.repository.UserTokenRepository;
 
 /**
