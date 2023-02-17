@@ -1,8 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import lombok.Data;
-
 import java.util.List;
+
+import com.mdtlabs.coreplatform.common.model.entity.Culture;
+
+import lombok.Data;
 
 /**
  * This class is a Data transfer object for Site entity.
@@ -13,8 +15,18 @@ import java.util.List;
 @Data
 public class SiteDTO {
 	private Long id;
+	
 	private String name;
+	
 	private Long tenantId;
+	
 	private List<String> roleName;
+	
 	private List<String> displayName;
+	
+	private Culture culture;
+	
+	public MedicalReviewStaticDataListDTO getCulture() {
+	    return new MedicalReviewStaticDataListDTO(culture.getId());
+	}
 }

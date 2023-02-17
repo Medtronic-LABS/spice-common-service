@@ -1,5 +1,13 @@
 package com.mdtlabs.coreplatform.common.repository;
 
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.model.entity.Account;
 import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
@@ -9,12 +17,6 @@ import com.mdtlabs.coreplatform.common.model.entity.Culture;
 import com.mdtlabs.coreplatform.common.model.entity.Subcounty;
 import com.mdtlabs.coreplatform.common.model.entity.Timezone;
 import com.mdtlabs.coreplatform.common.model.entity.User;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 /**
  * <p>
@@ -39,6 +41,10 @@ public interface DataRepository extends JpaRepository<User, Long> {
     public static final String GET_CULTURE_BY_ID = "select culture from Culture as culture where culture.id=:id AND culture.isDeleted=false";
     public static final String GET_COUNTRY_BY_ID_AND_IS_DELETED = "select country from Country as country where country.id =:id and country.isDeleted = false";
     public static final String GET_ACCOUNT_BY_ID = "select account from Account as account where account.id= :id and account.isDeleted=false";
+    public static String GET_BY_CUSTOMIZATION_ID = "SELECT account FROM Account AS account JOIN "
+        + "account.customizedWorkflows as workflow where workflow.id=:id and account.isActive=true "
+        + "AND account.isDeleted=false";
+    
 
 	/**
 	 * <p>
@@ -143,5 +149,16 @@ public interface DataRepository extends JpaRepository<User, Long> {
      */
     @Query(value = GET_ACCOUNT_BY_ID)
     public Account getAccountById(@Param(FieldConstants.ID) Long accountId);
+    
+    /**
+     * <p>
+     * Finds account with give customized workflow ID
+     * </p>
+     * 
+     * @param id - customized workflow ID
+     * @return List - List of account entity
+     */
+    @Query(value = GET_BY_CUSTOMIZATION_ID)
+    public List<Account> getAccountByCustomizedWorkflowIds(@Param(Constants.ID) long id);
 
 }

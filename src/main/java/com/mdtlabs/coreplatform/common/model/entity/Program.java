@@ -47,7 +47,7 @@ public class Program extends TenantBaseEntity {
     @Fetch(FetchMode.SELECT)
     @JoinTable(name = TableConstants.TABLE_DELETED_SITE_PROGRAM, joinColumns = {
         @JoinColumn(name = FieldConstants.PROGRAM_ID)}, inverseJoinColumns = {
-        @JoinColumn(name = FieldConstants.SITE_ID)})
+            @JoinColumn(name = FieldConstants.SITE_ID)})
     private Set<Site> deletedSites;
     
     /**
