@@ -59,7 +59,7 @@ public class PatientDetailDTO {
 
     private String otherInsurance;
 
-    private boolean isSupportGroup;
+    private Boolean isSupportGroup;
 
     private String supportGroup;
 
@@ -79,7 +79,7 @@ public class PatientDetailDTO {
 
     private String otherLanguages;
 
-    private boolean lote;
+    private Boolean lote;
 
     private String homeMedicalDevices;
 

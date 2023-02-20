@@ -95,7 +95,7 @@ public class Patient extends TenantBaseEntity {
     private String otherInsurance;
 
     @Column(name = FieldConstants.IS_SUPPORT_GROUP)
-    private boolean isSupportGroup;
+    private Boolean isSupportGroup;
 
     @Column(name = FieldConstants.SUPPORT_GROUP)
     private String supportGroup;
@@ -128,7 +128,7 @@ public class Patient extends TenantBaseEntity {
     private String erVisitReason;
 
     @Column(name = FieldConstants.LOTE)
-    private boolean lote;
+    private Boolean lote;
 
     @Column(name = FieldConstants.HOME_MEDICAL_DEVICES)
     private String homeMedicalDevices;
@@ -140,7 +140,7 @@ public class Patient extends TenantBaseEntity {
     private Long emrNumber;
 
     @Column(name = FieldConstants.IS_ER_VISIT_HISTORY)
-    private boolean isErVisitHistory;
+    private Boolean isErVisitHistory;
 
     @Column(name = FieldConstants.ZIP_CODE)
     private Long zipCode;
