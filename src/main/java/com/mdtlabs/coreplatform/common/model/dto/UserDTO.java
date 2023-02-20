@@ -1,20 +1,24 @@
 package com.mdtlabs.coreplatform.common.model.dto;
 
-import com.mdtlabs.coreplatform.common.model.dto.spice.CountryDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Country;
-import com.mdtlabs.coreplatform.common.model.entity.Organization;
-import com.mdtlabs.coreplatform.common.model.entity.Role;
-import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-import lombok.Data;
-import org.modelmapper.ModelMapper;
-
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.modelmapper.ModelMapper;
+
+import com.mdtlabs.coreplatform.common.model.dto.spice.CountryDTO;
+import com.mdtlabs.coreplatform.common.model.entity.Country;
+import com.mdtlabs.coreplatform.common.model.entity.Organization;
+import com.mdtlabs.coreplatform.common.model.entity.Role;
+import com.mdtlabs.coreplatform.common.model.entity.Timezone;
+
+import lombok.Data;
+
 /**
+ * <p>
  * This is a DTO class for user entity.
+ * </p>
  *
  * @author Vigneshkumar Created on 30 Jun 2022
  */
@@ -73,7 +77,7 @@ public class UserDTO {
 	}
 	
 	public Set<RoleDTO> getRoles() {
-		return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
+        return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
 	}
 
 	public CountryDTO getCountry() {

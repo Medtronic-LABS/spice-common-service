@@ -42,8 +42,7 @@ public interface DataRepository extends JpaRepository<User, Long> {
     public static final String GET_COUNTRY_BY_ID_AND_IS_DELETED = "select country from Country as country where country.id =:id and country.isDeleted = false";
     public static final String GET_ACCOUNT_BY_ID = "select account from Account as account where account.id= :id and account.isDeleted=false";
     public static String GET_BY_CUSTOMIZATION_ID = "SELECT account FROM Account AS account JOIN "
-        + "account.customizedWorkflows as workflow where workflow.id=:id and account.isActive=true "
-        + "AND account.isDeleted=false";
+        + "account.customizedWorkflows as workflow where workflow.id=:id and account.isDeleted=false";
     
 
 	/**

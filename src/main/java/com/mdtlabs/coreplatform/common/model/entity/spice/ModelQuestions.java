@@ -1,9 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
-import lombok.Data;
+import java.util.List;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -12,8 +9,21 @@ import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import java.util.List;
 
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
+
+import lombok.Data;
+
+/**
+ * <p>
+ * This class is an entity used to represent questions from the application.
+ * </p>
+ *
+ * @author Niraimathi S created on Jun 30, 2022 
+ *
+ */
 @Entity
 @Data
 @Table(name = TableConstants.MODEL_QUESTIONS)
@@ -40,7 +50,7 @@ public class ModelQuestions extends BaseEntity {
     private boolean isMandatory;
     
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	@JoinColumn(name = FieldConstants.QUESTION_ID)
+	    @JoinColumn(name = FieldConstants.QUESTION_ID)
     private List<ModelAnswers> modelAnswers;
     
     @Column(name = FieldConstants.CULTURE_VALUE)

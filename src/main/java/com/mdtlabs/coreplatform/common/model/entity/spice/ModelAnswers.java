@@ -1,18 +1,21 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
-import lombok.Data;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
+
+import lombok.Data;
+
 /**
+ * <p>
  * This class is an entity used to represent answers for questions form the application.
- * 
- * @author Niraimathi S
+ * </p>
+ *
+ * @author Niraimathi S created on Jun 30, 2022
  *
  */
 @Data
