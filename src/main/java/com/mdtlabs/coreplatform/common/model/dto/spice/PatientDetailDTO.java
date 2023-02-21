@@ -93,7 +93,7 @@ public class PatientDetailDTO {
 
     private Date enrollmentDate;
 
-    private Long virutualId;
+    private Long virtualId;
 
     private Float height;
 
