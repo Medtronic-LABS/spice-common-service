@@ -19,4 +19,6 @@ public class DiagnosisListDTO {
     private String type;
     
     private String gender;
+
+    private int displayOrder;
 }

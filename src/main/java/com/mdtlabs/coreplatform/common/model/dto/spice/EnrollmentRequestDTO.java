@@ -47,7 +47,7 @@ public class EnrollmentRequestDTO {
     @Valid
     private BioDataDTO bioData;
 
-    private Long patientTrackerId;
+    private Long patientTrackId;
 
     @NotNull(message = ErrorConstants.AGE_NOT_NULL)
     @PositiveOrZero(message = ErrorConstants.AGE_MIN_VALUE)
