@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.mdtlabs.coreplatform.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
@@ -24,6 +26,7 @@ import lombok.Data;
  * @author Vigneshkumar Created on 30 Jun 2022
  */
 @Data
+@JsonInclude(Include.NON_NULL)
 public class UserListDTO {
     
     private long id;

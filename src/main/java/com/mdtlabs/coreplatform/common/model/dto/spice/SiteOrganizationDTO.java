@@ -75,4 +75,6 @@ public class SiteOrganizationDTO {
     private Long cultureId;
 
     private Long parentOrganizationId;
+    
+    private Long tenantId;
 }

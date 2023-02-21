@@ -356,7 +356,6 @@ public class DateUtil {
                                                                           // offset
         df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
         String nowAsISO = df.format(calendar.getTime());
-        System.out.println(nowAsISO);
         return nowAsISO;
     }
 
