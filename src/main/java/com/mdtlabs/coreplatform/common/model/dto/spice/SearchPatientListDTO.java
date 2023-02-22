@@ -35,7 +35,7 @@ public class SearchPatientListDTO {
 
     private String patientStatus;
 
-    private Boolean isRedRiskPatient;
+    private boolean isRedRiskPatient;
 
     private Date enrollmentAt;
 
