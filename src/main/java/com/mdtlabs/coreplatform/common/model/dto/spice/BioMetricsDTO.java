@@ -15,7 +15,7 @@ public class BioMetricsDTO {
 
     private Double bmi;
 
-    private boolean isRegularSmoker;
+    private Boolean isRegularSmoker;
 
     private Boolean isPregnant;
 

@@ -85,7 +85,7 @@ public class ScreeningLog extends TenantBaseEntity {
 
     @NotNull
     @Column(name = FieldConstants.IS_REGULAR_SMOKER)
-    private boolean isRegularSmoker;
+    private Boolean isRegularSmoker;
 
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
@@ -127,7 +127,7 @@ public class ScreeningLog extends TenantBaseEntity {
     private Date glucoseDateTime;
 
     @Column(name = FieldConstants.IS_BEFORE_DIABETIC_DIAGNOSIS)
-    private Boolean isBeforeDiabeticDiagnosis;
+    private Boolean isBeforeDiabetesDiagnosis;
 
     @Column(name = FieldConstants.PHQ4_SCORE)
     private Integer phq4score;

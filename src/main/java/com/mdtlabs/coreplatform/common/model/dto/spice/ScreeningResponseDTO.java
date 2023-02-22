@@ -42,7 +42,7 @@ public class ScreeningResponseDTO {
 
     private Double bmi;
 
-    private boolean isRegularSmoker;
+    private Boolean isRegularSmoker;
 
     private Long countryId;
 

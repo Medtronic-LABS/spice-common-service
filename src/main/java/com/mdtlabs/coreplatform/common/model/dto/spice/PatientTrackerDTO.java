@@ -38,7 +38,7 @@ public class PatientTrackerDTO {
 
     private Double bmi;
 
-    private boolean isRegularSmoker;
+    private Boolean isRegularSmoker;
 
     private Long tenantId;
 

@@ -64,7 +64,7 @@ public class GlucoseLog extends TenantBaseEntity {
 	private boolean isOldRecord;
 
 	@Transient
-	private Boolean isBeforeDiabeticDiagnosis;
+	private Boolean isBeforeDiabetesDiagnosis;
 
 	@Transient
 	private Long glucoseLogId;

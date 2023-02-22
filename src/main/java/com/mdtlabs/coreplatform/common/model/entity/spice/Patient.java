@@ -101,7 +101,7 @@ public class Patient extends TenantBaseEntity {
     private String supportGroup;
 
     @Column(name = FieldConstants.IS_REGULAR_SMOKER)
-    private boolean isRegularSmoker;
+    private Boolean isRegularSmoker;
 
     @Column(name = FieldConstants.PROGRAM_ID)
     private Long programId;

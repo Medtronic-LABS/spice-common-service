@@ -54,7 +54,7 @@ public class PatientTracker extends TenantBaseEntity {
 	private Double bmi;
 
 	@Column(name = FieldConstants.IS_REGULAR_SMOKER)
-	private boolean isRegularSmoker;
+	private Boolean isRegularSmoker;
 
 	@Column(name = FieldConstants.COUNTRY_ID)
 	private Long countryId;

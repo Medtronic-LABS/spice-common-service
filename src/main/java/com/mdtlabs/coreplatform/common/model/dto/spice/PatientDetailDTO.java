@@ -63,7 +63,7 @@ public class PatientDetailDTO {
 
     private String supportGroup;
 
-    private boolean isRegularSmoker;
+    private Boolean isRegularSmoker;
 
     private Long programId;
 

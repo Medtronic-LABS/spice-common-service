@@ -24,4 +24,6 @@ public class CustomizationRequestDTO {
     private Long clinicalWorkflowId;
 
 	private Long accountId;
+	
+	private Long tenantId;
 }

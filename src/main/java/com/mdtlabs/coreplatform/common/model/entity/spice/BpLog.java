@@ -75,7 +75,7 @@ public class BpLog extends TenantBaseEntity {
 	private boolean isLatest;
 
 	@Column(name = FieldConstants.IS_REGULAR_SMOKER)
-	private boolean isRegularSmoker;
+	private Boolean isRegularSmoker;
 
 	@Column(name = FieldConstants.TYPE)
 	private String type;
