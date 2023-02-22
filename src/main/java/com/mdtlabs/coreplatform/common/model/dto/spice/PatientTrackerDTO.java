@@ -115,4 +115,9 @@ public class PatientTrackerDTO {
     private PrescriberDTO prescriberDetails;
 
     private List<LifestyleDTO> patientLifestyles;
+    
+    private Boolean isHtnDiagnosis;
+    
+    private Boolean isDiabetesDiagnosis;
+    
 }
