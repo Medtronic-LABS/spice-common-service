@@ -1,0 +1,21 @@
+package com.mdtlabs.coreplatform.common.model.dto.cfr;
+
+import lombok.Data;
+
+/**
+ * <p>
+ * Data transfer object class for User entity.
+ * </p>
+ *
+ * @author Vishwaeaswaran M.
+ */
+@Data
+public class UserDTO {
+
+    private Long id;
+    private String firstName;
+    private String lastName;
+    private String username;
+    private String email;
+    private Long tenantId;
+}

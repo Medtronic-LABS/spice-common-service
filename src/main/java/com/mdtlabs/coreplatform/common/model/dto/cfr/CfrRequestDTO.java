@@ -1,0 +1,41 @@
+package com.mdtlabs.coreplatform.common.model.dto.cfr;
+
+import java.util.List;
+
+import lombok.Data;
+
+/**
+ * <p>
+ * Request Data transfer object for the request parameters.
+ * </p>
+ *
+ * @author Vishwaeaswaran M.
+ */
+@Data
+public class CfrRequestDTO {
+
+    private Long id;
+    private String key;
+    private String searchTerm;
+    private Integer limit;
+    private Integer skip;
+    private Long countryId;
+    private Long operatingUnitId;
+    private Long accountId;
+    private Long siteId;
+    private Long tenantId;
+    private Boolean isRoleRemoved;
+    private String reportType;
+    private String date;
+    private String month;
+    private String year;
+    private List<String> genders;
+    private String fromDate;
+    private String toDate;
+    private Boolean dbmDiagnosis;
+    private Boolean htnDiagnosis;
+    private Boolean referAssessment;
+    private Boolean provisionalDiagnosis;
+    private List<Long> siteTenants;
+    private List<Long> removedSites;
+}
