@@ -30,10 +30,22 @@ public interface UserTokenService {
 	void deleteUserTokenByToken(String redisKey, String token); 
 
 	/**
-	 * This method used to get the api's with role which has permissions to access
-	 * 
+	 * <p>
+	 * This method used to get the api's with role which has permissions to access.
+	 *  </p>
+	 *
 	 * @return
 	 */
 	List<ApiRolePermission> getApiRolePermissions();
+	
+	/**
+	 * <p>
+	 * Deletes an user token.
+	 * </p>
+	 * 
+	 * @param username - user email ID
+	 * @param userId - user ID
+	 */
+    public void deleteUserTokenByUserName(String username, Long userId);
 
 }

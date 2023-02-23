@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -18,6 +20,24 @@ import com.mdtlabs.coreplatform.common.model.entity.UserToken;
 @Repository
 public interface UserTokenRepository extends JpaRepository<UserToken, Long> {
 
+    /**
+     * <p>
+     * Finds user token by user authentication token.
+     * </p>
+     * 
+     * @param token - authentication token
+     * @return UserToken
+     */
     UserToken findByAuthToken(String token);
+
+    /**
+     * <p>
+     * Finds user token by user ID.
+     * </p>
+     * 
+     * @param userId - user ID
+     * @return List - List  of UserToken
+     */
+    List<UserToken> findByUserId(Long userId);
 
 }
