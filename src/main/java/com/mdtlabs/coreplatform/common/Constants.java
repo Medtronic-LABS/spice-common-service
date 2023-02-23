@@ -603,6 +603,24 @@ public final class Constants {
     public static final String NAME = "name";
     public static final String STATUS = "status";
     public static final String CHILD_ORG_IDS = "childOrgIds";
+    public static final String MATCH_LEVEL = "matchLevel";
+    public static final String CITY = "city";
+    public static final String STATE = "state";
+    public static final String LOCATION_ID = "locationId";
+    public static final String SUGGESTIONS = "suggestions";
+    public static final String QUERY = "&query=";
+    public static final String LOCATION_ID_URL = "&locationId=";
+    public static final String LOCATION = "Location";
+    public static final String MAX_RESULT_LIMIT = "&maxresults=20";
+    public static final String RESPONSE = "Response";
+    public static final String VIEW = "View";
+    public static final String RESULT = "Result";
+    public static final String COUNTY = "County";
+    public static final Number SUCCESS_STATUS_CODE = 200;
+    public static final String DISPLAY_POSITION = "DisplayPosition";
+    public static final String ADDRESS = "Address";
+    public static final String GEOCODE_URL = "https://geocoder.ls.hereapi.com/6.2/geocode.json?apiKey=";
+    public static final String HERE_MAP_AUTOCOMPLETE_URL = "https://autocomplete.geocoder.ls.hereapi.com/6.2/suggest.json?apiKey=";
     public static List<Frequency> FREQUENCY_LIST = new ArrayList<>();
     public static List<Lifestyle> LIFESTYLES = new ArrayList<>();
     public static final List<String> IGNORE_LOGS = List.of("/static-data", "/timezone", "/static-data/medical-review");
@@ -624,11 +642,9 @@ public final class Constants {
     public static List<Comorbidity> COMORBIDITIES = new ArrayList<>();
     public static List<Complication> COMPLICATIONS = new ArrayList<>();
     public static List<FormMetaUi> FORM_META_UIS = new ArrayList<>();
-    
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
     public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
         DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
-
 
 }
