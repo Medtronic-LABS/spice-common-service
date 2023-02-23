@@ -11,6 +11,7 @@ import com.mdtlabs.coreplatform.common.model.entity.County;
 import com.mdtlabs.coreplatform.common.model.entity.Program;
 import com.mdtlabs.coreplatform.common.model.entity.Site;
 import com.mdtlabs.coreplatform.common.model.entity.Subcounty;
+import com.mdtlabs.coreplatform.common.model.entity.spice.AccountCustomization;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Diagnosis;
 import com.mdtlabs.coreplatform.common.model.entity.spice.DosageForm;
 import com.mdtlabs.coreplatform.common.model.entity.spice.DosageFrequency;
@@ -71,7 +72,7 @@ public class StaticDataDTO {
     
     private Map<String, Boolean> clinicalWorkflow;
     
-    private Map<String, Boolean> customizedWorkflow;
+    private List<AccountCustomization> customizedWorkflow;
     
     private Map<String, String> enrollment;
     
