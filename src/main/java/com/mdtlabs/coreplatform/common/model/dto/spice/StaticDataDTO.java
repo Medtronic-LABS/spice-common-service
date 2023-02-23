@@ -81,12 +81,6 @@ public class StaticDataDTO {
     
     private List<Map<String, String>> mentalHealth;
 
-    public List<SideMenuDTO> getMenus() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(menus, new TypeToken<List<SideMenuDTO>>() {
-        }.getType());
-    }
-
 //    
     public List<ProgramStaticDataDTO> getPrograms() {
         ModelMapper modelMapper = new ModelMapper();
