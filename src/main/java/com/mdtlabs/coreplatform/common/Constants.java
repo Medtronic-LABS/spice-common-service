@@ -624,6 +624,8 @@ public final class Constants {
     public static List<Comorbidity> COMORBIDITIES = new ArrayList<>();
     public static List<Complication> COMPLICATIONS = new ArrayList<>();
     public static List<FormMetaUi> FORM_META_UIS = new ArrayList<>();
+    
+    public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
 
 
 }
