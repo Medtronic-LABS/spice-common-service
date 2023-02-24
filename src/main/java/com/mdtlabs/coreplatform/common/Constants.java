@@ -642,6 +642,10 @@ public final class Constants {
     public static List<Comorbidity> COMORBIDITIES = new ArrayList<>();
     public static List<Complication> COMPLICATIONS = new ArrayList<>();
     public static List<FormMetaUi> FORM_META_UIS = new ArrayList<>();
+
+    public static String BP_TAKEN_ON = "bpTakenOn";
+    public static String BG_TAKEN_ON = "bgTakenOn";
+    
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
     public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
