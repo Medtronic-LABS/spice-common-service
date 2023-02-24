@@ -88,4 +88,6 @@ public class RequestDTO extends CommonRequestDTO {
     private Long parentOrganizationId;
     
     private Long ignoreTenantId;
+
+    private String locationId;
 }
