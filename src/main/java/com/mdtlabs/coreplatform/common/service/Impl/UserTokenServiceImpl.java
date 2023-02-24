@@ -69,7 +69,7 @@ public class UserTokenServiceImpl implements UserTokenService {
      * {@inheritDoc}
      */
     public void deleteUserTokenByUserName(String username, Long userId) {
-        List<UserToken> userTokens = userTokenRepository.findByUserId(userId);
+        List<UserToken> userTokens = userTokenRepository.findByUserIdAndIsActiveTrue(userId);
         List<String> tokens =  userTokens.stream().map(authToken -> new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
             .append(Constants.COLON).append(username).append(Constants.COLON)
             .append(authToken.getAuthToken()).toString()).toList();

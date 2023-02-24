@@ -373,7 +373,7 @@ public final class Constants {
     public static final String DIABETES_MELLITUS_TYPE_1 = "Diabetes Mellitus Type 1";
     public static final String DIABETES_MELLITUS_TYPE_2 = "Diabetes Mellitus Type 2";
 
-    public static final String HYPER_TENSION = "Hypertenstion";
+    public static final String HYPER_TENSION = "Hypertension";
     public static final String PRE_HYPER_TENSION = "Pre-Hypertension";
 
     public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
@@ -626,6 +626,9 @@ public final class Constants {
     public static List<FormMetaUi> FORM_META_UIS = new ArrayList<>();
     
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
+    public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
+    public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
+        DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
 
 
 }

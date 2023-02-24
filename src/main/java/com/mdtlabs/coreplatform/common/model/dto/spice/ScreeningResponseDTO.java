@@ -7,6 +7,14 @@ import lombok.Data;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * <p>
+ * This class is an DTO for screening log entity.
+ * </p>
+ * 
+ * @author Karthick M created on Feb 07, 2023
+ *
+ */
 @Data
 public class ScreeningResponseDTO {
 
@@ -123,5 +131,7 @@ public class ScreeningResponseDTO {
     private GlucoseLogDTO glucoseLog;
 
 	private Long bpLogId;
+	
+	private DiagnosisDTO diagnosis;
 
 }

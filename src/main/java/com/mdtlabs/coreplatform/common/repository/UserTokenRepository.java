@@ -38,6 +38,6 @@ public interface UserTokenRepository extends JpaRepository<UserToken, Long> {
      * @param userId - user ID
      * @return List - List  of UserToken
      */
-    List<UserToken> findByUserId(Long userId);
+    List<UserToken> findByUserIdAndIsActiveTrue(Long userId);
 
 }

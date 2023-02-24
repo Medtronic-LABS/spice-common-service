@@ -1,7 +1,18 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.Data;
 
+/**
+ * <p>
+ * This class is an DTO for diagnosis fields.
+ * </p>
+ * 
+ * @author Niraimathi S created on Feb 07, 2023
+ *
+ */
 @Data
 public class DiagnosisDTO {
 
@@ -23,4 +34,10 @@ public class DiagnosisDTO {
 
 	private String htnDiagnosis;
 
+	private List<String> confirmDiagnosis = new ArrayList<>();
+	
+	private String diagnosisDiabetes; // For auto populate screened values in follow up enrollment
+	
+	private String diagnosisHypertension;  // For auto populate screened values in follow up enrollment
+	
 }

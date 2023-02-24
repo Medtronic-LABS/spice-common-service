@@ -1,18 +1,21 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-import lombok.Data;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+
+import lombok.Data;
+
 /**
- * Entity class for patient diagnosis
- * 
+ * <p>
+ * Entity class for patient diagnosis.
+ * </p>
+ *
  * @author Karthick Murugesan
  */
 @Data
@@ -50,14 +53,13 @@ public class PatientDiagnosis extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_DIABETES_DIAGNOSIS)
 	private Boolean isDiabetesDiagnosis = Constants.BOOLEAN_FALSE;
 
-	public PatientDiagnosis() {
-	}
+    public PatientDiagnosis() {
+    }
 
-	public PatientDiagnosis(Long tenantId, Long patientTrackId, Long patientVisitId, Integer htnYearOfDiagnosis,
-			Integer diabetesYearOfDiagnosis, String htnPatientType, String diabetesPatientType,
-			String diabetesDiagnosis, String diabetesDiagControlledType, Boolean isHtnDiagnosis,
-			Boolean isDiabetesDiagnosis) {
-		this.tenantId = tenantId;
+    public PatientDiagnosis(Long tenantId, Long patientTrackId, Long patientVisitId, Integer htnYearOfDiagnosis,
+        Integer diabetesYearOfDiagnosis, String htnPatientType, String diabetesPatientType, String diabetesDiagnosis,
+        String diabetesDiagControlledType, Boolean isHtnDiagnosis, Boolean isDiabetesDiagnosis) {
+        this.tenantId = tenantId;
 		this.patientTrackId = patientTrackId;
 		this.patientVisitId = patientVisitId;
 		this.htnYearOfDiagnosis = htnYearOfDiagnosis;
