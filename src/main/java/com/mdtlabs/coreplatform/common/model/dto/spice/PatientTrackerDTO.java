@@ -54,7 +54,7 @@ public class PatientTrackerDTO {
 
     private String glucoseType;
 
-    private Integer glucoseValue;
+    private Double glucoseValue;
 
     private String cvdRiskLevel;
 
