@@ -12,6 +12,8 @@ import org.apache.commons.lang3.math.NumberUtils;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 
+import org.apache.commons.lang.StringUtils;
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -368,4 +370,21 @@ public class CommonUtil {
         return Constants.BEARER + UserContextHolder.getUserDto().getAuthorization();
     }
 
+
+    /**
+     * Validate the given string with the given regex
+     * 
+     * @param searchTerm
+     * @param searchRegex
+     * @return Boolean
+     */
+    public static boolean isValidSearchData(String searchTerm, String searchRegex) {
+        boolean isMatches = true;
+        if(StringUtils.isNotBlank(searchTerm)) {
+            Pattern pattern = Pattern.compile(searchRegex);
+            Matcher matcher = pattern.matcher(searchTerm);
+            isMatches = !matcher.matches();
+        }
+        return isMatches;
+    }
 }
