@@ -413,5 +413,33 @@ public class DateUtil {
 
         return date;
     }
+    
+    /**
+     * Used to get the start date based on UTC.
+     * 
+     * @return Date
+     */
+    public static String getStartOfDay() {
+        Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calander.set(Calendar.HOUR_OF_DAY, 0);
+        calander.set(Calendar.MINUTE, 0);
+        calander.set(Calendar.SECOND, 0);
+        calander.set(Calendar.MILLISECOND, 0);
+        return DateUtil.getISOString(calander);
+    }
+    
+    /**
+     * Used to get the end date based on UTC.
+     * 
+     * @return Date
+     */
+    public static String getEndOfDay() {
+        Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calander.set(Calendar.HOUR_OF_DAY, 23);
+        calander.set(Calendar.MINUTE, 59);
+        calander.set(Calendar.SECOND, 59);
+        calander.set(Calendar.MILLISECOND, 999);
+        return DateUtil.getISOString(calander);
+    }
 
 }
