@@ -84,7 +84,7 @@ public class BpLogDTO {
     
     private Date createdAt;
     
-    private List<String> symptomList;
+    private List<String> symptoms;
     
     public BpLogDTO(
             Integer avgSystolic,

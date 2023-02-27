@@ -44,7 +44,7 @@ public class GlucoseLogDTO {
 
 	private Date createdAt;
     
-    private List<String> symptomList;
+    private List<String> symptoms;
 
 	public GlucoseLogDTO(String glucoseType, Double glucoseValue, Date lastMealTime, Date glucoseDateTime,
 							String glucoseUnit) {
