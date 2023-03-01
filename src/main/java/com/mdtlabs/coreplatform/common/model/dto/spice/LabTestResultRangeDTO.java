@@ -13,6 +13,8 @@ import javax.validation.constraints.NotNull;
 public class LabTestResultRangeDTO {
     private Long id;
 
+    private Long labTestId;
+
     @NotNull(message = ErrorConstants.RANGE_MIN_VALUE_NOT_NULL)
     private Integer minimumValue;
 

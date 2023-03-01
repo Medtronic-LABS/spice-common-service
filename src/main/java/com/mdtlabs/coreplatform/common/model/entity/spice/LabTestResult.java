@@ -37,9 +37,9 @@ public class LabTestResult extends TenantBaseEntity {
     @Column(name = FieldConstants.LAB_TEST_ID)
     private Long labTestId;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.LAB_TEST_RESULT_ID)
-    private List<LabTestResultRange> labTestResultRanges;
+    // @OneToMany
+    // @Column(name = FieldConstants.LAB_TEST_RESULT_ID)
+    // private List<LabTestResultRange> labTestResultRanges;
 
     @Column(name = FieldConstants.DISPLAY_ORDER)
     private int displayOrder;
