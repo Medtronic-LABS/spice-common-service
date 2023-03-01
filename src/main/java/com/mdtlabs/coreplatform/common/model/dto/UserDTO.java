@@ -31,7 +31,7 @@ import lombok.Data;
 @Data
 public class UserDTO {
 
-	private long id;
+	private Long id;
 	
 	private Long createdBy = getUserValue();
 	

@@ -20,7 +20,7 @@ import lombok.Data;
 @Data
 public class CountyDTO {
 	
-    private long id;
+    private Long id;
 	
     private String name;
 

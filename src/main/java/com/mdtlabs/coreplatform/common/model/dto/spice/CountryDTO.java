@@ -21,7 +21,7 @@ import lombok.Data;
  */
 @Data
 public class CountryDTO {
-	private long id;
+	private Long id;
 	
 	@NotEmpty(message = ErrorConstants.COUNTRY_NAME_NOT_NULL)
 	private String name;
