@@ -25,7 +25,7 @@ public class PatientSymptom extends TenantBaseEntity {
 	private String type;
 
 	@Column(name = FieldConstants.PATIENT_TRACK_ID)
-	private Long patientTrackerId;
+	private Long patientTrackId;
 
 	@Column(name = FieldConstants.SYMPTOM_ID)
 	private Long symptomId;

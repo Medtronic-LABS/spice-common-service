@@ -145,13 +145,14 @@ public class BpLogDTO {
      }
 
 	public BpLogDTO(Long id, Integer avgSystolic, Integer avgDiastolic,
-			Integer avgPulse, Date createdAt) {
+			Integer avgPulse, Date createdAt,  Date bpTakenOn) {
         super();
         this.id = id;
         this.avgSystolic = avgSystolic;
         this.avgDiastolic = avgDiastolic;
         this.avgPulse = avgPulse;
         this.createdAt = createdAt;
+        this.bpTakenOn = bpTakenOn;
     }
 	
 	/**

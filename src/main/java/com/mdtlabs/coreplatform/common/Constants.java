@@ -413,17 +413,29 @@ public final class Constants {
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
     public static final String ROLE_SUPER_USER = "SUPER_USER";
+    public static final String EMR_ACCOUNT_ADMIN = "EMR_ACCOUNT_ADMIN";
+    public static final String EMR_FACILITY_ADMIN = "EMR_FACILITY_ADMIN";
+    public static final String EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
+    public static final String EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
+    public static final String EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
     public static final Map<String, String> SPICE_WEB_ROLES = new HashMap<>();
-
     static {
         SPICE_WEB_ROLES.put(ROLE_ACCOUNT_ADMIN, ROLE_ACCOUNT_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_OPERATING_UNIT_ADMIN, ROLE_OPERATING_UNIT_ADMIN);
-
         SPICE_WEB_ROLES.put(ROLE_REGION_ADMIN, ROLE_REGION_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_SYSTEM_ADMIN, ROLE_SYSTEM_ADMIN);
         SPICE_WEB_ROLES.put(ROLE_SUPER_USER, ROLE_SUPER_USER);
+    }
+    
+    public static final Map<String, String> SPICE_EMR_ROLES = new HashMap<>();
+    static {
+        SPICE_EMR_ROLES.put(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN);
+        SPICE_EMR_ROLES.put(EMR_FACILITY_ADMIN, EMR_FACILITY_ADMIN);
+        SPICE_EMR_ROLES.put(EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN);
+        SPICE_EMR_ROLES.put(EMR_REGION_ADMIN, EMR_REGION_ADMIN);
+        SPICE_EMR_ROLES.put(EMR_REPORT_ADMIN, EMR_REPORT_ADMIN);
     }
 
     public static final String PATIENT_LIST = "patientList";
