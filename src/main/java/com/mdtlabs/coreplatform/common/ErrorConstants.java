@@ -105,6 +105,7 @@ public final class ErrorConstants {
     public static final String ERROR_USER_DOESNT_ROLE = "You don't have a permission. Please contact administrator";
     public static final String ERROR_UPDATE_PASWORD = "Error while update user password : ";
     public static final String LABTEST_NAME_NOT_EMPTY = "Labtest name should not be empty.";
+    public static final String PASSWORD_NOT_EXIST = "Password not set for the user";
 
     public static final String PHONE_NUMBER_INVALID = "Phone number is Invalid.";
     public static final String EMAIL_INVALID = "Invalid Email ID";
