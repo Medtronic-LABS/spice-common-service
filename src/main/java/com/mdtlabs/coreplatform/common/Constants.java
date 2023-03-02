@@ -665,4 +665,9 @@ public final class Constants {
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
         DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final String ENTITY_LIST = "entityList";
+    public static final Map<String, String> ROLES = Map.of(ROLE_HRIO, "HRIO", ROLE_HEALTH_COACH, "Health Coach", ROLE_HEALTH_SCREENER, "Health Screener", ROLE_PHYSICIAN_PRESCRIBER,"Physician Prescriber", ROLE_PROVIDER,"Provider",ROLE_LAB_TECHNICIAN,"Lab Technician", ROLE_RED_RISK_USER,"Red Risk User", ROLE_PHARMACIST,"Pharmacist", ROLE_NUTRITIONIST,"Nutritionist", ROLE_NURSE, "Nurse");
+
+    public static final String VIEW_SCREENS = "viewScreens";
+    
+    public static final String FORM_INPUT = "formInput";
 }

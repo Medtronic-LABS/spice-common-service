@@ -72,7 +72,7 @@ public class StaticDataDTO {
     
     private Map<String, Boolean> clinicalWorkflow;
     
-    private List<AccountCustomization> customizedWorkflow;
+    private List<Map<String, Object>> customizedWorkflow;
     
     private Map<String, String> enrollment;
     
