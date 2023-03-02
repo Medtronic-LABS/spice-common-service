@@ -328,15 +328,17 @@ public final class Constants {
     public static final Integer RBS_MMOL_L = 11;
     public static final Integer FBS_MG_DL = 126;
     public static final Integer RBS_MG_DL = 198;
+    
+    public static final String FREQ_KEY = "frequency_key";
     public static final Map<String, Map<String, String>> FREQUENCIES = Map.of("MEDICAL_REVIEW",
-            Map.of("TYPE", FREQUENCY_MEDICAL_REVIEW, LABEL.toUpperCase(), MEDICAL_REVIEW_FREQUENCY, FREQUENCY_KEY.toUpperCase(),
+            Map.of("TYPE", FREQUENCY_MEDICAL_REVIEW, LABEL.toUpperCase(), MEDICAL_REVIEW_FREQUENCY, FREQ_KEY.toUpperCase(),
                     "medicalReviewFrequency"),
             "BP_CHECK",
-            Map.of("TYPE", FREQUENCY_BP_CHECK, LABEL.toUpperCase(), BP_CHECK_FREQUENCY, FREQUENCY_KEY.toUpperCase(), "bpCheckFrequency"),
+            Map.of("TYPE", FREQUENCY_BP_CHECK, LABEL.toUpperCase(), BP_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bpCheckFrequency"),
             "BG_CHECK",
-            Map.of("TYPE", FREQUENCY_BG_CHECK, LABEL.toUpperCase(), BG_CHECK_FREQUENCY, FREQUENCY_KEY.toUpperCase(), "bgCheckFrequency"),
+            Map.of("TYPE", FREQUENCY_BG_CHECK, LABEL.toUpperCase(), BG_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bgCheckFrequency"),
             "HBA1C_CHECK",
-            Map.of("TYPE", FREQUENCY_HBA1C_CHECK, LABEL.toUpperCase(), HBA1C_CHECK_FREQUENCY, FREQUENCY_KEY.toUpperCase(), "hba1cCheckFrequency"));
+            Map.of("TYPE", FREQUENCY_HBA1C_CHECK, LABEL.toUpperCase(), HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hba1cCheckFrequency"));
     public static final String MODULE = "Module";
     public static final String INPUT_FORM = "Input_form";
     public static final String CONSENT_FORM = "Consent_form";
@@ -468,7 +470,7 @@ public final class Constants {
     public static final String REGION_CUSTOMIZATION_TYPES = "regionCustomizationTypes";
     public static final String REGION_CONSENT_FORM_TYPES = "regionConsentFormTypes";
 
-    public static final String FREQ_KEY = "frequency_key";
+
 
     public static final String SITE_IDS = "siteIds";
     public static final String IS_PASSWORD_SET = "isPasswordSet";
