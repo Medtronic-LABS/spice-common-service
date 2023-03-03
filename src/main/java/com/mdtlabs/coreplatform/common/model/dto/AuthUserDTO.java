@@ -66,6 +66,8 @@ public class AuthUserDTO {
     private Long deviceInfoId;
 
     private Boolean isSuperUser = false;
+    
+    private Long cultureId;
 
     public Set<RoleDTO> getRoles() {
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());

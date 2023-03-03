@@ -8,6 +8,7 @@ import lombok.Data;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Data
 @Entity
@@ -31,9 +32,7 @@ public class MedicalCompliance extends BaseEntity {
     @Column(name = FieldConstants.PARENT_COMPLIANCE_ID)
     private Long parentComplianceId;
     
-    @Column(name = FieldConstants.CULTURE_VALUE)
+    @Transient
     private String cultureValue;
     
-    @Column(name = FieldConstants.CULTURE_ID)
-    private Long cultureId;
 }

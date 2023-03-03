@@ -8,6 +8,7 @@ import lombok.Data;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Data
 @Entity
@@ -31,10 +32,7 @@ public class Diagnosis extends BaseEntity{
     @Column(name = FieldConstants.GENDER)
     private String gender;
     
-    @Column(name = FieldConstants.CULTURE_VALUE)
+    @Transient
     private String cultureValue;
-    
-    @Column(name = FieldConstants.CULTURE_ID)
-    private Long cultureId;
 
 }

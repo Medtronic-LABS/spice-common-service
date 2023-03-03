@@ -660,12 +660,35 @@ public final class Constants {
     public static String BP_TAKEN_ON = "bpTakenOn";
     public static String BG_TAKEN_ON = "bgTakenOn";
     
+    public static final String CULTURE_VALUE = "cultureValue";
+
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
     public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
         DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final String ENTITY_LIST = "entityList";
     public static final Map<String, String> ROLES = Map.of(ROLE_HRIO, "HRIO", ROLE_HEALTH_COACH, "Health Coach", ROLE_HEALTH_SCREENER, "Health Screener", ROLE_PHYSICIAN_PRESCRIBER,"Physician Prescriber", ROLE_PROVIDER,"Provider",ROLE_LAB_TECHNICIAN,"Lab Technician", ROLE_RED_RISK_USER,"Red Risk User", ROLE_PHARMACIST,"Pharmacist", ROLE_NUTRITIONIST,"Nutritionist", ROLE_NURSE, "Nurse");
+    
+    public static final String NUTRITION_LIFESTYLE = "NutritionLifestyle";
+    public static final String DOSAGE_FORM = "DosageForm";
+    public static final String CULTURE_VALUE_SYMPTOMS = "Symptoms";
+    public static final String CULTURE_VALUE_MEDICAL_COMPLIANCES = "MedicalCompliance";
+    public static final String CULTURE_VALUE_DIAGNOSIS = "Diagnosis";
+    public static final String CULTURE_VALUE_REASONS = "Reasons";
+    public static final String CULTURE_VALUE_COMORBIDITIES = "Comorbidity";
+    public static final String CULTURE_VALUE_COMPLIANTS = "Compliants";
+    public static final String CULTURE_VALUE_CURRENT_MEDICATION = "CurrentMedication";
+    public static final String CULTURE_VALUE_COMPLICATIONS = "Complication";
+    public static final String CULTURE_VALUE_PHYSICAL_EXAMINATION = "PhysicalExamination";
+    public static final String CULTURE_VALUE_LIFESTYLE_QUESTIONS = "LifestyleQuestions";
+    public static final String CULTURE_VALUE_LIFESTYLE_ANSWERS = "LifestyleAnswers";
+    public static final String CULTURE_VALUE_FREQUENCY = "Frequency";
+    public static final String CULTURE_VALUE_MODEL_QUESTIONS = "ModelQuestions";
+    public static final String CULTURE_VALUE_SIDE_MENU = "SideMenu";
+    public static final String DEFAULT_CULTURE_VALUE = "English - India";
+    
+    public static Map<String, Map<Long, String>> CULTURE_VALUES_MAP = new HashMap<>();
+    public static Map<String, Map<Long, Object>> JSON_CULTURE_VALUES_MAP = new HashMap<>();
 
     public static final String VIEW_SCREENS = "viewScreens";
     

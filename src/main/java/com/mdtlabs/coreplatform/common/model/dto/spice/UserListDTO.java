@@ -71,6 +71,9 @@ public class UserListDTO {
     
     private boolean isRedRisk;
 
+    private Long cultureId;
+
+
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(timezone, TimezoneDTO.class);

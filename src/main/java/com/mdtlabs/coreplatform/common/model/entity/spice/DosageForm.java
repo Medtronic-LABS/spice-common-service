@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.common.model.entity.spice;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
@@ -23,9 +24,7 @@ public class DosageForm extends BaseEntity {
 	@Column(name = FieldConstants.DISPLAY_ORDER)
 	private int displayOrder;
 	
-    @Column(name = FieldConstants.CULTURE_VALUE)
+    @Transient
     private String cultureValue;
-    
-    @Column(name = FieldConstants.CULTURE_ID)
-    private Long cultureId;
+
 }

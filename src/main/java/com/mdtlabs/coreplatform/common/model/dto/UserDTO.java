@@ -118,6 +118,8 @@ public class UserDTO {
     private long tenantId;
     
     private Boolean isSuperUser = false;
+    
+    private Long cultureId;
 
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();

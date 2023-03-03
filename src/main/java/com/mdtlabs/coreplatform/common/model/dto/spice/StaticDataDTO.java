@@ -81,6 +81,8 @@ public class StaticDataDTO {
     private Map<String, String> assessment;
     
     private List<Map<String, String>> mentalHealth;
+    
+    private List<CultureDTO> cultures;
 
 //    
     public List<ProgramStaticDataDTO> getPrograms() {
@@ -165,4 +167,5 @@ public class StaticDataDTO {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(defaultSite, SiteResponseDTO.class);
     }
+    
 }

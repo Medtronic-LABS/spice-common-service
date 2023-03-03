@@ -11,6 +11,8 @@ import org.hibernate.annotations.TypeDef;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
 import java.util.Map;
 
 /**
@@ -32,4 +34,7 @@ public class SideMenu extends BaseEntity {
 	@Column(name = FieldConstants.MENU, columnDefinition = "jsonb")
 	@Type(type = "jsonb")
 	private Map<String, String> menus;
+	
+	@Transient
+	private Object cultureValues;
 }

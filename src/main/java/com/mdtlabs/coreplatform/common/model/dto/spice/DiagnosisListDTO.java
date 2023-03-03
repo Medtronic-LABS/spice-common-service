@@ -21,4 +21,6 @@ public class DiagnosisListDTO {
     private String gender;
 
     private int displayOrder;
+    
+    private String cultureValue;
 }

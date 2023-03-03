@@ -9,6 +9,7 @@ import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
@@ -53,9 +54,7 @@ public class ModelQuestions extends BaseEntity {
 	    @JoinColumn(name = FieldConstants.QUESTION_ID)
     private List<ModelAnswers> modelAnswers;
     
-    @Column(name = FieldConstants.CULTURE_VALUE)
+    @Transient
     private String cultureValue;
-    
-    @Column(name = FieldConstants.CULTURE_ID)
-    private Long cultureId;
+
 }

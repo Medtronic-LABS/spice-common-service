@@ -8,6 +8,7 @@ import lombok.Data;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @Data
@@ -37,9 +38,7 @@ public class Frequency extends BaseEntity {
   @Column(name = FieldConstants.DISPLAY_ORDER)
   private Integer displayOrder;
   
-  @Column(name = FieldConstants.CULTURE_VALUE)
+  @Transient
   private String cultureValue;
-  
-  @Column(name = FieldConstants.CULTURE_ID)
-  private Long cultureId;
+
 }

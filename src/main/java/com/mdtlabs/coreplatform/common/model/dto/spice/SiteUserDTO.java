@@ -42,4 +42,6 @@ public class SiteUserDTO {
     private boolean isRedRisk;
     
     private Long tenantId;
+    
+    private Long cultureId;
 }

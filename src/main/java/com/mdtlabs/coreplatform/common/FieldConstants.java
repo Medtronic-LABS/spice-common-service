@@ -464,6 +464,7 @@ public final class FieldConstants {
     public static final String REF_ID = "ref_id";
     
     public static final String CULTURE_VALUE = "culture_value";
+    public static final String JSON_CULTURE_VALUE = "json_culture_value";
 
     // PATIENT TRANSFER
     public static final String TRANSFER_TO = "transfer_to";
@@ -476,4 +477,5 @@ public final class FieldConstants {
     public static final String IS_SHOW = "is_show";
     public static final String OLD_PROGRAM_ID = "old_program_id";
     public static final String CULTURE_VALUE_ANSWERS = "culture_value_answers";
+
 }

@@ -11,6 +11,8 @@ import org.hibernate.annotations.TypeDef;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
 import java.util.Map;
 
 @Data
@@ -37,9 +39,7 @@ public class Symptom extends BaseEntity {
 	@Column(name = FieldConstants.CATEGORIES, columnDefinition = "jsonb")
 	private Map<String, Boolean> categories;
 	
-    @Column(name = FieldConstants.CULTURE_VALUE)
+    @Transient
     private String cultureValue;
-    
-    @Column(name = FieldConstants.CULTURE_ID)
-    private Long cultureId;
+
 }

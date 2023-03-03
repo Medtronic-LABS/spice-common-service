@@ -128,6 +128,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 
     @Column(name = FieldConstants.LAST_LOGGED_OUT)
     private Date lastLoggedOut;
+    
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
 
     @ManyToOne
     @JoinColumn(name = FieldConstants.COUNTRY_ID)

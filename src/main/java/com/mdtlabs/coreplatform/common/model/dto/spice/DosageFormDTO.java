@@ -20,5 +20,4 @@ public class DosageFormDTO {
     
     private String cultureValue;
     
-    private Long cultureId;
 }
