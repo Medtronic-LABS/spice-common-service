@@ -43,8 +43,6 @@ public class SiteDTO {
     @UpdateTimestamp
     private Date updatedAt;
 
-    private boolean isActive;
-
     private boolean isDeleted;
 	
     private String name;

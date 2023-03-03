@@ -64,7 +64,7 @@ public class StaticDataDTO {
     
     private Site defaultSite;
     
-    private List<SiteDTO> sites;
+    private List<SiteResponseDTO> sites;
     
     private Long accountId;
     
@@ -155,14 +155,14 @@ public class StaticDataDTO {
         }.getType());
     }
     
-    public List<SiteDTO> getOperatingSites() {
+    public List<SiteResponseDTO> getOperatingSites() {
         ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(operatingSites, new TypeToken<List<SiteDTO>>() {
+        return modelMapper.map(operatingSites, new TypeToken<List<SiteResponseDTO>>() {
         }.getType());
     }
     
-    public SiteDTO getDefaultSite() {
+    public SiteResponseDTO getDefaultSite() {
         ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(defaultSite, SiteDTO.class);
+        return modelMapper.map(defaultSite, SiteResponseDTO.class);
     }
 }

@@ -48,14 +48,14 @@ public class ApiPermissionValidation {
                         && !user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_USER))
                         && !user.getRoles().stream()
                                 .anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_ADMIN))) {
-            Map<String, Object> requestBody = mapper.convertValue(body, Map.class);
-            if (requestBody.containsKey(Constants.TENANT_PARAMETER_NAME)) {
-                if (!userTenants.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
-                    throw new Validation(20005);
-                }
-            } else {
-                throw new Validation(20006);
-            }
+          //  Map<String, Object> requestBody = mapper.convertValue(body, Map.class);
+            //if (requestBody.containsKey(Constants.TENANT_PARAMETER_NAME)) {
+                //if (!userTenants.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+                    //throw new Validation(20005);
+                //}
+            //} else {
+               // throw new Validation(20006);
+            //}
         }
     }
 }
