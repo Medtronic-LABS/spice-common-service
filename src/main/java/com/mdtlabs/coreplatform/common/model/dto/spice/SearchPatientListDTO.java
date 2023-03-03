@@ -52,6 +52,8 @@ public class SearchPatientListDTO {
     private Long screeningLogId;
 	    
     private Date createdAt;
+    
+    private Long patientId;
 
     public void setAge(int age) {
         this.age = age;

@@ -26,20 +26,6 @@ public class DeviceDetailsDTO {
     
     private Long id;
     
-    private Long createdBy = getUserValue();
-    
-    private Long updatedBy = getUserValue();
-    
-    @CreationTimestamp
-    private Date createdAt;
-    
-    @UpdateTimestamp
-    private Date updatedAt;
-    
-    private boolean isActive;
-    
-    private boolean isDeleted;
-    
     private String name;
 
     private String type;
@@ -65,18 +51,4 @@ public class DeviceDetailsDTO {
     private Date lastLoggedIn;
     
     private String refId;
-    
-    /**
-     * This method is used to get user value
-     * 
-     * @return String - user value
-     */
-    @JsonIgnore
-    public long getUserValue() {
-        if (null != UserContextHolder.getUserDto()) {
-            return UserContextHolder.getUserDto().getId();
-        }
-        return Constants.ZERO;
-    }
-    
 }

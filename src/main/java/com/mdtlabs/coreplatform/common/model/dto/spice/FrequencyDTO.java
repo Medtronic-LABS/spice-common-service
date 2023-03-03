@@ -26,20 +26,6 @@ public class FrequencyDTO {
     
     private Long id;
     
-    private Long createdBy = getUserValue();
-    
-    private Long updatedBy = getUserValue();
-    
-    @CreationTimestamp
-    private Date createdAt;
-    
-    @UpdateTimestamp
-    private Date updatedAt;
-    
-    private boolean isActive;
-    
-    private boolean isDeleted;
-    
     private String name;
 
     private String type;

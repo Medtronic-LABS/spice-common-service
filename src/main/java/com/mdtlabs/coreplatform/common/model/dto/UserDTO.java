@@ -107,7 +107,7 @@ public class UserDTO {
 
 	private Timezone timezone;
 
-	private Set<Organization> organizations;
+	private Set<Organization> organizations = new HashSet<>();
 	
 	private Boolean isBlocked;
 
