@@ -13,7 +13,7 @@ import java.util.List;
  */
 public class TenantAuthenticationToken extends AbstractAuthenticationToken {
 
-    private final transient Object principal;
+    private final Object principal;
     private final List<Integer> tenantIds;
     private final int roleId;
 

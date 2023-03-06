@@ -25,7 +25,7 @@ public class CountryClassification extends TenantBaseEntity {
 
 	@JoinColumn(name = FieldConstants.CLASSIFICATION_ID)
 	@ManyToOne
-	private transient Classification classification;
+	private Classification classification;
 	
 	@Column(name = FieldConstants.COUNTRY_ID)
 	private Long countryId;

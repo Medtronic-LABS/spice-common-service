@@ -54,4 +54,6 @@ public class BioDataDTO {
 	private Long country;
 	@NotNull(message = ErrorConstants.SUB_COUNTY_NOT_NULL, groups = { EnrollmentInfo.class })
 	private Long subCounty;
+
+    private String otherInsurance;
 }

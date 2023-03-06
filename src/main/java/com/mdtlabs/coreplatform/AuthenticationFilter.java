@@ -182,10 +182,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		    throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
 		}
 		redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
-		
-		if ((expDateJwt.getTime() - currentDate.getTime()) / (60 * 1000) < Constants.ZERO) {
-			throw new Validation(20002);
-		}
 		UserContextHolder.setUserDto(userDetail);
 		return userDetail;
 	}

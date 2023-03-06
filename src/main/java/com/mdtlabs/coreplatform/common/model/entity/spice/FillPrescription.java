@@ -42,9 +42,9 @@ public class FillPrescription extends TenantBaseEntity {
 	private Boolean isDeleted = false;
 
 	@Transient
-	private transient String instructionNote;
+	private String instructionNote;
 
 	@Transient
-	private transient Boolean isInstructionUpdated;
+	private Boolean isInstructionUpdated;
 
 }

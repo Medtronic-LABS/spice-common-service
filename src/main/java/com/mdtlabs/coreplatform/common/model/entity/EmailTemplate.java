@@ -52,6 +52,6 @@ public class EmailTemplate implements Serializable {
 
     @OneToMany
     @JoinColumn(name = FieldConstants.EMAIL_TEMPLATE_ID)
-    private transient List<EmailTemplateValue> emailTemplateValues;
+    private List<EmailTemplateValue> emailTemplateValues;
 
 }

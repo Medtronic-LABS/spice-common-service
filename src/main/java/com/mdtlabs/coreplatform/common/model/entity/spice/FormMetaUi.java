@@ -24,6 +24,6 @@ public class FormMetaUi extends BaseEntity {
 
     @Column(name = FieldConstants.COMPONENTS)
     @Type(type = "jsonb")
-    private transient List<Map<String, Object>> components;
+    private List<Map<String, Object>> components;
 
 }
