@@ -22,23 +22,22 @@ public class PatientAssessment extends TenantBaseEntity {
 	@Column(name = FieldConstants.GLUCOSE_LOG_ID)
 	private Long glucoseLogId;
 
+    @Column(name = FieldConstants.TYPE)
+    private String type;
+
 	@Column(name = FieldConstants.PATIENT_TRACK_ID)
 	private Long patientTrackId;
-
-	public PatientAssessment(Long bpLogId, Long glucoseLogId) {
-		this.bpLogId = bpLogId;
-		this.glucoseLogId = glucoseLogId;
-	}
 
 	public PatientAssessment() {
 	}
 
-	public PatientAssessment(Long bpLogId, Long glucoseLogId, Long tenantId, Long patientTrackId) {
-		super();
-		this.bpLogId = bpLogId;
-		this.glucoseLogId = glucoseLogId;
-		this.tenantId = tenantId;
-		this.patientTrackId = patientTrackId;
+    public PatientAssessment(Long bpLogId, Long glucoseLogId, String type, Long tenantId, Long patientTrackId) {
+        super();
+        this.bpLogId = bpLogId;
+        this.glucoseLogId = glucoseLogId;
+        this.type = type;
+        this.tenantId = tenantId;
+        this.patientTrackId = patientTrackId;
 	}
 
 }
