@@ -44,6 +44,8 @@ public class UserDetailsDTO {
     private Timezone timezone;
     
     private Long tenantId;
+    
+    private Long cultureId;
 
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();

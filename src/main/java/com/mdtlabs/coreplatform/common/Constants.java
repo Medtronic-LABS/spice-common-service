@@ -694,8 +694,11 @@ public final class Constants {
     public static final String VIEW_SCREENS = "viewScreens";
     
     public static final String FORM_INPUT = "formInput";
+
     public static final String ORGANIZATION_REDIS_KEY = "organization";
     public static final List<String> API_LIST = Arrays.asList("account/", "operating-unit/","country/","site/", "countries/");
     public static List<CultureDTO> CULTURE_LIST = new ArrayList<>();
+
+    public static final String CULTURE_ID = "cultureId";
 
 }
