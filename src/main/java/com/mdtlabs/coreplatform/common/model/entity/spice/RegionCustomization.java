@@ -38,4 +38,7 @@ public class RegionCustomization extends TenantBaseEntity {
     @Column(name = FieldConstants.IS_DEFAULT)
     private boolean isDefault;
 
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
+
 }

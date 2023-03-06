@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.mdtlabs.coreplatform.common.model.dto.spice.CultureDTO;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Comorbidity;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Complaints;
 import com.mdtlabs.coreplatform.common.model.entity.spice.Complication;
@@ -695,4 +696,6 @@ public final class Constants {
     public static final String FORM_INPUT = "formInput";
     public static final String ORGANIZATION_REDIS_KEY = "organization";
     public static final List<String> API_LIST = Arrays.asList("account/", "operating-unit/","country/","site/", "countries/");
+    public static List<CultureDTO> CULTURE_LIST = new ArrayList<>();
+
 }

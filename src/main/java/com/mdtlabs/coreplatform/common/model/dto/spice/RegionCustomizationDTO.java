@@ -27,6 +27,8 @@ public class RegionCustomizationDTO {
 
     private String formInput;
 
+    private Long cultureId;
+
     private Long countryId;
     
     private boolean isDefault;
