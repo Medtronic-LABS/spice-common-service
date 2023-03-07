@@ -13,7 +13,9 @@ public class AccountDetailsWorkflowDTO {
     
     private Long id;
 
-    private String name;
+	private Long tenantId;
+
+	private String name;
 
     @NotNull(message = ErrorConstants.ACCOUNT_WORKFLOW_VIEWSCREEN_NOT_NULL)
     private List<String> viewScreens;
@@ -26,4 +28,6 @@ public class AccountDetailsWorkflowDTO {
     private Long countryId;
 
     private boolean isDefault;
+
+    private Long tenantId;
 }
