@@ -1,0 +1,36 @@
+package com.mdtlabs.coreplatform.common.model.entity.spice;
+
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+import lombok.Data;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+
+/**
+ * This class represent the ClassificationBrand Entity.
+ * 
+ * @author Niraimathi S
+ *
+ */
+@Entity
+@Table(name = TableConstants.TABLE_CLASSIFICATION_BRAND)
+@Data
+public class ClassificationBrand extends TenantBaseEntity {
+
+	private static final long serialVersionUID = 1L;
+
+	@Column(name = FieldConstants.COUNTRY_ID)
+	private Long countryId;
+	
+	@JoinColumn(name = FieldConstants.BRAND_ID)
+	@ManyToOne
+	private Brand brand;
+	
+	@Column(name = FieldConstants.CLASSIFICATION_ID)
+	private Long classificationId;
+}

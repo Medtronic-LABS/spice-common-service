@@ -1,0 +1,52 @@
+package com.mdtlabs.coreplatform.common.model.entity.spice;
+
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+import lombok.Data;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+/**
+ * Entity class for patient lifstyle
+ * 
+ * @author Karthick Murugesan
+ */
+@Data
+@Entity
+@Table(name = TableConstants.TABLE_PATIENT_LIFESTYLE)
+public class PatientLifestyle extends TenantBaseEntity {
+
+    private static final long serialVersionUID = 1L;
+
+    public PatientLifestyle() {
+    }
+
+    public PatientLifestyle(Long tenantId, Long patientTrackId, Long patientVisitId, Long lifestyleId, String answer,
+            String comments) {
+        this.tenantId = tenantId;
+        this.patientTrackId = patientTrackId;
+        this.patientVisitId = patientVisitId;
+        this.lifestyleId = lifestyleId;
+        this.answer = answer;
+        this.comments = comments;
+    }
+
+    @Column(name = FieldConstants.PATIENT_TRACK_ID)
+    private Long patientTrackId;
+
+    @Column(name = FieldConstants.PATIENT_VISIT_ID)
+    private Long patientVisitId;
+
+    @Column(name = FieldConstants.LIFESTYLE_ID)
+    private Long lifestyleId;
+
+    @Column(name = FieldConstants.ANSWER)
+    private String answer;
+
+    @Column(name = FieldConstants.COMMENTS)
+    private String comments;
+
+}
