@@ -26,4 +26,6 @@ public class AccountDetailsWorkflowDTO {
     private Long countryId;
 
     private boolean isDefault;
+
+    private Long tenantId;
 }

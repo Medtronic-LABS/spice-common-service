@@ -23,6 +23,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.exception.Validation;
+import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.common.repository.OrganizationRepository;
@@ -56,10 +57,10 @@ public class UserTenantPermissionValidation {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
                 .getRequest();
         UserDTO user = UserContextHolder.getUserDto();
-        if (Constants.METHOD_POST.equalsIgnoreCase(request.getMethod())
+        if ((Constants.METHOD_POST.equalsIgnoreCase(request.getMethod())
                 || Constants.METHOD_PUT.equalsIgnoreCase(request.getMethod())
                 || Constants.METHOD_DELETE.equalsIgnoreCase(request.getMethod())
-                || Constants.METHOD_PATCH.equalsIgnoreCase(request.getMethod())
+                || Constants.METHOD_PATCH.equalsIgnoreCase(request.getMethod()))
                 && !user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_USER))
                 && !user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SUPER_ADMIN))) {
             if (body.getClass().equals(ArrayList.class)) {
@@ -86,6 +87,10 @@ public class UserTenantPermissionValidation {
      * @param request - http servlet request
      */
     private void validationCheck(Map<String, Object> requestBody, HttpServletRequest request) {
+        Logger.logInfo("====requestBody==="+requestBody);
+        if (!requestBody.containsKey(Constants.TENANT_PARAMETER_NAME)) {
+            throw new Validation(20006);
+        }
         Set<Long> childIds = new HashSet<>();
         List<List<Organization>> organizationListRedis = redisTemplate.opsForList()
                 .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
@@ -93,31 +98,34 @@ public class UserTenantPermissionValidation {
             organizationListRedis = loadRedisData(organizationListRedis);
         }
         getChildOrganizations(UserContextHolder.getUserDto().getTenantId(), childIds, organizationListRedis);
+        Logger.logInfo("========="+ childIds);
         if(childIds.stream().noneMatch(id -> requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(id))) {
             throw new Validation(20005);
         }
-        if (organizationListRedis.get(Constants.ZERO).stream()
-                .noneMatch(org -> requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId()))) {
-            redisTemplate.delete(Constants.ORGANIZATION_REDIS_KEY);
-            organizationListRedis = loadRedisData(organizationListRedis);
+        if(!childIds.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+            throw new Validation(20005);
         }
-        if(Constants.API_LIST.stream().anyMatch(api -> request.getRequestURI().contains(api))) {
-            if (null != requestBody.get(Constants.ID) && !organizationListRedis.get(Constants.ZERO).stream()
-                    .anyMatch(org -> (requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId())
-                            && requestBody.get(Constants.ID).equals(org.getFormDataId())))) {
-                throw new Validation(20005);
-            } else if (null == requestBody.get(Constants.ID) && Constants.METHOD_POST.equalsIgnoreCase(request.getMethod())
-                    && !organizationListRedis.get(Constants.ZERO).stream()
-                    .anyMatch(org -> (requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId())))) {
-                throw new Validation(20005);
-            }
-        } else {
-            if (!organizationListRedis.get(Constants.ZERO).stream()
-                    .anyMatch(org -> (requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId())))) {
-                throw new Validation(20005);
-            }
-
-        }
+        // if (organizationListRedis.get(Constants.ZERO).stream()
+        //         .noneMatch(org -> requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId()))) {
+        //     redisTemplate.delete(Constants.ORGANIZATION_REDIS_KEY);
+        //     organizationListRedis = loadRedisData(organizationListRedis);
+        // }
+        // if(Constants.API_LIST.stream().anyMatch(api -> request.getRequestURI().contains(api))) {
+        //     if (null != requestBody.get(Constants.ID) && !organizationListRedis.get(Constants.ZERO).stream()
+        //             .anyMatch(org -> (requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId())
+        //                     && requestBody.get(Constants.ID).equals(org.getFormDataId())))) {
+        //         throw new Validation(20005);
+        //     } else if (null == requestBody.get(Constants.ID) && Constants.METHOD_POST.equalsIgnoreCase(request.getMethod())
+        //             && !organizationListRedis.get(Constants.ZERO).stream()
+        //             .anyMatch(org -> (requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId())))) {
+        //         throw new Validation(20005);
+        //     }
+        // } else {
+        //     if (!organizationListRedis.get(Constants.ZERO).stream()
+        //             .anyMatch(org -> (requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(org.getId())))) {
+        //         throw new Validation(20005);
+        //     }
+        // }
         childIds.clear();
     }
 
@@ -152,60 +160,57 @@ public class UserTenantPermissionValidation {
     public Set<Long> getChildOrganizations(Long tenantId, Set<Long> childIds, List<List<Organization>> organizationListRedis) {
         String formName = organizationListRedis.get(Constants.ZERO).stream().filter(org -> org.getId().equals(tenantId))
                 .toList().get(Constants.ZERO).getFormName();
-        List<Organization> childOrgs = new ArrayList<>();
+        List<Organization> organizationList = organizationListRedis.get(Constants.ZERO);
         Set<Long> childOrgIds = new HashSet<>();
 
         if (formName.equalsIgnoreCase(Constants.COUNTRY)) {
-            childOrgs = organizationListRedis.get(Constants.ZERO).stream()
-                    .filter(org -> Objects.nonNull(org.getParentOrganizationId())
-                            && org.getParentOrganizationId().equals(tenantId))
-                    .toList();
-            childOrgIds = childOrgs.stream().map(account -> account.getId()).collect(Collectors.toSet());
-            childIds.addAll(childOrgIds);
-
+            childOrgIds = getTenantIds(organizationList, tenantId);
+            childIds.addAll(getTenantIds(organizationList, tenantId));
         }
         if (formName.equalsIgnoreCase(Constants.COUNTRY) || formName.equalsIgnoreCase(Constants.ACCOUNT)) {
             if (formName.equalsIgnoreCase(Constants.ACCOUNT)) {
-                childOrgs = organizationListRedis.get(Constants.ZERO).stream()
-                        .filter(org -> Objects.nonNull(org.getParentOrganizationId())
-                                && org.getParentOrganizationId().equals(tenantId))
-                        .toList();
+                childOrgIds = getTenantIds(organizationList, tenantId);
+                childIds.addAll(getTenantIds(organizationList, tenantId));
             } else {
+                Set<Long> childs = new HashSet<>();
                 for (Long childOrg : childOrgIds) {
-                    childOrgs = organizationListRedis.get(Constants.ZERO).stream()
-                            .filter(org -> Objects.nonNull(org.getParentOrganizationId())
-                                    && org.getParentOrganizationId().equals(childOrg))
-                            .toList();
+                    Set<Long> ids = getTenantIds(organizationList, childOrg);
+                    childs.addAll(ids);
+                    childIds.addAll(ids);
                 }
+                childOrgIds = childs;
             }
-            childOrgIds = childOrgs.stream().map(operatingUnit -> operatingUnit.getId()).collect(Collectors.toSet());
-            childIds.addAll(childOrgIds);
-
         }
         if (formName.equalsIgnoreCase(Constants.COUNTRY) || formName.equalsIgnoreCase(Constants.ACCOUNT)
                 || formName.equalsIgnoreCase(Constants.OPERATING_UNIT)) {
             if (formName.equalsIgnoreCase(Constants.OPERATING_UNIT)) {
-                childOrgs = organizationListRedis.get(Constants.ZERO).stream()
-                        .filter(org -> Objects.nonNull(org.getParentOrganizationId())
-                                && org.getParentOrganizationId().equals(tenantId))
-                        .toList();
+                childOrgIds = getTenantIds(organizationList, tenantId);
+                childIds.addAll(getTenantIds(organizationList, tenantId));
             } else {
+                Set<Long> childs = new HashSet<>();
                 for (Long childOrg : childOrgIds) {
-                    childOrgs = organizationListRedis.get(Constants.ZERO).stream()
-                            .filter(org -> Objects.nonNull(org.getParentOrganizationId())
-                                    && org.getParentOrganizationId().equals(childOrg))
-                            .toList();
+                    Set<Long> ids = getTenantIds(organizationList, childOrg);
+                    childs.addAll(ids);
+                    childIds.addAll(ids);
                 }
+                childOrgIds = childs;
             }
-
-            childOrgIds = childOrgs.stream().map(site -> site.getId()).collect(Collectors.toSet());
-            childIds.addAll(childOrgIds);
-
         }
-
         childIds.add(tenantId);
         organizationList.clear();
         return childIds;
     }
+
+    public Set<Long> getTenantIds(List<Organization> organizations, Long parentId) {
+        List<Organization> filteredTenants = organizations.stream()
+                        .filter(org -> !Objects.isNull(org.getParentOrganizationId())
+                                && org.getParentOrganizationId().equals(parentId))
+                        .toList();
+        Set<Long> tenantIds = filteredTenants.stream().map(site -> site.getId()).collect(Collectors.toSet());
+
+        return tenantIds;
+    }
+
+
 
 }
