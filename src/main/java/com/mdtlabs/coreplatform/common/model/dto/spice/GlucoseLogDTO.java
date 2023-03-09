@@ -28,8 +28,6 @@ public class GlucoseLogDTO {
 	@UpdateTimestamp
 	private Date updatedAt;
 	
-	private boolean isActive;
-	
 	private boolean isDeleted;
 	
 	private String hba1cUnit;
