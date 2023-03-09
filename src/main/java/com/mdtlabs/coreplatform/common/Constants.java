@@ -687,6 +687,7 @@ public final class Constants {
     public static final String CULTURE_VALUE_MODEL_QUESTIONS = "ModelQuestions";
     public static final String CULTURE_VALUE_SIDE_MENU = "SideMenu";
     public static final String DEFAULT_CULTURE_VALUE = "English - India";
+    public static final String CULTURE_VALUE_FREQUENCY_TYPE = "FrequencyType";
     
     public static Map<Long, Map<String, Map<Long, String>>> CULTURE_VALUES_MAP = new HashMap<>();
     public static Map<Long, Map<String, Map<Long, Object>>> JSON_CULTURE_VALUES_MAP = new HashMap<>();
@@ -700,5 +701,7 @@ public final class Constants {
     public static List<CultureDTO> CULTURE_LIST = new ArrayList<>();
 
     public static final String CULTURE_ID = "cultureId";
+    
+    public static final Long LONG_ZERO = 0L;
 
 }

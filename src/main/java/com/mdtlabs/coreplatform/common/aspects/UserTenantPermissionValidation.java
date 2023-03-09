@@ -140,7 +140,7 @@ public class UserTenantPermissionValidation {
     private List<List<Organization>> loadRedisData(List<List<Organization>> organizationListRedis) {
         organizationList.clear();
         organizationListRedis.clear();
-        organizationList = organizationRepository.findByIsDeletedFalseAndIsActiveTrue();
+        organizationList = organizationRepository.findAll();
         redisTemplate.opsForList().leftPush(Constants.ORGANIZATION_REDIS_KEY, organizationList);
         organizationListRedis = redisTemplate.opsForList()
                 .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
