@@ -15,10 +15,14 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.MappedSuperclass;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * The persistent class for the Base Entity.
@@ -85,5 +89,13 @@ public class BaseEntity implements Serializable {
             return UserContextHolder.getUserDto().getId();
         }
         return Constants.ZERO;
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void prePersistAndUpdate() {
+        if (!Objects.isNull(UserContextHolder.getUserDto())) {
+            this.updatedBy = UserContextHolder.getUserDto().getId();
+        }
     }
 }
