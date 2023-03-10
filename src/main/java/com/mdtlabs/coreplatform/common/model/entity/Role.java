@@ -10,6 +10,7 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * <p>
@@ -51,7 +52,7 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 		if (!(object instanceof Role))
 			return false;
 		Role role = (Role) object;
-		return this.getId() == role.getId();
+		return !Objects.isNull(this.getId()) && this.getId() == role.getId();
 	}
 
 	public Role(Long id, String name) {

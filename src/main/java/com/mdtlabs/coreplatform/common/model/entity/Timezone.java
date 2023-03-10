@@ -32,4 +32,11 @@ public class Timezone extends BaseEntity implements Serializable {
 	@Column(name = FieldConstants.OFFSET)
 	private String offset;
 
+    public Timezone(Long id) {
+        super(id);
+    }
+
+    public Timezone() {
+        super();
+    }
 }

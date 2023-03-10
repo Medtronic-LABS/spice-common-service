@@ -2,16 +2,9 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import java.util.List;
 
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-
-import java.util.Date;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.model.entity.Culture;
 import com.mdtlabs.coreplatform.common.model.entity.Operatingunit;
+
 import lombok.Data;
 
 /**
