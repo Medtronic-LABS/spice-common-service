@@ -295,7 +295,7 @@ public final class Constants {
     public static final String FREQUENCY_KEY = "frequencyKey";
     public static final String DIABETES_UNCONTROLLED_OR_POORLY_CONTROLLED = "Diabetes: Uncontrolled/Poorly controlled";
     public static final String DIABETES_WELL_CONTROLLED = "Diabetes: Well-controlled";
-    public static final String PRE_DIABETES = "Pre-Diabetic";
+    public static final String PRE_DIABETES = "Pre-Diabetes";
 
     public static final String KNOWN_DIABETES_PATIENT = "known";
     public static final String GLUCOSE_UNIT_MG_DL = "mg/dL";
@@ -376,11 +376,13 @@ public final class Constants {
     public static final String DIABETES_MELLITUS_TYPE_1 = "Diabetes Mellitus Type 1";
     public static final String DIABETES_MELLITUS_TYPE_2 = "Diabetes Mellitus Type 2";
 
+    public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
+
     public static final String HYPER_TENSION = "Hypertension";
     public static final String PRE_HYPER_TENSION = "Pre-Hypertension";
 
     public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
-            DIABETES_MELLITUS_TYPE_2);
+            DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final List<String> HTM_CONFIRM_DIAGNOSIS = Arrays.asList(HYPER_TENSION, PRE_HYPER_TENSION);
 
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
@@ -664,7 +666,6 @@ public final class Constants {
     public static final String CULTURE_VALUE = "cultureValue";
 
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
-    public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
         DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final String ENTITY_LIST = "entityList";
