@@ -705,4 +705,5 @@ public final class Constants {
     
     public static final Long LONG_ZERO = 0L;
 
+    public static final String MODULE_TYPE = "moduleType";
 }

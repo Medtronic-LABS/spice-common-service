@@ -58,7 +58,7 @@ public class BpLogDTO {
 
     private Double bmi;
 
-    private Integer temperature;
+    private Double temperature;
 
     private String cvdRiskLevel;
 

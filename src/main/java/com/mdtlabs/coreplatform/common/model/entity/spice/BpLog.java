@@ -63,7 +63,7 @@ public class BpLog extends TenantBaseEntity {
 	private Double bmi;
 
 	@Column(name = FieldConstants.TEMPERATURE)
-	private Float temperature;
+	private Double temperature;
 
 	@Column(name = FieldConstants.CVD_RISK_LEVEL)
 	private String cvdRiskLevel;

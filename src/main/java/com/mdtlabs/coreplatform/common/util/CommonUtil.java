@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.common.util;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -386,5 +387,11 @@ public class CommonUtil {
             isMatches = !matcher.matches();
         }
         return isMatches;
+    }
+
+    public static boolean isGlucoseLogGiven(GlucoseLog glucoseLog) {
+        return !Objects.isNull(glucoseLog)
+        && (!Objects.isNull(glucoseLog.getGlucoseValue())
+        || !Objects.isNull(glucoseLog.getHba1c()));
     }
 }
