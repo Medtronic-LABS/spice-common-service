@@ -21,4 +21,8 @@ public class PatientFilterDTO {
 	private Boolean screeningReferral;
 	
 	private String patientStatus;
+
+	private String medicationPrescribedDate;
+
+	private String labTestReferredDate;
 }

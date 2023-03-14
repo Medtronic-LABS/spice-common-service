@@ -558,7 +558,11 @@ public final class Constants {
     public static final String LAST_ASSESSMENT_DATE = "lastAssessmentDate";
     public static final String NEXT_MEDICAL_REVIEW_DATE = "nextMedicalReviewDate";
     public static final String NEXT_BP_ASSESSMENT_DATE = "nextBpAssessmentDate";
-    public static final String CVD_RISK_SCORE = "cvdRiskScore";  
+    public static final String CVD_RISK_SCORE = "cvdRiskScore";
+    public static final String MEDICATION_PRESCRIBED_START_DATE = "medicationPrescribedStartDate";
+    public static final String MEDICATION_PRESCRIBED_END_DATE = "medicationPrescribedEndDate";
+    public static final String LABTEST_REFERRED_START_DATE = "labTestReferredStartDate";
+    public static final String LABTEST_REFERRED_END_DATE = "labTestReferredEndDate";
     
       
     public static final String TODAY = "today";
@@ -567,6 +571,9 @@ public final class Constants {
     public static final String TOMORROW = "tomorrow";
     public static final String TOMORROW_START_DATE = "tomorrowStartDate";
     public static final String TOMORROW_END_DATE = "tomorrowEndDate";
+    public static final String YESTERDAY = "yesterday";
+    public static final String YESTERDAY_START_DATE = "yesterdayStartDate";
+    public static final String YESTERDAY_END_DATE = "yesterdayEndDate";
     
     public static final String ZONED_UTC_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx";
     public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
