@@ -16,7 +16,7 @@ import java.util.List;
 public class SiteOrganizationDTO {
     @Size(min = 1, message = ErrorConstants.USER_MIN_SIZE)
     @Valid
-    private List<User> users;
+    private List<SiteUserDTO> users;
 
     @NotBlank(message = ErrorConstants.SITE_NAME_NOT_NULL)
     private String name;
