@@ -24,20 +24,6 @@ public class MentalHealthDTO {
     
     private Long tenantId;
     
-    private Long updatedBy = getUserValue();
-    
-    @CreationTimestamp
-    private Date createdAt;
-    
-    @UpdateTimestamp
-    private Date updatedAt;
-    
-    private boolean isActive;
-    
-    private boolean isDeleted;
-
-    private boolean isLatest;
-
     private String phq9RiskLevel;
 
     private Integer phq9Score;

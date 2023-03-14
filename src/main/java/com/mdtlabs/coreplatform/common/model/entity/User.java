@@ -78,8 +78,8 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private String username;
 
     @ColumnTransformer(forColumn = FieldConstants.PASSWORD, read = "public.pgp_sym_decrypt(password::bytea, " + "'"
-            + FieldConstants.SPICE + "'"
-            + ")", write = "public.pgp_sym_encrypt(?, " + "'" + FieldConstants.SPICE + "'" + ")")
+            + FieldConstants.SPICE_CORE + "'"
+            + ")", write = "public.pgp_sym_encrypt(?, " + "'" + FieldConstants.SPICE_CORE + "'" + ")")
     @Column(name = FieldConstants.PASSWORD, columnDefinition = "bytea", nullable = false)
     private String password;
 

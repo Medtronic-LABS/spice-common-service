@@ -35,8 +35,8 @@ public class RedisConfig {
     @Value("${spring.redis.port}")
     private int redisPort;
     
-    @Value("${spring.redis.password}")
-    private String redisPassword;
+    // @Value("${spring.redis.password}")
+    // private String redisPassword;
 
     /**
      * <p>
@@ -50,7 +50,7 @@ public class RedisConfig {
         RedisStandaloneConfiguration redisStandaloneconfiguration = new RedisStandaloneConfiguration();
         redisStandaloneconfiguration.setHostName(redisHost);
         redisStandaloneconfiguration.setPort(redisPort);
-        redisStandaloneconfiguration.setPassword(redisPassword);
+        // redisStandaloneconfiguration.setPassword(redisPassword);
         JedisPoolConfig poolConfig = new JedisPoolConfig();
         poolConfig.setMaxIdle(Constants.ONE);
         poolConfig.setBlockWhenExhausted(Constants.BOOLEAN_TRUE);

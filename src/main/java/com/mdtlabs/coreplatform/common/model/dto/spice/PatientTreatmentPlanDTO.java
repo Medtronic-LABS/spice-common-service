@@ -33,18 +33,6 @@ public class PatientTreatmentPlanDTO {
 
     private Long createdBy = getUserValue();
 
-    private Long updatedBy = getUserValue();
-
-    @CreationTimestamp
-    private Date createdAt;
-
-    @UpdateTimestamp
-    private Date updatedAt;
-
-    private boolean isActive;
-
-    private boolean isDeleted;
-
     private String medicalReviewFrequency;
 
     private String bpCheckFrequency;
@@ -60,8 +48,6 @@ public class PatientTreatmentPlanDTO {
     private Long patientVisitId;
 
     private Long patientTrackId;
-
-    private boolean isLatest;
     
     /**
      * This method is used to get user value

@@ -460,7 +460,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 				|| request.getRequestURI().contains("/sms/get-sms-template-values")
 				|| request.getRequestURI().contains("/user/verify-set-password")
 				|| request.getRequestURI().contains("/user/set-password")
-				|| request.getRequestURI().contains("/user/reset-password");
+				|| request.getRequestURI().contains("/user/reset-password")
+				|| request.getRequestURI().contains("/static-data/health-check")
+				|| request.getRequestURI().contains("/data/health-check")
+				|| request.getRequestURI().contains("/email/health-check");
 	}
 
 	/**
