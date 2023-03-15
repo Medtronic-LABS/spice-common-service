@@ -37,4 +37,6 @@ public class PatientNutritionLifestyleRequestDTO {
 	private String otherNote;
 
 	private boolean isNutritionHistoryRequired = false;
+
+    private String roleName;
 }
