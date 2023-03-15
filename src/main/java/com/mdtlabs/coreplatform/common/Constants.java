@@ -120,7 +120,7 @@ public final class Constants {
     public static final String LOG_PREFIX_RESPONSE = "|<";
     public static final String SPLIT_CONTENT = "\r\n|\r|\n";
     public static final String BEARER = "Bearer ";
-    public static final long AUTH_TOKEN_EXPIRY_MINUTES = 30;
+    public static final long AUTH_TOKEN_EXPIRY_MINUTES = 120;
     public static final long REFRESH_TOKEN_EXPIRY_HOURS = 8;
     public static final String CONTENT_TYPE = "application/json;charset=UTF-8";
     public static final String MESSAGE = "message";
