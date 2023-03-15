@@ -147,4 +147,7 @@ public class BpLog extends TenantBaseEntity {
 	@Transient
 	private String unitMeasurement;
 
+	@Transient
+	private Long bpLogId;
+
 }
