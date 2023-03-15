@@ -26,4 +26,6 @@ public class CustomizationRequestDTO {
 	private Long accountId;
 	
 	private Long tenantId;
+
+    private Long cultureId;
 }
