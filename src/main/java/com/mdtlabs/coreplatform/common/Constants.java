@@ -387,7 +387,6 @@ public final class Constants {
 
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
     public static final String CLIENT_SPICE_WEB = "spice web";
-    public static final String CLIENT_CFR_WEB = "cfr web";
     public static final String ROLE_HEALTH_COACH = "HEALTH_COACH";
     public static final String ROLE_HEALTH_SCREENER = "HEALTH_SCREENER";
     public static final String ROLE_HRIO = "HRIO";
@@ -442,21 +441,6 @@ public final class Constants {
         SPICE_EMR_ROLES.put(EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN);
         SPICE_EMR_ROLES.put(EMR_REGION_ADMIN, EMR_REGION_ADMIN);
         SPICE_EMR_ROLES.put(EMR_REPORT_ADMIN, EMR_REPORT_ADMIN);
-    }
-
-    public static final String ROLE_EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
-    public static final String ROLE_EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
-    public static final String ROLE_EMR_ACCOUNT_ADMIN = "EMR_ACCOUNT_ADMIN";
-    public static final String ROLE_EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
-    public static final String ROLE_EMR_SITE_ADMIN = "EMR_SITE_ADMIN";
-    public static final Map<String, String> CFR_WEB_ROLES = new HashMap<>();
-
-    static {
-        CFR_WEB_ROLES.put(ROLE_EMR_REPORT_ADMIN, ROLE_EMR_REPORT_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_REGION_ADMIN, ROLE_EMR_REGION_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_ACCOUNT_ADMIN, ROLE_EMR_ACCOUNT_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_OPERATING_UNIT_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_SITE_ADMIN, ROLE_EMR_SITE_ADMIN);
     }
 
     public static final String PATIENT_LIST = "patientList";
