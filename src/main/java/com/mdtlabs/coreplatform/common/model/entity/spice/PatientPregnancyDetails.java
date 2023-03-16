@@ -40,7 +40,7 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     private int parity;
 
     @Column(name = FieldConstants.TEMPERATURE)
-    private Float temperature;
+    private Double temperature;
 
     @Column(name = FieldConstants.LAST_MENSTRUAL_PERIOD_DATE)
     private Date lastMenstrualPeriodDate;

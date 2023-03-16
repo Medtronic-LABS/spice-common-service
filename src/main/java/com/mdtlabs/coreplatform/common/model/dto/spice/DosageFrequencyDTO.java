@@ -17,4 +17,7 @@ public class DosageFrequencyDTO {
     private String name;
     
     private String description;
+
+    private int displayOrder;
+
 }

@@ -34,7 +34,7 @@ public class PregnancyDetailsDTO {
 
     private Integer pregnancyFetusesNumber;
 
-    private Float temperature;
+    private Double temperature;
 
     private Long tenantId;
 

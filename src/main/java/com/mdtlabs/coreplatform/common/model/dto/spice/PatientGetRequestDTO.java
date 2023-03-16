@@ -14,8 +14,6 @@ public class PatientGetRequestDTO {
 
     private boolean assessmentRequired;
 
-    private boolean isAssessmentDataRequired;
-
     private boolean isGad7;
 
     private boolean isLifeStyleRequired;

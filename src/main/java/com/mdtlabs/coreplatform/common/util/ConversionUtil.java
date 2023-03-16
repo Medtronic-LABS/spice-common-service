@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Objects;
 
 @NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class ConversionUtil {
@@ -20,14 +21,17 @@ public class ConversionUtil {
      * @returns value metric height or value imperial height
      * 
      */
-    public static double convertHeight(double value, String convertUnit) {
-        Double height;
-        if (convertUnit.equals(UnitConstants.IMPERIAL)) {
-            height = (value * UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
-        } else {
-            height = (value / UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
+    public static Double convertHeight(Double value, String convertUnit) {
+        Double height = null;
+        if (!Objects.isNull(value)) {
+            if (convertUnit.equals(UnitConstants.IMPERIAL)) {
+                height = (value * UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
+            } else {
+                height = (value / UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
+            }
+            height = Double.parseDouble(String.format("%.2d", height));
         }
-        return Double.parseDouble(String.format("%.2d", height));
+        return height;
     }
 
     /**
@@ -39,14 +43,17 @@ public class ConversionUtil {
      * @returns value metric temperature or imperiar temperature
      * 
      */
-    public static float convertTemperature(float value, String convertUnit) {
-        float temperature;
-        if (convertUnit.equals(UnitConstants.IMPERIAL)) {
-            temperature = (((value - 32) * 5) / 9);
-        } else {
-            temperature = ((value * 9) / 5 + 32);
+    public static Double convertTemperature(Double value, String convertUnit) {
+        Double temperature = null;
+        if (!Objects.isNull(value)) {
+            if (convertUnit.equals(UnitConstants.IMPERIAL)) {
+                temperature = (((value - 32) * 5) / 9);
+            } else {
+                temperature = ((value * 9) / 5 + 32);
+            }
+            temperature = Double.parseDouble(String.format("%.2d", temperature));
         }
-        return Float.parseFloat(String.format("%.2f", temperature));
+        return temperature;
     }
 
     /**
@@ -57,14 +64,17 @@ public class ConversionUtil {
      * @returns value metric weight or imperial weight
      * @author Shrikanth
      */
-    public static double convertWeight(double value, String convertUnit) {
-        double weight;
-        if (convertUnit.equals(UnitConstants.IMPERIAL)) {
-            weight = (value / UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
-        } else {
-            weight = (value * UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
+    public static Double convertWeight(Double value, String convertUnit) {
+        Double weight = null;
+        if (!Objects.isNull(value)) {
+            if (convertUnit.equals(UnitConstants.IMPERIAL)) {
+                weight = (value / UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
+            } else {
+                weight = (value * UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
+            }
+            weight = Double.parseDouble(String.format("%.2d", weight));
         }
-        return Double.parseDouble(String.format("%.2d", weight));
+        return weight;
     }
 
     public static double convertMgDlToMmol(double value) {
@@ -79,9 +89,9 @@ public class ConversionUtil {
      * @return converted temperature
      * @author Niraimathi S
      */
-    public static float convertTemperatureUnitForPregnancy(PregnancyDetailsDTO requestData, String unit) {
-        float temperature = requestData.getTemperature();
-        if (requestData.getUnitMeasurement().equals(UnitConstants.IMPERIAL)) {
+    public static Double convertTemperatureUnitForPregnancy(PregnancyDetailsDTO requestData, String unit) {
+        Double temperature = requestData.getTemperature();
+        if (!Objects.isNull(temperature) && requestData.getUnitMeasurement().equals(UnitConstants.IMPERIAL)) {
             temperature = ConversionUtil.convertTemperature(requestData.getTemperature(), unit);
         }
         return temperature;

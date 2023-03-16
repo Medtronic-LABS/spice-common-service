@@ -1,11 +1,13 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Timezone;
-import lombok.Data;
+import java.util.Date;
+
 import org.modelmapper.ModelMapper;
 
-import java.util.Date;
+import com.mdtlabs.coreplatform.common.model.dto.TimezoneDTO;
+import com.mdtlabs.coreplatform.common.model.entity.Timezone;
+
+import lombok.Data;
 
 @Data
 public class UserSuperAdminDto {
@@ -31,8 +33,6 @@ public class UserSuperAdminDto {
     private Timezone timezone;
 
     private String countryCode;
-
-    private Long timezoneId;
 
     private String username;
 

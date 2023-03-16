@@ -120,7 +120,7 @@ public final class Constants {
     public static final String LOG_PREFIX_RESPONSE = "|<";
     public static final String SPLIT_CONTENT = "\r\n|\r|\n";
     public static final String BEARER = "Bearer ";
-    public static final long AUTH_TOKEN_EXPIRY_MINUTES = 30;
+    public static final long AUTH_TOKEN_EXPIRY_MINUTES = 120;
     public static final long REFRESH_TOKEN_EXPIRY_HOURS = 8;
     public static final String CONTENT_TYPE = "application/json;charset=UTF-8";
     public static final String MESSAGE = "message";
@@ -295,7 +295,7 @@ public final class Constants {
     public static final String FREQUENCY_KEY = "frequencyKey";
     public static final String DIABETES_UNCONTROLLED_OR_POORLY_CONTROLLED = "Diabetes: Uncontrolled/Poorly controlled";
     public static final String DIABETES_WELL_CONTROLLED = "Diabetes: Well-controlled";
-    public static final String PRE_DIABETES = "Pre-Diabetic";
+    public static final String PRE_DIABETES = "Pre-Diabetes";
 
     public static final String KNOWN_DIABETES_PATIENT = "known";
     public static final String GLUCOSE_UNIT_MG_DL = "mg/dL";
@@ -376,11 +376,13 @@ public final class Constants {
     public static final String DIABETES_MELLITUS_TYPE_1 = "Diabetes Mellitus Type 1";
     public static final String DIABETES_MELLITUS_TYPE_2 = "Diabetes Mellitus Type 2";
 
+    public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
+
     public static final String HYPER_TENSION = "Hypertension";
     public static final String PRE_HYPER_TENSION = "Pre-Hypertension";
 
     public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
-            DIABETES_MELLITUS_TYPE_2);
+            DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final List<String> HTM_CONFIRM_DIAGNOSIS = Arrays.asList(HYPER_TENSION, PRE_HYPER_TENSION);
 
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
@@ -556,7 +558,11 @@ public final class Constants {
     public static final String LAST_ASSESSMENT_DATE = "lastAssessmentDate";
     public static final String NEXT_MEDICAL_REVIEW_DATE = "nextMedicalReviewDate";
     public static final String NEXT_BP_ASSESSMENT_DATE = "nextBpAssessmentDate";
-    public static final String CVD_RISK_SCORE = "cvdRiskScore";  
+    public static final String CVD_RISK_SCORE = "cvdRiskScore";
+    public static final String MEDICATION_PRESCRIBED_START_DATE = "medicationPrescribedStartDate";
+    public static final String MEDICATION_PRESCRIBED_END_DATE = "medicationPrescribedEndDate";
+    public static final String LABTEST_REFERRED_START_DATE = "labTestReferredStartDate";
+    public static final String LABTEST_REFERRED_END_DATE = "labTestReferredEndDate";
     
       
     public static final String TODAY = "today";
@@ -565,6 +571,9 @@ public final class Constants {
     public static final String TOMORROW = "tomorrow";
     public static final String TOMORROW_START_DATE = "tomorrowStartDate";
     public static final String TOMORROW_END_DATE = "tomorrowEndDate";
+    public static final String YESTERDAY = "yesterday";
+    public static final String YESTERDAY_START_DATE = "yesterdayStartDate";
+    public static final String YESTERDAY_END_DATE = "yesterdayEndDate";
     
     public static final String ZONED_UTC_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx";
     public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
@@ -664,7 +673,6 @@ public final class Constants {
     public static final String CULTURE_VALUE = "cultureValue";
 
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
-    public static final String GESTATIONAL_DIABETES = "Gestational Diabetes(GDM)";
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
         DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final String ENTITY_LIST = "entityList";
@@ -687,6 +695,7 @@ public final class Constants {
     public static final String CULTURE_VALUE_MODEL_QUESTIONS = "ModelQuestions";
     public static final String CULTURE_VALUE_SIDE_MENU = "SideMenu";
     public static final String DEFAULT_CULTURE_VALUE = "English - India";
+    public static final String CULTURE_VALUE_FREQUENCY_TYPE = "FrequencyType";
     
     public static Map<Long, Map<String, Map<Long, String>>> CULTURE_VALUES_MAP = new HashMap<>();
     public static Map<Long, Map<String, Map<Long, Object>>> JSON_CULTURE_VALUES_MAP = new HashMap<>();
@@ -700,5 +709,8 @@ public final class Constants {
     public static List<CultureDTO> CULTURE_LIST = new ArrayList<>();
 
     public static final String CULTURE_ID = "cultureId";
+    
+    public static final Long LONG_ZERO = 0L;
 
+    public static final String MODULE_TYPE = "moduleType";
 }

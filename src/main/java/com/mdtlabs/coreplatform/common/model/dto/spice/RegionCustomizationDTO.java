@@ -38,18 +38,6 @@ public class RegionCustomizationDTO {
     private Long tenantId;
     
     private Long createdBy = getUserValue();
-
-    private Long updatedBy = getUserValue();
-
-    @CreationTimestamp
-    private Date createdAt;
-
-    @UpdateTimestamp
-    private Date updatedAt;
-
-    private boolean isActive;
-
-    private boolean isDeleted;
     
     /**
      * This method is used to get user value

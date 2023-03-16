@@ -11,7 +11,7 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PatientBpLogsDTO {
 	
-	private int total;
+	private long total;
 
 	private int limit;
 

@@ -11,9 +11,9 @@ public class LabTestResultRangeDTO {
 
     private Long labTestId;
 
-    private Integer minimumValue;
+    private Double minimumValue;
 
-    private Integer maximumValue;
+    private Double maximumValue;
 
     private String unit;
 

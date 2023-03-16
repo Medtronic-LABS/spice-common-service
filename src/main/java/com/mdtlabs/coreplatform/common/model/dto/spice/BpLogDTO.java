@@ -41,9 +41,7 @@ public class BpLogDTO {
 
     @UpdateTimestamp
     private Date updatedAt;
-    
-    private boolean isActive;
-    
+        
     private boolean isDeleted;
     
     @NotNull(message = ErrorConstants.AVG_SYSTOLIC_NOT_NULL, groups = {Default.class, ScreeningInfo.class, EnrollmentInfo.class})
@@ -60,7 +58,7 @@ public class BpLogDTO {
 
     private Double bmi;
 
-    private Integer temperature;
+    private Double temperature;
 
     private String cvdRiskLevel;
 

@@ -36,11 +36,11 @@ public class LabTestResultRange extends TenantBaseEntity {
 
     @NotNull(message = "Labtest result range minimum value")
     @Column(name = FieldConstants.MINIMUM_VALUE)
-    private Integer minimumValue;
+    private Double minimumValue;
 
     @NotNull(message = "Labtest result range maximum value")
     @Column(name = FieldConstants.MAXIMUM_VALUE)
-    private Integer maximumValue;
+    private Double maximumValue;
 
     @NotBlank(message = "Labtest result range unit")
     @Column(name = FieldConstants.UNIT)

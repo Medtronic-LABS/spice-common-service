@@ -69,4 +69,6 @@ public class EnrollmentRequestDTO {
     private BpLog bpLog;
 
     private DiagnosisDTO patientStatus;
+
+    private Long programId;
 }

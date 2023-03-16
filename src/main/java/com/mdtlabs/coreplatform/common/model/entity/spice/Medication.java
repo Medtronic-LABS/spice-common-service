@@ -70,9 +70,4 @@ public class Medication extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.TYPE)
 	private String type;
-
-	@Column(name = FieldConstants.STATUS)
-	private boolean status;
-
-
 }
