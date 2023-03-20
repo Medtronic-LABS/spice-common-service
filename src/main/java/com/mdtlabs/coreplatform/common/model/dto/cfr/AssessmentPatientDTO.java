@@ -5,6 +5,9 @@ import java.util.Objects;
 
 import lombok.Data;
 
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.constants.cfr.CfrConstants;
+
 /**
  * <p>
  * Data transfer object for the assessment patient details.
@@ -56,7 +59,8 @@ public class AssessmentPatientDTO {
      */
     public void setProvisionalDiagnosis(String provisionalDiagnosis) {
         if (Objects.nonNull(provisionalDiagnosis)) {
-            this.provisionalDiagnosis = provisionalDiagnosis.replaceAll("[^a-zA-Z0-9, ]", "");
+            this.provisionalDiagnosis = provisionalDiagnosis.replaceAll(CfrConstants.DIAGNOSIS_REGEX_PATTERN,
+                    Constants.EMPTY).replaceAll(Constants.COMMA, CfrConstants.COMMA_SPACE);
         }
     }
 
@@ -69,7 +73,8 @@ public class AssessmentPatientDTO {
      */
     public void setConfirmDiagnosis(String confirmDiagnosis) {
         if (Objects.nonNull(confirmDiagnosis)) {
-            this.confirmDiagnosis = confirmDiagnosis.replaceAll("[^a-zA-Z0-9, ]", "");
+            this.confirmDiagnosis = confirmDiagnosis.replaceAll(CfrConstants.DIAGNOSIS_REGEX_PATTERN,
+                    Constants.EMPTY).replaceAll(Constants.COMMA, CfrConstants.COMMA_SPACE);
         }
     }
 }

@@ -13,4 +13,6 @@ public class CfrConstants {
     public static final String PERMANENT_REGISTER = "PermanentRegister";
     public static final String DAILY_REGISTER = "DailyRegister";
     public static final String DATE_FORMAT_UTC = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
+    public static final String DIAGNOSIS_REGEX_PATTERN = "[^a-zA-Z0-9, ()-]";
+    public static final String COMMA_SPACE = ", ";
 }
