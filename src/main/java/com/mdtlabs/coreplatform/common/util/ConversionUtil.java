@@ -29,7 +29,7 @@ public class ConversionUtil {
             } else {
                 height = (value / UnitConstants.DEFAULT_HEIGHT_UNIT_VALUE);
             }
-            height = Double.parseDouble(String.format("%.2d", height));
+            height = Double.parseDouble(String.format("%.2f", height));
         }
         return height;
     }
@@ -51,7 +51,7 @@ public class ConversionUtil {
             } else {
                 temperature = ((value * 9) / 5 + 32);
             }
-            temperature = Double.parseDouble(String.format("%.2d", temperature));
+            temperature = Double.parseDouble(String.format("%.2f", temperature));
         }
         return temperature;
     }
@@ -72,13 +72,13 @@ public class ConversionUtil {
             } else {
                 weight = (value * UnitConstants.DEFAULT_WEIGHT_UNIT_VALUE);
             }
-            weight = Double.parseDouble(String.format("%.2d", weight));
+            weight = Double.parseDouble(String.format("%.2f", weight));
         }
         return weight;
     }
 
     public static double convertMgDlToMmol(double value) {
-        return Double.parseDouble(String.format("%.2d", (value / 18)));
+        return Double.parseDouble(String.format("%.2f", (value / 18)));
     }
 
     /**
