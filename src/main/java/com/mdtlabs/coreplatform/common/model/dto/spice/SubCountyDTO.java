@@ -1,21 +1,16 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-
 import java.util.Date;
-
-import javax.persistence.Column;
-import javax.validation.constraints.NotNull;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.County;
+
 import lombok.Data;
 
 @Data

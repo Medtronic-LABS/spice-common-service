@@ -23,7 +23,7 @@ public class RiskAlgorithm extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.RISK_ALGORITHM, columnDefinition = "jsonb")
 	@Type(type = "jsonb")
-	private Map<String, Object> riskAlgorithm;
+	private Map<String, Object> cvdRiskAlgorithm;
 
 	@Column(name = FieldConstants.COUNTRY_ID)
 	private Long countryId;

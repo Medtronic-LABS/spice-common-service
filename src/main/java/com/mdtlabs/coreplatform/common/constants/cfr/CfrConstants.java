@@ -8,7 +8,10 @@ package com.mdtlabs.coreplatform.common.constants.cfr;
  * @author Vishwaeaswaran M
  */
 public class CfrConstants {
-
+    
+    private CfrConstants() {
+    }
+    
     public static final String CFR = "cfr";
     public static final String DHIS = "DHIS";
     public static final String EH = "EH";

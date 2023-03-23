@@ -13,7 +13,7 @@ public class CountryListDTO {
 	private long id;
 	private String name;
 	private int accountsCount;
-	private int OUCount;
+	private int ouCount;
 	private int siteCount;
 	private Long tenantId;
 }

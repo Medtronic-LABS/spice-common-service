@@ -125,18 +125,18 @@ public class StringUtil {
 		String value = Constants.EMPTY;
 		try {
 			if (!CommonUtil.isNull(object)) {
-				if (object instanceof String) {
-					value = (String) object;
-				} else if (object instanceof Integer) {
-					value = Constants.EMPTY + (Integer) object;
-				} else if (object instanceof Long) {
-					value = Constants.EMPTY + (Long) object;
-				} else if (object instanceof Double) {
-					value = Constants.EMPTY + (Double) object;
-				} else if (object instanceof Float) {
-					value = Constants.EMPTY + (Float) object;
-				} else if (object instanceof Boolean) {
-					value = Constants.EMPTY + (((Boolean) object).booleanValue() ? "1" : Constants.STRING_ZERO);
+				if (object instanceof String objectString) {
+					value = objectString;
+				} else if (object instanceof Integer objectInteger) {
+					value = Constants.EMPTY + objectInteger;
+				} else if (object instanceof Long objectLong) {
+					value = Constants.EMPTY + objectLong;
+				} else if (object instanceof Double objectDouble) {
+					value = Constants.EMPTY + objectDouble;
+				} else if (object instanceof Float objectFloat) {
+					value = Constants.EMPTY + objectFloat;
+				} else if (object instanceof Boolean objectBoolean) {
+					value = Constants.EMPTY + (objectBoolean.booleanValue() ? "1" : Constants.STRING_ZERO);
 				} else {
 					value = object.toString();
 				}

@@ -42,11 +42,12 @@ public class UserSuperAdminDto {
     }
 
     public String getEmail() {
-        return this.username;
+        this.email = this.username;
+        return this.email;
     }
 
     public void setEmail(String email) {
-        this.email = this.username;
+        this.email = email;
     }
 
 }

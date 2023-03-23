@@ -17,7 +17,7 @@ import java.util.List;
 public class TelecounselorConstants {
 
 	private TelecounselorConstants() {
-	};
+	}
 
 	public static final String PACKAGE_TELECOUNSELOR = "com.project";
 	public static final int INACTIVE_SESSION_EXPIRE_HOURS = 5;

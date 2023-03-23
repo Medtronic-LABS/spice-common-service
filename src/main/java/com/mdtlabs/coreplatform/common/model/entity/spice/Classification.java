@@ -19,12 +19,14 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+
+import java.io.Serializable;
 import java.util.Date;
 
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_CLASSIFICATION)
-public class Classification {
+public class Classification implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

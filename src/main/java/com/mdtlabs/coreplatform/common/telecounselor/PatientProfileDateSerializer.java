@@ -7,6 +7,7 @@ import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.CustomDateSerializer;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -32,14 +33,17 @@ public class PatientProfileDateSerializer extends StdSerializer<Date> {
 	public PatientProfileDateSerializer(Class t) {
 		super(t);
 	}
-
+	
+    @Autowired
+    private CustomDateSerializer customDateSerializer;
+	
 	@Override
 	public void serialize(Date date, JsonGenerator gen, SerializerProvider arg2) throws IOException {
 		DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(Constants.DATE_FORMAT);
 		Instant timeStamp = date.toInstant();
 		String zoneId = String.valueOf(ZoneId.of(FieldConstants.UTC));
-		if (StringUtils.isNotEmpty(CustomDateSerializer.USER_ZONE_ID)) {
-			zoneId = CustomDateSerializer.USER_ZONE_ID;
+		if (StringUtils.isNotEmpty(customDateSerializer.getUserZoneId())) {
+			zoneId = customDateSerializer.getUserZoneId();
 		}
 		ZonedDateTime zonedDateTime = timeStamp.atZone(ZoneId.of(zoneId));
 		OffsetDateTime offsetDateTime = zonedDateTime.toOffsetDateTime();

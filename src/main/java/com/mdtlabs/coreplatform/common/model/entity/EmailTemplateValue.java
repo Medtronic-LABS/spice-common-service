@@ -4,6 +4,8 @@ import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import lombok.Data;
 
+import java.io.Serializable;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -22,9 +24,11 @@ import javax.persistence.Transient;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_EMAIL_TEMPLATE_VALUE)
-public class EmailTemplateValue {
+public class EmailTemplateValue implements Serializable {
 
-	@Id
+	private static final long serialVersionUID = 1L;
+
+    @Id
 	@Column(name = FieldConstants.ID)
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;

@@ -1,44 +1,40 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import java.util.Date;
-
-import javax.persistence.Column;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 
 import lombok.Data;
 
 @Data
-
 public class RegionCustomizationDTO {
 
+    @NotBlank(message = ErrorConstants.TYPE_NOT_NULL)
     private String type;
 
+    @NotBlank(message = ErrorConstants.CATEGORY_NOT_NULL)
     private String category;
 
+    @NotBlank(message = ErrorConstants.FORM_INPUT_NOT_NULL)
     private String formInput;
 
     private Long cultureId;
 
+    @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
     private Long countryId;
-    
+
     private boolean isDefault;
-    
+
     private Long id;
-    
+
     private Long tenantId;
-    
+
     private Long createdBy = getUserValue();
-    
+
     /**
      * This method is used to get user value
      * 

@@ -71,7 +71,7 @@ public class RequestDTO extends CommonRequestDTO {
 
     private boolean isNutritionHistoryRequired;
 
-    public boolean isSortByAsc = false;
+    private boolean isSortByAsc = false;
 
     private String name;
 

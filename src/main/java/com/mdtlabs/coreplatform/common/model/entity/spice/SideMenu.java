@@ -36,5 +36,5 @@ public class SideMenu extends BaseEntity {
 	private Map<String, String> menus;
 	
 	@Transient
-	private Object cultureValues;
+	private transient Object cultureValues;
 }

@@ -20,15 +20,15 @@ public class TenantEntityListener {
     @PrePersist
     @PreUpdate
     public void prePersistAndUpdate(Object object) {
-        if (object instanceof TenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == null) {
-            ((TenantBaseEntity) object).setTenantId(UserSelectedTenantContextHolder.get());
+        if (object instanceof TenantBaseEntity tenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == null) {
+            tenantBaseEntity.setTenantId(UserSelectedTenantContextHolder.get());
         }
     }
 
     @PreRemove
     public void preRemove(Object object) {
-        if (object instanceof TenantBaseEntity
-                && !Objects.equals(((TenantBaseEntity) object).getTenantId(), UserSelectedTenantContextHolder.get())) {
+        if (object instanceof TenantBaseEntity tenantBaseEntity
+            && !Objects.equals(tenantBaseEntity.getTenantId(), UserSelectedTenantContextHolder.get())) {
             throw new EntityNotFoundException();
         }
     }

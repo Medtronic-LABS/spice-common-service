@@ -3,10 +3,10 @@ package com.mdtlabs.coreplatform.common.model.dto.cfr;
 import java.util.Date;
 import java.util.Objects;
 
-import lombok.Data;
-
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.constants.cfr.CfrConstants;
+
+import lombok.Data;
 
 /**
  * <p>

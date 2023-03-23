@@ -1,4 +1,4 @@
-package com.mdtlabs.coreplatform.common.service.Impl;
+package com.mdtlabs.coreplatform.common.service.impl;
 import java.util.List;
 import java.util.Optional;
 

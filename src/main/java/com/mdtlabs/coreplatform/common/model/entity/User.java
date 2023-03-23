@@ -1,7 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.entity;
 
 import java.io.Serializable;
-import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -78,8 +77,8 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private String username;
 
     @ColumnTransformer(forColumn = FieldConstants.PASSWORD, read = "public.pgp_sym_decrypt(password::bytea, " + "'"
-            + FieldConstants.SPICE_CORE + "'"
-            + ")", write = "public.pgp_sym_encrypt(?, " + "'" + FieldConstants.SPICE_CORE + "'" + ")")
+        + FieldConstants.SPICE_CORE + "'"
+        + ")", write = "public.pgp_sym_encrypt(?, " + "'" + FieldConstants.SPICE_CORE + "'" + ")")
     @Column(name = FieldConstants.PASSWORD, columnDefinition = "bytea", nullable = false)
     private String password;
 
@@ -144,15 +143,15 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)
     @JoinTable(name = TableConstants.TABLE_USER_ROLE, joinColumns = {
-            @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
-                    @JoinColumn(name = FieldConstants.ROLE_ID) })
+        @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
+            @JoinColumn(name = FieldConstants.ROLE_ID) })
     private Set<Role> roles = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)
     @JoinTable(name = TableConstants.TABLE_USER_ORGANIZATION, joinColumns = {
-            @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
-                    @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
+        @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
+            @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
     private Set<Organization> organizations = new HashSet<>();
 
     @Override
@@ -175,7 +174,7 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     }
 
     /**
-     * Default Constructor for User Entity
+     * Default Constructor for User Entity.
      */
     public User() {
 
@@ -186,7 +185,7 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @JsonDeserialize(using = CustomAuthorityDeserializer.class)
     public Set<GrantedAuthority> getAuthorities() {
         Set<GrantedAuthority> authorities = new LinkedHashSet<>();
-        authorities.addAll((Collection<? extends GrantedAuthority>) roles);
+        authorities.addAll(roles);
         return authorities;
     }
 

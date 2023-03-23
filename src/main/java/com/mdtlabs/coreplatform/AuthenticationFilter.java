@@ -1,23 +1,25 @@
 package com.mdtlabs.coreplatform;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.CustomDateSerializer;
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
-import com.mdtlabs.coreplatform.common.contexts.UserSelectedTenantContextHolder;
-import com.mdtlabs.coreplatform.common.contexts.UserTenantsContextHolder;
-import com.mdtlabs.coreplatform.common.exception.Validation;
-import com.mdtlabs.coreplatform.common.logger.Logger;
-import com.mdtlabs.coreplatform.common.model.dto.RoleDTO;
-import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
-import com.mdtlabs.coreplatform.common.repository.CommonRepository;
-import com.mdtlabs.coreplatform.common.util.DateUtil;
-import com.nimbusds.jose.JOSEException;
-import com.nimbusds.jose.crypto.RSADecrypter;
-import com.nimbusds.jwt.EncryptedJWT;
-import io.jsonwebtoken.ExpiredJwtException;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.security.KeyFactory;
+import java.security.interfaces.RSAPrivateKey;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.text.ParseException;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
+
+import javax.annotation.PostConstruct;
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.json.JSONArray;
@@ -39,33 +41,30 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
 
-import javax.annotation.PostConstruct;
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.security.KeyFactory;
-import java.security.interfaces.RSAPrivateKey;
-import java.security.spec.PKCS8EncodedKeySpec;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Stream;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.CustomDateSerializer;
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.common.contexts.UserSelectedTenantContextHolder;
+import com.mdtlabs.coreplatform.common.contexts.UserTenantsContextHolder;
+import com.mdtlabs.coreplatform.common.exception.Validation;
+import com.mdtlabs.coreplatform.common.logger.Logger;
+import com.mdtlabs.coreplatform.common.model.dto.RoleDTO;
+import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.common.repository.CommonRepository;
+import com.nimbusds.jose.JOSEException;
+import com.nimbusds.jose.crypto.RSADecrypter;
+import com.nimbusds.jwt.EncryptedJWT;
+
+import io.jsonwebtoken.ExpiredJwtException;
 
 /**
  * <p>
- *     Used to do internal filter on token validation
+ *     Used to do internal filter on token validation.
  * </p>
- * 
+ *
  * @author Prabu created on Oct 06, 2022
  */
 @Component
@@ -76,9 +75,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	public Map<String, Map<String, List<String>>> apiPermissionMap = new HashMap<>();
 
 	private static final List<MediaType> VISIBLE_TYPES = Arrays.asList(MediaType.valueOf(Constants.TEXT),
-			MediaType.APPLICATION_FORM_URLENCODED, MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML,
-			MediaType.valueOf(Constants.APPLICATIONJSON), MediaType.valueOf(Constants.APPLICATION_XML),
-			MediaType.MULTIPART_FORM_DATA);
+		MediaType.APPLICATION_FORM_URLENCODED, MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML,
+		MediaType.valueOf(Constants.APPLICATIONJSON), MediaType.valueOf(Constants.APPLICATION_XML),
+		MediaType.MULTIPART_FORM_DATA);
 
 	org.apache.logging.log4j.Logger log = LogManager.getLogger(AuthenticationFilter.class);
 
@@ -90,12 +89,15 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
 	@Autowired
 	private RedisTemplate<String, String> redisTemplate;
+	
+	@Autowired
+	private CustomDateSerializer customDateSerializer;
 
 	@Override
-	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		if (isOpenUri(request)) {
-			UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
 			SecurityContextHolder.getContext().setAuthentication(auth);
 			filterChain.doFilter(request, response);
 		} else {
@@ -125,12 +127,13 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
 	/**
 	 * <p>
-	 *     Used to validate the authentication token
+	 *     Used to validate the authentication token.
 	 * </p>
+	 *
 	 * @param jwtToken - jwt token of the logged in user
 	 * @return UserDTO - user information
-	 * @throws ParseException
-	 * @throws JsonProcessingException
+	 * @throws ParseException - Parse exception
+	 * @throws JsonProcessingException - Json processing exception
 	 */
 	public UserDTO validateAspect(String jwtToken)
 			throws ParseException, JsonProcessingException {
@@ -157,28 +160,24 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			throw new Validation(20002);
 		}
 		Object tenants = jwt.getJWTClaimsSet().getClaim(Constants.TENANT_IDS_CLAIM);
-		DateFormat pstFormat = new SimpleDateFormat(Constants.JSON_DATE_FORMAT);
-		Date expDateJwt = pstFormat.parse(pstFormat.format(jwt.getJWTClaimsSet().getClaim(Constants.EXP)));
-		Date currentDate = pstFormat.parse(pstFormat.format(DateUtil.formatDate(new Date())));
 		UserDTO userDetail = null;
 		String rawJson = String.valueOf(jwt.getJWTClaimsSet().getClaim(Constants.USER_DATA));
 
 		ObjectMapper objectMapper = new ObjectMapper();
 		userDetail = objectMapper.readValue(rawJson, UserDTO.class);
 		userDetail.setAuthorization(jwtToken);
-        if (null != tenants && tenants instanceof List) {
+        if (tenants instanceof List) {
             List<Long> tenantIds = (List<Long>) tenants;
             UserTenantsContextHolder.set(tenantIds);
 
         }
 		if (null != userDetail.getTimezone()) {
-			CustomDateSerializer.USER_ZONE_ID = userDetail.getTimezone().getOffset();
+			customDateSerializer.setUserZoneId(userDetail.getTimezone().getOffset());
 		}
-        String key = Constants.SPICE + Constants.COLON +
-				Constants.LOGIN + Constants.COLON + userDetail.getUsername() +
-				Constants.COLON + userDetail.getAuthorization();
+        String key = Constants.SPICE + Constants.COLON + Constants.LOGIN + Constants.COLON + userDetail.getUsername()
+            + Constants.COLON + userDetail.getAuthorization();
 		List<String> redisKeyList = redisTemplate.opsForList().range(key, Constants.ZERO, Constants.ONE);
-		if(null == redisKeyList || redisKeyList.isEmpty()) {
+        if (null == redisKeyList || redisKeyList.isEmpty()) {
 		    throw new ExpiredJwtException(null, null, ErrorConstants.TOKEN_EXPIRED);
 		}
 		redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
@@ -209,20 +208,20 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to log request and response of api.
 	 * </p>
-	 * 
+	 *
 	 * @param request     - api request
 	 * @param response    - api response
 	 * @param filterChain - the chain proceeding of flow
-	 * @throws ServletException
-	 * @throws IOException
+	 * @throws ServletException - servlet exception
+	 * @throws IOException - IO exception
 	 */
 	protected void doLogApi(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response,
-			FilterChain filterChain) throws ServletException, IOException {
+		FilterChain filterChain) throws ServletException, IOException {
 		try {
-			// beforeRequest(request, response);
+            beforeRequest(request, response);
 			filterChain.doFilter(request, response);
 		} finally {
-			// afterRequest(request, response);
+            afterRequest(request, response);
 			response.copyBodyToResponse();
 		}
 	}
@@ -231,10 +230,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to log the request details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param request  - api request
 	 * @param response - api response
-	 * @throws IOException
+	 * @throws IOException - IO exception
 	 */
 	protected void beforeRequest(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response)
 			throws IOException {
@@ -245,10 +244,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to log the response details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param request  - api request
 	 * @param response - api response
-	 * @throws IOException
+	 * @throws IOException - IO exception
 	 */
 	protected void afterRequest(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response) {
 		logRequestBody(request, request.getRemoteAddr() + Constants.LOG_PREFIX_REQUEST);
@@ -259,10 +258,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to log request header details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param request - api request
 	 * @param prefix  - prefix text in log
-	 * @throws IOException
+	 * @throws IOException - IO exception
 	 */
 	private void logRequestHeader(ContentCachingRequestWrapper request, String prefix) throws IOException {
 		log.info("{} {} {}", prefix, request.getMethod(), request.getRequestURI());
@@ -275,7 +274,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to log request body details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param request - api request
 	 * @param prefix  - prefix text in log
 	 */
@@ -290,10 +289,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to log response details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param response - api response
 	 * @param prefix   - prefix text in log
-	 * @throws IOException
+	 * @throws IOException - IO exception
 	 */
 	private void logResponse(ContentCachingResponseWrapper response, String prefix) {
 		int status = response.getStatus();
@@ -308,7 +307,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This method is used to print log on console.
 	 * </p>
-	 * 
+	 *
 	 * @param content         - log content
 	 * @param contentType     - content type
 	 * @param contentEncoding - content encoding type
@@ -323,7 +322,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 				boolean logInfo = true;
 				logInfo = setLogInfo(contentString, logInfo);
 				if (logInfo) {
-					Stream.of(contentString.split(Constants.SPLIT_CONTENT)).forEach(line -> log.info("{}", line));
+                    Stream.of(contentString.split(Constants.SPLIT_CONTENT)).forEach(line -> log.info("{}", line));
 				}
 			} catch (UnsupportedEncodingException e) {
 				log.info("{} [{} bytes content]", prefix, content.length);
@@ -341,47 +340,45 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @param contentString - content string
      * @param logInfo - true or false
      * @return boolean - true or false
-     * @throws JSONException
+     * @throws JSONException - Json exception 
      */
     private boolean setLogInfo(String contentString, boolean logInfo) throws JSONException {
         if (contentString.startsWith("{") && contentString.endsWith("}")) {
         	JSONObject json = new JSONObject(contentString);
-        	if (json.has(Constants.ENTITY_LIST) && json.get(Constants.ENTITY_LIST) instanceof JSONArray) {
-        		JSONArray entityList = (JSONArray) json.get(Constants.ENTITY_LIST);
-        		if (entityList.length() > 1) {
-        			logInfo = false;
-        		}
-        	}
+            if (json.has(Constants.ENTITY_LIST) && json.get(Constants.ENTITY_LIST) instanceof JSONArray entityList
+                && (entityList.length() > 1)) {
+                logInfo = false;
+            }
         }
         return logInfo;
     }
 
 	/**
 	 * <p>
-	 *     This method is used to collect the request details of api
+	 *     This method is used to collect the request details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param request - api request
 	 * @return ContentCachingRequestWrapper - request wrapper
 	 */
 	private static ContentCachingRequestWrapper wrapRequest(HttpServletRequest request) {
-		if (request instanceof ContentCachingRequestWrapper) {
-			return (ContentCachingRequestWrapper) request;
+		if (request instanceof ContentCachingRequestWrapper requestWrapper) {
+			return requestWrapper;
 		}
 		return new ContentCachingRequestWrapper(request);
 	}
 
 	/**
 	 * <p>
-	 *     This method is used to collect the response details of api
+	 *     This method is used to collect the response details of api.
 	 * </p>
-	 * 
+	 *
 	 * @param response - api response
 	 * @return ContentCachingResponseWrapper - response wrapper
 	 */
 	private static ContentCachingResponseWrapper wrapResponse(HttpServletResponse response) {
-		if (response instanceof ContentCachingResponseWrapper) {
-			return (ContentCachingResponseWrapper) response;
+		if (response instanceof ContentCachingResponseWrapper responseWrapper) {
+			return responseWrapper;
 		}
 		return new ContentCachingResponseWrapper(response);
 	}
@@ -412,13 +409,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 	 * <p>
 	 *     This is method is used to check whether valid role exist or not.
 	 * </p>
-	 * @param userDto
-	 * @param request
-	 * @return
+	 *
+	 * @param userDto - user DTO 
+	 * @param request - http request data
+	 * @return Boolean 
 	 */
 	private boolean isValidRoleExist(UserDTO userDto, HttpServletRequest request) {
 		String apiRequest = Constants.EMPTY;
-		if (userDto.getIsSuperUser()) {
+		if (Boolean.TRUE.equals(userDto.getIsSuperUser())) {
 			return true;
 		} else {
 			Set<String> requestTypeSet = apiPermissionMap.get(request.getMethod()).keySet();
@@ -430,7 +428,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			}
 
 			for (RoleDTO role : userDto.getRoles()) {
-				if (apiPermissionMap.get(request.getMethod()).get(apiRequest).contains(role.getName())) {
+                if (apiPermissionMap.get(request.getMethod()).get(apiRequest).contains(role.getName())) {
 					return true;
 				}
 			}
@@ -483,7 +481,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			}
 		}
 
-		if (StringUtils.isNotBlank(tenantId) && tenantId.matches("[0-9]+")) {
+		if (StringUtils.isNotBlank(tenantId) && tenantId.matches("\\d")) {
 			UserSelectedTenantContextHolder.set(Long.parseLong(tenantId));
 		}
 	}

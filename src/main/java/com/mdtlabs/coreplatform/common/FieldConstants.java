@@ -1,7 +1,5 @@
 package com.mdtlabs.coreplatform.common;
 
-import java.util.Map;
-
 public final class FieldConstants {
 
     private FieldConstants() {

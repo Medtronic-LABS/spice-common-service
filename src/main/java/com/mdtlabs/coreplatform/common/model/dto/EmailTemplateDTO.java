@@ -2,8 +2,6 @@ package com.mdtlabs.coreplatform.common.model.dto;
 
 import java.util.List;
 
-import com.mdtlabs.coreplatform.common.model.entity.EmailTemplateValue;
-
 import lombok.Data;
 
 @Data

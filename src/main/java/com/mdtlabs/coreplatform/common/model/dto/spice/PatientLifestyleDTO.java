@@ -5,9 +5,12 @@ import lombok.Data;
 @Data
 public class PatientLifestyleDTO {
 
-	public String smokingStatus;
-	public String alcoholStatus;
-	public String nutrition;
-	public String physicalActivity;
+	private  String smokingStatus;
+	
+	private  String alcoholStatus;
+	
+	private  String nutrition;
+	
+	private  String physicalActivity;
 
 }

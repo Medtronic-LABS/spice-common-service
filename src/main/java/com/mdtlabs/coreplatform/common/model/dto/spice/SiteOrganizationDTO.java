@@ -1,16 +1,17 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.model.entity.Operatingunit;
-import com.mdtlabs.coreplatform.common.model.entity.User;
-import lombok.Data;
+import java.util.List;
 
 import javax.validation.Valid;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
-import java.util.List;
+
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.model.entity.Operatingunit;
+
+import lombok.Data;
 
 @Data
 public class SiteOrganizationDTO {

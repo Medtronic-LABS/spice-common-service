@@ -7,6 +7,7 @@ import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -15,9 +16,11 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class GlucoseLogDTO {
+public class GlucoseLogDTO implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
 
-	private Long id;
+    private Long id;
 
 	private Double hba1c;
 	

@@ -23,7 +23,7 @@ public class AccountListDTO {
 
     private long id;
     private String name;
-    private int OUCount;
+    private int ouCount;
     private int siteCount;
     private Long tenantId;
 }

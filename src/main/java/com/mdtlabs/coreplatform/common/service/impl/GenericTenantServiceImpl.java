@@ -1,4 +1,4 @@
-package com.mdtlabs.coreplatform.common.service.Impl;
+package com.mdtlabs.coreplatform.common.service.impl;
 
 import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;

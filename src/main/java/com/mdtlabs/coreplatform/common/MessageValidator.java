@@ -19,7 +19,7 @@ import java.util.Properties;
  */
 public class MessageValidator {
 
-	public static MessageValidator messageValidator;
+	private static MessageValidator messageValidator;
 
 	public static final String SUCCESS_PROPERTIES = "/success_messages.properties";
 	public static final String ERROR_PROPERTIES = "/error_messages.properties";

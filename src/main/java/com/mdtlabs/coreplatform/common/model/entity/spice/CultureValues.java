@@ -1,7 +1,5 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import java.util.Map;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;

@@ -3,7 +3,7 @@ package com.mdtlabs.coreplatform.common;
 public final class TableConstants {
 
 	private TableConstants() {
-	};
+	}
 
 	public static final String TABLE_OPERATINGUNIT = "operatingunit";
 	public static final String TABLE_SUBCOUNTY = "subcounty";

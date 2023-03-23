@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class CurrentMedicationDTO {
     
-    private Long CurrentMedicationId;
+    private Long currentMedicationId;
 
     private String name;
 

@@ -1,9 +1,5 @@
 package com.mdtlabs.coreplatform.common.util;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import org.apache.commons.lang3.StringUtils;
-
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -20,6 +16,11 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
+
+import org.apache.commons.lang3.StringUtils;
+
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.FieldConstants;
 
 /**
  * This is used to calculate the past day from particular date
@@ -47,8 +48,8 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to calculate year since particular date in string
-     * 
+     * This method is used to calculate year since particular date in string.
+     *
      * @param dateString - input date string
      * @return int - years since past input date
      */
@@ -62,8 +63,8 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to calculate year since particular date
-     * 
+     * This method is used to calculate year since particular date.
+     *
      * @param date -input date
      * @return int - years since past
      */
@@ -77,8 +78,8 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to get zonedDateTime
-     * 
+     * This method is used to get zonedDateTime.
+     *
      * @param date - input date
      * @return ZonedDateTime - zoned date time response
      */
@@ -89,8 +90,8 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to format date
-     * 
+     * This method is used to format date.
+     *
      * @param dateStr   - input date
      * @param formatStr - format type
      * @return Date - converted date into specified format
@@ -111,8 +112,8 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to format date on string
-     * 
+     * This method is used to format date on string.
+     *
      * @param dateStr - date to be formatted
      * @return Date - formatted date
      */
@@ -121,9 +122,9 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to format date on Date
-     * 
-     * @param dateStr - date to be formatted
+     * This method is used to format date on Date.
+     *
+     * @param date - date to be formatted
      * @return Date - formatted date
      */
     public static Date formatDate(Date date) {
@@ -131,8 +132,8 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to format date by given format
-     * 
+     * This method is used to format date by given format.
+     *
      * @param date   - date to be formatted
      * @param format - format type
      * @return Date - formatted date
@@ -355,8 +356,7 @@ public class DateUtil {
         DateFormat df = new SimpleDateFormat(Constants.JSON_DATE_FORMAT); // Quoted "Z" to indicate UTC, no timezone
                                                                           // offset
         df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
-        String nowAsISO = df.format(calendar.getTime());
-        return nowAsISO;
+        return df.format(calendar.getTime());
     }
 
     /**

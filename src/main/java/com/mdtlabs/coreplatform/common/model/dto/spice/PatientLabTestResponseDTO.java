@@ -1,10 +1,8 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import lombok.Data;
-
-import java.io.Serializable;
 import java.util.List;
-import java.util.Map;
+
+import lombok.Data;
 
 /**
  * <p>
@@ -15,9 +13,7 @@ import java.util.Map;
  * @author VigneshKumar created on Jun 30, 2022
  */
 @Data
-public class PatientLabTestResponseDTO implements Serializable {
-
-	private static final long serialVersionUID = 4342728027730218148L;
+public class PatientLabTestResponseDTO {
 
 	private List<PatientLabTestDTO> patientLabTest;
 

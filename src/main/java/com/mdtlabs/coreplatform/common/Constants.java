@@ -68,10 +68,10 @@ public final class Constants {
     public static final String CURRENT_TIMESTAMP_DATE_FORMAT = "yyyy.MM.dd.HH.mm.ss";
     public static final String DATE = "DATE";
     public static final String DATE_FORMAT_YYYY_MM_DD = "yyyy-MM-dd";
-    public static String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ssxxx";
-    public static String DATE_FORMAT = "dd MMM, yyyy";
+    public static final String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ssxxx";
+    public static final String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
-    public static final List<Object> NO_DATA_LIST = new ArrayList<>();
+    public static final List<Object> NO_DATA_LIST = List.of();
     public static final String GMT = "GMT";
 
     public static final String USER_ENTITY = "User";
@@ -271,10 +271,14 @@ public final class Constants {
     public static final String RBS = "rbs";
     public static final String FBS = "fbs";
 
-    public static final String DBM_GLUCOSE_MODERATE = "Take your prescribed medication and come back in 3 days for a BP recheck. Your doctor may ask you to come for medical review";
-    public static final String DBM_BOTH_MODERATE = "Take your prescribed medication and come back in 3 days for a BP recheck. Your doctor may ask you to come for medical review.";
-    public static final String DBM_HIGHER_MODERATE = "Take your prescribed medication and come back in 3 days for a BP recheck. Your doctor may ask you to come for medical review";
-    public static final String DBM_MODERATE = "Take your prescribed medication and come back in 3 days for a BP recheck. Your doctor may ask you to come for medical review";
+    public static final String DBM_GLUCOSE_MODERATE = "Take your prescribed medication and come back in 3 days for "
+        + "a BP recheck. Your doctor may ask you to come for medical review";
+    public static final String DBM_BOTH_MODERATE = "Take your prescribed medication and come back in 3 days for a BP "
+        + "recheck. Your doctor may ask you to come for medical review.";
+    public static final String DBM_HIGHER_MODERATE = "Take your prescribed medication and come back in 3 days for a "
+        + "BP recheck. Your doctor may ask you to come for medical review";
+    public static final String DBM_MODERATE = "Take your prescribed medication and come back in 3 days for a "
+        + "BP recheck. Your doctor may ask you to come for medical review";
     public static final String DBM_HIGH = "Go to the hospital or clinic for further evaluation";
     public static final String DBM_LOW = "Great job! Continue to check blood pressure and take prescribed medications";
 
@@ -320,7 +324,7 @@ public final class Constants {
     public static final String WORKFLOW_SCREENING = "Screening";
     public static final String WORKFLOW_ENROLLMENT = "Enrollment";
     public static final String WORKFLOW_ASSESSMENT = "Assessment";
-    public static String SIGNATURE_DATE_FORMAT = "yyyyMMddHHmmssSSS";
+    public static final String SIGNATURE_DATE_FORMAT = "yyyyMMddHHmmssSSS";
 
     public static final String PHQ4 = "PHQ4";
     public static final String PHQ9 = "PHQ9";
@@ -331,15 +335,13 @@ public final class Constants {
     public static final Integer RBS_MG_DL = 198;
     
     public static final String FREQ_KEY = "frequency_key";
-    public static final Map<String, Map<String, String>> FREQUENCIES = Map.of("MEDICAL_REVIEW",
-            Map.of("TYPE", FREQUENCY_MEDICAL_REVIEW, LABEL.toUpperCase(), MEDICAL_REVIEW_FREQUENCY, FREQ_KEY.toUpperCase(),
-                    "medicalReviewFrequency"),
-            "BP_CHECK",
-            Map.of("TYPE", FREQUENCY_BP_CHECK, LABEL.toUpperCase(), BP_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bpCheckFrequency"),
-            "BG_CHECK",
-            Map.of("TYPE", FREQUENCY_BG_CHECK, LABEL.toUpperCase(), BG_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bgCheckFrequency"),
-            "HBA1C_CHECK",
-            Map.of("TYPE", FREQUENCY_HBA1C_CHECK, LABEL.toUpperCase(), HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hba1cCheckFrequency"));
+    public static final Map<String, Map<String, String>> FREQUENCIES = Map.of("MEDICAL_REVIEW", Map.of("TYPE", 
+        FREQUENCY_MEDICAL_REVIEW, LABEL.toUpperCase(), MEDICAL_REVIEW_FREQUENCY, FREQ_KEY.toUpperCase(), 
+        "medicalReviewFrequency"), "BP_CHECK", Map.of("TYPE", FREQUENCY_BP_CHECK, LABEL.toUpperCase(), 
+        BP_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bpCheckFrequency"), "BG_CHECK", 
+        Map.of("TYPE", FREQUENCY_BG_CHECK, LABEL.toUpperCase(), BG_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(),
+        "bgCheckFrequency"), "HBA1C_CHECK", Map.of("TYPE", FREQUENCY_HBA1C_CHECK, LABEL.toUpperCase(), 
+        HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hba1cCheckFrequency"));
     public static final String MODULE = "Module";
     public static final String INPUT_FORM = "Input_form";
     public static final String CONSENT_FORM = "Consent_form";
@@ -382,9 +384,9 @@ public final class Constants {
     public static final String HYPER_TENSION = "Hypertension";
     public static final String PRE_HYPER_TENSION = "Pre-Hypertension";
 
-    public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
-            DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
-    public static final List<String> HTM_CONFIRM_DIAGNOSIS = Arrays.asList(HYPER_TENSION, PRE_HYPER_TENSION);
+    public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = List.of(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
+        DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
+    public static final List<String> HTM_CONFIRM_DIAGNOSIS = List.of(HYPER_TENSION, PRE_HYPER_TENSION);
 
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
     public static final String CLIENT_SPICE_WEB = "spice web";
@@ -399,19 +401,11 @@ public final class Constants {
     public static final String ROLE_PHYSICIAN_PRESCRIBER = "PHYSICIAN_PRESCRIBER";
     public static final String ROLE_PROVIDER = "PROVIDER";
     public static final String ROLE_RED_RISK_USER = "RED_RISK_USER";
-    public static final Map<String, String> SPICE_MOBILE_ROLES = new HashMap<>();
+    public static final Map<String, String> SPICE_MOBILE_ROLES = Map.of(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH,
+        ROLE_HEALTH_SCREENER, ROLE_HEALTH_SCREENER, ROLE_HRIO, ROLE_HRIO, ROLE_LAB_TECHNICIAN, ROLE_LAB_TECHNICIAN,
+        ROLE_NURSE, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PHARMACIST,
+        ROLE_PROVIDER, ROLE_PROVIDER);
 
-    static {
-        SPICE_MOBILE_ROLES.put(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH);
-        SPICE_MOBILE_ROLES.put(ROLE_HEALTH_SCREENER, ROLE_HEALTH_SCREENER);
-        SPICE_MOBILE_ROLES.put(ROLE_HRIO, ROLE_HRIO);
-        SPICE_MOBILE_ROLES.put(ROLE_LAB_TECHNICIAN, ROLE_LAB_TECHNICIAN);
-        SPICE_MOBILE_ROLES.put(ROLE_NURSE, ROLE_NURSE);
-        SPICE_MOBILE_ROLES.put(ROLE_NUTRITIONIST, ROLE_NUTRITIONIST);
-        SPICE_MOBILE_ROLES.put(ROLE_PHARMACIST, ROLE_PHARMACIST);
-        SPICE_MOBILE_ROLES.put(ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER);
-        SPICE_MOBILE_ROLES.put(ROLE_PROVIDER, ROLE_PROVIDER);
-    }
 
     public static final String ROLE_ACCOUNT_ADMIN = "ACCOUNT_ADMIN";
     public static final String ROLE_OPERATING_UNIT_ADMIN = "OPERATING_UNIT_ADMIN";
@@ -425,40 +419,23 @@ public final class Constants {
     public static final String EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
     public static final String EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
     public static final String EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
-    public static final Map<String, String> SPICE_WEB_ROLES = new HashMap<>();
-    static {
-        SPICE_WEB_ROLES.put(ROLE_ACCOUNT_ADMIN, ROLE_ACCOUNT_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_OPERATING_UNIT_ADMIN, ROLE_OPERATING_UNIT_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_REGION_ADMIN, ROLE_REGION_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_SYSTEM_ADMIN, ROLE_SYSTEM_ADMIN);
-        SPICE_WEB_ROLES.put(ROLE_SUPER_USER, ROLE_SUPER_USER);
-    }
+    public static final Map<String, String> SPICE_WEB_ROLES = Map.of(ROLE_ACCOUNT_ADMIN, ROLE_ACCOUNT_ADMIN,
+        ROLE_OPERATING_UNIT_ADMIN, ROLE_OPERATING_UNIT_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN, 
+        ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN, ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN, ROLE_SYSTEM_ADMIN,
+        ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER);
     
-    public static final Map<String, String> SPICE_EMR_ROLES = new HashMap<>();
-    static {
-        SPICE_EMR_ROLES.put(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN);
-        SPICE_EMR_ROLES.put(EMR_FACILITY_ADMIN, EMR_FACILITY_ADMIN);
-        SPICE_EMR_ROLES.put(EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN);
-        SPICE_EMR_ROLES.put(EMR_REGION_ADMIN, EMR_REGION_ADMIN);
-        SPICE_EMR_ROLES.put(EMR_REPORT_ADMIN, EMR_REPORT_ADMIN);
-    }
-
+    public static final Map<String, String> SPICE_EMR_ROLES = Map.of(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN,
+        EMR_FACILITY_ADMIN, EMR_FACILITY_ADMIN, EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN,
+        EMR_REGION_ADMIN, EMR_REGION_ADMIN, EMR_REPORT_ADMIN, EMR_REPORT_ADMIN);
+    
     public static final String ROLE_EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
     public static final String ROLE_EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
     public static final String ROLE_EMR_ACCOUNT_ADMIN = "EMR_ACCOUNT_ADMIN";
     public static final String ROLE_EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
     public static final String ROLE_EMR_SITE_ADMIN = "EMR_SITE_ADMIN";
-    public static final Map<String, String> CFR_WEB_ROLES = new HashMap<>();
-
-    static {
-        CFR_WEB_ROLES.put(ROLE_EMR_REPORT_ADMIN, ROLE_EMR_REPORT_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_REGION_ADMIN, ROLE_EMR_REGION_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_ACCOUNT_ADMIN, ROLE_EMR_ACCOUNT_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_OPERATING_UNIT_ADMIN);
-        CFR_WEB_ROLES.put(ROLE_EMR_SITE_ADMIN, ROLE_EMR_SITE_ADMIN);
-    }
+    public static final Map<String, String> CFR_WEB_ROLES = Map.of(ROLE_EMR_REPORT_ADMIN, ROLE_EMR_REPORT_ADMIN,
+        ROLE_EMR_REGION_ADMIN, ROLE_EMR_REGION_ADMIN, ROLE_EMR_ACCOUNT_ADMIN, ROLE_EMR_ACCOUNT_ADMIN, 
+        ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_SITE_ADMIN, ROLE_EMR_SITE_ADMIN);
 
     public static final String PATIENT_LIST = "patientList";
     public static final String TOTAL_COUNT = "totalCount";
@@ -501,8 +478,9 @@ public final class Constants {
     public static final String CVD_RISK_HIGH = "HIGH";
     public static final String CVD_RISK_LOW = "LOW";
     public static final String CVD_RISK_MEDIUM = "MEDIUM";
-    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW, new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, 
-        new ArrayList<>(Arrays.asList("High risk")), CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
+    public static final Map<String, List<String>> CVD_RISK = Map.of(CVD_RISK_LOW,
+        new ArrayList<>(Arrays.asList("Low risk")), CVD_RISK_HIGH, new ArrayList<>(Arrays.asList("High risk")),
+        CVD_RISK_MEDIUM, new ArrayList<>(Arrays.asList("Medium risk", "Medium high risk")));
     public static final String REF_ID = "refId";
 
     // old screening log fields
@@ -670,7 +648,7 @@ public final class Constants {
     public static final String METHOD_PATCH = "PATCH";
     public static final String METHOD_GET = "GET";
     public static final String METHOD_DELETE = "DELETE";
-    public static String DATE_FORMAT_OLD_SCREENING_LOG = "yyyy-MM-dd'T'HH:mm:ss";
+    public static final String DATE_FORMAT_OLD_SCREENING_LOG = "yyyy-MM-dd'T'HH:mm:ss";
     public static List<DosageForm> DOSAGE_FORMS = new ArrayList<>();
     public static List<Diagnosis> DIAGNOSIS = new ArrayList<>();
     public static List<DosageFrequency> DOSAGE_FREQUENCIES = new ArrayList<>();
@@ -684,17 +662,20 @@ public final class Constants {
     public static List<Complication> COMPLICATIONS = new ArrayList<>();
     public static List<FormMetaUi> FORM_META_UIS = new ArrayList<>();
 
-    public static String BP_TAKEN_ON = "bpTakenOn";
-    public static String BG_TAKEN_ON = "bgTakenOn";
+    public static final String BP_TAKEN_ON = "bpTakenOn";
+    public static final String BG_TAKEN_ON = "bgTakenOn";
     
     public static final String CULTURE_VALUE = "cultureValue";
 
     public static final String MEDICATION_UNIQUE_KEY = "medication_unique_key";
-    public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = Arrays.asList(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
-        DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
+    public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = List.of(PRE_DIABETES,
+        DIABETES_MELLITUS_TYPE_1, DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final String ENTITY_LIST = "entityList";
-    public static final Map<String, String> ROLES = Map.of(ROLE_HRIO, "HRIO", ROLE_HEALTH_COACH, "Health Coach", ROLE_HEALTH_SCREENER, "Health Screener", ROLE_PHYSICIAN_PRESCRIBER,"Physician Prescriber", ROLE_PROVIDER,"Provider",ROLE_LAB_TECHNICIAN,"Lab Technician", ROLE_RED_RISK_USER,"Red Risk User", ROLE_PHARMACIST,"Pharmacist", ROLE_NUTRITIONIST,"Nutritionist", ROLE_NURSE, "Nurse");
-    
+    public static final Map<String, String> ROLES = Map.of(ROLE_HRIO, "HRIO", ROLE_HEALTH_COACH, "Health Coach",
+        ROLE_HEALTH_SCREENER, "Health Screener", ROLE_PHYSICIAN_PRESCRIBER, "Physician Prescriber", ROLE_PROVIDER,
+        "Provider", ROLE_LAB_TECHNICIAN, "Lab Technician", ROLE_RED_RISK_USER, "Red Risk User", ROLE_PHARMACIST,
+        "Pharmacist", ROLE_NUTRITIONIST, "Nutritionist", ROLE_NURSE, "Nurse");
+
     public static final String NUTRITION_LIFESTYLE = "NutritionLifestyle";
     public static final String DOSAGE_FORM = "DosageForm";
     public static final String CULTURE_VALUE_SYMPTOMS = "Symptoms";
@@ -722,7 +703,8 @@ public final class Constants {
     public static final String FORM_INPUT = "formInput";
 
     public static final String ORGANIZATION_REDIS_KEY = "organization";
-    public static final List<String> API_LIST = Arrays.asList("account/", "operating-unit/","country/","site/", "countries/");
+    public static final List<String> API_LIST = List.of("account/", "operating-unit/", "country/", "site/",
+        "countries/");
     public static List<CultureDTO> CULTURE_LIST = new ArrayList<>();
 
     public static final String CULTURE_ID = "cultureId";

@@ -1,21 +1,24 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
-import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.TableConstants;
-import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-import lombok.Data;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+
+import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
+
+import lombok.Data;
 
 @Data
 @Table(name = TableConstants.TABLE_RED_RISK_NOTIFICATION)
 @Entity
 public class RedRiskNotification extends TenantBaseEntity {
 
+    private static final long serialVersionUID = 1L;
+
     @Column(name = FieldConstants.BP_LOG_ID)
-    private Long BpLogId;
+    private Long bpLogId;
 
     @Column(name = FieldConstants.GLUCOSE_LOG_ID)
     private Long glucoseLogId;

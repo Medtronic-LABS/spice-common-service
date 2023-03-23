@@ -5,7 +5,7 @@ import java.util.Map;
 public final class UnitConstants {
 
     private UnitConstants() {
-    };
+    }
 
     public static final Double DEFAULT_WEIGHT_UNIT_VALUE = 2.205d;
     public static final Double DEFAULT_HEIGHT_UNIT_VALUE = 2.54d;
@@ -16,8 +16,6 @@ public final class UnitConstants {
     public static final String WEIGHT = "weight";
     public static final String HEIGHT = "height";
     public static final String TEMPERATURE = "temperature";
-
-    public static final String[] FIELDS = {WEIGHT, HEIGHT, TEMPERATURE};
 
     public static final Map<String, String> METRIC_UNITS = Map.of(WEIGHT, "kg", HEIGHT, "cm", TEMPERATURE, "C"); 
     public static final Map<String, String> IMPERIAL_UNITS = Map.of(WEIGHT, "pounds", HEIGHT, "in", TEMPERATURE, "F"); 

@@ -1,20 +1,5 @@
 package com.mdtlabs.coreplatform.common.util;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
-import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
-import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
-
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
-
-import org.apache.commons.lang3.exception.ExceptionUtils;
-import org.apache.commons.lang3.math.NumberUtils;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-
-import org.apache.commons.lang.StringUtils;
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -26,6 +11,20 @@ import java.util.Objects;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.apache.commons.lang3.math.NumberUtils;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * <p>
@@ -52,12 +51,12 @@ public class CommonUtil {
             for (Object lObj : pObj) {
                 if (lObj == null) {
                     isNull = true;
-                } else if (lObj instanceof String) {
-                    isNull = ((String) lObj).trim().equals(Constants.EMPTY);
-                } else if (lObj instanceof Collection) {
-                    isNull = (((Collection) lObj).isEmpty());
-                } else if (lObj instanceof Map) {
-                    isNull = (((Map) lObj).size() == Constants.ZERO);
+                } else if (lObj instanceof String string) {
+                    isNull = string.trim().equals(Constants.EMPTY);
+                } else if (lObj instanceof Collection<?> collection) {
+                    isNull = collection.isEmpty();
+                } else if (lObj instanceof Map<?, ?> map) {
+                    isNull = map.size() == Constants.ZERO;
                 } else {
                     isNull = false;
                 }

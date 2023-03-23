@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.model.entity.Country;
 import com.mdtlabs.coreplatform.common.model.entity.Site;
 import lombok.Data;
@@ -35,7 +36,7 @@ public class ProgramDetailsDTO {
 
     public Set<Long> getDeletedSites() {
         return deletedSites.stream().map(
-            deletedSite -> deletedSite.getId()
+            BaseEntity::getId
         ).collect(Collectors.toSet());
     }
 

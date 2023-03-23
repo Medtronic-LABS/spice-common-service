@@ -34,7 +34,7 @@ public class TenantAspect {
         entityManager.unwrap(Session.class).disableFilter(Constants.TENANT_FILTER_NAME);
         MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();    
         UserDTO userDto = UserContextHolder.getUserDto();
-        if (!userDto.getIsSuperUser() &&
+        if (Boolean.FALSE.equals(userDto.getIsSuperUser()) &&
         		(AnnotationUtils.getAnnotation(methodSignature.getMethod(), DisableTenantFilter.class) == null))  {
             entityManager
                     .unwrap(Session.class)

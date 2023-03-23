@@ -1,15 +1,16 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import lombok.Data;
-import org.springframework.validation.annotation.Validated;
+import java.util.List;
 
 import javax.validation.Valid;
-import java.io.Serializable;
-import java.util.List;
+
+import org.springframework.validation.annotation.Validated;
+
+import lombok.Data;
 
 @Data
 @Validated
-public class LabTestResultRangeRequestDTO extends CommonRequestDTO implements Serializable {
+public class LabTestResultRangeRequestDTO extends CommonRequestDTO {
 
     /**
      * 
