@@ -553,6 +553,7 @@ public final class Constants {
     public static final String LAST_ASSESSMENT_DATE = "lastAssessmentDate";
     public static final String NEXT_MEDICAL_REVIEW_DATE = "nextMedicalReviewDate";
     public static final String NEXT_BP_ASSESSMENT_DATE = "nextBpAssessmentDate";
+    public static final String NEXT_BG_ASSESSMENT_DATE = "nextBgAssessmentDate";
     public static final String CVD_RISK_SCORE = "cvdRiskScore";
     public static final String MEDICATION_PRESCRIBED_START_DATE = "medicationPrescribedStartDate";
     public static final String MEDICATION_PRESCRIBED_END_DATE = "medicationPrescribedEndDate";
@@ -712,4 +713,13 @@ public final class Constants {
     public static final Long LONG_ZERO = 0L;
 
     public static final String MODULE_TYPE = "moduleType";
+    public static final String NEXT_MEDICAL_REVIEW_NOTIFICATION = "NEXT_MEDICAL_REVIEW_NOTIFICATION";
+
+    public static final String NEXT_BP_ASSESSMENT_NOTIFICATION = "NEXT_BP_ASSESSMENT_NOTIFICATION";
+
+    public static final String NEXT_BG_ASSESSMENT_NOTIFICATION = "NEXT_BG_ASSESSMENT_NOTIFICATION";
+    public static final List<String> TEMPLATE_LIST = List.of(NEXT_MEDICAL_REVIEW_NOTIFICATION,
+            NEXT_BP_ASSESSMENT_NOTIFICATION, NEXT_BG_ASSESSMENT_NOTIFICATION);
+    public static final String OUTBOUND_NAME = "{{name}}";
+    public static final String OUTBOUND_SITE_NAME = "{{site_name}}";
 }
