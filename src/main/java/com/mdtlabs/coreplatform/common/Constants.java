@@ -347,6 +347,7 @@ public final class Constants {
     public static final String TABLE_USER_TOKEN = "user_token";
     public static final String LAST_SESSION_TIME = "last_session_time";
     public static final String TYPE = "type";
+    public static final String APP_TYPE = "appType";
     public static final String FORMS = "forms";
     public static final String OPTIONS = "options";
     public static final String QUESTIONS = "questions";

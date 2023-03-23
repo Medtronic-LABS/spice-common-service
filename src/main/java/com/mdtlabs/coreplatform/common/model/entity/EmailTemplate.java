@@ -41,6 +41,9 @@ public class EmailTemplate implements Serializable {
     @Column(name = FieldConstants.VM_CONTENT)
     private String vmContent;
 
+    @Column(name = FieldConstants.SUBJECT)
+    private String subject;
+
     @Column(name = FieldConstants.BODY)
     private String body;
 
@@ -49,6 +52,9 @@ public class EmailTemplate implements Serializable {
 
     @Column(name = FieldConstants.APP_URL)
     private String appUrl;
+
+    @Column(name = FieldConstants.APP_TYPE)
+    private String appType;
 
     @OneToMany
     @JoinColumn(name = FieldConstants.EMAIL_TEMPLATE_ID)

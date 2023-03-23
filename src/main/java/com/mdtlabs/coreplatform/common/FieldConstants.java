@@ -55,6 +55,7 @@ public final class FieldConstants {
     public static final String BODY = "body";
     public static final String TITLE = "title";
     public static final String APP_URL = "app_url";
+    public static final String APP_TYPE = "app_type";
     public static final String EMAIL_TEMPLATE_ID = "email_template_id";
     public static final String TO_EMAIL = "to_email";
     public static final String CC_EMAILS = "cc_email";
