@@ -47,7 +47,7 @@ public class Organization extends TenantBaseEntity {
 	private String name;
 
 	@Column(name = FieldConstants.SEQUENCE)
-	private Long sequence;
+	private Long sequence = 0L;
 
 	@Column(name = FieldConstants.PARENT_ORGANIZATION_ID)
 	private Long parentOrganizationId;

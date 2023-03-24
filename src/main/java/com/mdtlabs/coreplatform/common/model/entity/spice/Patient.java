@@ -144,4 +144,7 @@ public class Patient extends TenantBaseEntity {
 
     @Column(name = FieldConstants.ZIP_CODE)
     private Long zipCode;
+
+    @Column(name = FieldConstants.VIRTUAL_ID)
+    private Long virtualId;
 }

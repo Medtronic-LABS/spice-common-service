@@ -477,5 +477,6 @@ public final class FieldConstants {
     public static final String IS_SHOW = "is_show";
     public static final String OLD_PROGRAM_ID = "old_program_id";
     public static final String CULTURE_VALUE_ANSWERS = "culture_value_answers";
+    public static final String VIRTUAL_ID = "virtual_id";
 
 }
