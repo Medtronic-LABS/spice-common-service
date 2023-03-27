@@ -72,7 +72,7 @@ public class Site extends TenantBaseEntity {
 
     @NotNull(message = ErrorConstants.POSTAL_CODE_NOT_NULL)
     @Column(name = FieldConstants.POSTAL_CODE)
-    private Long postalCode;
+    private String postalCode;
 
     @NotBlank(message = ErrorConstants.SITE_LEVEL_NOT_NULL)
     @Column(name = FieldConstants.SITE_LEVEL)

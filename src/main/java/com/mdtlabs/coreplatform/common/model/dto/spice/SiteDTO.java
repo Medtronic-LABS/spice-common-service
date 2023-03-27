@@ -50,7 +50,7 @@ public class SiteDTO {
 
     private Float workingHours;
 
-    private Long postalCode;
+    private String postalCode;
 
     private String siteLevel;
 

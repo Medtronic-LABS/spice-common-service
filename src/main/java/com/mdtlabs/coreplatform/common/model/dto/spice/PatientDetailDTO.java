@@ -85,7 +85,7 @@ public class PatientDetailDTO {
 
     private long emrNumber;
 
-    private long zipCode;
+    private String zipCode;
 
     private String patientStatus;
 

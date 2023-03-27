@@ -29,7 +29,7 @@ public class SiteDetailsDTO {
 
     private String phoneNumber;
 
-    private Long postalCode;
+    private String postalCode;
 
     private Map<String, Object> siteLevel;
 

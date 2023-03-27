@@ -49,8 +49,8 @@ public class SiteOrganizationDTO {
 
     private float workingHours;
 
-    @Min(message = ErrorConstants.POSTAL_CODE_NOT_NULL, value = 0)
-    private long postalCode;
+    @NotBlank(message = ErrorConstants.POSTAL_CODE_NOT_NULL)
+    private String postalCode;
 
     private String siteLevel;
 
