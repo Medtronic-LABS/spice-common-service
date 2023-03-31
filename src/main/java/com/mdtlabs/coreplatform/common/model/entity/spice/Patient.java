@@ -147,4 +147,20 @@ public class Patient extends TenantBaseEntity {
 
     @Column(name = FieldConstants.VIRTUAL_ID)
     private Long virtualId;
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName.toUpperCase();
+    }
+    
+    public void setLastName(String lastName) {
+        this.lastName = lastName.toUpperCase();
+    }
+    
+    public void setMiddleName(String middleName) {
+        this.middleName = middleName.toUpperCase();
+    }
+    
+    public void setNationalId(String nationalId) {
+        this.nationalId = nationalId.toUpperCase();
+    }
 }
