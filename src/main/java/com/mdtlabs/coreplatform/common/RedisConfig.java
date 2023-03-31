@@ -35,9 +35,6 @@ public class RedisConfig {
     @Value("${spring.redis.port}")
     private int redisPort;
     
-    @Value("${spring.redis.password}")
-    private String redisPassword;
-
     /**
      * <p>
      * Connection factory bean to register jedis connection factory.
@@ -50,7 +47,6 @@ public class RedisConfig {
         RedisStandaloneConfiguration redisStandaloneconfiguration = new RedisStandaloneConfiguration();
         redisStandaloneconfiguration.setHostName(redisHost);
         redisStandaloneconfiguration.setPort(redisPort);
-        redisStandaloneconfiguration.setPassword(redisPassword);
         JedisPoolConfig poolConfig = new JedisPoolConfig();
         poolConfig.setMaxIdle(Constants.ONE);
         poolConfig.setBlockWhenExhausted(Constants.BOOLEAN_TRUE);
