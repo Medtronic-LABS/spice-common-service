@@ -17,8 +17,8 @@ public class CfrRequestDTO {
     private Long id;
     private String key;
     private String searchTerm;
-    private Integer limit;
-    private Integer skip;
+    private int limit;
+    private int skip;
     private Long countryId;
     private Long operatingUnitId;
     private Long accountId;

@@ -10,7 +10,7 @@ import lombok.Data;
  * @author Vishwaeaswaran M.
  */
 @Data
-public class UserDTO {
+public class CfrUserDTO {
 
     private Long id;
     private String firstName;
