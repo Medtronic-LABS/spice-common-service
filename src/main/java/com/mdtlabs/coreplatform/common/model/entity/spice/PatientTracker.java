@@ -213,6 +213,9 @@ public class PatientTracker extends TenantBaseEntity {
 	
 	@Column(name = FieldConstants.DELETE_OTHER_REASON)
 	private String deleteOtherReason;
+	
+	@Column(name= FieldConstants.QR_CODE)
+	private String qrCode;
 
     public PatientTracker() {
     }

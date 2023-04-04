@@ -406,6 +406,7 @@ public final class FieldConstants {
     public static final String IS_ER_VISIT_HISTORY = "is_er_visit_history";
     public static final String DELETE_REASON = "delete_reason";
     public static final String DELETE_OTHER_REASON = "delete_other_reason";
+    public static final String QR_CODE = "qr_code";
 
     // screeninglog
     public static final String BP_ARM = "bp_arm";

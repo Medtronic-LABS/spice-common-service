@@ -722,4 +722,5 @@ public final class Constants {
             NEXT_BP_ASSESSMENT_NOTIFICATION, NEXT_BG_ASSESSMENT_NOTIFICATION);
     public static final String OUTBOUND_NAME = "{{name}}";
     public static final String OUTBOUND_SITE_NAME = "{{site_name}}";
+    public static final String QR_CODE = "qrCode";
 }

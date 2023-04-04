@@ -102,4 +102,6 @@ public class PatientDetailDTO {
     private Float bmi;
 
     private Long patientTrackId;
+    
+    private String qrCode;
 }

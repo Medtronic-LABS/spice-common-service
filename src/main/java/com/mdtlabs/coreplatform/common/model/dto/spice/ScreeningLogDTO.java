@@ -72,5 +72,7 @@ public class ScreeningLogDTO {
     private Date screeningDateTime;
 
     private Long countryId;
+    
+    private String qrCode;
 
 }

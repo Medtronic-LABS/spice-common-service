@@ -42,5 +42,7 @@ public class PatientRequestDTO extends PaginateDTO {
     private String deleteOtherReason;
     
     private PatientSortDTO patientSort;
+    
+    private String qrCode;
 
 }

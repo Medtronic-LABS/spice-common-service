@@ -71,4 +71,6 @@ public class EnrollmentRequestDTO {
     private DiagnosisDTO patientStatus;
 
     private Long programId;
+    
+    private String qrCode;
 }
