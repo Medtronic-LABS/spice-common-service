@@ -42,6 +42,8 @@ public class GlucoseLogDTO implements Serializable {
 	private Date lastMealTime;
 
 	private Date glucoseDateTime;
+	
+	private Date hba1cDateTime;
 
 	private String glucoseUnit;
 
@@ -95,13 +97,14 @@ public class GlucoseLogDTO implements Serializable {
 	}
 
 	public GlucoseLogDTO(Long id, Double hba1c, String hba1cUnit, String glucoseType, Double glucoseValue,
-			Date glucoseDateTime, String glucoseUnit, Date createdAt) {
+			Date glucoseDateTime, Date hba1cDateTime, String glucoseUnit, Date createdAt) {
 		this.id = id;
 		this.hba1c = hba1c;
 		this.hba1cUnit = hba1cUnit;
 		this.glucoseType = glucoseType;
 		this.glucoseValue = glucoseValue;
 		this.glucoseDateTime = glucoseDateTime;
+		this.hba1cDateTime = hba1cDateTime;
 		this.glucoseUnit = glucoseUnit;
 		this.createdAt = createdAt;
 	}  

@@ -35,6 +35,9 @@ public class GlucoseLog extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.GLUCOSE_DATE_TIME)
 	private Date glucoseDateTime;
+	
+	@Column(name = FieldConstants.HBA1C_DATE_TIME)
+	private Date hba1cDateTime;
 
 	@Column(name = FieldConstants.GLUCOSE_UNIT)
 	private String glucoseUnit;

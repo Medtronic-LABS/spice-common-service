@@ -127,6 +127,7 @@ public final class FieldConstants {
     public static final String LAST_MEAL_TIME = "last_meal_time";
     public static final String IS_UPDATED_FROM_ENROLLMENT = "is_updated_from_enrollment";
     public static final String GLUCOSE_DATE_TIME = "glucose_date_time";
+    public static final String HBA1C_DATE_TIME = "hba1c_date_time";
     public static final String IS_BEFORE_DIABETIC_DIAGNOSIS = "is_before_diabetes_diagnosis";
     public static final String PHQ4_SCORE = "phq4_score";
     public static final String PHQ4_RISK_LEVEL = "phq4_risk_level";
