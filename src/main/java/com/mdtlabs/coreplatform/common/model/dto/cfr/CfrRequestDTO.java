@@ -38,4 +38,7 @@ public class CfrRequestDTO {
     private Boolean provisionalDiagnosis;
     private List<Long> siteTenants;
     private List<Long> removedSites;
+    private String username;
+    private Boolean isQuicksightRoleRemove;
+    private Boolean isQuicksightRoleAssign;
 }

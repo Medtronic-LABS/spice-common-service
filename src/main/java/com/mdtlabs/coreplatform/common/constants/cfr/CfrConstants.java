@@ -14,6 +14,8 @@ public class CfrConstants {
     
     public static final String CFR = "cfr";
     public static final String DHIS = "DHIS";
+    public static final String READER = "READER";
+    public static final String IDENTITY_IAM = "IAM";
     public static final String EH = "EH";
     public static final String PERMANENT_REGISTER = "PermanentRegister";
     public static final String DAILY_REGISTER = "DailyRegister";
