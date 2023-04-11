@@ -66,4 +66,6 @@ public class AssessmentDTO extends CommonRequestDTO {
 
 	private List<String> provisionalDiagnosis;
 
+	private String village;
+
 }

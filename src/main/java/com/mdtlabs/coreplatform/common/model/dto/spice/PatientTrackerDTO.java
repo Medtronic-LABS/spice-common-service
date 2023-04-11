@@ -177,6 +177,8 @@ public class PatientTrackerDTO {
     private String deleteReason;
     
     private String deleteOtherReason;
+
+    private String village;
     
     /**
      * This method is used to get user value

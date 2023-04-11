@@ -73,4 +73,6 @@ public class EnrollmentRequestDTO {
     private Long programId;
     
     private String qrCode;
+
+    private String village;
 }

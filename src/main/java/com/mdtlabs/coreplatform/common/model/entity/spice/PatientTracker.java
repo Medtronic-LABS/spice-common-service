@@ -217,6 +217,9 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name= FieldConstants.QR_CODE)
 	private String qrCode;
 
+	@Column(name = FieldConstants.VILLAGE)
+	private String village;
+
     public PatientTracker() {
     }
     public PatientTracker(Long id) {
