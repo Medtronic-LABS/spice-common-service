@@ -73,6 +73,8 @@ public class UserListDTO {
 
     private Long cultureId;
 
+    private String village;
+
 
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();

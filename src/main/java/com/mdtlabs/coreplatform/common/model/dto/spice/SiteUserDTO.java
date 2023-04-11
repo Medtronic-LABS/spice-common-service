@@ -44,4 +44,6 @@ public class SiteUserDTO {
     private Long tenantId;
     
     private Long cultureId;
+
+    private String village;
 }

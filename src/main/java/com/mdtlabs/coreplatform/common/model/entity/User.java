@@ -154,6 +154,8 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
             @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
     private Set<Organization> organizations = new HashSet<>();
 
+    @Column(name = FieldConstants.VILLAGE)
+    private String village;
     @Override
     public String getPassword() {
         return password;
