@@ -85,4 +85,11 @@ public class AuthUserDTO {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(country, CountryDTO.class);
     }
+
+    public Set<AuthOrganizationDTO> getOrganizations() {
+        if (!Objects.isNull(this.organizations)) {
+            return this.organizations.stream().map(org -> new ModelMapper().map(org, AuthOrganizationDTO.class)).collect(Collectors.toSet());
+        }
+        return null;
+    }
 }
