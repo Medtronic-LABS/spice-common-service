@@ -20,6 +20,14 @@ class CustomDateSerializerTest {
     private CustomDateSerializer customDateSerializer;
 
     @Test
+    void setUserZoneId() {
+        //then
+        customDateSerializer.setUserZoneId(Constants.USER_ID_PARAM);
+        Assertions.assertNotNull(Constants.USER_ID_PARAM);
+        Assertions.assertEquals(Constants.USER_ID_PARAM, customDateSerializer.getUserZoneId());
+    }
+
+    @Test
     void serialize() throws IOException {
         //given
         JsonGenerator jsonGenerator = mock(JsonGenerator.class);
