@@ -484,7 +484,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			}
 		}
 
-		if (StringUtils.isNotBlank(tenantId) && tenantId.matches("\\d")) {
+		if (StringUtils.isNotBlank(tenantId) && tenantId.matches("[\\d]+")) {
 			UserSelectedTenantContextHolder.set(Long.parseLong(tenantId));
 		}
 	}
