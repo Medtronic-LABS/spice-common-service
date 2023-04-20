@@ -25,6 +25,8 @@ public class SiteResponseDTO {
 	private List<String> displayName;
 	
 	private Culture culture;
+
+	private Boolean isQualipharmEnabledSite;
 	
 	public MedicalReviewStaticDataListDTO getCulture() {
 	    return new MedicalReviewStaticDataListDTO(culture.getId());

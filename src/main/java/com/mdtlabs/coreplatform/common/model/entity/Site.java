@@ -108,6 +108,12 @@ public class Site extends TenantBaseEntity {
     @JoinColumn(name = FieldConstants.CULTURE_ID)
     private Culture culture;
 
+    @Column(name = FieldConstants.IS_QUALIPHARM_ENABLED_SITE)
+    private Boolean isQualipharmEnabledSite;
+
+    @Column(name = FieldConstants.MFL_CODE)
+    private String mflCode;
+
     @Column(name = FieldConstants.REF_ID)
     private String refId;
 

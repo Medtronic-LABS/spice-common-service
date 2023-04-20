@@ -8,11 +8,11 @@ import java.util.Date;
 @Data
 public class FillPrescriptionResponseDTO implements Serializable {
 
-	private static final long serialVersionUID = -5831078400623272997L;
-
     private Long id;
 	
     private String medicationName;
+
+    private Long medicationId;
     
     private String dosageUnitName;
     
@@ -37,5 +37,7 @@ public class FillPrescriptionResponseDTO implements Serializable {
     private String classificationName;
     
     private String brandName;
+
+    private String productNumber;
 
 }

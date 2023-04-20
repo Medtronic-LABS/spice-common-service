@@ -55,6 +55,8 @@ public final class Constants {
     public static final String AND = "and";
     public static final String HOUR_SEPERATOR = ":";
     public static final String DOT = ".";
+    public static final String HEXA_FORMATTER = "%02x";
+    public static final String SHA_512 = "HmacSHA512";
     public static final String DOUBLE_COLON = "::";
     public static final String SUCCESS = "SUCCESS";
     public static final String ERROR = "ERROR";
@@ -68,7 +70,7 @@ public final class Constants {
     public static final String CURRENT_TIMESTAMP_DATE_FORMAT = "yyyy.MM.dd.HH.mm.ss";
     public static final String DATE = "DATE";
     public static final String DATE_FORMAT_YYYY_MM_DD = "yyyy-MM-dd";
-    public static final String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ssxxx";
+    public static final String DATE_FORMAT_TIMEZONE = "yyyy-MM-dd'T'HH:mm:ss";
     public static final String DATE_FORMAT = "dd MMM, yyyy";
     public static final String NO_DATA_FOUND = "No Data Found";
     public static final List<Object> NO_DATA_LIST = List.of();
@@ -293,6 +295,22 @@ public final class Constants {
     public static final String BP_CHECK_FREQUENCY = "Blood Pressure Check Frequency";
     public static final String BG_CHECK_FREQUENCY = "Blood Glucose Check Frequency";
     public static final String HBA1C_CHECK_FREQUENCY = "Hba1c Check Frequency";
+
+    public static final Map<String, Integer> DOSE_FREQUENCY = new HashMap<>();
+
+    static {
+        DOSE_FREQUENCY.put("OD", 1);
+        DOSE_FREQUENCY.put("BD", 2);
+        DOSE_FREQUENCY.put("TDS", 3);
+        DOSE_FREQUENCY.put("OM", 1);
+        DOSE_FREQUENCY.put("QDS", 4);
+        DOSE_FREQUENCY.put("CC", 3);
+        DOSE_FREQUENCY.put("PC", 3);
+        DOSE_FREQUENCY.put("AC", 3);
+        DOSE_FREQUENCY.put("ON", 1);
+        DOSE_FREQUENCY.put("PRN", 1);
+        DOSE_FREQUENCY.put("OTHER", 1);
+    }
 
     public static final String LABEL = "label";
     public static final String VALUE = "value";
@@ -519,7 +537,7 @@ public final class Constants {
     public static final long MINUS_ONE_LONG = -1;
     public static List<Complaints> COMPLAINTS = new ArrayList<>();
     public static List<NutritionLifestyle> NUTRITION_LIFESTYLES = new ArrayList<>();
-	public static List<PhysicalExamination> PHYSICALEXAMINATIONS = new ArrayList<>();
+    public static List<PhysicalExamination> PHYSICALEXAMINATIONS = new ArrayList<>();
     public static final String CATEGORY_TWO = "category2";
     public static final String CATEGORY_THREE = "category3";
     public static final String CATEGORY_FOUR = "category4";
@@ -580,15 +598,15 @@ public final class Constants {
     public static final String PHONE_NUMBER_REGEX = "[0-9]+";
     public static final String SCREEN_TYPES = "screenTypes";
     public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
-	public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
+    public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
     public static final String START_DATE = "startDate";
     public static final String END_DATE = "endDate";
 
     public static final String FORM = "form";
-	public static final String DISPLAY_ORDER = "displayOrder";
-	public static final String CATEGORY = "category";
-	public static final String FORM_LAYOUT = "formLayout";
-	public static final String FAMILY = "family";
+    public static final String DISPLAY_ORDER = "displayOrder";
+    public static final String CATEGORY = "category";
+    public static final String FORM_LAYOUT = "formLayout";
+    public static final String FAMILY = "family";
     public static final String SITE_ID = "siteId";
 
     public static final String LOGOUT_MESSAGE = "Logout Successfully";
@@ -727,4 +745,21 @@ public final class Constants {
     public static final String QR_CODE = "qrCode";
     public static final String PREGNANCY_SYMPTOMS = "PregnancySymptoms";
     public static final String NO_SYMPTOMS = "No symptoms";
+
+    public static final String USERNAME = "username";
+    public static final String PASSWORD = "password";
+    public static final String AUTH_SERVICE = "AUTH-SERVICE";
+    public static final String SESSION_PATH = "/session";
+
+    public static final String QUALIPHARM_ACCESS_TOKEN = "QUALIPHARM_ACCESS_TOKEN";
+    public static final String IS_QUALIPHARM_ENABLED = "isQualipharmEnabled";
+    public static final String IS_QUALIPHARM_ENABLED_SITE = "isQualipharmEnabledSite";
+    public static final String PRODUCT_NUMBER = "ProductNumber";
+    public static final String PRODUCT_NAME = "ProductName";
+    public static final String BRAND_NAME = "BrandName";
+    public static final String CLASSIFICATION = "Classification";
+    public static final String AVAILABLE_STOCK = "AvailableStock";
+    public static final String QUALIPHARM_OTHER = "Qualipharm Other";
+    public static final String QUALIPHARM_INVENTORY_MSG = "Inventory created successfully.";
+    public static final String QUALIPHARM_MEDICATION_MSG = "Medication created successfully.";
 }

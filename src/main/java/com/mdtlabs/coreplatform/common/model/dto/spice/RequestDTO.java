@@ -90,4 +90,10 @@ public class RequestDTO extends CommonRequestDTO {
     private Long ignoreTenantId;
 
     private String locationId;
+
+    private String username;
+
+    private String password;
+
+    private Boolean isQualipharmEnabledSite;
 }

@@ -15,7 +15,7 @@ import lombok.Data;
 @Entity
 @Table(name = TableConstants.TABLE_DOSAGE_FORM)
 public class DosageForm extends BaseEntity {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	@Column(name = FieldConstants.NAME)
@@ -23,8 +23,15 @@ public class DosageForm extends BaseEntity {
 
 	@Column(name = FieldConstants.DISPLAY_ORDER)
 	private int displayOrder;
-	
-    @Transient
+
+	@Transient
     private String cultureValue;
+
+	public DosageForm() {
+	}
+
+	public DosageForm(String name) {
+		this.name = name;
+	}
 
 }

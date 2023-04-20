@@ -22,13 +22,21 @@ import lombok.Data;
 @Table(name = TableConstants.TABLE_COUNTRY_CLASSIFICATION)
 @Data
 public class CountryClassification extends TenantBaseEntity {
-    
+
 	private static final long serialVersionUID = 1L;
 
 	@JoinColumn(name = FieldConstants.CLASSIFICATION_ID)
 	@ManyToOne
 	private Classification classification;
-	
+
 	@Column(name = FieldConstants.COUNTRY_ID)
 	private Long countryId;
+
+	public CountryClassification() {
+	}
+
+	public CountryClassification(Long countryId, Classification classification) {
+		this.countryId = countryId;
+		this.setClassification(classification);
+	}
 }

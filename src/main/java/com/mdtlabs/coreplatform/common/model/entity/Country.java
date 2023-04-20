@@ -35,7 +35,10 @@ public class Country extends TenantBaseEntity {
 	@NotEmpty(message = ErrorConstants.UNIT_MEASUREMENT_NOT_NULL)
 	@Column(name = FieldConstants.UNIT_MEASUREMENT)
 	private String unitMeasurement;
-	
+
+	@Column(name = FieldConstants.IS_QUALIPHARM_ENABLED)
+	private Boolean isQualipharmEnabled;
+
 	public Country(Long countryId) {
 		super(countryId);
 	}

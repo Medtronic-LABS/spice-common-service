@@ -75,7 +75,7 @@ public final class ErrorConstants {
     public static final String IS_ACTIVE_NOT_NULL = "IsActive should not be null";
     public static final String SUB_COUNTY_NAME_NOT_NULL = "Sub county name should not be null";
     public static final String CLASSIFICATION_NAME_NOT_NULL = "Classification name should not be empty";
-    public static final String BRAND_NAME_NOT_NULL = "Classification name should not be empty";
+    public static final String BRAND_NAME_NOT_NULL = "Brand name should not be empty";
     public static final String CLASSIFICATION_ID_NOT_NULL = "Classification Id should not be null";
     public static final String BRAND_ID_NOT_NULL = "Brand Id should not be null";
     public static final String DOSAGE_FORM_ID_NOT_NULL = "Dosage form Id should not be null";
@@ -142,4 +142,11 @@ public final class ErrorConstants {
     public static final String TRANSFER_REASON_NOT_NULL = "Patient transfer reason should not be null";
     public static final String TRANSFER_STATUS_NOT_NULL = "Patient transfer status should not be null";
     public static final String TRANSFER_ID_NOT_NULL = "Patient transfer ID should not be null";
+
+    //Qualipharm
+    public static final String DISPENSED_QUANTITY_NOT_NULL = "Dispensed Quantity should not be null";
+    public static final String DISPENSED_DATE_NOT_NULL = "Dispensed date should not be null";
+    public static final String INVENTORY_ID_NOT_NULL = "Inventory ID should not be null";
+    public static final String PRODUCT_NUMBER_NOT_NULL = "Product Number should not be null";
+    public static final String FILL_PRESCRIPTION_NOT_NULL = "Fill prescription should not be null";
 }

@@ -48,4 +48,9 @@ public class SiteDetailsDTO {
     private ParentOrganizationDTO culture;
 
     private Long tenantId;
+
+    private Boolean isQualipharmEnabledSite;
+
+    private String mflCode;
+
 }

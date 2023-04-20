@@ -28,7 +28,6 @@ public class PrescriptionDTO {
 	
 	private Date endDate;
 	
-	@NotNull(message = ErrorConstants.PRESCRIBED_DAYS)
 	private Integer prescribedDays;
 	
 	private String classificationName;
@@ -61,5 +60,23 @@ public class PrescriptionDTO {
 	private Integer prescriptionRemainingDays;
 	
 	private Date discontinuedOn;
+
+	private Long patientVisitId;
+
+	private Long patientTrackId;
+
+	private String signature;
+
+	private String discontinuedReason;
+
+	private Integer remainingPrescriptionDays;
+
+	private Integer prescriptionFilledDays;
+
+	private String reason;
+
+	private String productNumber;
+
+	private boolean isPartialDispense;
 
 }

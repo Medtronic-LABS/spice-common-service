@@ -464,7 +464,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 				|| request.getRequestURI().contains("/email/health-check")
 				|| request.getRequestURI().contains("/sms/get-sms-template")
 				|| request.getRequestURI().contains("/sms/save-outboundsms-values")
-				|| request.getRequestURI().contains("/site/get-sites");
+				|| request.getRequestURI().contains("/site/get-sites")
+				|| request.getRequestURI().contains("/spice/login");
+
+
 	}
 
 	/**

@@ -485,4 +485,14 @@ public final class FieldConstants {
     public static final String CULTURE_VALUE_ANSWERS = "culture_value_answers";
     public static final String VIRTUAL_ID = "virtual_id";
 
+    //Qualipharm
+    public static final String DISPENSED_QUANTITY = "dispensed_quantity";
+    public static final String FILL_PRESCRIPTION = "fill_prescription";
+    public static final String INVENTORY_ID = "inventory_id";
+    public static final String PRODUCT_NUMBER = "product_number";
+    public static final String DISPENSED_DATE = "dispensed_date";
+    public static final String IS_QUALIPHARM_ENABLED = "is_qualipharm_enabled";
+    public static final String IS_QUALIPHARM_ENABLED_SITE = "is_qualipharm_enabled_site";
+    public static final String MFL_CODE = "mfl_code";
+
 }

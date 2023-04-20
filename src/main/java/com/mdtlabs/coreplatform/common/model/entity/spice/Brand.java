@@ -27,14 +27,14 @@ import java.util.Date;
 @Entity
 @Table(name = TableConstants.TABLE_BRAND)
 public class Brand implements Serializable {
-	
-	private static final long serialVersionUID = 1L;
 
-	@Column(name = FieldConstants.NAME)
-	private String name;
+    private static final long serialVersionUID = 1L;
 
-	@Column(name = FieldConstants.DISPLAY_ORDER)
-	private int displayOrder;
+    @Column(name = FieldConstants.NAME)
+    private String name;
+
+    @Column(name = FieldConstants.DISPLAY_ORDER)
+    private int displayOrder;
 
     @Id
     @Column(name = FieldConstants.ID)
@@ -68,5 +68,12 @@ public class Brand implements Serializable {
             return UserContextHolder.getUserDto().getId();
         }
         return Constants.ZERO;
+    }
+
+    public Brand() {
+    }
+
+    public Brand(String name) {
+        this.name = name;
     }
 }

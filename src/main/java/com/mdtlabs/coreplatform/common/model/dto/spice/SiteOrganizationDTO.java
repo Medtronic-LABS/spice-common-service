@@ -78,4 +78,8 @@ public class SiteOrganizationDTO {
     private Long parentOrganizationId;
     
     private Long tenantId;
+
+    private Boolean isQualipharmEnabledSite;
+
+    private String mflCode;
 }

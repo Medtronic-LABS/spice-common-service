@@ -69,4 +69,11 @@ public class Classification implements Serializable {
         }
         return Constants.ZERO;
     }
+
+    public Classification() {
+    }
+
+    public Classification(String name) {
+        this.name = name;
+    }
 }

@@ -9,6 +9,11 @@ import org.hibernate.annotations.DynamicUpdate;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.FetchType;
+import javax.persistence.Transient;
+
 import javax.validation.constraints.NotNull;
 import java.util.Date;
 
@@ -32,8 +37,9 @@ public class Prescription extends TenantBaseEntity {
 	private String medicationName;
 
 	@NotNull
-	@Column(name = FieldConstants.MEDICATION_ID)
-	private Long medicationId;
+	@JoinColumn(name = FieldConstants.MEDICATION_ID)
+	@ManyToOne(fetch = FetchType.LAZY)
+	private Medication medicationId;
 
 	@Column(name = FieldConstants.CLASSIFICATION_NAME)
 	private String classificationName;
@@ -87,5 +93,10 @@ public class Prescription extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.REASON)
 	private String reason;
-	
+
+	@Transient
+	private String productNumber;
+
+	@Transient
+	private boolean isPartialDispense;
 }

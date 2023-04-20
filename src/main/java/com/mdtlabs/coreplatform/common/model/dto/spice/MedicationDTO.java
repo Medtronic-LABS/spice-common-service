@@ -32,4 +32,6 @@ public class MedicationDTO extends CommonRequestDTO {
     private Long id;
     
     private Long tenantId;
+
+	private String productNumber;
 }

@@ -67,6 +67,10 @@ public class SiteDTO {
     private Operatingunit operatingUnit;
 
     private String refId;
+
+    private Boolean isQualipharmEnabledSite;
+
+    private String mflCode;
     
     public MedicalReviewStaticDataListDTO getCulture() {
         return new MedicalReviewStaticDataListDTO(culture.getId());
