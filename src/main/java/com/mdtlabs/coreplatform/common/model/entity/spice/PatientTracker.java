@@ -181,6 +181,18 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_PREGNANT)
 	private Boolean isPregnant;
 
+	@Column(name = FieldConstants.IS_PREGNANT_ANC)
+	private Boolean isPregnantAnc;
+
+	@Column(name = FieldConstants.WEEKS_OF_PREGNANCY)
+	private Integer weeksOfPregnancy;
+
+	@Column(name = FieldConstants.LAST_MENSTRUAL_DATE_ANC)
+	private Date lastMenstrualDataAnc;
+
+	@Column(name = FieldConstants.ATTENDED_ANC_CLINIC)
+	private Boolean attendedAncClinic;
+
 	@Column(name = FieldConstants.ESTIMATED_DELIVERY_DATE)
 	private Date estimatedDeliveryDate;
 

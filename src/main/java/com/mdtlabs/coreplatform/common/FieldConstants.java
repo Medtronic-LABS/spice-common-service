@@ -169,6 +169,10 @@ public final class FieldConstants {
     public static final String ESTIMATED_DELIVERY_DATE = "estimated_delivery_date";
     public static final String LAST_MENSTRUAL_PERIOD_DATE = "last_menstrual_period_date";
     public static final String IS_PREGNANT = "is_pregnant";
+    public static final String IS_PREGNANT_ANC = "is_pregnant_anc";
+    public static final String WEEKS_OF_PREGNANCY = "weeks_of_Pregnancy";
+    public static final String LAST_MENSTRUAL_DATE_ANC = "last_menstrual_date_anc";
+    public static final String ATTENDED_ANC_CLINIC = "attended_anc_clinic";
     public static final String PATIENT_TRACK_ID = "patient_track_id";
     public static final String HBA1C = "hba1c";
     public static final String TEMPERATURE = "temperature";

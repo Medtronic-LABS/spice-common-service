@@ -725,4 +725,6 @@ public final class Constants {
     public static final String OUTBOUND_NAME = "{{name}}";
     public static final String OUTBOUND_SITE_NAME = "{{site_name}}";
     public static final String QR_CODE = "qrCode";
+    public static final String PREGNANCY_SYMPTOMS = "PregnancySymptoms";
+    public static final String NO_SYMPTOMS = "No symptoms";
 }

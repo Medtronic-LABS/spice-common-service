@@ -1,0 +1,23 @@
+package com.mdtlabs.coreplatform.common.model.dto.spice;
+
+import lombok.Data;
+
+import java.util.List;
+
+/**
+ * This DTO class handling the pregnancy ANC details
+ *   
+ */
+@Data
+public class PregnancyAncDTO {
+
+    private Boolean isPregnantAnc;
+
+    private Integer weeksOfPregnancy;
+
+    private Boolean attendedAncClinic;
+
+    private  List<PregnancySymptomsDTO> pregnancySymptoms;
+
+    private String pregnancyOtherSymptoms;
+}

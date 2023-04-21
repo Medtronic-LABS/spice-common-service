@@ -75,4 +75,5 @@ public class ScreeningLogDTO {
     
     private String qrCode;
 
+    private PregnancyAncDTO pregnancyAnc;
 }
