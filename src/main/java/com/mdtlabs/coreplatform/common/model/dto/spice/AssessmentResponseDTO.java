@@ -38,6 +38,8 @@ public class AssessmentResponseDTO {
 
 	private List<String> confirmDiagnosis;
 
+	private PregnancyAncDTO pregnancyAnc;
+
 	public void setSymptoms(List<PatientSymptom> symptoms) {
 		ModelMapper mapper = new ModelMapper();
 		this.symptoms = mapper.map(symptoms, new TypeToken<List<PatientSymptomDTO>>() {

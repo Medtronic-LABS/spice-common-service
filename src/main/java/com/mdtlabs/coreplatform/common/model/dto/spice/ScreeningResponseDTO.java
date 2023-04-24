@@ -134,4 +134,6 @@ public class ScreeningResponseDTO {
 	
 	private DiagnosisDTO diagnosis;
 
+    private String village;
+
 }

@@ -23,11 +23,11 @@ public class SmsDTO {
 	
 	private long tenantId;
 	
-	private long formDataId;
+	private Long formDataId;
 	
 	private long notificationId;
 
-	public SmsDTO(String toPhoneNo, String userName, long tenantId, long formDataId, long notificationId) {
+	public SmsDTO(String toPhoneNo, String userName, long tenantId, Long formDataId, long notificationId) {
 		this.toPhoneNo = toPhoneNo;
 		this.userName = userName;
 		this.tenantId = tenantId;

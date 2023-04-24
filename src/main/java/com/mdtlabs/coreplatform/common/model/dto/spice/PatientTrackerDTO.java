@@ -179,6 +179,12 @@ public class PatientTrackerDTO {
     private String deleteOtherReason;
 
     private String village;
+
+    private Boolean isPregnantAnc;
+
+    private Date lastMenstrualDateAnc;
+
+    private Boolean isGestationalDiabetes;
     
     /**
      * This method is used to get user value

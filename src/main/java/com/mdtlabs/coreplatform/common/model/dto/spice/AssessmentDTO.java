@@ -68,4 +68,6 @@ public class AssessmentDTO extends CommonRequestDTO {
 
 	private String village;
 
+	private PregnancyAncDTO pregnancyAnc;
+
 }

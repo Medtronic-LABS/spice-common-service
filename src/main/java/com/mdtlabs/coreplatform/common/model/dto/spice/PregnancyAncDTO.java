@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import lombok.Data;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -17,7 +18,11 @@ public class PregnancyAncDTO {
 
     private Boolean attendedAncClinic;
 
-    private  List<PregnancySymptomsDTO> pregnancySymptoms;
+    private List<PregnancySymptomsDTO> pregnancySymptoms;
 
     private String pregnancyOtherSymptoms;
+
+    private Date lastMenstrualDateAnc;
+
+    private Boolean isGestationalDiabetes;
 }

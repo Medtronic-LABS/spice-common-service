@@ -188,7 +188,7 @@ public class PatientTracker extends TenantBaseEntity {
 	private Integer weeksOfPregnancy;
 
 	@Column(name = FieldConstants.LAST_MENSTRUAL_DATE_ANC)
-	private Date lastMenstrualDataAnc;
+	private Date lastMenstrualDateAnc;
 
 	@Column(name = FieldConstants.ATTENDED_ANC_CLINIC)
 	private Boolean attendedAncClinic;
