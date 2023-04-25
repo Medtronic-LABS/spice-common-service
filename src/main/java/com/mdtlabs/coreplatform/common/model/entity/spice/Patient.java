@@ -1,19 +1,19 @@
 package com.mdtlabs.coreplatform.common.model.entity.spice;
 
 import java.util.Date;
-import java.util.Objects;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 
+import org.apache.commons.lang.StringUtils;
+
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
-import org.apache.commons.lang.StringUtils;
 
 /**
  * This class is an Model which holds the values of Patient details.
@@ -159,9 +159,7 @@ public class Patient extends TenantBaseEntity {
     }
     
     public void setMiddleName(String middleName) {
-        if (StringUtils.isNotBlank(middleName)) {
-            this.middleName = middleName.toUpperCase();
-        }
+    	this.middleName = StringUtils.isNotBlank(middleName) ? middleName.toUpperCase() : middleName;
     }
     
     public void setNationalId(String nationalId) {
