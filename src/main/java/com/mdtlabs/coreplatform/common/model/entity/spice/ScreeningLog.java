@@ -206,4 +206,7 @@ public class ScreeningLog extends TenantBaseEntity {
 
     @Transient
     private Long bpLogId;
+    
+    @Transient
+    private Long patientTrackId;
 }
