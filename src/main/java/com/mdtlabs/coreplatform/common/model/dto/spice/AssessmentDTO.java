@@ -69,5 +69,7 @@ public class AssessmentDTO extends CommonRequestDTO {
 	private String village;
 
 	private PregnancyAncDTO pregnancyAnc;
+	
+	private Map<String, String> assessmentLocation;
 
 }

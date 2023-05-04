@@ -763,4 +763,7 @@ public final class Constants {
     public static final String QUALIPHARM_OTHER = "Qualipharm Other";
     public static final String QUALIPHARM_INVENTORY_MSG = "Inventory created successfully.";
     public static final String QUALIPHARM_MEDICATION_MSG = "Medication created successfully.";
+    
+    public static final String ASSESSMENT_CATEGORY = "assessmentCategory";
+    public static final String ASSESSMENT_TYPE = "assessmentType";
 }

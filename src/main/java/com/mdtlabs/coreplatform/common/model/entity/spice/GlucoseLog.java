@@ -10,6 +10,8 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 @Data
 @Entity
@@ -68,5 +70,8 @@ public class GlucoseLog extends TenantBaseEntity {
 
 	@Transient
 	private Long glucoseLogId;
+	
+	@Transient
+	private List<Map<String, String>> diabetes;
 
 }

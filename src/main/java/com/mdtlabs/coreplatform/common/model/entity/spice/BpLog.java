@@ -137,7 +137,10 @@ public class BpLog extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.IS_OLD_RECORD)
 	private boolean isOldRecord;
-
+	
+	@Column(name = FieldConstants.ASSESSMENT_TYPE)
+	private String assessmentType;
+	
 	@Transient
 	private boolean isRedRiskPatient;
 
