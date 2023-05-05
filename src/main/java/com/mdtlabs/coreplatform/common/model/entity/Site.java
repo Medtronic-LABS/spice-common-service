@@ -117,6 +117,9 @@ public class Site extends TenantBaseEntity {
     @Column(name = FieldConstants.REF_ID)
     private String refId;
 
+    @Column(name = FieldConstants.ORG_UNIT_ID)
+    private String orgUnitId;
+
     public Site() {
     }
     public Site(Long id) {

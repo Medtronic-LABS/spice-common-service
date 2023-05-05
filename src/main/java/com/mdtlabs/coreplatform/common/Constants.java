@@ -741,6 +741,9 @@ public final class Constants {
     public static final String NEXT_BG_ASSESSMENT_NOTIFICATION = "NEXT_BG_ASSESSMENT_NOTIFICATION";
     public static final List<String> TEMPLATE_LIST = List.of(NEXT_MEDICAL_REVIEW_NOTIFICATION,
             NEXT_BP_ASSESSMENT_NOTIFICATION, NEXT_BG_ASSESSMENT_NOTIFICATION);
+    public static final long FOURTEEN = 14;
+    public static final String KHIS_STATUS = "is_data_pushedTo_KHIS";
+    public static final String BASIC = "Basic ";
     public static final String OUTBOUND_NAME = "{{name}}";
     public static final String OUTBOUND_SITE_NAME = "{{site_name}}";
     public static final String QR_CODE = "qrCode";

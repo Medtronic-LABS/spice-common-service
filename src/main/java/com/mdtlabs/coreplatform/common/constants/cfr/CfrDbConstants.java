@@ -16,4 +16,6 @@ public class CfrDbConstants {
     public static final String COLUMN_REPORT_TYPE = "report_type";
     public static final String COLUMN_JOB_STATUS = "job_status";
     public static final String MESSAGE = "message";
+    public static final String KHIS_STATUS = "khis_status";
+    public static final String KHIS_MESSAGE = "khis_message";
 }

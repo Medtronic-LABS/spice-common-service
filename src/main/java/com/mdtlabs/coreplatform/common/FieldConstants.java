@@ -191,6 +191,8 @@ public final class FieldConstants {
     public static final String CLASSIFICATION_NAME = "classification_name";
     public static final String REF_MEDICATION_ID = "ref_medication_id";
     public static final String LAST_SESSION_TIME = "last_session_time";
+    public static final String ORG_UNIT_ID = "org_unit_id";
+
     // labresult fields
     public static final String LAB_TEST_ID = "lab_test_id";
     public static final String GENDER = "gender";

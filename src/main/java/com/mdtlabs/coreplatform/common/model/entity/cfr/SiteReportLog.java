@@ -71,4 +71,11 @@ public class SiteReportLog implements Serializable {
 
     @Column(name = CfrDbConstants.MESSAGE)
     private String message;
+
+    @Column(name = CfrDbConstants.KHIS_STATUS)
+    private String khisStatus;
+
+    @Column(name = CfrDbConstants.KHIS_MESSAGE)
+    private String khisMessage;
+
 }
