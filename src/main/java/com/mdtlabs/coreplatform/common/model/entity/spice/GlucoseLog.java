@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.common.model.entity.spice;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.dto.spice.PregnancySymptomsDTO;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 import lombok.Data;
 
@@ -72,6 +73,9 @@ public class GlucoseLog extends TenantBaseEntity {
 	private Long glucoseLogId;
 	
 	@Transient
-	private List<Map<String, String>> diabetes;
+	private List<PregnancySymptomsDTO> diabetes;
+	
+    @Transient
+    private String diabetesOtherSymptoms;
 
 }
