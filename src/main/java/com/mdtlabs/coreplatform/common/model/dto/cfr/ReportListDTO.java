@@ -14,4 +14,6 @@ public class ReportListDTO {
 
     private Long id;
     private String key;
+    private String khisStatus;
+    private String khisMessage;
 }
