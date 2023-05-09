@@ -58,7 +58,7 @@ public class OldScreeningLogDTO {
 
     @NotNull(message = ErrorConstants.SITE_ID_NOT_NULL, groups = {
             ScreeningInfo.class })
-    private String site;
+    private String siteId;
 
     private String type;
     
