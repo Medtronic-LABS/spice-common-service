@@ -152,5 +152,8 @@ public class BpLog extends TenantBaseEntity {
 
 	@Transient
 	private Long bpLogId;
+	
+	@Column(name = FieldConstants.UUID, unique = true)
+	private String uuid;
 
 }

@@ -77,5 +77,8 @@ public class GlucoseLog extends TenantBaseEntity {
 	
     @Transient
     private String diabetesOtherSymptoms;
+    
+    @Column(name = FieldConstants.UUID, unique = true)
+    private String uuid;
 
 }
