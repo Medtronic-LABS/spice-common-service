@@ -14,7 +14,7 @@ public class KhisResponseDTO {
     private String dataElement;
     private String period;
     private String orgUnit;
-    private String categoryCombo;
+    private String categoryOptionCombo;
     private int value;
 
 }
