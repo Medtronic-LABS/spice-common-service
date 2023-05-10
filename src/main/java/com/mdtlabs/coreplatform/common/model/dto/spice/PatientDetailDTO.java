@@ -51,7 +51,7 @@ public class PatientDetailDTO {
 
     private String levelOfEducation;
 
-    private String insuranceStatus;
+    private Boolean insuranceStatus;
 
     private String insuranceType;
 
