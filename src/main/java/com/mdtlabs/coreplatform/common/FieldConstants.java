@@ -499,5 +499,10 @@ public final class FieldConstants {
     public static final String IS_QUALIPHARM_ENABLED_SITE = "is_qualipharm_enabled_site";
     public static final String MFL_CODE = "mfl_code";
 	public static final String ASSESSMENT_TYPE = "assessment_type";
+	
+	public static final String IS_INTERESTED_TO_ENROLL = "is_interested_to_enroll";
+	public static final String IS_IPT_DRUG_PROVIDED = "is_ipt_drug_provided";
+	public static final String IS_IRON_FOLATE_PROVIDED = "is_iron_folate_provided";
+	public static final String IS_MOSQUITO_NET_PROVIDED = "is_mosquito_net_provided";
 
 }

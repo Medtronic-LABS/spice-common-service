@@ -25,4 +25,12 @@ public class PregnancyAncDTO {
     private Date lastMenstrualDateAnc;
 
     private Boolean isGestationalDiabetes;
+    
+    private Boolean isInterestedToEnroll;
+    
+    private Boolean isIptDrugProvided;
+    
+    private Boolean isIronFolateProvided;
+    
+    private Boolean isMosquitoNetProvided;
 }

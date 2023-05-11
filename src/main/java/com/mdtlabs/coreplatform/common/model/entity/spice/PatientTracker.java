@@ -231,6 +231,18 @@ public class PatientTracker extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.VILLAGE)
 	private String village;
+	
+	@Column(name = FieldConstants.IS_INTERESTED_TO_ENROLL)
+	private Boolean isInterestedToEnroll;
+	
+	@Column(name = FieldConstants.IS_IPT_DRUG_PROVIDED)
+	private Boolean isIptDrugProvided;
+	
+	@Column(name = FieldConstants.IS_IRON_FOLATE_PROVIDED)
+	private Boolean isIronFolateProvided;
+	
+	@Column(name = FieldConstants.IS_MOSQUITO_NET_PROVIDED)
+	private Boolean isMosquitoNetProvided;
 
     public PatientTracker() {
     }

@@ -770,4 +770,7 @@ public final class Constants {
     
     public static final String ASSESSMENT_CATEGORY = "assessmentCategory";
     public static final String ASSESSMENT_TYPE = "assessmentType";
+    
+    public static final String PROVISIONAL_DM = "DM";
+    public static final String BG_DEFAULT_FREQUENCY = "Every 1 month";
 }
