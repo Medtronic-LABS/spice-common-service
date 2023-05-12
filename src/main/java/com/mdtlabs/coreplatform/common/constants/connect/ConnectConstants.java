@@ -44,10 +44,10 @@ public class ConnectConstants {
     public static final String DATA_VALUES = "dataValues";
     public static final String AUTHORIZATION = "Authorization";
     public static final String KHIS_URL = "http://3.110.60.250:8080/api/29/dataValueSets";
-    public static final String SUCCESS = "Success";
+    public static final String SUCCESS = "SUCCESS";
     public static final String VALUE = "value";
     public static final String WARNING = "WARNING";
-    public static final String KHIS_MESSAGE = "Successfully Data pushed to KHIS.";
+    public static final String KHIS_MESSAGE = "Data Successfully pushed to KHIS.";
     public static final String COLON = ":";
 
     public static final String FEMALE_CHILD_ID = "CqQ1ygLs1da";
@@ -70,5 +70,7 @@ public class ConnectConstants {
             TEEN, FEMALE_TEEN_ID, YOUNG, FEMALE_YOUNG_ID, ADULT, FEMALE_ADULT_ID);
     public static final Map<String, String> TYPE_MAP_MALE = Map.of(CHILD, MALE_CHILD_ID,
             TEEN, MALE_TEEN_ID, YOUNG, MALE_YOUNG_ID, ADULT, MALE_ADULT_ID);
+    public static final String WARNING_RESPONSE = "Khis Logger for Warning response";
+    public static final String SUCCESS_RESPONSE = "Khis Logger for Success response";
 
 }

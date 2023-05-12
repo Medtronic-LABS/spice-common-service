@@ -22,6 +22,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import com.mdtlabs.coreplatform.common.constants.cfr.CfrDbConstants;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
+import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.model.entity.Site;
 
 /**
@@ -34,7 +35,7 @@ import com.mdtlabs.coreplatform.common.model.entity.Site;
 @Data
 @Entity
 @Table(name = CfrDbConstants.TABLE_SITE_REPORT_LOG)
-public class SiteReportLog implements Serializable {
+public class SiteReportLog extends BaseEntity {
 
     private static final long serialVersionUID = 1L;
 
