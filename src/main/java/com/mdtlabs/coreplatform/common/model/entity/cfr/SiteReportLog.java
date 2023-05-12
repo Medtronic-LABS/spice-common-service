@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.common.model.entity.cfr;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -11,6 +12,8 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -24,7 +27,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 import com.mdtlabs.coreplatform.common.constants.cfr.CfrDbConstants;
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
-import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.model.entity.Site;
 
 /**
@@ -92,6 +94,13 @@ public class SiteReportLog implements Serializable {
             return UserContextHolder.getUserDto().getId();
         }
         return Constants.ZERO;
+    }
+    @PrePersist
+    @PreUpdate
+    public void prePersistAndUpdate() {
+        if (!Objects.isNull(UserContextHolder.getUserDto())) {
+            this.updatedBy = UserContextHolder.getUserDto().getId();
+        }
     }
 
 }

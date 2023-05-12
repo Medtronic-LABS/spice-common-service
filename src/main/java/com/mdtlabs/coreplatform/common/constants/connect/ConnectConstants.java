@@ -47,7 +47,7 @@ public class ConnectConstants {
     public static final String SUCCESS = "SUCCESS";
     public static final String VALUE = "value";
     public static final String WARNING = "WARNING";
-    public static final String KHIS_MESSAGE = "Data Successfully pushed to KHIS.";
+    public static final String KHIS_MESSAGE = "Data successfully pushed to KHIS";
     public static final String COLON = ":";
 
     public static final String FEMALE_CHILD_ID = "CqQ1ygLs1da";
