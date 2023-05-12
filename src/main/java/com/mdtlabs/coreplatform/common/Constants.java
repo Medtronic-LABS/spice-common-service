@@ -773,4 +773,6 @@ public final class Constants {
     
     public static final String PROVISIONAL_DM = "DM";
     public static final String BG_DEFAULT_FREQUENCY = "Every 1 month";
+    public static final String BG_DEFAULT_FREQUENCY_PERIOD = "month";
+    public static final Integer BG_DEFAULT_FRQUENCY_DURATION = 1;
 }
