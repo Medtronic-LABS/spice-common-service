@@ -442,4 +442,17 @@ public class DateUtil {
         return DateUtil.getISOString(calander);
     }
 
+    /**
+     * Get years diff based on date.
+     * @param date - input date
+     * @return int
+     * @author Gopinath R
+     */
+    public static int getYearDiff(Date date) {
+        LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        return Period.between(
+            LocalDate.of(localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()),
+            LocalDate.now()).getYears();
+    }
+
 }
