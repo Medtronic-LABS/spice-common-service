@@ -15,6 +15,8 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -35,7 +37,7 @@ import com.mdtlabs.coreplatform.common.model.entity.Site;
 @Data
 @Entity
 @Table(name = CfrDbConstants.TABLE_SITE_REPORT_LOG)
-public class SiteReportLog extends BaseEntity {
+public class SiteReportLog implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -78,5 +80,18 @@ public class SiteReportLog extends BaseEntity {
 
     @Column(name = CfrDbConstants.KHIS_MESSAGE)
     private String khisMessage;
+
+    @Column(name = FieldConstants.CREATED_BY, updatable = false, nullable = false)
+    private Long createdBy = getUserValue();
+
+    @Column(name = FieldConstants.UPDATED_BY, nullable = true)
+    private Long updatedBy = getUserValue();
+    @JsonIgnore
+    public long getUserValue() {
+        if (null != UserContextHolder.getUserDto()) {
+            return UserContextHolder.getUserDto().getId();
+        }
+        return Constants.ZERO;
+    }
 
 }
