@@ -151,14 +151,30 @@ public class DateUtil {
      * @return int - difference in date
      */
     public static int getCalendarDiff(Date fromDate, Date toDate, int type) {
-        Calendar fCal = Calendar.getInstance();
-        Calendar tCal = Calendar.getInstance();
-        fCal.setTime(fromDate);
-        tCal.setTime(toDate);
+        Calendar fromDateCalendar = Calendar.getInstance();
+        Calendar toDateCalendar = Calendar.getInstance();
+        fromDateCalendar.setTime(fromDate);
+        toDateCalendar.setTime(toDate);
         if (!CommonUtil.isNull(fromDate, toDate)) {
-            return (tCal.get(type) - fCal.get(type));
+            return (toDateCalendar.get(type) - fromDateCalendar.get(type));
         }
         return Constants.ZERO;
+    }
+    
+    /**
+     * Used to check if the mentioned two dates are same or not.
+     *
+     * @param fromDate - start date
+     * @param toDate   - end date
+     * @param type     - type of difference
+     * @return boolean - true or false based on the condition
+     */
+    public static boolean isSameDate(Date fromDate, Date toDate, int type) {
+        Calendar fromDateCalendar = Calendar.getInstance();
+        Calendar toDateCalendar = Calendar.getInstance();
+        fromDateCalendar.setTime(fromDate);
+        toDateCalendar.setTime(toDate);
+        return (toDateCalendar.get(type) == fromDateCalendar.get(type));
     }
 
     /**
