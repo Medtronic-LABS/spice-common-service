@@ -13,6 +13,12 @@ import com.mdtlabs.coreplatform.common.TestDataProvider;
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
+/**
+ * <p>
+ * TenantEntityListenerTest class has the test methods for the TenantEntityListener class.
+ * </p>
+ *
+ */
 @ExtendWith(MockitoExtension.class)
 class TenantEntityListenerTest {
 

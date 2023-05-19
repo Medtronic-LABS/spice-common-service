@@ -18,6 +18,12 @@ import com.mdtlabs.coreplatform.common.TestDataProvider;
 import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.service.impl.GenericServiceImpl;
 
+/**
+ * <p>
+ * GenericControllerTest class has the test methods for the GenericController class.
+ * </p>
+ *
+ */
 @ExtendWith(MockitoExtension.class)
 class GenericControllerTest {
 

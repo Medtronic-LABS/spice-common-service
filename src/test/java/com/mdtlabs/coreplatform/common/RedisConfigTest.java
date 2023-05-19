@@ -28,16 +28,17 @@ import com.mdtlabs.coreplatform.common.model.entity.Organization;
  */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-public class RedisConfigTest {
+class RedisConfigTest {
 
     @InjectMocks
-    RedisConfig redisConfig;
+    private RedisConfig redisConfig;
 
     @Test
     void connectionFactory() {
-        //given 
+        //given
         ReflectionTestUtils.setField(redisConfig, "redisHost", "localhost");
         ReflectionTestUtils.setField(redisConfig, "redisPort", 6782);
+
         //then
         JedisConnectionFactory response = redisConfig.connectionFactory();
         Assertions.assertNotNull(response);
@@ -46,20 +47,22 @@ public class RedisConfigTest {
 
     @Test
     void redisCacheManagerBuilderCustomizer() {
+        //then
         RedisCacheManagerBuilderCustomizer response = redisConfig.redisCacheManagerBuilderCustomizer();
         Assertions.assertNotNull(response);
     }
 
     @Test
     void cacheConfiguration() {
+        //then
         RedisCacheConfiguration response = redisConfig.cacheConfiguration();
         Assertions.assertNotNull(response);
     }
 
     @Test
     void redisTemplate() {
+        //then
         RedisTemplate<String, List<Organization>> response = redisConfig.redisTemplate();
         Assertions.assertNotNull(response);
     }
-
 }

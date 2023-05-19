@@ -3,18 +3,21 @@ package com.mdtlabs.coreplatform.common.util;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
 import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.FieldConstants;
 
+/**
+ * <p>
+ * The PaginationTest class contains parameterized tests for testing the Pagination class.
+ * </p>
+ *
+ */
 class PaginationTest {
 
     @ParameterizedTest

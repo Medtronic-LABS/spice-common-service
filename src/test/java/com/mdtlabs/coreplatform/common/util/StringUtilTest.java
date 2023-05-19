@@ -4,21 +4,23 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.junit.jupiter.MockitoExtension;
-
 import static com.mdtlabs.coreplatform.common.util.StringUtil.concatString;
 import static com.mdtlabs.coreplatform.common.util.StringUtil.constructListFromGroupOfString;
 import static com.mdtlabs.coreplatform.common.util.StringUtil.constructString;
 import static com.mdtlabs.coreplatform.common.util.StringUtil.getObjectValueAsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.TestConstants;
-import com.nimbusds.jose.shaded.json.parser.ParseException;
 
 /**
  * <p>
@@ -29,109 +31,103 @@ import com.nimbusds.jose.shaded.json.parser.ParseException;
  * @author Jaganathan created on Apr 3, 2023
  */
 @ExtendWith(MockitoExtension.class)
-public class StringUtilTest {
-    @InjectMocks
-    private StringUtil stringUtil;
+class StringUtilTest {
 
     @Test
     @DisplayName("GetObjectValueAsNull Test")
     void getObjectValueAsNullTest() {
-        //given
-        String value = Constants.EMPTY;
-        Object object = null;
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
-        Assertions.assertTrue(result.isEmpty());
+        String result = getObjectValueAsString(null);
+        assertEquals(Constants.EMPTY, result);
+        assertTrue(result.isEmpty());
     }
 
     @Test
     @DisplayName("GetObjectWithEmpty Test")
     void getObjectValueWithEmpty() {
-        //given
-        Object object = new Object();
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertFalse(result.isEmpty());
+        String result = getObjectValueAsString(new Object());
+        assertFalse(result.isEmpty());
     }
 
     @Test
     @DisplayName("GetObjectValueWithString Test")
-    void getObjeectValueWithString() {
+    void getObjectValueWithString() {
         //given
-        String string = Constants.NAME;
-        String value = Constants.EMPTY + string;
-        Object object = string;
+        String name = Constants.NAME;
+        String value = Constants.EMPTY + name;
+
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        String result = getObjectValueAsString(name);
+        assertEquals(value, result);
     }
 
     @Test
     @DisplayName("GetObjectValueWithInteger Test")
-    void getObjeectValueWithInteger() {
+    void getObjectValueWithInteger() {
         //given
-        Integer integer = TestConstants.TEN;
-        String value = Constants.EMPTY + integer;
-        Object object = integer;
+        int request = TestConstants.TEN;
+        String value = Constants.EMPTY + request;
+
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        String result = getObjectValueAsString(request);
+        assertEquals(value, result);
     }
 
     @Test
     @DisplayName("GetObjectValueWithLong Test")
-    void getObjeectValueWithLong() {
+    void getObjectValueWithLong() {
         //given
-        Long id = TestConstants.ONE;
+        long id = TestConstants.ONE;
         String value = Constants.EMPTY + id;
-        Object object = id;
+
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        String result = getObjectValueAsString(id);
+        assertEquals(value, result);
     }
 
     @Test
     @DisplayName("GetObjectValueWithDouble Test")
-    void getObjeectValueWithDouble() {
+    void getObjectValueWithDouble() {
         //given
-        Double objectDouble = 32.3d;
-        String value = Constants.EMPTY + objectDouble;
-        Object object = objectDouble;
+        double request = 32.3d;
+        String value = Constants.EMPTY + request;
+
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        String result = getObjectValueAsString(request);
+        assertEquals(value, result);
     }
 
     @Test
-    @DisplayName("GetObjectVAlueWithFloat Test")
-    void getObjeectValueWithFloat() {
+    @DisplayName("GetObjectValueWithFloat Test")
+    void getObjectValueWithFloat() {
         //given
-        Float objectFloat = 32.3f;
-        String value = Constants.EMPTY + objectFloat;
-        Object object = objectFloat;
+        float request = 32.3f;
+        String value = Constants.EMPTY + request;
+
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        String result = getObjectValueAsString(request);
+        assertEquals(value, result);
     }
 
     @Test
     @DisplayName("GetObjectValueWithBoolean Test")
-    void getObjeectValueWithBoolean() {
+    void getObjectValueWithBoolean() {
         //given
-        Boolean objectBoolean = Constants.BOOLEAN_TRUE;
+        Boolean request = Constants.BOOLEAN_TRUE;
         String value = Constants.EMPTY + "1";
-        Object object = objectBoolean;
+
         //then
-        String result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        String result = getObjectValueAsString(request);
+        assertEquals(value, result);
+
         //given
-        objectBoolean = Constants.BOOLEAN_FALSE;
+        request = Constants.BOOLEAN_FALSE;
         value = Constants.EMPTY + Constants.ZERO;
-        object = objectBoolean;
+
         //then
-        result = getObjectValueAsString(object);
-        Assertions.assertEquals(value, result);
+        result = getObjectValueAsString(request);
+        assertEquals(value, result);
 
     }
 
@@ -140,19 +136,21 @@ public class StringUtilTest {
     void constructStringTest() {
         //given
         String value = "construct String args";
+
         //then
         String result = constructString("construct", "String", "args");
-        Assertions.assertEquals(value, result);
+        assertEquals(value, result);
     }
 
     @Test
     @DisplayName("ConcatString Test")
     void concatStringTest() {
         //given
-        String value = "concatstringargs";
+        String value = "concatStringArgs";
+
         //then
-        String result = concatString("concat", "string", "args");
-        Assertions.assertEquals(value, result);
+        String result = concatString("concat", "String", "Args");
+        assertEquals(value, result);
     }
 
     @Test
@@ -160,99 +158,99 @@ public class StringUtilTest {
     void constructListOfString() {
         //given
         List<String> list = List.of("Construct", "List", "of", "string");
+
         //then
         List<String> result = constructListFromGroupOfString("Construct", "List", "of", "string");
-        Assertions.assertEquals(list, result);
-        Assertions.assertEquals(list.size(), result.size());
+        assertEquals(list, result);
+        assertEquals(list.size(), result.size());
     }
 
     @Test
     void convertToDateStringTest() {
-        String response = stringUtil.convertToDateString(null);
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.convertToDateString(null);
+        assertNull(response);
     }
 
     @Test
     void convertToDateStringTestDate() {
-        String response = stringUtil.convertToDateString(new Date());
-        Assertions.assertNotNull(response);
+        String response = StringUtil.convertToDateString(new Date());
+        assertNotNull(response);
     }
 
     @Test
     void getDateStringTest() {
-        String response = stringUtil.getDateString(new Date());
-        Assertions.assertNotNull(response);
+        String response = StringUtil.getDateString(new Date());
+        assertNotNull(response);
     }
 
     @Test
     void getDateStringNullTest() {
-        String response = stringUtil.getDateString(null);
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.getDateString(null);
+        assertNull(response);
     }
 
     @Test
     void getDateStringExceptionTest() {
-        String response = stringUtil.getDateString(new Date(), "dfttt");
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.getDateString(new Date(), "dfttt");
+        assertNull(response);
     }
 
     @Test
     void getFormattedDateStringNullTest() {
-        String response = stringUtil.getFormattedDateString(new Date().toString(), Constants.JSON_DATE_FORMAT);
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.getFormattedDateString(new Date().toString(), Constants.JSON_DATE_FORMAT);
+        assertNull(response);
     }
 
     @Test
     void getFormattedDateStringTestException() {
-        String response = stringUtil.getFormattedDateString(null, "dfttt");
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.getFormattedDateString(null, "dfttt");
+        assertNull(response);
     }
 
     @Test
-    void getCommaSepratedValuesTest() {
-        String response = stringUtil.getCommaSepratedValues(List.of("one", "two"));
-        Assertions.assertNotNull(response);
-        Assertions.assertEquals("one,two", response);
+    void getCommaSeparatedValuesTest() {
+        String response = StringUtil.getCommaSepratedValues(List.of("one", "two"));
+        assertNotNull(response);
+        assertEquals("one,two", response);
     }
 
     @Test
-    void getCommaSepratedValuesNullTest() {
-        String response = stringUtil.getCommaSepratedValues(null);
-        Assertions.assertNotNull(response);
-        Assertions.assertEquals(Constants.EMPTY, response);
+    void getCommaSeparatedValuesNullTest() {
+        String response = StringUtil.getCommaSepratedValues(null);
+        assertNotNull(response);
+        assertEquals(Constants.EMPTY, response);
     }
 
     @Test
     void convertTimeDoubleToStringTest() {
-        String response = stringUtil.convertTimeDoubleToString(8.5);
-        Assertions.assertNotNull(response);
-        Assertions.assertEquals("08:30", response);
+        String response = StringUtil.convertTimeDoubleToString(8.5);
+        assertNotNull(response);
+        assertEquals("08:30", response);
 
     }
 
     @Test
     void convertTimeDoubleToStringTestNull() {
-        String response = stringUtil.convertTimeDoubleToString(8.2);
-        Assertions.assertNotNull(response);
-        Assertions.assertEquals("8.2", response);
+        String response = StringUtil.convertTimeDoubleToString(8.2);
+        assertNotNull(response);
+        assertEquals("8.2", response);
     }
 
     @Test
     void parseEmailTemplateNullTest() {
-        String response = stringUtil.parseEmailTemplate(null, Map.of());
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.parseEmailTemplate(null, Map.of());
+        assertNull(response);
     }
 
     @Test
     void parseEmailTemplateNullTestvalue() {
-        String response = stringUtil.parseEmailTemplate(null, null);
-        Assertions.assertEquals(null, response);
+        String response = StringUtil.parseEmailTemplate(null, null);
+        assertNull(response);
     }
 
     @Test
     void parseEmailTemplateTest() {
-        String response = stringUtil.parseEmailTemplate("{{name}}", Map.of("name", "Test"));
-        Assertions.assertEquals("Test", response);
+        String response = StringUtil.parseEmailTemplate("{{name}}", Map.of("name", "Test"));
+        assertEquals("Test", response);
     }
-
 }

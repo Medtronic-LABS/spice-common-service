@@ -3,7 +3,6 @@ package com.mdtlabs.coreplatform.common.model.dto.cfr;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 /**
  * <p>

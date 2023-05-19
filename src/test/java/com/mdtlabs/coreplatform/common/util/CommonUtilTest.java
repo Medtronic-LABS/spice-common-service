@@ -31,7 +31,7 @@ import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
  */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-public class CommonUtilTest {
+class CommonUtilTest {
 
     @InjectMocks
     CommonUtil commonUtil;
@@ -39,42 +39,36 @@ public class CommonUtilTest {
     @Test
     void toLongTest() {
         long response = commonUtil.toLong("77");
-        Assertions.assertNotNull(response);
         Assertions.assertEquals(77l, response);
     }
 
     @Test
     void toLongNumericTest() {
         long response = commonUtil.toLong("test");
-        Assertions.assertNotNull(response);
         Assertions.assertEquals(0l, response);
     }
 
     @Test
     void toIntegerTest() {
         long response = commonUtil.toInteger("77");
-        Assertions.assertNotNull(response);
         Assertions.assertEquals(77, response);
     }
 
     @Test
     void toIntegerNumericTest() {
         long response = commonUtil.toInteger(null);
-        Assertions.assertNotNull(response);
         Assertions.assertEquals(0, response);
     }
 
     @Test
     void getListOfLongValues() {
         List<Long> response = commonUtil.getListOfLongValues("1,2,3");
-        Assertions.assertNotNull(response);
         Assertions.assertFalse(response.isEmpty());
     }
 
     @Test
     void getListOfIntValues() {
         List<Integer> response = commonUtil.getListOfIntValues("1,2,3");
-        Assertions.assertNotNull(response);
         Assertions.assertFalse(response.isEmpty());
     }
 
@@ -105,6 +99,7 @@ public class CommonUtilTest {
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
         HttpEntity<String> response = commonUtil.getCurrentEntity();
+        Assertions.assertNotNull(response);
         userContextHolder.close();
     }
 
@@ -151,21 +146,18 @@ public class CommonUtilTest {
     @Test
     void createPagination() {
         int response = commonUtil.createPagination(10, 20);
-        Assertions.assertNotNull(response);
         Assertions.assertEquals(1.0, response);
     }
 
     @Test
     void createPaginationTest() {
         int response = commonUtil.createPagination(0, 10);
-        Assertions.assertNotNull(response);
         Assertions.assertEquals(0.0, response);
     }
 
     @Test
     void validatePatientSearchData() {
         Boolean response = commonUtil.validatePatientSearchData(List.of("123"));
-        Assertions.assertNotNull(response);
         Assertions.assertFalse(response);
     }
 

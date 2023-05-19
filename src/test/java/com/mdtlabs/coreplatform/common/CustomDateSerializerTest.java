@@ -35,6 +35,6 @@ class CustomDateSerializerTest {
 
         //then
         customDateSerializer.serialize(new Date(), jsonGenerator, serializerProvider);
-        Assertions.assertNotEquals(jsonGenerator, serializerProvider);
+        Assertions.assertNotNull(jsonGenerator);
     }
 }

@@ -10,6 +10,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+/**
+ * <p>
+ * MessageValidatorTest tests various methods for getting
+ * error messages with different parameters.
+ * </p>
+ *
+ */
 @ExtendWith(MockitoExtension.class)
 class MessageValidatorTest {
 
@@ -38,6 +45,7 @@ class MessageValidatorTest {
 
     @Test
     void testGetMessage() {
+        //then
         TestDataProvider.init();
         TestDataProvider.getMessageValidatorMock();
         String actualMessage = messageValidator.getMessage(TestConstants.STATUS_CODE,

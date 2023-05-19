@@ -18,6 +18,12 @@ import com.mdtlabs.coreplatform.common.contexts.UserSelectedTenantContextHolder;
 import com.mdtlabs.coreplatform.common.contexts.UserTenantsContextHolder;
 import com.mdtlabs.coreplatform.common.exception.Validation;
 
+/**
+ * <p>
+ * TenantPermissionValidationTest class has the test methods for the TenantPermissionValidation class.
+ * </p>
+ *
+ */
 @ExtendWith(MockitoExtension.class)
 class TenantPermissionValidationTest {
 

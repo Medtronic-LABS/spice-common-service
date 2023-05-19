@@ -20,6 +20,12 @@ import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 import com.mdtlabs.coreplatform.common.repository.GenericTenantRepository;
 import com.mdtlabs.coreplatform.common.service.impl.GenericTenantServiceImpl;
 
+/**
+ * <p>
+ * GenericTenantServiceImplTest class has the test methods for the GenericTenantServiceImpl class.
+ * </p>
+ *
+ */
 @ExtendWith(MockitoExtension.class)
 class GenericTenantServiceImplTest {
 

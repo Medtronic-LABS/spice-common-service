@@ -21,6 +21,12 @@ import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.common.repository.GenericRepository;
 import com.mdtlabs.coreplatform.common.service.impl.GenericServiceImpl;
 
+/**
+ * <p>
+ * GenericServiceImplTest class has the test methods for the GenericServiceImpl class.
+ * </p>
+ *
+ */
 @ExtendWith(MockitoExtension.class)
 class GenericServiceImplTest {
 

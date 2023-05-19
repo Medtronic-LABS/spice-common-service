@@ -28,6 +28,13 @@ import com.mdtlabs.coreplatform.common.repository.CommonRepository;
 import com.mdtlabs.coreplatform.common.repository.UserTokenRepository;
 import com.mdtlabs.coreplatform.common.service.impl.UserTokenServiceImpl;
 
+/**
+ * <p>
+ * UserTokenServiceImplTest class has the test methods for the UserTokenServiceImpl class.
+ * </p>
+ *
+ * @author JohnKennedy created on Feb 9, 2023
+ */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class UserTokenServiceImplTest {
@@ -48,7 +55,7 @@ class UserTokenServiceImplTest {
     void saveUserToken() {
         //given
         String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
-                .append(Constants.COLON).append(Constants.USER_ROLE_NAME).append(Constants.COLON)
+                .append(Constants.COLON).append(Constants.USER_DATA).append(Constants.COLON)
                 .append(Constants.TOKEN).toString();
         UserToken usertoken = TestDataProvider.getUserToken();
         ListOperations listOperations = mock(ListOperations.class);
@@ -60,7 +67,7 @@ class UserTokenServiceImplTest {
         when(userTokenRepository.save(usertoken)).thenReturn(usertoken);
 
         //then
-        userTokenService.saveUserToken(Constants.TOKEN, Constants.USER_ROLE_NAME, Constants.CLIENT, 1L);
+        userTokenService.saveUserToken(Constants.TOKEN, Constants.USER_DATA, Constants.HEADER_CLIENT, 1L);
         verify(userTokenRepository, atLeastOnce()).save(usertoken);
         Assertions.assertNotNull(usertoken);
         Assertions.assertEquals(TestConstants.ONE, usertoken.getUserId());
@@ -111,7 +118,7 @@ class UserTokenServiceImplTest {
         when(userTokenRepository.saveAll(userTokens)).thenReturn(userTokens);
 
         //then
-        userTokenService.deleteUserTokenByUserName(Constants.USER_ROLE_NAME, TestConstants.ONE);
+        userTokenService.deleteUserTokenByUserName(Constants.USER_DATA, TestConstants.ONE);
         verify(userTokenRepository, atLeastOnce()).saveAll(userTokens);
         Assertions.assertNotNull(userTokens);
         Assertions.assertEquals(TestConstants.ONE, userTokens.get(Constants.ZERO).getUserId());

@@ -1,19 +1,33 @@
 package com.mdtlabs.coreplatform;
 
-import static org.mockito.Mockito.lenient;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
 
-import java.util.ArrayList;
+import javax.sql.DataSource;
 
-import org.hibernate.EmptyInterceptor;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.boot.autoconfigure.orm.jpa.HibernateProperties;
+import org.springframework.boot.autoconfigure.orm.jpa.HibernateSettings;
+import org.springframework.boot.autoconfigure.orm.jpa.JpaProperties;
+import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.model.entity.Account;
 import com.mdtlabs.coreplatform.common.model.entity.Audit;
 
 /**
@@ -30,53 +44,103 @@ import com.mdtlabs.coreplatform.common.model.entity.Audit;
 class AuditConfigurationTest {
 
     @InjectMocks
-    AuditConfiguration auditConfigurationTest;
-
+    private AuditConfiguration auditConfiguration;
 
     @Test
     void authenticationFilterTest() {
-        AuthenticationFilter response = auditConfigurationTest.authenticationFilter();
-        Assertions.assertNotNull(response);
+        AuthenticationFilter response = auditConfiguration.authenticationFilter();
+        assertNotNull(response);
     }
 
     @Test
     void hibernateInterceptorTest() {
-        Object[] oldObj = new Object[1];
-        oldObj[0] = "Test";
-        Object[] newObj = new Object[1];
-        newObj[0] = "Test1";
-        String[] str = {"Test"};
-        Boolean response = auditConfigurationTest.hibernateInterceptor().onFlushDirty(auditConfigurationTest, 1l, oldObj, newObj, str,
-                null);
-        Assertions.assertNotNull(response);
+        Object[] object = new Object[1];
+        object[0] = Constants.TOKEN;
+        Object[] secondObject = new Object[1];
+        secondObject[0] = Constants.ACCOUNT;
+        String[] str = {Constants.TOKEN};
+        boolean response = auditConfiguration.hibernateInterceptor().onFlushDirty(auditConfiguration, 1L, object,
+                secondObject, str, null);
         Assertions.assertTrue(response);
     }
 
     @Test
     void hibernateInterceptorTestOnLoad() {
-        Object[] oldObj = new Object[1];
-        oldObj[0] = "Test";
-        Object[] newObj = new Object[1];
-        newObj[0] = "Test1";
-        String[] str = {"Test"};
-        Boolean response = auditConfigurationTest.hibernateInterceptor().onLoad(oldObj, newObj, str, str, null);
-        Assertions.assertNotNull(response);
+        Object[] object = new Object[1];
+        object[0] = Constants.TOKEN;
+        Object[] secondObject = new Object[1];
+        secondObject[0] = Constants.ACCOUNT;
+        String[] str = {Constants.TOKEN};
+        boolean response = auditConfiguration.hibernateInterceptor().onLoad(object, secondObject, str, str, null);
         Assertions.assertFalse(response);
     }
 
     @Test
     void hibernateInterceptorTestOnSave() {
-        Boolean response = auditConfigurationTest.hibernateInterceptor().onSave(auditConfigurationTest, getClass(), null, null, null);
-        Assertions.assertNotNull(response);
+        Account audit = new Account();
+        boolean response = auditConfiguration.hibernateInterceptor().onSave(audit, null, null, null, null);
         Assertions.assertTrue(response);
     }
 
     @Test
     void hibernateInterceptorTestOnSaveFalse() {
         Audit audit = new Audit();
-        Boolean response = auditConfigurationTest.hibernateInterceptor().onSave(audit, getClass(), null, null, null);
-        Assertions.assertNotNull(response);
+        boolean response = auditConfiguration.hibernateInterceptor().onSave(audit, getClass(), null, null, null);
         Assertions.assertFalse(response);
+    }
+
+    @Test
+    void entityManagerFactory() {
+        LocalContainerEntityManagerFactoryBean localContainerEntityManager = new LocalContainerEntityManagerFactoryBean();
+        EntityManagerFactoryBuilder factory = mock(EntityManagerFactoryBuilder.class);
+        DataSource dataSource = mock(DataSource.class);
+        JpaProperties jpaProperties = mock(JpaProperties.class);
+        HibernateProperties hibernateProperties = mock(HibernateProperties.class);
+        EntityManagerFactoryBuilder.Builder builder = mock(EntityManagerFactoryBuilder.Builder.class);
+
+        //when
+        when(jpaProperties.getProperties()).thenReturn(Map.of(Constants.LANDMARK, Constants.AUDIT));
+        when(hibernateProperties.determineHibernateProperties(Map.of(Constants.LANDMARK, Constants.AUDIT),
+                new HibernateSettings())).thenReturn(Map.of(Constants.LANDMARK, Constants.AUDIT));
+        when(factory.dataSource(dataSource)).thenReturn(builder);
+        when(builder.properties(any())).thenReturn(builder);
+        when(builder.packages(Constants.PACKAGE_CORE_PLATFORM)).thenReturn(builder);
+        when(builder.build()).thenReturn(localContainerEntityManager);
+
+        //then
+        LocalContainerEntityManagerFactoryBean localContainerEntityManagerFactoryBean
+                = auditConfiguration.entityManagerFactory(factory, dataSource,
+                jpaProperties, hibernateProperties);
+        assertNotNull(localContainerEntityManagerFactoryBean);
+        assertEquals(localContainerEntityManager, localContainerEntityManagerFactoryBean);
+    }
+
+    @Test
+    void hibernateInterceptorTestOnPreFlush() {
+       Iterator iterator = Arrays.asList("obj1", "obj2", "obj3").iterator();
+        auditConfiguration.hibernateInterceptor().preFlush(iterator);
+        assertNotNull(iterator);
+    }
+
+    @Test
+    void hibernateInterceptorTestOnPreFlushWithEmpty() {
+        Iterator iterator = Collections.emptyIterator();
+        auditConfiguration.hibernateInterceptor().preFlush(iterator);
+        assertNotNull(iterator);
+    }
+
+    @Test
+    void hibernateInterceptorTestOnPostFlush() {
+        Iterator iterator = Arrays.asList("obj1", "obj2", "obj3").iterator();
+        auditConfiguration.hibernateInterceptor().postFlush(iterator);
+        assertNotNull(iterator);
+    }
+
+    @Test
+    void hibernateInterceptorTestOnPostFlushWithEmpty() {
+        Iterator iterator = Collections.emptyIterator();
+        auditConfiguration.hibernateInterceptor().postFlush(iterator);
+        assertNotNull(iterator);
     }
 
 }
