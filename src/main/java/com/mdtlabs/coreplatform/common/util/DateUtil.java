@@ -162,6 +162,24 @@ public class DateUtil {
     }
     
     /**
+     * Used to get the two dates difference days / month / year.
+     *
+     * @param fromDate - start date
+     * @param toDate   - end date
+     * @return int - difference in date
+     */
+    public static int getCalendarDiff(Date fromDate, Date toDate) {
+        Instant fromDateInstant = fromDate.toInstant();
+        Instant toDateInstant = toDate.toInstant();
+        if (!CommonUtil.isNull(fromDate, toDate)) {
+            Long noOfDaysLong = ChronoUnit.DAYS.between(fromDateInstant, toDateInstant);
+            return noOfDaysLong.intValue();
+        }
+        return Constants.ZERO;
+    }
+
+    
+    /**
      * Used to check if the mentioned two dates are same or not.
      *
      * @param fromDate - start date
