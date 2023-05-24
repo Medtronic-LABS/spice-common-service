@@ -19,11 +19,11 @@ public class MedicationInventoryDTO {
     private String brand;
 
     @NotBlank(message = ErrorConstants.CLASSIFICATION_NAME_NOT_NULL)
-    private String classification_name;
+    private String classificationName;
 
     @NotBlank(message = ErrorConstants.DOSAGE_FORM_NAME_NOT_NULL)
-    private String dosage_form;
+    private String dosageForm;
 
     @NotBlank(message = ErrorConstants.PRODUCT_NUMBER_NOT_NULL)
-    private String product_number;
+    private String productNumber;
 }

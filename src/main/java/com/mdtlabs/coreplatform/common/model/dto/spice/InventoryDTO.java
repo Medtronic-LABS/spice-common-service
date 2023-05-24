@@ -13,22 +13,22 @@ import lombok.Data;
 public class InventoryDTO extends CommonRequestDTO {
 
     @NotBlank(message = ErrorConstants.MEDICATION_NAME_NOT_NULL)
-    private String medication_name;
+    private String medicationName;
 
     @NotNull(message = ErrorConstants.DISPENSED_QUANTITY_NOT_NULL)
-    private long dispensed_quantity;
+    private long dispensedQuantity;
 
     @NotNull(message = ErrorConstants.DISPENSED_DATE_NOT_NULL)
-    private Date dispensed_date;
+    private Date dispensedDate;
 
     @NotNull(message = ErrorConstants.INVENTORY_ID_NOT_NULL)
-    private String inventory_id;
+    private String inventoryId;
 
     @NotNull(message = ErrorConstants.PRODUCT_NUMBER_NOT_NULL)
-    private String product_number;
+    private String productNumber;
 
     @NotNull(message = ErrorConstants.FILL_PRESCRIPTION_NOT_NULL)
-    private String fill_prescription;
+    private String fillPrescription;
 
     private String notes;
 }
