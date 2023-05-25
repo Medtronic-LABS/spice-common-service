@@ -8,8 +8,6 @@ public class MedicalReviewDTO extends CommonRequestDTO {
 	private InitialMedicalReviewDTO initialMedicalReview;
 
 	private ContinuousMedicalReviewDTO continuousMedicalReview;
-
-	private Boolean isPregent;
 	
 	private String qrCode;
 
