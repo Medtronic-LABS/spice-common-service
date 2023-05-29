@@ -24,4 +24,7 @@ public class FrequencyType  extends BaseEntity{
 	@Column(name = FieldConstants.CULTURE_VALUE)
 	private String cultureValue;
 
+	@Column(name = FieldConstants.DISPLAY_ORDER)
+	private Integer displayOrder;
+
 }
