@@ -21,6 +21,4 @@ public class InitialMedicalReviewDTO {
 
     private Set<PatientLifestyle> lifestyle;
 
-    private Boolean isPregnant;
-
 }
