@@ -748,6 +748,7 @@ public final class Constants {
     public static final String OUTBOUND_NAME = "{{name}}";
     public static final String OUTBOUND_SITE_NAME = "{{site_name}}";
     public static final String QR_CODE = "qrCode";
+
     public static final String PREGNANCY_SYMPTOMS = "PregnancySymptoms";
     public static final String NO_SYMPTOMS = "No symptoms";
 
@@ -775,4 +776,15 @@ public final class Constants {
     public static final String BG_DEFAULT_FREQUENCY = "Every 1 month";
     public static final String BG_DEFAULT_FREQUENCY_PERIOD = "month";
     public static final Integer BG_DEFAULT_FRQUENCY_DURATION = 1;
+    
+    public static final String ACCOUNT_EXPIRED = "accountExpired";
+    public static final String ACCOUNT_LOCKED = "accountLocked";
+    public static final String CREDENTIALS_EXPIRED = "credentialsExpired";
+    public static final String CURRENT_DATE = "currentDate";
+    public static final String CREATED_BY = "createdBy";
+    public static final String UPDATED_BY = "updatedBy";
+    public static final String COUNTRY_CODE = "countryCode";
+    public static final String IS_BLOCKED = "isBlocked";
+    public static final String DEVICE_INFO_ID = "deviceInfoId";
+
 }
