@@ -11,17 +11,17 @@ import lombok.Data;
  *
  */
 @Data
-public class ResponseListDTO {
+public class ResponseListDTO<T> {
     
-    private Object data;
+    private List<T> data;
     
     private Long totalCount;
     
-    public List<Object> getData() {
-        return (List<Object>) data;
+    public List<T> getData() {
+        return data;
     }
 
-    public ResponseListDTO(Object data, Long totalCount) {
+    public ResponseListDTO(List<T> data, Long totalCount) {
         this.data = data;
         this.totalCount = totalCount;
     }
