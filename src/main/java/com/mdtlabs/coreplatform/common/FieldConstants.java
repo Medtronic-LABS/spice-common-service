@@ -505,4 +505,10 @@ public final class FieldConstants {
 	public static final String IS_IRON_FOLATE_PROVIDED = "is_iron_folate_provided";
 	public static final String IS_MOSQUITO_NET_PROVIDED = "is_mosquito_net_provided";
 
+    // Mental Health
+    public static final String IS_MENTAL_HEALTH_DIAGNOSIS = "is_mental_health_diagnosis";
+    public static final String MENTAL_HEALTH_DISORDER_TYPE = "mental_health_disorder_type";
+    public static final String MENTAL_HEALTH_YEAR_OF_DIAGNOSIS = "mental_health_year_of_diagnosis";
+    public static final String MENTAL_HEALTH_CONDITION = "mental_health_condition";
+
 }
