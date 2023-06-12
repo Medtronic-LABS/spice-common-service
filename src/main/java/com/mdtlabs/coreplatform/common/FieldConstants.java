@@ -504,6 +504,8 @@ public final class FieldConstants {
 	public static final String IS_IPT_DRUG_PROVIDED = "is_ipt_drug_provided";
 	public static final String IS_IRON_FOLATE_PROVIDED = "is_iron_folate_provided";
 	public static final String IS_MOSQUITO_NET_PROVIDED = "is_mosquito_net_provided";
+	
+	public static final String COUNSELOR_ASSESSMENT = "counselor_assessment";
 
     // Mental Health
     public static final String IS_MENTAL_HEALTH_DIAGNOSIS = "is_mental_health_diagnosis";
