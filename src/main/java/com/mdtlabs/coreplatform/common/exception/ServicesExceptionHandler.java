@@ -1,6 +1,5 @@
 package com.mdtlabs.coreplatform.common.exception;
 
-
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.List;
@@ -8,7 +7,9 @@ import java.util.Map;
 
 import javax.annotation.PostConstruct;
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.ConstraintViolationException;
 
+import feign.FeignException;
 import org.json.JSONObject;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpHeaders;
@@ -26,8 +27,6 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.util.StringUtil;
-
-import feign.FeignException;
 
 /**
  * This class is used to handle TeleCounselorException.
@@ -71,7 +70,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
-            HttpHeaders headers, HttpStatus status, WebRequest request) {
+                                                                  HttpHeaders headers, HttpStatus status, WebRequest request) {
         Logger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                 getErrorStackString(ex)));
         List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream()
@@ -97,7 +96,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * Handles data not acceptable exception.
-     * 
+     *
      * @param exception - DatanotAcceptable Exception
      * @return ErrorMessage
      */
@@ -157,6 +156,15 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return resolver.resolveError(HttpStatus.BAD_REQUEST, validationException.getMessage());
     }
 
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(value = ConstraintViolationException.class)
+    @ResponseBody
+    protected final ErrorMessage handleConstraintViolation(ConstraintViolationException exception) {
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
+        return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
+    }
+
     /**
      * This method is responsible for handling all InternalServerError occurs
      * throughout the whole application.
@@ -188,13 +196,13 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * This method is used to handle bad request
-     * 
+     *
      * @param servicesException - services exception
      * @return ErrorMessage - error trace message
      */
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(value = { ServicesException.class,
-            SpiceValidation.class })
+    @ExceptionHandler(value = {ServicesException.class,
+            SpiceValidation.class})
     @ResponseBody
     protected final ErrorMessage handleException(ServicesException servicesException) {
         Logger.logError(StringUtil.constructString(servicesException.getClass().getName(),
@@ -205,7 +213,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * This method is used to handle internal server error
-     * 
+     *
      * @param exception- passing exception
      * @return ErrorMessage - error trace message
      */
@@ -231,7 +239,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(FeignException.NotAcceptable.class)
     @ResponseBody
     public Map<String, Object> handleFeignNotAcceptableException(FeignException exception,
-            HttpServletResponse response) {
+                                                                 HttpServletResponse response) {
         response.setStatus(exception.status());
         return new JSONObject(exception.contentUTF8()).toMap();
     }
@@ -251,5 +259,4 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         response.setStatus(exception.status());
         return new JSONObject(exception.contentUTF8()).toMap();
     }
-
 }
