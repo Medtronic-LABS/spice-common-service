@@ -17,6 +17,8 @@ public class CfrConstants {
     public static final String READER = "READER";
     public static final String IDENTITY_IAM = "IAM";
     public static final String EH = "EH";
+    public static final String USER = "user";
+    public static final String APPLICATION_NAME = "applicationName";
     public static final String PERMANENT_REGISTER = "PermanentRegister";
     public static final String DAILY_REGISTER = "DailyRegister";
     public static final String DATE_FORMAT_UTC = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
