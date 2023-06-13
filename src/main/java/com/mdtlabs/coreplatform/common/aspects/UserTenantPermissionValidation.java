@@ -92,6 +92,9 @@ public class UserTenantPermissionValidation {
         if (!requestBody.containsKey(Constants.TENANT_PARAMETER_NAME)) {
             throw new Validation(20006);
         }
+        if (Objects.isNull(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+            throw new Validation(20006);
+        }
         Set<Long> childIds = new HashSet<>();
         List<List<Organization>> organizationListRedis = redisTemplate.opsForList()
                 .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
@@ -205,7 +208,4 @@ public class UserTenantPermissionValidation {
                         .toList();
         return filteredTenants.stream().map(BaseEntity::getId).collect(Collectors.toSet());
     }
-
-
-
 }
