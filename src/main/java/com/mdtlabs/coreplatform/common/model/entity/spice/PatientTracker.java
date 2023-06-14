@@ -175,26 +175,8 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.RISK_LEVEL)
 	private String riskLevel;
 
-	@Column(name = FieldConstants.LAST_MENSTRUAL_PERIOD_DATE)
-	private Date lastMenstrualPeriodDate;
-
 	@Column(name = FieldConstants.IS_PREGNANT)
 	private Boolean isPregnant;
-
-	@Column(name = FieldConstants.IS_PREGNANT_ANC)
-	private Boolean isPregnantAnc;
-
-	@Column(name = FieldConstants.WEEKS_OF_PREGNANCY)
-	private Integer weeksOfPregnancy;
-
-	@Column(name = FieldConstants.LAST_MENSTRUAL_DATE_ANC)
-	private Date lastMenstrualDateAnc;
-
-	@Column(name = FieldConstants.ATTENDED_ANC_CLINIC)
-	private Boolean attendedAncClinic;
-
-	@Column(name = FieldConstants.ESTIMATED_DELIVERY_DATE)
-	private Date estimatedDeliveryDate;
 
 	@Column(name = FieldConstants.IS_RED_RISK_PATIENT)
 	private boolean isRedRiskPatient;
@@ -231,18 +213,6 @@ public class PatientTracker extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.VILLAGE)
 	private String village;
-	
-	@Column(name = FieldConstants.IS_INTERESTED_TO_ENROLL)
-	private Boolean isInterestedToEnroll;
-	
-	@Column(name = FieldConstants.IS_IPT_DRUG_PROVIDED)
-	private Boolean isIptDrugProvided;
-	
-	@Column(name = FieldConstants.IS_IRON_FOLATE_PROVIDED)
-	private Boolean isIronFolateProvided;
-	
-	@Column(name = FieldConstants.IS_MOSQUITO_NET_PROVIDED)
-	private Boolean isMosquitoNetProvided;
 
 	@Column(name = FieldConstants.SUICIDAL_IDEATION)
 	private String suicidalIdeation;

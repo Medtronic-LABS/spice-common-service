@@ -180,10 +180,6 @@ public class PatientTrackerDTO {
 
     private String village;
 
-    private Boolean isPregnantAnc;
-
-    private Date lastMenstrualDateAnc;
-
     private Boolean isGestationalDiabetes;
 
     private String suicidalIdeation;

@@ -31,13 +31,13 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     private static final long serialVersionUID = 1L;
 
     @Column(name = FieldConstants.PREGNANCY_FETUSES_NUMBER)
-    private int pregnancyFetusesNumber;
+    private Integer pregnancyFetusesNumber;
 
     @Column(name = FieldConstants.GRAVIDA)
-    private int gravida;
+    private Integer gravida;
 
     @Column(name = FieldConstants.PARITY)
-    private int parity;
+    private Integer parity;
 
     @Column(name = FieldConstants.TEMPERATURE)
     private Double temperature;
@@ -57,6 +57,33 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     @Column(name = FieldConstants.DIAGNOSIS, columnDefinition = Constants.COLUMN_DEFINITION_VARCHAR)
     @Type(type = Constants.LIST_ARRAY)
     private List<String> diagnosis;
+
+    @Column(name = FieldConstants.Neonatal_Outcomes)
+    private String neonatalOutcomes;
+
+    @Column(name = FieldConstants.Maternal_Outcomes)
+    private String maternalOutcomes;
+
+    @Column(name = FieldConstants.ATTENDED_ANC_CLINIC)
+    private Boolean attendedAncClinic;
+
+    @Column(name = FieldConstants.ACTUAL_DELIVERY_DATE)
+    private Date actualDeliveryDate;
+
+    @Column(name = FieldConstants.IS_INTERESTED_TO_ENROLL)
+    private Boolean isInterestedToEnroll;
+
+    @Column(name = FieldConstants.IS_IPT_DRUG_PROVIDED)
+    private Boolean isIptDrugProvided;
+
+    @Column(name = FieldConstants.IS_IRON_FOLATE_PROVIDED)
+    private Boolean isIronFolateProvided;
+
+    @Column(name = FieldConstants.IS_MOSQUITO_NET_PROVIDED)
+    private Boolean isMosquitoNetProvided;
+
+    @Column(name = FieldConstants.IS_LATEST)
+    private boolean isLatest;
 
     @NotNull
     @Column(name = FieldConstants.PATIENT_TRACK_ID)

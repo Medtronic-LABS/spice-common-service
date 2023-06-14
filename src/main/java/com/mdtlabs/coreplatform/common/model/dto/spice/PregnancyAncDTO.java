@@ -12,9 +12,7 @@ import java.util.List;
 @Data
 public class PregnancyAncDTO {
 
-    private Boolean isPregnantAnc;
-
-    private Integer weeksOfPregnancy;
+    private Boolean isPregnant;
 
     private Boolean attendedAncClinic;
 
@@ -22,7 +20,9 @@ public class PregnancyAncDTO {
 
     private String pregnancyOtherSymptoms;
 
-    private Date lastMenstrualDateAnc;
+    private Date lastMenstrualPeriodDate;
+
+    private Date estimatedDeliveryDate;
 
     private Boolean isGestationalDiabetes;
     

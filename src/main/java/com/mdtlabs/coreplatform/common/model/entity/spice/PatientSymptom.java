@@ -42,4 +42,7 @@ public class PatientSymptom extends TenantBaseEntity {
 	@Column(name = FieldConstants.PATIENT_ASSESSMENT_ID)
 	private Long assessmentLogId;
 
+	@Column(name = FieldConstants.PATIENT_PREGNANCY_ID)
+	private Long patientPregnancyId;
+
 }
