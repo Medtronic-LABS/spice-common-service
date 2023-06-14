@@ -25,6 +25,9 @@ public class Complaints extends BaseEntity {
 
     @Column(name = FieldConstants.DISPLAY_ORDER)
     private int displayOrder;
+
+    @Column(name = FieldConstants.TYPE)
+    private String type;
     
     @Transient
     private String cultureValue;

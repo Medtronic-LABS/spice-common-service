@@ -31,4 +31,6 @@ public class MedicalReviewStaticDataListDTO {
     private Integer displayOrder;
     
     private String cultureValue;
+
+    private String type;
 }
