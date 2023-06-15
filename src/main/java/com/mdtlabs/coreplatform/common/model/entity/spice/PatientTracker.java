@@ -244,6 +244,12 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_MOSQUITO_NET_PROVIDED)
 	private Boolean isMosquitoNetProvided;
 
+	@Column(name = FieldConstants.SUICIDAL_IDEATION)
+	private String suicidalIdeation;
+
+	@Column(name = FieldConstants.CAGE_AID)
+	private Integer cageAid;
+
     public PatientTracker() {
     }
     public PatientTracker(Long id) {

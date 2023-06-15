@@ -12,6 +12,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import java.util.List;
+import java.util.Map;
 
 @Data
 @Entity
@@ -66,6 +67,20 @@ public class MentalHealth extends TenantBaseEntity {
     @Type(type = "jsonb")
     @Column(name = FieldConstants.PHQ4_MENTAL_HEALTH, columnDefinition = "jsonb")
     private List<MentalHealthDetails> phq4MentalHealth;
+
+    @Type(type = "jsonb")
+    @Column(name = FieldConstants.SUICIDE_SCREENER, columnDefinition = "jsonb")
+    private Map<String, String> suicideScreener;
+
+    @Column(name = FieldConstants.SUICIDAL_IDEATION)
+    private String suicidalIdeation;
+
+    @Type(type = "jsonb")
+    @Column(name = FieldConstants.SUBSTANCE_ABUSE, columnDefinition = "jsonb")
+    private Map<String, String> substanceAbuse;
+
+    @Column(name = FieldConstants.CAGE_AID)
+    private Integer cageAid;
 
     @Column(name=FieldConstants.ASSESSMENT_TENANT_ID)
     private Long assessmentTenantId;

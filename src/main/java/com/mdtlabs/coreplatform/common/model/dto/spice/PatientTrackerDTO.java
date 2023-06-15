@@ -185,6 +185,10 @@ public class PatientTrackerDTO {
     private Date lastMenstrualDateAnc;
 
     private Boolean isGestationalDiabetes;
+
+    private String suicidalIdeation;
+
+    private Integer cageAid;
     
     /**
      * This method is used to get user value

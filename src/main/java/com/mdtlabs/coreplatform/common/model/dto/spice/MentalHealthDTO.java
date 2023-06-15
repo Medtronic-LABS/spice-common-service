@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import java.util.List;
+import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -46,6 +47,14 @@ public class MentalHealthDTO {
     private List<MentalHealthDetails> phq4MentalHealth;
 
     private Long assessmentTenantId;
+
+    private Map<String, String> suicideScreener;
+
+    private String suicidalIdeation;
+
+    private Map<String, String> substanceAbuse;
+
+    private Integer cageAid;
 
     public MentalHealthDTO(String phq4RiskLevel, Integer phq4Score) {
         this.phq4RiskLevel = phq4RiskLevel;

@@ -76,4 +76,12 @@ public class ScreeningLogDTO {
     private String qrCode;
 
     private PregnancyAncDTO pregnancyAnc;
+
+    private Map<String, String> suicideScreener;
+
+    private String suicidalIdeation;
+
+    private Map<String, String> substanceAbuse;
+
+    private Integer cageAid;
 }
