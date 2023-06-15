@@ -2,9 +2,12 @@ package com.mdtlabs.coreplatform.common;
 
 import com.mdtlabs.coreplatform.common.logger.Logger;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.text.MessageFormat;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -23,6 +26,7 @@ public class MessageValidator {
 
 	public static final String SUCCESS_PROPERTIES = "/success_messages.properties";
 	public static final String ERROR_PROPERTIES = "/error_messages.properties";
+	public static final String INSTRUCTION_TXT = "/high_risk_pregnancy_criteria_instruction.txt";
 
 	/**
 	 * <h1>Message validator singleton.</h1>
@@ -49,6 +53,8 @@ public class MessageValidator {
 		String propFileName = ERROR_PROPERTIES;
 		if (type.equals(Constants.SUCCESS)) {
 			propFileName = SUCCESS_PROPERTIES;
+		} else if(type.equalsIgnoreCase(Constants.INSTRUCTIONS)) {
+			propFileName = INSTRUCTION_TXT;
 		}
 		return propFileName;
 	}
@@ -138,6 +144,23 @@ public class MessageValidator {
 			Logger.logError(ioe.getMessage(), ioe);
 		}
 		return arguments;
+	}
+
+	public List<String> getMessage(String type) {
+		final String propFileName = getPropertyFileByType(type);
+		List<String> instructions = new ArrayList<>();
+		try {
+			InputStream in = getClass().getResourceAsStream(propFileName);
+			BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+			String line;
+			while ((line = reader.readLine()) != null) {
+				instructions.add(line);
+			}
+			reader.close();
+		} catch (IOException ioe) {
+			Logger.logError(ioe.getMessage(), ioe);
+		}
+		return instructions;
 	}
 
 }

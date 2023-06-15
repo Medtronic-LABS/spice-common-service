@@ -783,5 +783,5 @@ public final class Constants {
     public static final String COUNTRY_CODE = "countryCode";
     public static final String IS_BLOCKED = "isBlocked";
     public static final String DEVICE_INFO_ID = "deviceInfoId";
-    
+    public static final String INSTRUCTIONS = "instructions";
 }
