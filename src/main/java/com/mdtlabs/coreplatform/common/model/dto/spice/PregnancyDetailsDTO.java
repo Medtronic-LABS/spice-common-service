@@ -41,4 +41,10 @@ public class PregnancyDetailsDTO {
     private String unitMeasurement;
 
     private Long patientPregnancyId; // for update request
+
+    private String neonatalOutcomes;
+
+    private String maternalOutcomes;
+
+    private Date actualDeliveryDate;
 }
