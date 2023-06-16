@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common;
 
+import static java.util.Map.entry;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -681,11 +683,12 @@ public final class Constants {
     public static final List<String> COMMON_DIABETES_CONFIRM_DIAGNOSIS = List.of(PRE_DIABETES,
             DIABETES_MELLITUS_TYPE_1, DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final String ENTITY_LIST = "entityList";
-    public static final Map<String, String> ROLES = Map.of(ROLE_HRIO, "HRIO", ROLE_HEALTH_COACH, "Health Coach",
-            ROLE_HEALTH_SCREENER, "Health Screener", ROLE_PHYSICIAN_PRESCRIBER, "Physician Prescriber", ROLE_PROVIDER,
-            "Provider", ROLE_LAB_TECHNICIAN, "Lab Technician", ROLE_RED_RISK_USER, "Red Risk User", ROLE_PHARMACIST,
-            "Pharmacist", ROLE_NUTRITIONIST, "Nutritionist", ROLE_NURSE, "Nurse");
-
+    public static final Map<String, String> ROLES = Map.ofEntries(entry(ROLE_HRIO, "HRIO"), entry(ROLE_HEALTH_COACH, "Health Coach"),
+    		entry(ROLE_HEALTH_SCREENER, "Health Screener"), entry(ROLE_PHYSICIAN_PRESCRIBER, "Physician Prescriber"), entry(ROLE_PROVIDER, "Provider"),
+    		entry(ROLE_LAB_TECHNICIAN, "Lab Technician"), entry(ROLE_RED_RISK_USER, "Red Risk User"), entry(ROLE_PHARMACIST, "Pharmacist"),
+    		entry(ROLE_NUTRITIONIST, "Nutritionist"), entry(ROLE_NURSE, "Nurse"), entry(ROLE_COUNSELOR, "Counselors"));
+ 
+    
     public static final String NUTRITION_LIFESTYLE = "NutritionLifestyle";
     public static final String DOSAGE_FORM = "DosageForm";
     public static final String CULTURE_VALUE_SYMPTOMS = "Symptoms";
