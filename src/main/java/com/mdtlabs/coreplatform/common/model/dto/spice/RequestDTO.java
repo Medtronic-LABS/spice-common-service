@@ -95,5 +95,7 @@ public class RequestDTO extends CommonRequestDTO {
 
     private String password;
 
+    private String oldPassword;
+
     private Boolean isQualipharmEnabledSite;
 }
