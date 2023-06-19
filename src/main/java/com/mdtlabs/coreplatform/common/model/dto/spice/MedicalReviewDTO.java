@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import java.util.Date;
+
 import lombok.Data;
 
 @Data
@@ -12,6 +14,8 @@ public class MedicalReviewDTO extends CommonRequestDTO {
 	private Boolean isPregent;
 	
 	private String qrCode;
+	
+	private Date nextMedicalReviewDate;
 
 
 
