@@ -22,7 +22,7 @@ public class OperatingUnitOrganizationDTO {
 
     private Long parentOrganizationId;
 
-    @Size(min = 1, message = ErrorConstants.USER_MIN_SIZE)
+    @Size(min = 1, message = ErrorConstants.OU_USER_MIN_SIZE)
     @Valid
     private List<UserOrganizationDTO> users;
 }

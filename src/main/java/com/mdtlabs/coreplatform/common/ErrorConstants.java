@@ -122,7 +122,9 @@ public final class ErrorConstants {
     public static final String OPERATING_UNIT_ID_NOT_NULL = "Operating unit ID should not be empty";
     public static final String CULTURE_NOT_NULL = "Culture should not be empty";
     public static final String USER_MIN_SIZE = "Site should have atleast one user";
-
+    public static final String ACCOUNT_USER_MIN_SIZE = "Account should have atleast one user";
+    public static final String OU_USER_MIN_SIZE = "Operating Unit should have atleast one user";
+    public static final String REGION_USER_MIN_SIZE = "Region should have atleast one user";
     public static final String RANGE_MIN_VALUE_NOT_NULL = "Labtest result range minimum value should not be empty";
     public static final String RANGE_MAX_VALUE_NOT_NULL = "Labtest result range maximum value should not be empty";
     public static final String RANGE_UNIT_NOT_NULL = "Labtest result range unit should not be empty";

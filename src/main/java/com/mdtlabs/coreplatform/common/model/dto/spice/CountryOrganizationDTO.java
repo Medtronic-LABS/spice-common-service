@@ -29,7 +29,7 @@ public class CountryOrganizationDTO {
     @NotEmpty(message = ErrorConstants.UNIT_MEASUREMENT_NOT_NULL)
     private String unitMeasurement;
 
-    @Size(min = Constants.ONE, message = ErrorConstants.USER_MIN_SIZE)
+    @Size(min = Constants.ONE, message = ErrorConstants.REGION_USER_MIN_SIZE)
     @Valid
     private List<UserOrganizationDTO> users;
 

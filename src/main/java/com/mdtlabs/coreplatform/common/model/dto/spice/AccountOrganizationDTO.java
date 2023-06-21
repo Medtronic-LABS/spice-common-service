@@ -30,7 +30,7 @@ public class AccountOrganizationDTO {
     
     private List<Long> customizedWorkflow;
     
-    @Size(min = 1, message = ErrorConstants.USER_MIN_SIZE)
+    @Size(min = 1, message = ErrorConstants.ACCOUNT_USER_MIN_SIZE)
     @Valid
     private List<UserOrganizationDTO> users;
     
