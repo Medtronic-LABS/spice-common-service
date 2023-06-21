@@ -39,5 +39,9 @@ public class DiagnosisDTO {
 	private String diagnosisDiabetes; // For auto populate screened values in follow up enrollment
 	
 	private String diagnosisHypertension;  // For auto populate screened values in follow up enrollment
+
+	private List<String> mentalHealthDiagnosis;
+
+	private List<String> substanceDisorderDiagnosis;
 	
 }

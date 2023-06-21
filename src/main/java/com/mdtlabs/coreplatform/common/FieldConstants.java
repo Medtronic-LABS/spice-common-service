@@ -504,6 +504,8 @@ public final class FieldConstants {
     public static final String MENTAL_HEALTH_DISORDER_TYPE = "mental_health_disorder_type";
     public static final String MENTAL_HEALTH_YEAR_OF_DIAGNOSIS = "mental_health_year_of_diagnosis";
     public static final String MENTAL_HEALTH_CONDITION = "mental_health_condition";
+    public static final String MENTAL_HEALTH_DIAGNOSIS = "mental_health_diagnosis";
+    public static final String SUBSTANCE_DISORDER_DIAGNOSIS = "substance_disorder_diagnosis";
 
     // Suicide Screener & Substance Abuse
     public static final String SUICIDE_SCREENER = "suicide_screener";

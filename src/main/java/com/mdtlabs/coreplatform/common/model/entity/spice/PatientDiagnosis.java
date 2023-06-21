@@ -10,6 +10,9 @@ import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 
 import lombok.Data;
+import org.hibernate.annotations.Type;
+
+import java.util.List;
 
 /**
  * <p>
@@ -64,6 +67,14 @@ public class PatientDiagnosis extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.MENTAL_HEALTH_CONDITION)
 	private String mentalHealthCondition;
+
+	@Column(name = FieldConstants.MENTAL_HEALTH_DIAGNOSIS, columnDefinition = "varchar[]")
+	@Type(type = "list-array")
+	private List<String> mentalHealthDiagnosis;
+
+	@Column(name = FieldConstants.SUBSTANCE_DISORDER_DIAGNOSIS, columnDefinition = "varchar[]")
+	@Type(type = "list-array")
+	private List<String> substanceDisorderDiagnosis;
 
     public PatientDiagnosis() {
     }
