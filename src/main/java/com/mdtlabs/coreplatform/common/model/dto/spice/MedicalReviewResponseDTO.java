@@ -34,6 +34,14 @@ public class MedicalReviewResponseDTO {
     private Date reviewedAt;
     
     private String medicalReviewFrequency;
+
+    private Boolean isPregnant;
+
+    private Boolean isInitialPregnancyReview;
+
+    private Date lastMenstrualPeriodDate;
+
+    private Date estimatedDeliveryDate;
     
     public MedicalReviewResponseDTO(DiagnosisDetailsDTO patientDetails, List<PatientMedicalReviewDTO> medicalReviews,
             List<Map<String, Object>> patientReviewDates, List<PatientMedicalReviewDTO> patientMedicalReview,

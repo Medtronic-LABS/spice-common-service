@@ -26,6 +26,8 @@ public class PregnancyDetailsDTO {
 
     private Boolean isOnTreatment;
 
+    private Boolean isInitialReview;
+
     private Date lastMenstrualPeriodDate;
 
     private Integer parity;
