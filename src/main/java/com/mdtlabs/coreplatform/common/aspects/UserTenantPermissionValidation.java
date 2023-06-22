@@ -96,8 +96,13 @@ public class UserTenantPermissionValidation {
             throw new Validation(20006);
         }
         Set<Long> childIds = new HashSet<>();
-        List<List<Organization>> organizationListRedis = redisTemplate.opsForList()
-                .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
+        List<List<Organization>> organizationListRedis = new ArrayList<>();
+        try {
+            organizationListRedis = redisTemplate.opsForList()
+                    .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
+        } catch (Exception exception) {
+            Logger.logError(exception);
+        }
         if (!Objects.isNull(organizationListRedis)  && organizationListRedis.isEmpty()) {
             organizationListRedis = loadRedisData(organizationListRedis);
         }
@@ -121,12 +126,16 @@ public class UserTenantPermissionValidation {
      * @return List - list of organization
      */
     private List<List<Organization>> loadRedisData(List<List<Organization>> organizationListRedis) {
-        organizationList.clear();
-        organizationListRedis.clear();
-        organizationList = organizationRepository.findAll();
-        redisTemplate.opsForList().leftPush(Constants.ORGANIZATION_REDIS_KEY, organizationList);
-        organizationListRedis = redisTemplate.opsForList()
-                .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
+        try {
+            organizationList.clear();
+            organizationListRedis.clear();
+            organizationList = organizationRepository.findAll();
+            redisTemplate.opsForList().leftPush(Constants.ORGANIZATION_REDIS_KEY, organizationList);
+            organizationListRedis = redisTemplate.opsForList()
+                    .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
+        } catch (Exception exception) {
+            Logger.logError(exception);
+        }
         return organizationListRedis;
     }
     

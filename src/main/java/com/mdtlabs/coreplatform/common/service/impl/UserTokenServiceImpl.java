@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.common.service.impl;
 
 import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.model.entity.ApiRolePermission;
 import com.mdtlabs.coreplatform.common.repository.CommonRepository;
 import com.mdtlabs.coreplatform.common.service.UserTokenService;
@@ -36,25 +37,33 @@ public class UserTokenServiceImpl implements UserTokenService {
      * {@inheritDoc}
      */
     public void saveUserToken(String authToken, String username, String client, long userId) {
-        String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
-                .append(Constants.COLON).append(username).append(Constants.COLON).append(authToken).toString();
-        redisTemplate.opsForList().leftPush(key, authToken);
-        redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
-        UserToken usertoken = new UserToken();
-        usertoken.setAuthToken(authToken);
-        usertoken.setClient(client);
-        usertoken.setUserId(userId);
-        userTokenRepository.save(usertoken);
+        try {
+            String key = new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
+                    .append(Constants.COLON).append(username).append(Constants.COLON).append(authToken).toString();
+            redisTemplate.opsForList().leftPush(key, authToken);
+            redisTemplate.expire(key, Constants.AUTH_TOKEN_EXPIRY_MINUTES, TimeUnit.MINUTES);
+            UserToken usertoken = new UserToken();
+            usertoken.setAuthToken(authToken);
+            usertoken.setClient(client);
+            usertoken.setUserId(userId);
+            userTokenRepository.save(usertoken);
+        } catch (Exception exception) {
+            Logger.logError(exception);
+        }
     }
 
     /**
      * {@inheritDoc}
      */
     public void deleteUserTokenByToken(String redisKey, String token) {
-        redisTemplate.delete(redisKey);
-        UserToken userToken = userTokenRepository.findByAuthToken(token);
-        userToken.setActive(Constants.BOOLEAN_FALSE);
-        userTokenRepository.save(userToken);
+        try {
+            redisTemplate.delete(redisKey);
+            UserToken userToken = userTokenRepository.findByAuthToken(token);
+            userToken.setActive(Constants.BOOLEAN_FALSE);
+            userTokenRepository.save(userToken);
+        } catch (Exception exception) {
+            Logger.logError(exception);
+        }
     }
 
     /**
@@ -69,13 +78,17 @@ public class UserTokenServiceImpl implements UserTokenService {
      * {@inheritDoc}
      */
     public void deleteUserTokenByUserName(String username, Long userId) {
-        List<UserToken> userTokens = userTokenRepository.findByUserIdAndIsActiveTrue(userId);
-        List<String> tokens =  userTokens.stream().map(authToken -> new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
-            .append(Constants.COLON).append(username).append(Constants.COLON)
-            .append(authToken.getAuthToken()).toString()).toList();
-        redisTemplate.delete(tokens);
-        userTokens.stream().forEach(token -> token.setActive(Constants.BOOLEAN_FALSE));
-        userTokenRepository.saveAll(userTokens);
+        try {
+            List<UserToken> userTokens = userTokenRepository.findByUserIdAndIsActiveTrue(userId);
+            List<String> tokens =  userTokens.stream().map(authToken -> new StringBuilder().append(Constants.SPICE).append(Constants.COLON).append(Constants.LOGIN)
+                    .append(Constants.COLON).append(username).append(Constants.COLON)
+                    .append(authToken.getAuthToken()).toString()).toList();
+            redisTemplate.delete(tokens);
+            userTokens.stream().forEach(token -> token.setActive(Constants.BOOLEAN_FALSE));
+            userTokenRepository.saveAll(userTokens);
+        } catch (Exception exception) {
+            Logger.logError(exception);
+        }
     }
     
 }
