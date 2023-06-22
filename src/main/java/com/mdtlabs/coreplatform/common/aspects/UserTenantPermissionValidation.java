@@ -101,7 +101,7 @@ public class UserTenantPermissionValidation {
             organizationListRedis = redisTemplate.opsForList()
                     .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
         } catch (Exception exception) {
-            Logger.logError(exception);
+            Logger.logError(exception.getMessage(), exception);
         }
         if (!Objects.isNull(organizationListRedis)  && organizationListRedis.isEmpty()) {
             organizationListRedis = loadRedisData(organizationListRedis);
@@ -134,7 +134,7 @@ public class UserTenantPermissionValidation {
             organizationListRedis = redisTemplate.opsForList()
                     .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
         } catch (Exception exception) {
-            Logger.logError(exception);
+            Logger.logError(exception.getMessage(), exception);
         }
         return organizationListRedis;
     }

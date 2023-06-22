@@ -48,7 +48,7 @@ public class UserTokenServiceImpl implements UserTokenService {
             usertoken.setUserId(userId);
             userTokenRepository.save(usertoken);
         } catch (Exception exception) {
-            Logger.logError(exception);
+            Logger.logError(exception.getMessage(), exception);
         }
     }
 
@@ -62,7 +62,7 @@ public class UserTokenServiceImpl implements UserTokenService {
             userToken.setActive(Constants.BOOLEAN_FALSE);
             userTokenRepository.save(userToken);
         } catch (Exception exception) {
-            Logger.logError(exception);
+            Logger.logError(exception.getMessage(), exception);
         }
     }
 
@@ -87,7 +87,7 @@ public class UserTokenServiceImpl implements UserTokenService {
             userTokens.stream().forEach(token -> token.setActive(Constants.BOOLEAN_FALSE));
             userTokenRepository.saveAll(userTokens);
         } catch (Exception exception) {
-            Logger.logError(exception);
+            Logger.logError(exception.getMessage(), exception);
         }
     }
     
