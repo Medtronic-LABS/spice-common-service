@@ -72,4 +72,7 @@ public class AssessmentDTO extends CommonRequestDTO {
 	
 	private Map<String, String> assessmentLocation;
 
+	private MentalHealth phq9;
+
+	private MentalHealth gad7;
 }
