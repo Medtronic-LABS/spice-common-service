@@ -34,4 +34,6 @@ public class PatientMedicalCompliance extends TenantBaseEntity {
     @Column(name = FieldConstants.PATIENT_ASSESSMENT_ID)
     private Long assessmentLogId;
 
+    @Column(name = FieldConstants.ASSESSMENT_TENANT_ID)
+    private Long assessmentTenantId;
 }

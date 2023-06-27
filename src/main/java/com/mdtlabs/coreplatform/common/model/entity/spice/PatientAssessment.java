@@ -28,16 +28,19 @@ public class PatientAssessment extends TenantBaseEntity {
 	@Column(name = FieldConstants.PATIENT_TRACK_ID)
 	private Long patientTrackId;
 
+	@Column(name = FieldConstants.ASSESSMENT_TENANT_ID)
+	private Long assessmentTenantId;
 	public PatientAssessment() {
 	}
 
-    public PatientAssessment(Long bpLogId, Long glucoseLogId, String type, Long tenantId, Long patientTrackId) {
+    public PatientAssessment(Long bpLogId, Long glucoseLogId, String type, Long tenantId, Long patientTrackId, Long assessmentTenantId) {
         super();
         this.bpLogId = bpLogId;
         this.glucoseLogId = glucoseLogId;
         this.type = type;
         this.tenantId = tenantId;
         this.patientTrackId = patientTrackId;
+		this.assessmentTenantId = assessmentTenantId;
 	}
 
 }
