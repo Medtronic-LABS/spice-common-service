@@ -86,7 +86,7 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     private boolean isLatest;
 
     @Column(name = FieldConstants.IS_INITIAL_REVIEW)
-    private boolean isInitialReview;
+    private Boolean isInitialReview;
 
     @NotNull
     @Column(name = FieldConstants.PATIENT_TRACK_ID)
