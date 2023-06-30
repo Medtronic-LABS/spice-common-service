@@ -350,7 +350,7 @@ public final class Constants {
                     BP_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bpCheckFrequency"), "BG_CHECK",
             Map.of("TYPE", FREQUENCY_BG_CHECK, LABEL.toUpperCase(), BG_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(),
                     "bgCheckFrequency"), "HBA1C_CHECK", Map.of("TYPE", FREQUENCY_HBA1C_CHECK, LABEL.toUpperCase(),
-                    HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hbA1cCheckFrequency"));
+                    HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hba1cCheckFrequency"));
     public static final String MODULE = "Module";
     public static final String INPUT_FORM = "Input_form";
     public static final String CONSENT_FORM = "Consent_form";
