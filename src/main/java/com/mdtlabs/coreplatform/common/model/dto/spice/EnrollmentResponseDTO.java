@@ -33,4 +33,8 @@ public class EnrollmentResponseDTO {
     private List<String> provisionalDiagnosis;
 
     private MentalHealthDTO phq4;
+ 
+    private MentalHealthDTO phq9;
+
+    private MentalHealthDTO gad7;
 }

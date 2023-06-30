@@ -75,4 +75,8 @@ public class EnrollmentRequestDTO {
     private String qrCode;
 
     private String village;
+
+    private MentalHealth phq9;
+
+    private MentalHealth gad7;
 }
