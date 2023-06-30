@@ -560,6 +560,7 @@ public final class Constants {
     public static final String SCREENING_REFERRAL = "screeningReferral";
     public static final String IS_LAB_TEST_REFERRED = "isLabTestReferred";
     public static final String IS_MEDICATION_PRESCRIBED = "isMedicationPrescribed";
+    public static final String IS_PSYCHOLOGICAL_ASSESSMENT = "isPsychologicalAssessment";
     public static final String PARAM_FIRST_NAME = "firstName";
     public static final String PARAM_LAST_NAME = "lastName";
     public static final String PARAM_PHONE_NUMBER = "phoneNumber";
@@ -691,7 +692,7 @@ public final class Constants {
     public static final Map<String, String> ROLES = Map.ofEntries(entry(ROLE_HRIO, "HRIO"), entry(ROLE_HEALTH_COACH, "Health Coach"),
     		entry(ROLE_HEALTH_SCREENER, "Health Screener"), entry(ROLE_PHYSICIAN_PRESCRIBER, "Physician Prescriber"), entry(ROLE_PROVIDER, "Provider"),
     		entry(ROLE_LAB_TECHNICIAN, "Lab Technician"), entry(ROLE_RED_RISK_USER, "Red Risk User"), entry(ROLE_PHARMACIST, "Pharmacist"),
-    		entry(ROLE_NUTRITIONIST, "Nutritionist"), entry(ROLE_NURSE, "Nurse"), entry(ROLE_COUNSELOR, "Counselors"));
+    		entry(ROLE_NUTRITIONIST, "Nutritionist"), entry(ROLE_NURSE, "Nurse"), entry(ROLE_COUNSELOR, "Counselor"));
  
     
     public static final String NUTRITION_LIFESTYLE = "NutritionLifestyle";

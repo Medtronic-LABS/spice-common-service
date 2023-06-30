@@ -361,6 +361,8 @@ public final class FieldConstants {
     public static final String IS_LABTEST_REFERRED = "is_labtest_referred";
 
     public static final String IS_MEDICATION_PRESCRIBED = "is_medication_prescribed";
+
+    public static final String IS_PSYCHOLOGICAL_ASSESSMENT = "is_psychological_assessment";
     public static final String OTHER_COMPLIANCE = "other_compliance";
     public static final String COMPLIANCE_ID = "compliance_id";
 

@@ -31,6 +31,8 @@ public class PatientRequestDTO extends PaginateDTO {
 
     private Boolean isMedicationPrescribed;
 
+    private Boolean isPsychologicalAssessment;
+
     private PatientFilterDTO patientFilter;
 
     private Long id;

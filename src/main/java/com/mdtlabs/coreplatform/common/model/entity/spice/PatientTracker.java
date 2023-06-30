@@ -220,6 +220,9 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.CAGE_AID)
 	private Integer cageAid;
 
+	@Column(name = FieldConstants.IS_PSYCHOLOGICAL_ASSESSMENT)
+	private boolean isPsychologicalAssessment;
+
     public PatientTracker() {
     }
     public PatientTracker(Long id) {
