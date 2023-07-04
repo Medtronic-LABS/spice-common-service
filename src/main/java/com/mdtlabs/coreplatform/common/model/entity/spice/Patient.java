@@ -150,6 +150,9 @@ public class Patient extends TenantBaseEntity {
     @Column(name = FieldConstants.VIRTUAL_ID)
     private Long virtualId;
 
+    @Column(name = FieldConstants.QR_CODE)
+    private String qrCode;
+
     public void setFirstName(String firstName) {
         this.firstName = firstName.toUpperCase();
     }
