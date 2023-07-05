@@ -83,7 +83,7 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     private Boolean isMosquitoNetProvided;
 
     @Column(name = FieldConstants.IS_LATEST)
-    private boolean isLatest;
+    private Boolean isLatest;
 
     @Column(name = FieldConstants.IS_INITIAL_REVIEW)
     private Boolean isInitialReview;
