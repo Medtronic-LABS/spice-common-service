@@ -47,4 +47,6 @@ public class PatientRequestDTO extends PaginateDTO {
     
     private String qrCode;
 
+    private String searchQRValue;
+
 }
