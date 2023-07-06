@@ -465,6 +465,9 @@ public final class Constants {
     public static final String CLINICAL = "clinical";
     public static final String COUNT_PRESCRIPTION_DAYS_COMPLETED = "prescriptionDaysCompletedCount";
     public static final String COUNT_NUTRITION_LIFESTYLE_REVIED = "nutritionLifestyleReviewedCount";
+    public static final String LIFESTYLE_REVIEW_STATUS = "lifeStyleReviewStatus";
+    public static final String COUNT_PSYCHOLOGY_REVIEWED = "psychologicalCount";
+    public static final String PSYCHOLOGICAL_REVIEW_STATUS = "psychologicalReviewStatus";
     public static final String COUNT_NON_REVIED_TEST = "nonReviewedTestCount";
     public static final String ID = "id";
     public static final String VISIT_DATE = "visitDate";

@@ -26,6 +26,8 @@ public class CommonRequestDTO {
 
     private Long tenantId;
 
+    private String menuName;
+
     public CommonRequestDTO(Long patientTrackId) {
         this.patientTrackId = patientTrackId;
     }
