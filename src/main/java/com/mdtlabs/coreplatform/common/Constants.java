@@ -50,6 +50,10 @@ public final class Constants {
     public static final String OPEN_BRACKET = "[";
     public static final String CLOSE_BRACKET = "]";
     public static final String HYPHEN = "-";
+    public static final String LESSER_THAN = "<";
+    public static final String GREATER_THAN = ">";
+    public static final String LESSER_THAN_OR_EQUAL_TO = "<=";
+    public static final String GREATER_THAN_OR_EQUAL_TO = ">=";
     public static final String ASTERISK_SYMBOL = "*";
     public static final String FORWARD_SLASH = "/";
     public static final String COMMA = ",";
@@ -788,4 +792,10 @@ public final class Constants {
     public static final String IS_BLOCKED = "isBlocked";
     public static final String DEVICE_INFO_ID = "deviceInfoId";
     public static final String INSTRUCTIONS = "instructions";
+    public static final String NON_LAB = "non_lab";
+    public static final String RISK_LEVEL = "risk_level";
+    public static final String RISK_SCORE = "risk_score";
+    public static final String IS_SMOKER = "is_smoker";
+    public static final String SBP = "sbp";
+    public static final String RISK_FACTORS = "risk_factors";
 }
