@@ -209,4 +209,7 @@ public class ScreeningLog extends TenantBaseEntity {
     
     @Transient
     private Long patientTrackId;
+
+    @Column(name = FieldConstants.APP_VERSION)
+    private String appVersion;
 }

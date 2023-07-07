@@ -24,5 +24,5 @@ public class BioMetricsDTO {
     private boolean isFamilyDiabetesHistory;
 
     private boolean isBeforeGestationalDiabetes;
-     
+
 }

@@ -137,5 +137,6 @@ public class ScreeningResponseDTO {
     private String village;
     
     private Boolean isPregnant;
+    private String appVersion;
 
 }

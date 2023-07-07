@@ -424,6 +424,7 @@ public final class FieldConstants {
     public static final String PREFERRED_NAME = "preferred_name";
     public static final String DEVICE_INFO_ID = "device_info_id";
     public static final String SCREENING_DATE_TIME = "screening_date_time";
+    public static final String APP_VERSION = "app_version";
 
     // BPLOG
     public static final String NOTES = "notes";
