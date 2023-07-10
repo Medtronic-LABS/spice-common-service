@@ -54,7 +54,7 @@ public class PatientDiagnosis extends TenantBaseEntity {
 	private Boolean isHtnDiagnosis;
 
 	@Column(name = FieldConstants.IS_DIABETES_DIAGNOSIS)
-	private Boolean isDiabetesDiagnosis = Constants.BOOLEAN_FALSE;
+	private Boolean isDiabetesDiagnosis;
 
 	@Column(name = FieldConstants.IS_MENTAL_HEALTH_DIAGNOSIS)
 	private Boolean isMentalHealthDiagnosis;
