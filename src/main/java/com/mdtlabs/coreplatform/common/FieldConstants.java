@@ -496,6 +496,7 @@ public final class FieldConstants {
     public static final String PRODUCT_NUMBER = "product_number";
     public static final String DISPENSED_DATE = "dispensed_date";
     public static final String IS_QUALIPHARM_ENABLED = "is_qualipharm_enabled";
+    public static final String IS_OFFLINE_ENABLED = "is_offline_enabled";
     public static final String IS_QUALIPHARM_ENABLED_SITE = "is_qualipharm_enabled_site";
     public static final String MFL_CODE = "mfl_code";
     public static final String ASSESSMENT_TYPE = "assessment_type";

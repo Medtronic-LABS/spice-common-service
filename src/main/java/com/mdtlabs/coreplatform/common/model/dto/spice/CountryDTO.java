@@ -24,6 +24,8 @@ public class CountryDTO {
 
 	@NotEmpty(message = ErrorConstants.UNIT_MEASUREMENT_NOT_NULL)
 	private String unitMeasurement;
+
+	private Boolean isOfflineEnabled;
     
     private Long tenantId;
 

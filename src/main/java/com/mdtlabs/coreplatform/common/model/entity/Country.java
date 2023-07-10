@@ -39,6 +39,9 @@ public class Country extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_QUALIPHARM_ENABLED)
 	private Boolean isQualipharmEnabled;
 
+	@Column(name = FieldConstants.IS_OFFLINE_ENABLED)
+	private Boolean isOfflineEnabled;	
+
 	public Country(Long countryId) {
 		super(countryId);
 	}
