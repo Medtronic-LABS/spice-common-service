@@ -527,6 +527,7 @@ public final class FieldConstants {
     public static final String ACTUAL_DELIVERY_DATE = "actual_delivery_date";
     public static final String ATTENDED_ANC_CLINIC = "attended_anc_clinic";
     public static final String PATIENT_PREGNANCY_ID = "patient_pregnancy_id";
+    public static final String IS_PREGNANCY_RISK = "is_pregnancy_risk";
     public static final String LOGGED_DATE_TIME = "logged_date_time";
     public static final String DETAILS = "details";
     public static final String MESSAGE = "message";

@@ -189,6 +189,8 @@ public class PatientTrackerDTO {
     private Boolean isDangerSymptom;
 
     
+    private Boolean isPregnancyRisk;
+    
     /**
      * This method is used to get user value
      * 

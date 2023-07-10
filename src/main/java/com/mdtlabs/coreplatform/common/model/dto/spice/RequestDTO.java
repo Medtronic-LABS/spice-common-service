@@ -98,4 +98,6 @@ public class RequestDTO extends CommonRequestDTO {
     private String oldPassword;
 
     private Boolean isQualipharmEnabledSite;
+    
+    private Boolean isPregnancyRisk;
 }

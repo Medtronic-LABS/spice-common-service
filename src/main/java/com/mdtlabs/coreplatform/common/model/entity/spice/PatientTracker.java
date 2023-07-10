@@ -222,6 +222,9 @@ public class PatientTracker extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.IS_PSYCHOLOGICAL_ASSESSMENT)
 	private boolean isPsychologicalAssessment;
+	
+	@Column(name = FieldConstants.IS_PREGNANCY_RISK)
+	private Boolean isPregnancyRisk;
 
     public PatientTracker() {
     }
