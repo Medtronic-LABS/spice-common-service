@@ -75,4 +75,7 @@ public class AssessmentDTO extends CommonRequestDTO {
 	private MentalHealth phq9;
 
 	private MentalHealth gad7;
+
+	private String qrCode;
+
 }

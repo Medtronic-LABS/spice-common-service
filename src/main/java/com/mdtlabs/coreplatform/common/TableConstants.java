@@ -41,6 +41,8 @@ public final class TableConstants {
     public static final String TABLE_MENTAL_HEALTH = "mental_health";
     public static final String TABLE_SYMPTOM = "symptom";
     public static final String TABLE_PATIENT_SYMPTOM = "patient_symptom";
+    public static final String TABLE_OFFLINE_LOG = "offline_log";
+
 
     public static final String TABLE_REGION_CUSTOMIZATION = "country_customization";
     public static final String TABLE_SCREENING_LOG = "screening_log";

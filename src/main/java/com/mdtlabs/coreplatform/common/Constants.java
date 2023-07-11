@@ -95,6 +95,7 @@ public final class Constants {
     public static final String FORGOT_PASSWORD_USER = "Forgot_Password";
     public static final String NOTIFICATION_STATUS_PROCESSED = "Notification status processed";
     public static final String NOTIFICATION_STATUS_FAILED = "Notification status failed";
+    public static final String OFFLINE_STATUS_FAILED = "FAILED";
 
     public static final String SAVING_EMAIL_NOTIFICATION_ERROR = "Error while saving notification for email";
     public static final String HEADER_CLIENT = "client";
@@ -775,6 +776,8 @@ public final class Constants {
 
     public static final String ASSESSMENT_CATEGORY = "assessmentCategory";
     public static final String ASSESSMENT_TYPE = "assessmentType";
+    public static final String OFFLINE_TYPE_ASSESSMENT = "ASSESSMENT";
+
 
     public static final String PROVISIONAL_DM = "DM";
     public static final String BG_DEFAULT_FREQUENCY = "Every 1 month";
@@ -798,4 +801,6 @@ public final class Constants {
     public static final String IS_SMOKER = "is_smoker";
     public static final String SBP = "sbp";
     public static final String RISK_FACTORS = "risk_factors";
+    public static final String OFFLINE_ERROR_MESSAGE = "PatientTracker Not Exists";
+
 }
