@@ -613,6 +613,7 @@ public final class Constants {
     public static final String CATEGORY = "category";
     public static final String FORM_LAYOUT = "formLayout";
     public static final String FAMILY = "family";
+    public static final String PARENT_FAMILY = "parentFamily";
     public static final String SITE_ID = "siteId";
 
     public static final String LOGOUT_MESSAGE = "Logout Successfully";
