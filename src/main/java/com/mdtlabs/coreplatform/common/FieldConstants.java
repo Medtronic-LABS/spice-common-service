@@ -533,4 +533,12 @@ public final class FieldConstants {
     public static final String DETAILS = "details";
     public static final String MESSAGE = "message";
     public static final String IS_DANGER_SYMPTOM = "is_danger_symptom";
+
+    // Duplicate profile
+    public static final String PROFILE_ORDER = "profile_order";
+    public static final String GROUP_ID = "group_id";
+    public static final String IS_MERGED = "is_merged";
+    public static final String IS_UNSURE_RECORD = "is_unsure_record";
+    public static final String IS_DIFFERENT_PROFILE = "is_different_profile";   
+    
 }
