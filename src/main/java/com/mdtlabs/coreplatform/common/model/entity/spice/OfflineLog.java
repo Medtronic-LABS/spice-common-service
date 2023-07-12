@@ -5,6 +5,7 @@ import java.util.Date;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import org.hibernate.annotations.Type;
 import org.hibernate.annotations.TypeDef;
@@ -46,4 +47,7 @@ public class OfflineLog extends TenantBaseEntity {
 
     @Column(name = FieldConstants.APP_VERSION)
     private String appVersion;
+
+    @Transient
+    private Long patientTrackId;
 }
