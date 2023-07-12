@@ -79,4 +79,6 @@ public class EnrollmentRequestDTO {
     private MentalHealth phq9;
 
     private MentalHealth gad7;
+
+    private Boolean isPregnancyAnc;
 }

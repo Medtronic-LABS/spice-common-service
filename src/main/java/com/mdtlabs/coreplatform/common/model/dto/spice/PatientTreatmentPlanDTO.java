@@ -29,6 +29,8 @@ public class PatientTreatmentPlanDTO {
 
     private String hba1cCheckFrequency;
 
+    private String choCheckFrequency;
+
     private Boolean isProvisional = Constants.BOOLEAN_FALSE;
 
     private String riskLevel;

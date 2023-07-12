@@ -216,6 +216,7 @@ public final class FieldConstants {
     public static final String MENTAL_HEALTH_CHECK_FREQUENCY = "mental_health_check_frequency";
     public static final String BG_CHECK_FREQUENCY = "bg_check_frequency";
     public static final String BP_CHECK_FREQUENCY = "bp_check_frequency";
+    public static final String CHO_CHECK_FREQUENCY = "cho_check_frequency";
     public static final String MEDICAL_REVIEW_FREQUENCY = "medical_review_frequency";
     public static final String FREQUENCY_NAME = "frequency_name";
     public static final String FREQUENCY_TYPE = "frequency_type";
@@ -529,4 +530,5 @@ public final class FieldConstants {
     public static final String LOGGED_DATE_TIME = "logged_date_time";
     public static final String DETAILS = "details";
     public static final String MESSAGE = "message";
+    public static final String IS_DANGER_SYMPTOM = "is_danger_symptom";
 }

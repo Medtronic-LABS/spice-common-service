@@ -287,10 +287,12 @@ public final class Constants {
     public static final String FREQUENCY_BG_CHECK = "BG Check";
     public static final String FREQUENCY_MEDICAL_REVIEW = "Medical Review";
     public static final String FREQUENCY_HBA1C_CHECK = "HbA1c Check";
+    public static final String FREQUENCY_CHO_CHECK = "CHO Check";
     public static final String MEDICAL_REVIEW_FREQUENCY = "Medical Review Frequency";
     public static final String BP_CHECK_FREQUENCY = "Blood Pressure Check Frequency";
     public static final String BG_CHECK_FREQUENCY = "Blood Glucose Check Frequency";
     public static final String HBA1C_CHECK_FREQUENCY = "HbA1c Check Frequency";
+    public static final String CHO_CHECK_FREQUENCY = "CHO Check Frequency";
 
     public static final Map<String, Integer> DOSE_FREQUENCY = new HashMap<>();
 
@@ -355,7 +357,9 @@ public final class Constants {
                     BP_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "bpCheckFrequency"), "BG_CHECK",
             Map.of("TYPE", FREQUENCY_BG_CHECK, LABEL.toUpperCase(), BG_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(),
                     "bgCheckFrequency"), "HBA1C_CHECK", Map.of("TYPE", FREQUENCY_HBA1C_CHECK, LABEL.toUpperCase(),
-                    HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hba1cCheckFrequency"));
+                    HBA1C_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "hba1cCheckFrequency"),
+            "CHO_CHECK", Map.of("TYPE", FREQUENCY_CHO_CHECK, LABEL.toUpperCase(),
+                    CHO_CHECK_FREQUENCY, FREQ_KEY.toUpperCase(), "choCheckFrequency"));
     public static final String MODULE = "Module";
     public static final String INPUT_FORM = "Input_form";
     public static final String CONSENT_FORM = "Consent_form";
@@ -804,4 +808,15 @@ public final class Constants {
     public static final String RISK_FACTORS = "risk_factors";
     public static final String OFFLINE_ERROR_MESSAGE = "PatientTracker Not Exists";
 
+    public static final String EVERY_ONE_WEEK = "Every 1 week";
+    public static final String EVERY_TWO_WEEKS = "Every 2 weeks";
+    public static final String EVERY_ONE_MONTH = "Every 1 month";
+    public static final String EVERY_TWO_MONTHS = "Every 2 months";
+    public static final String EVERY_THREE_MONTHS = "Every 3 months";
+    public static final Map<String, List<Integer>> PREGNANCY_TREATMENT_PLANS = Map.of(EVERY_ONE_WEEK,
+            List.of(15, 16, 17, 18, 19, 23, 24, 25, 26, 27, 29, 30, 31, 35, 36),
+            EVERY_TWO_WEEKS, List.of(14, 22, 28, 34),
+            EVERY_ONE_MONTH, List.of(12, 13, 20, 21, 32, 33),
+            EVERY_TWO_MONTHS, List.of(8, 9, 10, 11),
+            EVERY_THREE_MONTHS, List.of(4, 5, 6, 7));
 }

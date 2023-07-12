@@ -489,4 +489,19 @@ public class DateUtil {
             LocalDate.now()).getYears();
     }
 
+    /**
+     * Get current weeks from the provided date
+     * @param date - input date
+     * @return int
+     */
+    public static int getWeeks(Date date) {
+        Calendar calendar = Calendar.getInstance();
+        long currentTime = calendar.getTimeInMillis();
+        calendar.setTime(date);
+        long targetTime = calendar.getTimeInMillis();
+        long diffInMillis = currentTime - targetTime;
+        long weeks = diffInMillis / (1000 * 60 * 60 * 24 * 7);
+        return (int) weeks;
+    }
+
 }

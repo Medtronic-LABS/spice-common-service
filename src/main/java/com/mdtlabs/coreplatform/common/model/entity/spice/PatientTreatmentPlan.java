@@ -36,6 +36,9 @@ public class PatientTreatmentPlan extends TenantBaseEntity {
     @Column(name = FieldConstants.BG_CHECK_FREQUENCY)
     private String bgCheckFrequency;
 
+    @Column(name = FieldConstants.CHO_CHECK_FREQUENCY)
+    private String choCheckFrequency;
+
     @Column(name = FieldConstants.HBA1C_CHECK_FREQUENCY)
     private String hba1cCheckFrequency;
 

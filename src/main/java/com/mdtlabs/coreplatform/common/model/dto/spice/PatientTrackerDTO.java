@@ -185,6 +185,9 @@ public class PatientTrackerDTO {
     private String suicidalIdeation;
 
     private Integer cageAid;
+
+    private Boolean isDangerSymptom;
+
     
     /**
      * This method is used to get user value

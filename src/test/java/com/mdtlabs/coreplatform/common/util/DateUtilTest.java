@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.util;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import org.junit.jupiter.api.Assertions;
@@ -231,5 +233,12 @@ class DateUtilTest {
     void isSameDate() {
         boolean response = DateUtil.isSameDate(new Date(), new Date(), 5);
         Assertions.assertTrue(response);
+    }
+
+    @Test
+    void getWeeks() throws ParseException {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        int weeks = DateUtil.getWeeks(formatter.parse("12/03/2023"));
+        Assertions.assertTrue(weeks > 16);
     }
 }
