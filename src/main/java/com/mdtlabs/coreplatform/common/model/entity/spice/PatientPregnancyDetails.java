@@ -94,4 +94,8 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     @NotNull
     @Column(name = FieldConstants.PATIENT_TRACK_ID)
     private Long patientTrackId;
+    
+	@Column(name = FieldConstants.CONFIRM_DIAGNOSIS, columnDefinition = "varchar[]")
+	@Type(type = "list-array")
+	private List<String> confirmDiagnosis;
 }

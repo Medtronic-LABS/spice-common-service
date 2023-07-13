@@ -819,4 +819,6 @@ public final class Constants {
             EVERY_ONE_MONTH, List.of(12, 13, 20, 21, 32, 33),
             EVERY_TWO_MONTHS, List.of(8, 9, 10, 11),
             EVERY_THREE_MONTHS, List.of(4, 5, 6, 7));
+    
+    public static final String PREGNANCY_TYPE = "Pregnancy";
 }
