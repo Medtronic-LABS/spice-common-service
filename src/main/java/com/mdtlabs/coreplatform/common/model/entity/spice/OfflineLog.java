@@ -48,6 +48,6 @@ public class OfflineLog extends TenantBaseEntity {
     @Column(name = FieldConstants.APP_VERSION)
     private String appVersion;
 
-    @Transient
+    @Column(name = FieldConstants.PATIENT_TRACK_ID)
     private Long patientTrackId;
 }
