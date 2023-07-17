@@ -18,4 +18,5 @@ public class DuplicateProfileListDTO {
     private String phoneNumber;
     private Long profileCount;
     private Long groupId;
+    private Boolean isUnsure;
 }

@@ -823,4 +823,9 @@ public final class Constants {
             EVERY_TWO_MONTHS, List.of(5, 6, 7, 8),
             EVERY_THREE_MONTHS, List.of(4));
     public static final String PREGNANCY_TYPE = "Pregnancy";
+    
+    public static final String GROUP_ID = "groupId"; 
+    public static final String IS_UNSURE = "isUnsure";
+    public static final String DM = "DM";
+    public static final String HTN = "HTN";
 }

@@ -152,4 +152,11 @@ public final class ErrorConstants {
     public static final String INVENTORY_ID_NOT_NULL = "Inventory ID should not be null";
     public static final String PRODUCT_NUMBER_NOT_NULL = "Product Number should not be null";
     public static final String FILL_PRESCRIPTION_NOT_NULL = "Fill prescription should not be null";
+    
+    //CFR
+    public static final String GROUP_ID_NOT_NULL = "Group Id should not be empty";
+    public static final String MAIN_TRACKER_ID_NOT_NULL = "Main patient tracker ID should not be empty";
+    public static final String SUSPECTED_TRACKER_ID_NOT_NULL = "Suspected patient tracker Id should not be empty";
+    public static final String IS_UNSURE_NOT_NULL = "IsUnsure field should not be null";
+    public static final String IS_DIFFERENT_NOT_NULL = "IsDifferent field should not be null";
 }

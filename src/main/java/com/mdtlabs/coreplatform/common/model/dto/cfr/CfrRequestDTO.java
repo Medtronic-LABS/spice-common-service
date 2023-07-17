@@ -2,6 +2,11 @@ package com.mdtlabs.coreplatform.common.model.dto.cfr;
 
 import java.util.List;
 
+import javax.validation.constraints.NotNull;
+
+import com.mdtlabs.coreplatform.common.ErrorConstants;
+import com.mdtlabs.coreplatform.common.util.cfr.DuplicateProfileInfo;
+
 import lombok.Data;
 
 /**
@@ -41,4 +46,16 @@ public class CfrRequestDTO {
     private String username;
     private Boolean isQuicksightRoleRemove;
     private Boolean isQuicksightRoleAssign;
+
+    @NotNull(message = ErrorConstants.GROUP_ID_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    private Long groupId;
+    @NotNull(message = ErrorConstants.MAIN_TRACKER_ID_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    private Long mainPatientTrackId;
+    @NotNull(message = ErrorConstants.SUSPECTED_TRACKER_ID_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    private Long suspectedPatientTrackId;
+    @NotNull(message = ErrorConstants.IS_UNSURE_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    private Boolean isSuspectedDuplicateUnsure;
+    @NotNull(message = ErrorConstants.IS_DIFFERENT_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    private Boolean isSuspectedDuplicateDifferent;
+    private Boolean isUnsure;
 }
