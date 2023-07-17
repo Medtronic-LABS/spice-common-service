@@ -828,4 +828,5 @@ public final class Constants {
     public static final String IS_UNSURE = "isUnsure";
     public static final String DM = "DM";
     public static final String HTN = "HTN";
+    public static final int DUPLICATE_PROFILE_MIN_SIZE = 2;
 }

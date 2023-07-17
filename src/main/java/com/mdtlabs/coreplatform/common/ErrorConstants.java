@@ -157,6 +157,8 @@ public final class ErrorConstants {
     public static final String GROUP_ID_NOT_NULL = "Group Id should not be empty";
     public static final String MAIN_TRACKER_ID_NOT_NULL = "Main patient tracker ID should not be empty";
     public static final String SUSPECTED_TRACKER_ID_NOT_NULL = "Suspected patient tracker Id should not be empty";
-    public static final String IS_UNSURE_NOT_NULL = "IsUnsure field should not be null";
-    public static final String IS_DIFFERENT_NOT_NULL = "IsDifferent field should not be null";
+    public static final String IS_UNSURE_NOT_NULL = "Is Unsure field should not be null";
+    public static final String IS_SUSPECTED_PATIENT_UNSURE_NOT_NULL = "Is Unsure field for suspected patient "
+        + "should not be null";
+    public static final String IS_DIFFERENT_NOT_NULL = "Is Different field should not be null";
 }

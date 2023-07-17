@@ -5,7 +5,6 @@ import java.util.List;
 import javax.validation.constraints.NotNull;
 
 import com.mdtlabs.coreplatform.common.ErrorConstants;
-import com.mdtlabs.coreplatform.common.util.cfr.DuplicateProfileInfo;
 
 import lombok.Data;
 
@@ -46,16 +45,16 @@ public class CfrRequestDTO {
     private String username;
     private Boolean isQuicksightRoleRemove;
     private Boolean isQuicksightRoleAssign;
-
-    @NotNull(message = ErrorConstants.GROUP_ID_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    @NotNull(message = ErrorConstants.GROUP_ID_NOT_NULL)
     private Long groupId;
-    @NotNull(message = ErrorConstants.MAIN_TRACKER_ID_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    @NotNull(message = ErrorConstants.MAIN_TRACKER_ID_NOT_NULL)
     private Long mainPatientTrackId;
-    @NotNull(message = ErrorConstants.SUSPECTED_TRACKER_ID_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    @NotNull(message = ErrorConstants.SUSPECTED_TRACKER_ID_NOT_NULL)
     private Long suspectedPatientTrackId;
-    @NotNull(message = ErrorConstants.IS_UNSURE_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    @NotNull(message = ErrorConstants.IS_SUSPECTED_PATIENT_UNSURE_NOT_NULL)
     private Boolean isSuspectedDuplicateUnsure;
-    @NotNull(message = ErrorConstants.IS_DIFFERENT_NOT_NULL, groups = { DuplicateProfileInfo.class })
+    @NotNull(message = ErrorConstants.IS_DIFFERENT_NOT_NULL)
     private Boolean isSuspectedDuplicateDifferent;
+    @NotNull(message = ErrorConstants.IS_UNSURE_NOT_NULL)
     private Boolean isUnsure;
 }
