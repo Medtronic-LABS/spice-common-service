@@ -141,4 +141,8 @@ public class ScreeningResponseDTO {
     private String appVersion;
 
     private Boolean isPregnancyRisk;
+    
+    private Boolean isPhq9;
+
+    private Boolean isGad7;
 }
