@@ -405,12 +405,13 @@ public final class Constants {
     public static final String LIQUOR = "Alcohol";
     public static final String TOBACCO = "Tobacco";
     public static final String PRE_HYPER_TENSION = "Pre-Hypertension";
-
+    public static final String SUBSTANCE_DISORDER_ALCOHOL = "Substance Disorder - Alcohol";
+    public static final String SUBSTANCE_DISORDER_TOBACCO = "Substance Disorder - Tobacco";
     public static final List<String> DIABETES_CONFIRM_DIAGNOSIS = List.of(PRE_DIABETES, DIABETES_MELLITUS_TYPE_1,
             DIABETES_MELLITUS_TYPE_2, GESTATIONAL_DIABETES);
     public static final List<String> HTM_CONFIRM_DIAGNOSIS = List.of(HYPER_TENSION, PRE_HYPER_TENSION);
     public static final List<String> MENTAL_HEALTH_DIAGNOSIS = List.of(ANXIETY, DEPRESSION);
-    public static final List<String> SUBSTANCE_DISORDER_DIAGNOSIS = List.of(LIQUOR, TOBACCO);
+    public static final List<String> SUBSTANCE_DISORDER_DIAGNOSIS = List.of(SUBSTANCE_DISORDER_ALCOHOL, SUBSTANCE_DISORDER_TOBACCO);
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
     public static final String CLIENT_SPICE_WEB = "spice web";
     public static final String CLIENT_CFR_WEB = "cfr web";
