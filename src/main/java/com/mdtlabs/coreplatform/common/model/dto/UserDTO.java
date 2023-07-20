@@ -120,6 +120,10 @@ public class UserDTO {
     private Boolean isSuperUser = false;
     
     private Long cultureId;
+    
+    private Long siteId;
+    
+    private String siteName;
 
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();

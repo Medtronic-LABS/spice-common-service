@@ -188,8 +188,15 @@ public class PatientTrackerDTO {
 
     private Boolean isDangerSymptom;
 
+    private String countryName;
+    
+    private String countyName;
+    
+    private String subCountyName;
     
     private Boolean isPregnancyRisk;
+    
+    private String landmark;
     
     /**
      * This method is used to get user value

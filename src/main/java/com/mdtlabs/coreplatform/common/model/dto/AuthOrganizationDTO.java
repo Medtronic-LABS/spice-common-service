@@ -13,4 +13,6 @@ public class AuthOrganizationDTO {
     private Long id;
 
     private String name;
+    
+    private Long formDataId;
 }

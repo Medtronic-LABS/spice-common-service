@@ -28,6 +28,20 @@ public class SiteResponseDTO {
 
 	private Boolean isQualipharmEnabledSite;
 	
+	private Long countryId;
+	
+    private Long countyId;
+
+    private Long subCountyId;
+    
+    private String countryName;
+
+	private String countyName;
+	
+	private String subCountyName;
+	
+	private String siteLevel;
+	
 	public MedicalReviewStaticDataListDTO getCulture() {
 	    return new MedicalReviewStaticDataListDTO(culture.getId());
 	}
