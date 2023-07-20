@@ -501,6 +501,7 @@ public final class FieldConstants {
     public static final String IS_QUALIPHARM_ENABLED_SITE = "is_qualipharm_enabled_site";
     public static final String MFL_CODE = "mfl_code";
     public static final String ASSESSMENT_TYPE = "assessment_type";
+    public static final String ASSESSMENT_DATE = "assessment_date";
 
 	public static final String COUNSELOR_ASSESSMENT = "counselor_assessment";
 

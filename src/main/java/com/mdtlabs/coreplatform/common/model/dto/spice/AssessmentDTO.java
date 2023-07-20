@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -79,5 +80,7 @@ public class AssessmentDTO extends CommonRequestDTO {
 	private MentalHealth gad7;
 
 	private String qrCode;
+
+	private Date lastLoggedDate;
 
 }

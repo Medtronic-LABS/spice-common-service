@@ -11,6 +11,8 @@ import org.hibernate.annotations.TypeDef;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
+
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -85,4 +87,6 @@ public class MentalHealth extends TenantBaseEntity {
     @Column(name=FieldConstants.ASSESSMENT_TENANT_ID)
     private Long assessmentTenantId;
 
+    @Column(name=FieldConstants.ASSESSED_DATE)
+    private Date assessmentDate;
 }

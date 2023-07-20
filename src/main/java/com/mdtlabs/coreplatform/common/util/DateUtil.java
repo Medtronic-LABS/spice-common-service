@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Objects;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
@@ -433,6 +434,33 @@ public class DateUtil {
      */
     public static Date getTreatmentPlanFollowupDate(String period, Integer duration) {
         Calendar calendar = Calendar.getInstance();
+        Date date = null;
+        if (Constants.DAY.equalsIgnoreCase(period)) {
+            calendar.add(Calendar.DATE, duration);
+            date = calendar.getTime();
+        } else if (Constants.WEEK.equalsIgnoreCase(period)) {
+            calendar.add(Calendar.WEEK_OF_YEAR, duration);
+            date = calendar.getTime();
+        } else {
+            calendar.add(Calendar.MONTH, duration);
+            date = calendar.getTime();
+        }
+
+        return date;
+    }
+
+    /**
+     * Calculates the next date for the treatment plan.
+     *
+     * @param frequency - entity
+     * @return date next treatment review date
+     * @author Nandhakumar K
+     */
+    public static Date getTreatmentPlanFollowupDateForAssessment(String period, Integer duration, Date assessmentdate) {
+        Calendar calendar = Calendar.getInstance();
+        if (!Objects.isNull(assessmentdate)) {
+            calendar.setTime(assessmentdate);
+        }
         Date date = null;
         if (Constants.DAY.equalsIgnoreCase(period)) {
             calendar.add(Calendar.DATE, duration);
