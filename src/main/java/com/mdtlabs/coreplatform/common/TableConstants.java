@@ -131,5 +131,5 @@ public final class TableConstants {
     public static final String TABLE_FREQUENCY_TYPE = "frequency_type";
     public static final String TABLE_MESSAGE = "message";
 	public static final String TABLE_PATIENT_PSYOCOLOGY = "patient_psychology";
-
+	public static final String UPDATED_PATIENT_PROFILE = "updated_duplicate_patient_profile";
 }

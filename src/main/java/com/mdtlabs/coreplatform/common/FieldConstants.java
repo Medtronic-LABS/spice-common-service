@@ -541,4 +541,6 @@ public final class FieldConstants {
     public static final String IS_UNSURE_RECORD = "is_unsure_record";
     public static final String IS_DIFFERENT_PROFILE = "is_different_profile";   
     
+    public static final String MAIN_PATIENT_TRACK_ID = "primary_patient_track_id";
+    public static final String SUSPECTED_PATIENT_TRACK_ID = "suspected_patient_track_id";
 }

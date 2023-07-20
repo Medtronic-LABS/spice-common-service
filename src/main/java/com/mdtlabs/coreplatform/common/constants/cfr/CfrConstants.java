@@ -100,4 +100,11 @@ public class CfrConstants {
     public static final String FLOAT_DATA = "Float";
     public static final String DATE_DATA = "Date";
     public static final String BOOLEAN_DATA = "Boolean";
+    public static final String GROUP_ID = "groupId"; 
+    public static final String IS_UNSURE = "isUnsure";
+    public static final String DM = "DM";
+    public static final String HTN = "HTN";
+    public static final int DUPLICATE_PROFILE_MIN_SIZE = 2;
+    public static final String HYPERTENSION = "Hypertension";
+    public static final String DIABETES = "Diabetes";
 }

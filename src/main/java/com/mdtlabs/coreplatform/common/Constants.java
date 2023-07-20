@@ -824,9 +824,4 @@ public final class Constants {
             EVERY_THREE_MONTHS, List.of(4));
     public static final String PREGNANCY_TYPE = "Pregnancy";
     
-    public static final String GROUP_ID = "groupId"; 
-    public static final String IS_UNSURE = "isUnsure";
-    public static final String DM = "DM";
-    public static final String HTN = "HTN";
-    public static final int DUPLICATE_PROFILE_MIN_SIZE = 2;
 }

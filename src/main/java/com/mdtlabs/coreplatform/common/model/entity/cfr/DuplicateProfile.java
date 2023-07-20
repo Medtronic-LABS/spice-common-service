@@ -22,6 +22,8 @@ import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 @Data
 public class DuplicateProfile extends BaseEntity {
 
+    private static final long serialVersionUID = 1L;
+
     @Column(name = FieldConstants.PATIENT_TRACK_ID)
     private Long patientTrackId;
 

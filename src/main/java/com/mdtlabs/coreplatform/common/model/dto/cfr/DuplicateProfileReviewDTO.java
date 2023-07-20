@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.common.model.dto.cfr;
 import java.util.Objects;
 
 import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.constants.cfr.CfrConstants;
 
 import lombok.Data;
 
@@ -22,18 +23,18 @@ public class DuplicateProfileReviewDTO {
     private String middleName;
 
     private String lastName;
-
-    private String phoneNumber;
+    
+    private String nationalId;
 
     private Integer age;
 
     private String gender;
-
-    private String village;
-
-    private String nationalId;
+    
+    private String phoneNumber;
 
     private String phoneNumberCategory;
+    
+    private String village;
 
     private String landmark;
 
@@ -54,12 +55,12 @@ public class DuplicateProfileReviewDTO {
      * @return String - Diagnosis values
      */
     public String getDiagnosis() {
-        if (confirmDiagnosis.contains(Constants.DIABETES)) {
-            diagnosis = Constants.DM;
+        if (confirmDiagnosis.contains(CfrConstants.DIABETES)) {
+            diagnosis = CfrConstants.DM;
         }
-        if (confirmDiagnosis.contains(Constants.HYPERTENSION)) {
-            diagnosis = Objects.isNull(diagnosis) || diagnosis.isEmpty() ? Constants.HTN
-                    : diagnosis + Constants.COMMA + Constants.SPACE + Constants.HTN;
+        if (confirmDiagnosis.contains(CfrConstants.HYPERTENSION)) {
+            diagnosis = Objects.isNull(diagnosis) || diagnosis.isEmpty() ? CfrConstants.HTN
+                    : diagnosis + Constants.COMMA + Constants.SPACE + CfrConstants.HTN;
         }
         return diagnosis;
     }
