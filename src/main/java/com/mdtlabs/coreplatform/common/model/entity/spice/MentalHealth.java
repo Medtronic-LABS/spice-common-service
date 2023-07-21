@@ -87,6 +87,6 @@ public class MentalHealth extends TenantBaseEntity {
     @Column(name=FieldConstants.ASSESSMENT_TENANT_ID)
     private Long assessmentTenantId;
 
-    @Column(name=FieldConstants.ASSESSED_DATE)
+    @Column(name=FieldConstants.ASSESSMENT_DATE)
     private Date assessmentDate;
 }
