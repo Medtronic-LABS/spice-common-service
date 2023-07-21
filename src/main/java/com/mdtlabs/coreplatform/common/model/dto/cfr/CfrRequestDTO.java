@@ -57,4 +57,5 @@ public class CfrRequestDTO {
     private Boolean isSuspectedDuplicateDifferent;
     @NotNull(message = ErrorConstants.IS_UNSURE_NOT_NULL)
     private Boolean isUnsure;
+    private List<Long> patientTrackIds;
 }

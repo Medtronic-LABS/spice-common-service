@@ -107,4 +107,16 @@ public class CfrConstants {
     public static final int DUPLICATE_PROFILE_MIN_SIZE = 2;
     public static final String HYPERTENSION = "Hypertension";
     public static final String DIABETES = "Diabetes";
+    public static final String CAMEL_CASE_FIRST_NAME = "firstName";
+    public static final String CAMEL_CASE_LAST_NAME = "lastName";
+    public static final String CAMEL_CASE_MIDDLE_NAME = "middleName";
+    public static final String CAMEL_CASE_PHONE_NUMBER = "phoneNumber";
+    public static final String CAMEL_CASE_AGE = "age";
+    public static final String CAMEL_CASE_GENDER = "gender";
+    public static final String CAMEL_CASE_PHONE_NUMBER_CATEGORY = "phoneNumberCategory";
+    public static final String VILLAGE = "village";
+    public static final String CAMEL_CASE_LANDMARK = "landmark";
+    public static final String CAMEL_CASE_SUB_COUNTY = "subCountyName";
+    public static final String CAMEL_CASE_CONFIRM_DIAGNOSIS = "confirmDiagnosis";
+    public static final String CAMEL_CASE_NATIONAL_ID = "nationalId";
 }
