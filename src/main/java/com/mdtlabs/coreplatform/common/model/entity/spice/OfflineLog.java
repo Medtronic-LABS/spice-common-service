@@ -12,6 +12,7 @@ import org.hibernate.annotations.TypeDef;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
+import com.mdtlabs.coreplatform.common.model.dto.spice.AssessmentDTO;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
 import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 
@@ -43,7 +44,7 @@ public class OfflineLog extends TenantBaseEntity {
 
     @Column(name = FieldConstants.DETAILS, columnDefinition = "jsonb")
     @Type(type = "jsonb")
-    private Object details;
+    private AssessmentDTO details;
 
     @Column(name = FieldConstants.APP_VERSION)
     private String appVersion;
