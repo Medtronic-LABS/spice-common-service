@@ -29,4 +29,5 @@ public class DuplicateProfilePreviewDTO {
     private List<String> selectedFields; 
     private Long groupId;
     private Long subCountyId;
+    private Long profileOrder;
 }
