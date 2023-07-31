@@ -188,12 +188,14 @@ public class DateUtil {
      * @param type     - type of difference
      * @return boolean - true or false based on the condition
      */
-    public static boolean isSameDate(Date fromDate, Date toDate, int type) {
+    public static boolean isSameDate(Date fromDate, Date toDate) {
         Calendar fromDateCalendar = Calendar.getInstance();
         Calendar toDateCalendar = Calendar.getInstance();
         fromDateCalendar.setTime(fromDate);
         toDateCalendar.setTime(toDate);
-        return (toDateCalendar.get(type) == fromDateCalendar.get(type));
+        return fromDateCalendar.get(Calendar.YEAR) == toDateCalendar.get(Calendar.YEAR) &&
+                fromDateCalendar.get(Calendar.MONTH) == toDateCalendar.get(Calendar.MONTH) &&
+                fromDateCalendar.get(Calendar.DAY_OF_MONTH) == toDateCalendar.get(Calendar.DAY_OF_MONTH);
     }
 
     /**

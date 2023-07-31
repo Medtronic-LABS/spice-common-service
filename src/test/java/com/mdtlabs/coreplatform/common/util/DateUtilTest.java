@@ -231,8 +231,15 @@ class DateUtilTest {
 
     @Test
     void isSameDate() {
-        boolean response = DateUtil.isSameDate(new Date(), new Date(), 5);
+        boolean response = DateUtil.isSameDate(new Date(), new Date());
         Assertions.assertTrue(response);
+    }
+
+    @Test
+    void isDifferentDate() throws ParseException {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        boolean response = DateUtil.isSameDate(new Date(), formatter.parse("12/03/2023"));
+        Assertions.assertFalse(response);
     }
 
     @Test
