@@ -23,7 +23,7 @@ import java.util.Map;
         typeClass = JsonBinaryType.class
 )
 public class CustomizedModule extends TenantBaseEntity {
-	
+
     private static final long serialVersionUID = 1L;
 
 	@NotNull

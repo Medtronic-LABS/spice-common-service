@@ -11,10 +11,6 @@ import com.mdtlabs.coreplatform.common.model.entity.BaseEntity;
 @Entity
 @Table(name = "Khis_Values")
 public class KhisValues extends BaseEntity {
-    public KhisValues() {
-
-    }
-
     private Long id;
 
     private String name;

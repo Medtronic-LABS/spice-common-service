@@ -42,22 +42,6 @@ public class MedicalReviewResponseDTO {
     private Date lastMenstrualPeriodDate;
 
     private Date estimatedDeliveryDate;
-    
-    public MedicalReviewResponseDTO(DiagnosisDetailsDTO patientDetails, List<PatientMedicalReviewDTO> medicalReviews,
-            List<Map<String, Object>> patientReviewDates, List<PatientMedicalReviewDTO> patientMedicalReview,
-            List<PrescriptionResponseDTO> prescriptions, List<PatientLabTest> investigations, ReviewerDetailsDTO reviewerDetails,
-            Boolean isSigned, Date reviewedAt, String medicalReviewFrequency) {
-        this.patientDetails = patientDetails;
-        this.medicalReviews = medicalReviews;
-        this.patientReviewDates = patientReviewDates;
-        this.patientMedicalReview = patientMedicalReview;
-        this.prescriptions = prescriptions;
-        this.investigations = investigations;
-        this.reviewerDetails = reviewerDetails;
-        this.isSigned = isSigned;
-        this.reviewedAt = reviewedAt;
-        this.medicalReviewFrequency = medicalReviewFrequency;
-    }
 
     public MedicalReviewResponseDTO() {
     }

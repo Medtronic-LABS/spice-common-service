@@ -94,6 +94,6 @@ public class AuthUserDTO {
         if (!Objects.isNull(this.organizations)) {
             return this.organizations.stream().map(org -> new ModelMapper().map(org, AuthOrganizationDTO.class)).collect(Collectors.toSet());
         }
-        return null;
+        return new HashSet<>();
     }
 }

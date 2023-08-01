@@ -107,8 +107,8 @@ public class GlucoseLogDTO implements Serializable {
 		this.hba1cDateTime = hba1cDateTime;
 		this.glucoseUnit = glucoseUnit;
 		this.createdAt = createdAt;
-	}  
-	
+	}
+
 	/**
      * This method is used to get user value
      * 

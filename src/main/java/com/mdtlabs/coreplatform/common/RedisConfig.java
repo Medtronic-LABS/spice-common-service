@@ -37,7 +37,7 @@ public class RedisConfig {
     
 //    @Value("${spring.redis.password}")
 //    private String redisPassword;
-    
+
     /**
      * <p>
      * Connection factory bean to register jedis connection factory.
@@ -96,7 +96,7 @@ public class RedisConfig {
      */
     @Bean
     RedisTemplate<String, List<Organization>> redisTemplate() {
-        final RedisTemplate<String, List<Organization>> template = new RedisTemplate<String, List<Organization>>();
+        final RedisTemplate<String, List<Organization>> template = new RedisTemplate<>();
         template.setConnectionFactory(connectionFactory());
         template.afterPropertiesSet();
         return template;

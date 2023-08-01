@@ -4,7 +4,6 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
-import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.FieldConstants;
 import com.mdtlabs.coreplatform.common.TableConstants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
@@ -75,24 +74,4 @@ public class PatientDiagnosis extends TenantBaseEntity {
 	@Column(name = FieldConstants.SUBSTANCE_DISORDER_DIAGNOSIS, columnDefinition = "varchar[]")
 	@Type(type = "list-array")
 	private List<String> substanceDisorderDiagnosis;
-
-    public PatientDiagnosis() {
-    }
-
-    public PatientDiagnosis(Long tenantId, Long patientTrackId, Long patientVisitId, Integer htnYearOfDiagnosis,
-        Integer diabetesYearOfDiagnosis, String htnPatientType, String diabetesPatientType, String diabetesDiagnosis,
-        String diabetesDiagControlledType, Boolean isHtnDiagnosis, Boolean isDiabetesDiagnosis) {
-        this.tenantId = tenantId;
-		this.patientTrackId = patientTrackId;
-		this.patientVisitId = patientVisitId;
-		this.htnYearOfDiagnosis = htnYearOfDiagnosis;
-		this.diabetesYearOfDiagnosis = diabetesYearOfDiagnosis;
-		this.htnPatientType = htnPatientType;
-		this.diabetesPatientType = diabetesPatientType;
-		this.diabetesDiagnosis = diabetesDiagnosis;
-		this.diabetesDiagControlledType = diabetesDiagControlledType;
-		this.isHtnDiagnosis = isHtnDiagnosis;
-		this.isDiabetesDiagnosis = isDiabetesDiagnosis;
-	}
-
 }

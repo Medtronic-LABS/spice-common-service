@@ -18,7 +18,4 @@ public class KhisRequestDTO {
   private String username;
   private String password;
 
-    public KhisRequestDTO() {
-
-    }
 }

@@ -58,10 +58,10 @@ public class PatientPregnancyDetails extends TenantBaseEntity {
     @Type(type = Constants.LIST_ARRAY)
     private List<String> diagnosis;
 
-    @Column(name = FieldConstants.Neonatal_Outcomes)
+    @Column(name = FieldConstants.NEONATAL_OUTCOMES)
     private String neonatalOutcomes;
 
-    @Column(name = FieldConstants.Maternal_Outcomes)
+    @Column(name = FieldConstants.MATERNAL_OUTCOMES)
     private String maternalOutcomes;
 
     @Column(name = FieldConstants.ATTENDED_ANC_CLINIC)

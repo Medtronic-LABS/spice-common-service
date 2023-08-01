@@ -523,8 +523,8 @@ public final class FieldConstants {
     public static final String IS_IRON_FOLATE_PROVIDED = "is_iron_folate_provided";
     public static final String IS_MOSQUITO_NET_PROVIDED = "is_mosquito_net_provided";
 
-    public static final String Neonatal_Outcomes = "neonatal_outcomes";
-    public static final String Maternal_Outcomes = "maternal_outcomes";
+    public static final String NEONATAL_OUTCOMES = "neonatal_outcomes";
+    public static final String MATERNAL_OUTCOMES = "maternal_outcomes";
     public static final String ACTUAL_DELIVERY_DATE = "actual_delivery_date";
     public static final String ATTENDED_ANC_CLINIC = "attended_anc_clinic";
     public static final String PATIENT_PREGNANCY_ID = "patient_pregnancy_id";

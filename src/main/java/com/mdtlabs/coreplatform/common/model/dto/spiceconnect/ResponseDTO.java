@@ -8,10 +8,6 @@ import lombok.Data;
 @Data
 public class ResponseDTO {
 
-    public ResponseDTO() {
-
-    }
-
     private String importType;
 
     private String status;
