@@ -3,8 +3,8 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 import java.util.Set;
 
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 
-import com.google.common.reflect.TypeToken;
 import com.mdtlabs.coreplatform.common.model.entity.Site;
 
 import lombok.Data;

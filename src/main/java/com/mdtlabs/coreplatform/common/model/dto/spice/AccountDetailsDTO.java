@@ -1,9 +1,9 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
-import com.google.common.reflect.TypeToken;
 import com.mdtlabs.coreplatform.common.model.entity.spice.AccountWorkflow;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 
 import java.util.List;
 
