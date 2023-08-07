@@ -100,4 +100,6 @@ public class RequestDTO extends CommonRequestDTO {
     private Boolean isQualipharmEnabledSite;
     
     private Boolean isPregnancyRisk;
+
+    private String roleType;
 }
