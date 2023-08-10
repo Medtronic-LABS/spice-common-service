@@ -23,4 +23,6 @@ public class SearchRequestDTO extends PaginateDTO {
 
     private String userType;
 
+	private String roleType;
+
 }
