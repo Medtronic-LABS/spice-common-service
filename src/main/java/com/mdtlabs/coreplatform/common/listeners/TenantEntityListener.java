@@ -22,6 +22,8 @@ public class TenantEntityListener {
     public void prePersistAndUpdate(Object object) {
         if (object instanceof TenantBaseEntity tenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == null) {
             tenantBaseEntity.setTenantId(UserSelectedTenantContextHolder.get());
+        } else if (object instanceof TenantBaseEntity tenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == 0) {
+            tenantBaseEntity.setTenantId(null);
         }
     }
 
