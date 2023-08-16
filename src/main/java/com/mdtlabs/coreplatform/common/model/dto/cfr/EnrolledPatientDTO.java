@@ -35,6 +35,7 @@ public class EnrolledPatientDTO {
     private Boolean htnOnTreatment;
     private Boolean dbmOnTreatment;
     private Date createdAt;
+    private Long programId;
 
     public void setDateOfBirth(Date dateOfBirth) {
         if (!Objects.isNull(dateOfBirth)) {

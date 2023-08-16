@@ -41,9 +41,10 @@ public class ScreenedPatientDTO {
     private Float rbs;
     private Float fbs;
     private Date postMeal;
-    private Boolean referAssessment;
+    private String referAssessment;
     private Date createdAt;
     private Float hba1c;
+    private Long programId;
 
     public void setDateOfBirth(Date dateOfBirth) {
         if (Objects.nonNull(dateOfBirth)) {

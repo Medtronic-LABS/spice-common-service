@@ -66,7 +66,7 @@ public class CfrConstants {
     public static final String FBS = "FBS";
     public static final String HBA1C = "HBA1C";
     public static final String POST_MEAL = "Post Meal";
-    public static final String REFER_ASSESSMENT = "Refer Assessment";
+    public static final String REFER_ASSESSMENT = "Referred For Further Assessment";
     public static final String CREATED_AT = "Created At";
     public static final String LANDMARK = "Landmark";
     public static final String PROVISIONAL_DIAGNOSIS = "Provisional Diagnosis";
