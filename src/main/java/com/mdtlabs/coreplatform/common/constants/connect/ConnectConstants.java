@@ -21,7 +21,7 @@ public class ConnectConstants {
     public static final String REPORT_TYPE = "MOH-740";
     public static final String KEY_REGEX = "[^a-zA-Z0-9.]*";
     public static final String VALUE_REGEX = "[.][0-9]+$";
-    public static final String PRECENT_REGEX = "[.%]";
+    public static final String PERCENT_REGEX = "[.%]";
     public static final String HBA1C = "% that met HbA1c target (< 7%)";
     public static final String ZERO = "0";
     public static final String GENDER_MALE = "Male";
@@ -72,5 +72,7 @@ public class ConnectConstants {
             TEEN, MALE_TEEN_ID, YOUNG, MALE_YOUNG_ID, ADULT, MALE_ADULT_ID);
     public static final String WARNING_RESPONSE = "Khis Logger for Warning response";
     public static final String SUCCESS_RESPONSE = "Khis Logger for Success response";
+    public static final String OK = "OK";
+    public static final long FIFTEEN = 15;
 
 }
