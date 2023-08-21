@@ -1,13 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.entity.cfr;
 
-import java.util.List;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
 import org.apache.commons.lang.StringUtils;
-import org.hibernate.annotations.Type;
 import org.hibernate.annotations.TypeDef;
 
 import com.mdtlabs.coreplatform.common.FieldConstants;
@@ -65,10 +62,6 @@ public class UpdatedDuplicatePatientProfile extends BaseEntity {
 
     @Column(name = FieldConstants.SUB_COUNTY_ID)
     private Long subCountyId;
-
-    @Column(name = FieldConstants.CONFIRM_DIAGNOSIS, columnDefinition = "varchar[]")
-    @Type(type = "list-array")
-    private List<String> confirmDiagnosis;
 
     @Column(name = FieldConstants.MAIN_PATIENT_TRACK_ID)
     private Long primaryPatientTrackId;

@@ -1,7 +1,5 @@
 package com.mdtlabs.coreplatform.common.model.dto.cfr;
 
-import java.util.List;
-
 import javax.validation.constraints.NotNull;
 
 import com.mdtlabs.coreplatform.common.ErrorConstants;
@@ -49,8 +47,6 @@ public class UpdatedDuplicatePatientProfileDTO {
     private String landmark;
 
     private Long subCountyId;
-
-    private List<String> confirmDiagnosis;
 
     @NotNull(message = ErrorConstants.MAIN_TRACKER_ID_NOT_NULL)
     private Long primaryPatientTrackId;

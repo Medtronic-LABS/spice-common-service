@@ -117,6 +117,5 @@ public class CfrConstants {
     public static final String VILLAGE = "village";
     public static final String CAMEL_CASE_LANDMARK = "landmark";
     public static final String CAMEL_CASE_SUB_COUNTY = "subCountyName";
-    public static final String CAMEL_CASE_CONFIRM_DIAGNOSIS = "confirmDiagnosis";
     public static final String CAMEL_CASE_NATIONAL_ID = "nationalId";
 }

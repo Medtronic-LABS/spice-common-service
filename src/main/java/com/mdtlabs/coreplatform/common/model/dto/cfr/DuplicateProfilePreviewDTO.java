@@ -24,7 +24,6 @@ public class DuplicateProfilePreviewDTO {
     private String village;
     private String landmark;
     private String subCountyName;
-    private String confirmDiagnosis;
     private String nationalId;
     private List<String> selectedFields; 
     private Long groupId;
