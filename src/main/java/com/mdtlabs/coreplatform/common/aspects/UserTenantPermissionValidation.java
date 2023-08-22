@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
 
+import com.mdtlabs.coreplatform.common.contexts.UserTenantsContextHolder;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
@@ -95,26 +96,33 @@ public class UserTenantPermissionValidation {
         if (Objects.isNull(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
             throw new Validation(20006);
         }
-        Set<Long> childIds = new HashSet<>();
-        List<List<Organization>> organizationListRedis = new ArrayList<>();
-        try {
-            organizationListRedis = redisTemplate.opsForList()
-                    .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
-        } catch (Exception exception) {
-            Logger.logError(exception.getMessage(), exception);
+        UserDTO user = UserContextHolder.getUserDto();
+        if(user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SITE_ADMIN))){
+            if(!UserTenantsContextHolder.get().contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+                throw new Validation(20005);
+            }
+        } else {
+            Set<Long> childIds = new HashSet<>();
+            List<List<Organization>> organizationListRedis = new ArrayList<>();
+            try {
+                organizationListRedis = redisTemplate.opsForList()
+                        .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
+            } catch (Exception exception) {
+                Logger.logError(exception.getMessage(), exception);
+            }
+            if (!Objects.isNull(organizationListRedis)  && organizationListRedis.isEmpty()) {
+                organizationListRedis = loadRedisData(organizationListRedis);
+            }
+            getChildOrganizations(UserContextHolder.getUserDto().getTenantId(), childIds, organizationListRedis);
+            Logger.logInfo("========="+ childIds);
+            if(childIds.stream().noneMatch(id -> requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(id))) {
+                throw new Validation(20005);
+            }
+            if(!childIds.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+                throw new Validation(20005);
+            }
+            childIds.clear();
         }
-        if (!Objects.isNull(organizationListRedis)  && organizationListRedis.isEmpty()) {
-            organizationListRedis = loadRedisData(organizationListRedis);
-        }
-        getChildOrganizations(UserContextHolder.getUserDto().getTenantId(), childIds, organizationListRedis);
-        Logger.logInfo("========="+ childIds);
-        if(childIds.stream().noneMatch(id -> requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(id))) {
-            throw new Validation(20005);
-        }
-        if(!childIds.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
-            throw new Validation(20005);
-        }
-        childIds.clear();
     }
 
     /**

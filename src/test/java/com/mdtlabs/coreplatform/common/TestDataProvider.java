@@ -9,6 +9,7 @@ import java.util.List;
 
 import static org.mockito.Mockito.mockStatic;
 
+import com.mdtlabs.coreplatform.common.model.entity.Role;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.mockito.MockedStatic;
 import org.modelmapper.ModelMapper;
@@ -140,6 +141,12 @@ public class TestDataProvider {
         user.setInvalidLoginAttempts(Constants.ONE);
         user.setTenantId(TestConstants.FIVE);
         return user;
+    }
+
+    public static Role getRole() {
+        Role role = new Role();
+        role.setName(Constants.ROLE_SITE_ADMIN);
+        return role;
     }
 
     public static BpLog getBpLog() {

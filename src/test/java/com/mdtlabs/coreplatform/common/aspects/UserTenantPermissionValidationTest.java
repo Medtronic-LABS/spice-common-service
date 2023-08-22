@@ -19,6 +19,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.common.contexts.UserTenantsContextHolder;
+import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.common.util.CommonUtil;
 import org.aspectj.lang.JoinPoint;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -254,6 +258,90 @@ class UserTenantPermissionValidationTest {
         Set<Long> actualIDs = userTenantPermissionValidation.getTenantIds(organizations, parentId);
         assertNotNull(actualIDs);
         assertEquals(expectedSize, actualIDs.size());
+    }
+
+    @Test
+    void validateAspectForSiteAdmin() throws NoSuchFieldException, IllegalAccessException {
+        //given
+        setUp();
+        MockedStatic<RequestContextHolder> requestContextHolder = mockStatic(RequestContextHolder.class);
+        JoinPoint joinPoint = mock(JoinPoint.class);
+        List<Object> body = new ArrayList<>();
+        body.add(Constants.ACTIVATE);
+        ArrayList<Object> bodyList = new ArrayList<>();
+        bodyList.add(Constants.ACTIVATE);
+        MockHttpServletRequest httpServletRequest = new MockHttpServletRequest();
+        httpServletRequest.setMethod(Constants.METHOD_POST);
+        ServletRequestAttributes requestAttributes = mock(ServletRequestAttributes.class);
+        Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put(Constants.ACTIVATE, TestConstants.ONE);
+        requestBody.put(Constants.TENANT_PARAMETER_NAME, TestConstants.ONE);
+        UserDTO userDTO = TestDataProvider.getUserDTO();
+        userDTO.setId(TestConstants.ONE);
+        userDTO.setRoles(Set.of(TestDataProvider.getRole()));
+        userDTO.setIsSuperUser(Boolean.FALSE);
+        userDTO.setTenantId(TestConstants.ONE);
+        MockedStatic<CommonUtil> commonUtil =mockStatic(CommonUtil.class);
+        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        MockedStatic<UserTenantsContextHolder> userTenantsContextHolder = mockStatic(UserTenantsContextHolder.class);
+
+        //when
+        commonUtil.when(CommonUtil::getAuthToken).thenReturn("BearerTest");
+        userTenantsContextHolder.when(UserTenantsContextHolder::get).thenReturn(List.of(1L, 3l, 5l));
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+        requestContextHolder.when(RequestContextHolder::currentRequestAttributes).thenReturn(requestAttributes);
+        when(requestAttributes.getRequest()).thenReturn(httpServletRequest);
+        when(objectMapper.convertValue(body, ArrayList.class)).thenReturn(bodyList);
+        when(objectMapper.convertValue(Constants.ACTIVATE, Map.class)).thenReturn(requestBody);
+
+        //then
+        userTenantPermissionValidation.validateAspect(joinPoint, body);
+        verify(objectMapper, atLeastOnce()).convertValue(body, ArrayList.class);
+        commonUtil.close();
+        userTenantsContextHolder.close();
+        userContextHolder.close();
+        requestContextHolder.close();
+    }
+    @Test
+    void validateAspectTestExceptionForSiteAdmin() throws NoSuchFieldException, IllegalAccessException {
+        //given
+        setUp();
+        MockedStatic<RequestContextHolder> requestContextHolder = mockStatic(RequestContextHolder.class);
+        JoinPoint joinPoint = mock(JoinPoint.class);
+        List<Object> body = new ArrayList<>();
+        body.add(Constants.ACTIVATE);
+        ArrayList<Object> bodyList = new ArrayList<>();
+        bodyList.add(Constants.ACTIVATE);
+        MockHttpServletRequest httpServletRequest = new MockHttpServletRequest();
+        httpServletRequest.setMethod(Constants.METHOD_POST);
+        ServletRequestAttributes requestAttributes = mock(ServletRequestAttributes.class);
+        Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put(Constants.ACTIVATE, TestConstants.ONE);
+        requestBody.put(Constants.TENANT_PARAMETER_NAME, TestConstants.ONE);
+        UserDTO userDTO = TestDataProvider.getUserDTO();
+        userDTO.setId(TestConstants.ONE);
+        userDTO.setRoles(Set.of(TestDataProvider.getRole()));
+        userDTO.setIsSuperUser(Boolean.FALSE);
+        userDTO.setTenantId(TestConstants.ONE);
+        MockedStatic<CommonUtil> commonUtil =mockStatic(CommonUtil.class);
+        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        MockedStatic<UserTenantsContextHolder> userTenantsContextHolder = mockStatic(UserTenantsContextHolder.class);
+
+        //when
+        commonUtil.when(CommonUtil::getAuthToken).thenReturn("BearerTest");
+        userTenantsContextHolder.when(UserTenantsContextHolder::get).thenReturn(List.of(3l, 5l));
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+        requestContextHolder.when(RequestContextHolder::currentRequestAttributes).thenReturn(requestAttributes);
+        when(requestAttributes.getRequest()).thenReturn(httpServletRequest);
+        when(objectMapper.convertValue(body, ArrayList.class)).thenReturn(bodyList);
+        when(objectMapper.convertValue(Constants.ACTIVATE, Map.class)).thenReturn(requestBody);
+
+        //then
+        assertThrows(Validation.class, () -> userTenantPermissionValidation.validateAspect(joinPoint, body));
+        commonUtil.close();
+        userTenantsContextHolder.close();
+        userContextHolder.close();
+        requestContextHolder.close();
     }
 
     private void setUp() throws NoSuchFieldException, IllegalAccessException {
