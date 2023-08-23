@@ -276,6 +276,12 @@ class UserTenantPermissionValidationTest {
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put(Constants.ACTIVATE, TestConstants.ONE);
         requestBody.put(Constants.TENANT_PARAMETER_NAME, TestConstants.ONE);
+        ListOperations operations = mock(ListOperations.class);
+        List<List<Organization>> organizationListRedis = new ArrayList<>();
+        List<Organization> redisList = new ArrayList<>();
+        redisList.add(TestDataProvider.getOrganization());
+        organizationListRedis.add(redisList);
+        List<Organization> organizations = TestDataProvider.getAllOrganization();
         UserDTO userDTO = TestDataProvider.getUserDTO();
         userDTO.setId(TestConstants.ONE);
         userDTO.setRoles(Set.of(TestDataProvider.getRole()));
@@ -283,22 +289,25 @@ class UserTenantPermissionValidationTest {
         userDTO.setTenantId(TestConstants.ONE);
         MockedStatic<CommonUtil> commonUtil =mockStatic(CommonUtil.class);
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        MockedStatic<UserTenantsContextHolder> userTenantsContextHolder = mockStatic(UserTenantsContextHolder.class);
 
         //when
         commonUtil.when(CommonUtil::getAuthToken).thenReturn("BearerTest");
-        userTenantsContextHolder.when(UserTenantsContextHolder::get).thenReturn(List.of(1L, 3l, 5l));
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
         requestContextHolder.when(RequestContextHolder::currentRequestAttributes).thenReturn(requestAttributes);
         when(requestAttributes.getRequest()).thenReturn(httpServletRequest);
         when(objectMapper.convertValue(body, ArrayList.class)).thenReturn(bodyList);
         when(objectMapper.convertValue(Constants.ACTIVATE, Map.class)).thenReturn(requestBody);
+        when(objectMapper.convertValue(body, Map.class)).thenReturn(requestBody);
+        when(redisTemplate.opsForList()).thenReturn(operations);
+        when(operations.range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, 0)).thenReturn(new ArrayList<>());
+        when(organizationRepository.findAll()).thenReturn(organizations);
+        when(operations.leftPush(Constants.ORGANIZATION_REDIS_KEY, organizations)).thenReturn(TestConstants.ONE);
+        when(operations.range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, Constants.ONE)).thenReturn(organizationListRedis);
 
         //then
         userTenantPermissionValidation.validateAspect(joinPoint, body);
         verify(objectMapper, atLeastOnce()).convertValue(body, ArrayList.class);
         commonUtil.close();
-        userTenantsContextHolder.close();
         userContextHolder.close();
         requestContextHolder.close();
     }
@@ -317,7 +326,13 @@ class UserTenantPermissionValidationTest {
         ServletRequestAttributes requestAttributes = mock(ServletRequestAttributes.class);
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put(Constants.ACTIVATE, TestConstants.ONE);
-        requestBody.put(Constants.TENANT_PARAMETER_NAME, TestConstants.ONE);
+        requestBody.put(Constants.TENANT_PARAMETER_NAME, TestConstants.TWO);
+        ListOperations operations = mock(ListOperations.class);
+        List<List<Organization>> organizationListRedis = new ArrayList<>();
+        List<Organization> redisList = new ArrayList<>();
+        redisList.add(TestDataProvider.getOrganization());
+        organizationListRedis.add(redisList);
+        List<Organization> organizations = TestDataProvider.getAllOrganization();
         UserDTO userDTO = TestDataProvider.getUserDTO();
         userDTO.setId(TestConstants.ONE);
         userDTO.setRoles(Set.of(TestDataProvider.getRole()));
@@ -325,21 +340,24 @@ class UserTenantPermissionValidationTest {
         userDTO.setTenantId(TestConstants.ONE);
         MockedStatic<CommonUtil> commonUtil =mockStatic(CommonUtil.class);
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        MockedStatic<UserTenantsContextHolder> userTenantsContextHolder = mockStatic(UserTenantsContextHolder.class);
 
         //when
         commonUtil.when(CommonUtil::getAuthToken).thenReturn("BearerTest");
-        userTenantsContextHolder.when(UserTenantsContextHolder::get).thenReturn(List.of(3l, 5l));
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
         requestContextHolder.when(RequestContextHolder::currentRequestAttributes).thenReturn(requestAttributes);
         when(requestAttributes.getRequest()).thenReturn(httpServletRequest);
         when(objectMapper.convertValue(body, ArrayList.class)).thenReturn(bodyList);
         when(objectMapper.convertValue(Constants.ACTIVATE, Map.class)).thenReturn(requestBody);
+        when(objectMapper.convertValue(body, Map.class)).thenReturn(requestBody);
+        when(redisTemplate.opsForList()).thenReturn(operations);
+        when(operations.range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, 0)).thenReturn(new ArrayList<>());
+        when(organizationRepository.findAll()).thenReturn(organizations);
+        when(operations.leftPush(Constants.ORGANIZATION_REDIS_KEY, organizations)).thenReturn(TestConstants.ONE);
+        when(operations.range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, Constants.ONE)).thenReturn(organizationListRedis);
 
         //then
         assertThrows(Validation.class, () -> userTenantPermissionValidation.validateAspect(joinPoint, body));
         commonUtil.close();
-        userTenantsContextHolder.close();
         userContextHolder.close();
         requestContextHolder.close();
     }

@@ -96,33 +96,28 @@ public class UserTenantPermissionValidation {
         if (Objects.isNull(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
             throw new Validation(20006);
         }
+        Set<Long> childIds = new HashSet<>();
+        List<List<Organization>> organizationListRedis = new ArrayList<>();
+        try {
+            organizationListRedis = redisTemplate.opsForList()
+                    .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
+        } catch (Exception exception) {
+            Logger.logError(exception.getMessage(), exception);
+        }
+        if (!Objects.isNull(organizationListRedis)  && organizationListRedis.isEmpty()) {
+            organizationListRedis = loadRedisData(organizationListRedis);
+        }
         UserDTO user = UserContextHolder.getUserDto();
         if(user.getRoles().stream().anyMatch(role -> role.getName().equals(Constants.ROLE_SITE_ADMIN))){
-            if(!UserTenantsContextHolder.get().contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
-                throw new Validation(20005);
-            }
+           childIds = getOuTenants(UserContextHolder.getUserDto().getTenantId(), organizationListRedis);
         } else {
-            Set<Long> childIds = new HashSet<>();
-            List<List<Organization>> organizationListRedis = new ArrayList<>();
-            try {
-                organizationListRedis = redisTemplate.opsForList()
-                        .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
-            } catch (Exception exception) {
-                Logger.logError(exception.getMessage(), exception);
-            }
-            if (!Objects.isNull(organizationListRedis)  && organizationListRedis.isEmpty()) {
-                organizationListRedis = loadRedisData(organizationListRedis);
-            }
             getChildOrganizations(UserContextHolder.getUserDto().getTenantId(), childIds, organizationListRedis);
-            Logger.logInfo("========="+ childIds);
-            if(childIds.stream().noneMatch(id -> requestBody.get(Constants.TENANT_PARAMETER_NAME).equals(id))) {
-                throw new Validation(20005);
-            }
-            if(!childIds.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
-                throw new Validation(20005);
-            }
-            childIds.clear();
         }
+        Logger.logInfo("========="+ childIds);
+        if(!childIds.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+            throw new Validation(20005);
+        }
+        childIds.clear();
     }
 
     /**
@@ -216,6 +211,22 @@ public class UserTenantPermissionValidation {
             }
         }
         return childOrgIds;
+    }
+
+    /**
+     * <p>
+     * Gets child organizations from redis with site tenant id.
+     * </p>
+     *
+     * @param siteTenantId - site tenant id
+     * @param organizationListRedis - list of organization
+     * @return Set - child organization id set
+     */
+    public Set<Long> getOuTenants(Long siteTenantId, List<List<Organization>> organizationListRedis) {
+        Long parentOrgId = organizationListRedis.get(Constants.ZERO).stream().filter(org -> org.getId().equals(siteTenantId))
+                .toList().get(Constants.ZERO).getParentOrganizationId();
+        List<Organization> organizationList = organizationListRedis.get(Constants.ZERO);
+        return getTenantIds(organizationList, parentOrgId);
     }
 
     public Set<Long> getTenantIds(List<Organization> organizations, Long parentId) {
