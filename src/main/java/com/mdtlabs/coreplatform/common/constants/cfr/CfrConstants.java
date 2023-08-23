@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.constants.cfr;
 
+import java.util.List;
+
 /**
  * <p>
  * Constants for CFR service classes.
@@ -8,7 +10,7 @@ package com.mdtlabs.coreplatform.common.constants.cfr;
  * @author Vishwaeaswaran M
  */
 public class CfrConstants {
-    
+
     private CfrConstants() {
     }
     
@@ -118,4 +120,14 @@ public class CfrConstants {
     public static final String CAMEL_CASE_LANDMARK = "landmark";
     public static final String CAMEL_CASE_SUB_COUNTY = "subCountyName";
     public static final String CAMEL_CASE_NATIONAL_ID = "nationalId";
+    public static final String NAME = "name";
+    public static final String SCREENING_COUNT = "screeningCount";
+    public static final String USER_ROLE = "userRole";
+    public static final String ENROLLMENT_COUNT = "enrollmentCount";
+    public static final String MEDICAL_REVIEW_COUNT = "medicalReviewCount";
+    public static final String BG_ASSESSMENT_COUNT = "bgAssessmentCount";
+    public static final String BP_ASSESSMENT_COUNT = "bpAssessmentCount";
+    public static final String USER_NAME = "userName";
+    public static final String USER_PERFORMANCE_REPORT = "User Performance Report";
+    public static final List<String> NOT_INVOLVED_ROLES = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN");
 }
