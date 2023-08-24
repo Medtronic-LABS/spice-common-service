@@ -543,4 +543,6 @@ public final class FieldConstants {
     
     public static final String MAIN_PATIENT_TRACK_ID = "primary_patient_track_id";
     public static final String SUSPECTED_PATIENT_TRACK_ID = "suspected_patient_track_id";
+    
+    public static final String MENTAL_HEALTH_ID = "mental_health_id";
 }
