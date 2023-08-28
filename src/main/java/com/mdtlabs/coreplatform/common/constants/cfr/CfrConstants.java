@@ -129,5 +129,6 @@ public class CfrConstants {
     public static final String BP_ASSESSMENT_COUNT = "bpAssessmentCount";
     public static final String USER_NAME = "userName";
     public static final String USER_PERFORMANCE_REPORT = "User Performance Report";
-    public static final List<String> NOT_INVOLVED_ROLES = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN");
+    public static final List<String> NOT_INVOLVED_ROLES 
+        = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN", "EMR_SITE_USER");
 }
