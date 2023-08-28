@@ -121,13 +121,13 @@ public class CfrConstants {
     public static final String CAMEL_CASE_SUB_COUNTY = "subCountyName";
     public static final String CAMEL_CASE_NATIONAL_ID = "nationalId";
     public static final String NAME = "name";
-    public static final String SCREENING_COUNT = "screeningCount";
-    public static final String USER_ROLE = "userRole";
-    public static final String ENROLLMENT_COUNT = "enrollmentCount";
-    public static final String MEDICAL_REVIEW_COUNT = "medicalReviewCount";
-    public static final String BG_ASSESSMENT_COUNT = "bgAssessmentCount";
-    public static final String BP_ASSESSMENT_COUNT = "bpAssessmentCount";
-    public static final String USER_NAME = "userName";
+    public static final String SCREENING_COUNT = "Screening Count";
+    public static final String ROLE = "Role";
+    public static final String ENROLLMENT_COUNT = "Enrollment Count";
+    public static final String MEDICAL_REVIEW_COUNT = "MedicalReview Count";
+    public static final String BG_ASSESSMENT_COUNT = "Bg Assessment Count";
+    public static final String BP_ASSESSMENT_COUNT = "Bp Assessment Count";
+    public static final String EMAIL = "Email";
     public static final String USER_PERFORMANCE_REPORT = "User Performance Report";
     public static final List<String> NOT_INVOLVED_ROLES 
         = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN", "EMR_SITE_USER");

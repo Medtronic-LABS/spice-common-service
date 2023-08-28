@@ -9,7 +9,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserPerformanceDTO {
 
-    private String name;
+    private String firstName;
+    private String lastName;
     private String userName;
     private String userRole;
     private Long screeningCount;
