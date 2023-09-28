@@ -461,10 +461,12 @@ public final class Constants {
     public static final String ROLE_EMR_SITE_ADMIN = "EMR_SITE_ADMIN";
     public static final String ROLE_EMR_QUICKSIGHT_ADMIN = "EMR_QUICKSIGHT_ADMIN";
     public static final String ROLE_EMR_USER_SITE_ADMIN = "EMR_USER_SITE_ADMIN";
+    public static final String ROLE_EMR_SITE_USER = "EMR_SITE_USER";
     public static final Map<String, String> CFR_WEB_ROLES = Map.of(ROLE_EMR_REPORT_ADMIN, ROLE_EMR_REPORT_ADMIN,
             ROLE_EMR_REGION_ADMIN, ROLE_EMR_REGION_ADMIN, ROLE_EMR_ACCOUNT_ADMIN, ROLE_EMR_ACCOUNT_ADMIN,
             ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_SITE_ADMIN, ROLE_EMR_SITE_ADMIN,
-            ROLE_EMR_QUICKSIGHT_ADMIN, ROLE_EMR_QUICKSIGHT_ADMIN, ROLE_EMR_USER_SITE_ADMIN, ROLE_EMR_USER_SITE_ADMIN);
+            ROLE_EMR_QUICKSIGHT_ADMIN, ROLE_EMR_QUICKSIGHT_ADMIN, ROLE_EMR_USER_SITE_ADMIN, ROLE_EMR_USER_SITE_ADMIN,
+            ROLE_EMR_SITE_USER, ROLE_EMR_SITE_USER);
 
     public static final String PATIENT_LIST = "patientList";
     public static final String TOTAL_COUNT = "totalCount";
@@ -754,7 +756,6 @@ public final class Constants {
     public static final String NEXT_BG_ASSESSMENT_NOTIFICATION = "NEXT_BG_ASSESSMENT_NOTIFICATION";
     public static final List<String> TEMPLATE_LIST = List.of(NEXT_MEDICAL_REVIEW_NOTIFICATION,
             NEXT_BP_ASSESSMENT_NOTIFICATION, NEXT_BG_ASSESSMENT_NOTIFICATION);
-    public static final long FOURTEEN = 14;
     public static final String KHIS_STATUS = "is_data_pushedTo_KHIS";
     public static final String BASIC = "Basic ";
     public static final String OUTBOUND_NAME = "{{name}}";

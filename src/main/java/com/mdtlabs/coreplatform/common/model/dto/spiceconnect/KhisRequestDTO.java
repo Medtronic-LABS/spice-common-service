@@ -12,6 +12,10 @@ import lombok.Data;
 @AllArgsConstructor
 public class KhisRequestDTO {
 
+  public KhisRequestDTO(){
+
+  }
+
   private String month;
   private String year;
   private long siteId;

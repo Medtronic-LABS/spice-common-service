@@ -58,4 +58,6 @@ public class CfrRequestDTO {
     @NotNull(message = ErrorConstants.IS_UNSURE_NOT_NULL)
     private Boolean isUnsure;
     private List<Long> patientTrackIds;
+    private List<String> roles;
+
 }
