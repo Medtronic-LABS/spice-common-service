@@ -84,5 +84,8 @@ public class ScreeningLogDTO {
     private Map<String, String> substanceAbuse;
 
     private Integer cageAid;
+    
     private String appVersion;
+    
+    private List<String> referredReasons;
 }
