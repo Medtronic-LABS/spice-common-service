@@ -46,4 +46,8 @@ public class SiteUserDTO {
     private Long cultureId;
 
     private String village;
+    
+    private String catchmentArea;
+    
+    private String communityUnion;
 }

@@ -124,6 +124,10 @@ public class UserDTO {
     private Long siteId;
     
     private String siteName;
+    
+    private String catchmentArea;
+    
+    private String communityUnion;
 
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();

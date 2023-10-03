@@ -48,6 +48,10 @@ public class UserDetailsDTO {
     private Long cultureId;
 
     private String village;
+    
+    private String catchmentArea;
+    
+    private String communityUnion;
 
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();

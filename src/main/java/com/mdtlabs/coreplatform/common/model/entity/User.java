@@ -156,6 +156,13 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 
     @Column(name = FieldConstants.VILLAGE)
     private String village;
+    
+    @Column(name = FieldConstants.CATCHMENT_AREA)
+    private String catchmentArea;
+    
+    @Column(name = FieldConstants.COMMUNITY_UNION)
+    private String communityUnion;
+    
     @Override
     public String getPassword() {
         return password;

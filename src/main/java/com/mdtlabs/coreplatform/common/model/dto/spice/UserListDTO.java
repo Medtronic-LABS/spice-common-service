@@ -74,6 +74,10 @@ public class UserListDTO {
     private Long cultureId;
 
     private String village;
+    
+    private String catchmentArea;
+    
+    private String communityUnion;
 
 
     public TimezoneDTO getTimezone() {
