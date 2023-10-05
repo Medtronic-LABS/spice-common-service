@@ -55,4 +55,7 @@ public class UpdatedDuplicatePatientProfileDTO {
     private Long suspectedPatientTrackId;
     
     private Long groupId;
+
+    @NotNull(message = ErrorConstants.PROGRAM_ID_NOT_EMPTY)
+    private Long programId;
 }

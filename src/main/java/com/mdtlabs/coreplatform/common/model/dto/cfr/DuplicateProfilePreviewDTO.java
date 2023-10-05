@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.cfr;
 
+import java.util.Date;
 import java.util.List;
 
 import lombok.Data;
@@ -29,4 +30,6 @@ public class DuplicateProfilePreviewDTO {
     private Long groupId;
     private Long subCountyId;
     private Long profileOrder;
+    private Date lastAssessmentDate;
+    private Long programId;
 }
