@@ -9,6 +9,9 @@ import lombok.Data;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 import javax.persistence.UniqueConstraint;
@@ -74,6 +77,11 @@ public class Medication extends TenantBaseEntity {
 
 	@Column(name = FieldConstants.TYPE)
 	private String type;
+	
+	@NotNull
+	@JoinColumn(name = FieldConstants.CATEGORY)
+	@ManyToOne(fetch = FetchType.LAZY)
+	private Category category;
 
 	@Transient
 	private Boolean isQualipharmEnabled;

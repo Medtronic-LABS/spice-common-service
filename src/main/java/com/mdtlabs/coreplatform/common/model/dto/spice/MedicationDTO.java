@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.mdtlabs.coreplatform.common.model.entity.spice.Category;
+
 import lombok.Data;
 
 @Data
@@ -34,4 +36,6 @@ public class MedicationDTO extends CommonRequestDTO {
     private Long tenantId;
 
 	private String productNumber;
+	
+	private Category category;
 }
