@@ -104,4 +104,6 @@ public class PatientDetailDTO {
     private Long patientTrackId;
     
     private String qrCode;
+    
+    private Date nextMedicalReviewDate;
 }
