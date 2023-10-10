@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import lombok.Data;
 
@@ -14,6 +15,7 @@ import java.util.Date;
  *
  */
 @Data
+@JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class PrescriptionDTO {
 	private Long id;
 	
@@ -79,4 +81,18 @@ public class PrescriptionDTO {
 
 	private boolean isPartialDispense;
 
+	public PrescriptionDTO() {
+	}
+
+	public PrescriptionDTO(String medicationName, String dosageUnitValue, String dosageUnitName,
+			String dosageFrequencyName,
+			String dosageFormName) {
+		this.medicationName = medicationName;
+		this.dosageUnitValue = dosageUnitValue;
+		this.dosageUnitName = dosageUnitName;
+		this.dosageFrequencyName = dosageFrequencyName;
+		this.dosageFormName = dosageFormName;
+	}
+
+	
 }

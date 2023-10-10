@@ -826,5 +826,5 @@ public final class Constants {
             EVERY_THREE_MONTHS, List.of(4));
     public static final String PREGNANCY_TYPE = "Pregnancy";
     public static final String SITE_USERS = "SITE_USERS";
-    
+    public static final String CATEGORY_BG = "BG";
 }
