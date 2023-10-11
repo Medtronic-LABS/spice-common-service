@@ -3,6 +3,9 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 import com.mdtlabs.coreplatform.common.ErrorConstants;
 import lombok.Data;
 
+import java.util.Date;
+import java.util.List;
+
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
@@ -20,4 +23,6 @@ public class PatientLabTestResultDTO {
     private Boolean isAbnormal;
     @NotNull(message = ErrorConstants.DISPLAY_ORDER_NOT_NULL)
     private Integer displayOrder;
+    
+    private Long patientLabTestId;
 }

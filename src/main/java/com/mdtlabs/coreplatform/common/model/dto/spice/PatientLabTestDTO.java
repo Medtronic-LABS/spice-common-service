@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 import lombok.Data;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * This is DTO class for patient labtest entity
@@ -31,5 +32,9 @@ public class PatientLabTestDTO {
 	private Date resultDate;
 
 	private String resultComments;
+
+        private Date createdAt;
+
+        private List<PatientLabTestResultDTO> labTestResult;
 
 }

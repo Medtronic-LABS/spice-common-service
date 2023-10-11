@@ -827,4 +827,8 @@ public final class Constants {
     public static final String PREGNANCY_TYPE = "Pregnancy";
     public static final String SITE_USERS = "SITE_USERS";
     public static final String CATEGORY_BG = "BG";
+
+    public static final String HBA1C="HbA1c";
+    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90);
+    
 }
