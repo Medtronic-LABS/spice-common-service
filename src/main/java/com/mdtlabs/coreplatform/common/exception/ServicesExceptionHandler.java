@@ -12,6 +12,7 @@ import javax.validation.ConstraintViolationException;
 import feign.FeignException;
 import org.json.JSONObject;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +26,7 @@ import org.springframework.web.client.HttpClientErrorException.Unauthorized;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import com.mdtlabs.coreplatform.common.ErrorConstants;
 import com.mdtlabs.coreplatform.common.logger.Logger;
 import com.mdtlabs.coreplatform.common.util.StringUtil;
 
@@ -162,7 +164,26 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     protected final ErrorMessage handleConstraintViolation(ConstraintViolationException exception) {
         Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
                 getErrorStackString(exception)));
-        return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
+        return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    /**
+     * <p>
+     * The function handles a DataIntegrityViolationException by logging an error message and returning a resolved error
+     * message with a specific HTTP status code.
+     * </p>
+     * @param validationException The parameter "validationException" is an instance of the
+     * "DataIntegrityViolationException" class. It is an exception that is thrown when a data integrity violation occurs,
+     * such as a unique constraint violation or a foreign key constraint violation.
+     * @return The method is returning an instance of the ErrorMessage class.
+     */
+    @ResponseStatus(HttpStatus.NOT_ACCEPTABLE)
+    @ExceptionHandler(value = DataIntegrityViolationException.class)
+    @ResponseBody
+    public ErrorMessage handleDataIntegrityException(DataIntegrityViolationException validationException) {
+        Logger.logError(StringUtil.constructString(validationException.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(validationException)));
+        return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, ErrorConstants.INVALID_REQUEST);
     }
 
     /**

@@ -162,4 +162,5 @@ public final class ErrorConstants {
         + "should not be null";
     public static final String IS_DIFFERENT_NOT_NULL = "Is Different field should not be null";
     public static final String PROGRAM_ID_NOT_EMPTY = "Program id must not be empty";
+    public static final String INVALID_REQUEST = "Invalid request.Unable to process.";
 }
