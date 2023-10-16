@@ -11,8 +11,8 @@ public class MedicalReviewDTO extends CommonRequestDTO {
 
 	private ContinuousMedicalReviewDTO continuousMedicalReview;
 
-	private Boolean isPregent;
-	
+	private Boolean isPregnant;
+
 	private String qrCode;
 	
 	private Date nextMedicalReviewDate;
