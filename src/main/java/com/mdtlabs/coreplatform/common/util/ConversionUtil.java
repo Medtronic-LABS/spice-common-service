@@ -108,4 +108,14 @@ public class ConversionUtil {
     public static int calculatePatientAge(int age, Date date) {
         return age + DateUtil.getCalendarDiff(date, new Date(), Calendar.YEAR);
     }
+
+    /**
+     * Converts Mmol to Mgdl
+     * 
+     * @param value
+     * @return
+     */
+    public static Double convertMmolToMgDl(Double value) {
+        return Double.parseDouble(String.format("%.2f", (value * 18)));
+    }
 }
