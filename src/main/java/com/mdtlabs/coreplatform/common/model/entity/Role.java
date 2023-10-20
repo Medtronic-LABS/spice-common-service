@@ -62,6 +62,12 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 
 	public Role() {}
 
+	public Role(Long id, String name, String level) {
+		super(id);
+		this.name = name;
+		this.level = level;
+	}
+
     @Override
     public int hashCode() {
         final int prime = 31;

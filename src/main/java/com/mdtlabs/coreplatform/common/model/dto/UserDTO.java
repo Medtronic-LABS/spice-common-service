@@ -1,7 +1,10 @@
 package com.mdtlabs.coreplatform.common.model.dto;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -165,4 +168,14 @@ public class UserDTO {
         return Constants.ZERO;
     }
 
+	@JsonIgnore
+	public RoleDTO getDefaultRole() {
+		ModelMapper modelMapper = new ModelMapper();
+		List<String> roleNames = roles.stream().map(Role::getName).toList();
+		Map<String,String> roleMap = new HashMap<>(Constants.SPICE_WEB_ROLES);
+		roleMap.putAll(Constants.SPICE_MOBILE_ROLES);
+		String roleName = roleNames.stream().filter(roleMap.values()::contains).findFirst().orElse(null);
+		Role defaultRole =  roles.stream().filter(role -> role.getName().equals(roleName)).findFirst().orElse(null);
+		return Objects.isNull(defaultRole) ? null : modelMapper.map(defaultRole, RoleDTO.class);
+	}
 }
