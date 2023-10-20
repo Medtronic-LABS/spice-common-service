@@ -17,6 +17,18 @@ import java.util.List;
 @Data
 public class RequestDTO extends CommonRequestDTO {
 
+    public RequestDTO() {
+    }
+
+    public RequestDTO(String email) {
+        this.email = email;
+    }
+
+    public RequestDTO(String email, Long parentOrganizationId) {
+        this.email = email;
+        this.parentOrganizationId = parentOrganizationId;
+    }
+
     private Long prescriptionId;
 
     private boolean isLatestRequired;
