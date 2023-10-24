@@ -830,8 +830,10 @@ public final class Constants {
 
     public static final String HBA1C="HbA1c";
     public static final String LIPIDS="Lipids";
-    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90, Constants.LIPIDS, 365);
+    public static final String RENAL_FUNCTION_TEST = "Renal Function Test";
+    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90, Constants.LIPIDS, 365, Constants.RENAL_FUNCTION_TEST, 365);
 
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
+
 }
