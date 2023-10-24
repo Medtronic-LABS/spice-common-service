@@ -23,6 +23,7 @@ public class CfrConstants {
     public static final String APPLICATION_NAME = "applicationName";
     public static final String PERMANENT_REGISTER = "PermanentRegister";
     public static final String DAILY_REGISTER = "DailyRegister";
+    public static final String PATIENT_STATUS_REPORY = "PatientStatusReport";
     public static final String DATE_FORMAT_UTC = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
     public static final String DIAGNOSIS_REGEX_PATTERN = "[^a-zA-Z0-9, ()-]";
     public static final String COMMA_SPACE = ", ";
@@ -132,4 +133,6 @@ public class CfrConstants {
     public static final List<String> NOT_INVOLVED_ROLES 
         = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN", "EMR_SITE_USER", "SITE_ADMIN");
     public static final String CAMEL_CASE_PROGRAM_ID = "programId";
+    public static final String SPICE = "SPICE";
+    public static final String NEXT_MEDICAL_REVIEW_DATE = "Next Medical Review Date";
 }

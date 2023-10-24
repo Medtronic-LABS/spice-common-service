@@ -43,6 +43,7 @@ public class AssessmentPatientDTO {
     private String assessmentType;
     private Long daysSinceLastBp;
     private Long daysSinceLastBg;
+    private Date nextMedicalReviewDate;
 
     public void setDateOfBirth(Date dateOfBirth) {
         if (!Objects.isNull(dateOfBirth)) {
