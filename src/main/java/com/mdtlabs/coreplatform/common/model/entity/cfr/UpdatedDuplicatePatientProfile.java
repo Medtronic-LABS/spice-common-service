@@ -69,9 +69,6 @@ public class UpdatedDuplicatePatientProfile extends BaseEntity {
     @Column(name = FieldConstants.SUSPECTED_PATIENT_TRACK_ID)
     private Long suspectedPatientTrackId;
 
-    @Column(name = FieldConstants.PROGRAM_ID)
-    private Long programId;
-    
     public void setFirstName(String firstName) {
         this.firstName = firstName.toUpperCase();
     }

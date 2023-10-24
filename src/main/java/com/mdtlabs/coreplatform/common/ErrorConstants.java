@@ -161,6 +161,5 @@ public final class ErrorConstants {
     public static final String IS_SUSPECTED_PATIENT_UNSURE_NOT_NULL = "Is Unsure field for suspected patient "
         + "should not be null";
     public static final String IS_DIFFERENT_NOT_NULL = "Is Different field should not be null";
-    public static final String PROGRAM_ID_NOT_EMPTY = "Program id must not be empty";
     public static final String INVALID_REQUEST = "Invalid request.Unable to process.";
 }
