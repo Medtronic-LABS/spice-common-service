@@ -1,11 +1,15 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.model.entity.spice.BpLogDetails;
 import com.mdtlabs.coreplatform.common.model.entity.spice.MentalHealthDetails;
 import lombok.Data;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * <p>
@@ -13,7 +17,6 @@ import java.util.List;
  * </p>
  * 
  * @author Karthick M created on Feb 07, 2023
- *
  */
 @Data
 public class ScreeningResponseDTO {
@@ -145,4 +148,17 @@ public class ScreeningResponseDTO {
     private Boolean isPhq9;
 
     private Boolean isGad7;
+
+    /**
+     * Gets date of birth date value into string
+     * 
+     * @return string
+     */
+    public String getDateOfBirth() {
+        if (!Objects.isNull(this.dateOfBirth)) {
+            DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_YYYY_MM_DD);
+            return df.format(this.dateOfBirth);
+        }
+        return null;
+    }
 }

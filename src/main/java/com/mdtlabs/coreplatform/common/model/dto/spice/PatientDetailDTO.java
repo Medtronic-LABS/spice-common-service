@@ -1,9 +1,14 @@
 package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mdtlabs.coreplatform.common.Constants;
+
 import lombok.Data;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * This class contains fields needed for patient details. It is an DTO for
@@ -106,4 +111,17 @@ public class PatientDetailDTO {
     private String qrCode;
     
     private Date nextMedicalReviewDate;
+
+    /**
+     * Gets date of birth date value into string
+     * 
+     * @return string
+     */
+    public String getDateOfBirth() {
+        if (!Objects.isNull(this.dateOfBirth)) {
+            DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_YYYY_MM_DD);
+            return df.format(this.dateOfBirth);
+        }
+        return null;
+    }
 }
