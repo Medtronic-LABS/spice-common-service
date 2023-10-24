@@ -829,6 +829,7 @@ public final class Constants {
     public static final String CATEGORY_BG = "BG";
 
     public static final String HBA1C="HbA1c";
-    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90);
+    public static final String LIPIDS="Lipids";
+    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90, Constants.LIPIDS, 365);
     
 }

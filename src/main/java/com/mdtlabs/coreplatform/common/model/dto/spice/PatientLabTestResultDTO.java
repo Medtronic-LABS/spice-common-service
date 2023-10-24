@@ -22,4 +22,6 @@ public class PatientLabTestResultDTO {
     private Integer displayOrder;
     
     private Long patientLabTestId;
+    
+    private String resultName;
 }
