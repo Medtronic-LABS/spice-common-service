@@ -226,10 +226,6 @@ public class PatientTracker extends TenantBaseEntity {
 	@Column(name = FieldConstants.IS_PREGNANCY_RISK)
 	private Boolean isPregnancyRisk;
 	
-	@Column(name = FieldConstants.REFERRED_REASONS, columnDefinition = "text[]")
-	@Type(type = "list-array")
-	private List<String> referredReasons;
-
     public PatientTracker() {
     }
     public PatientTracker(Long id) {

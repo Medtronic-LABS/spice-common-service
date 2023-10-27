@@ -826,12 +826,12 @@ public final class Constants {
             EVERY_THREE_MONTHS, List.of(4));
     public static final String PREGNANCY_TYPE = "Pregnancy";
     public static final String SITE_USERS = "SITE_USERS";
-    public static final String CATEGORY_BG = "BG";
+    public static final String CATEGORY_DM = "DM";
 
     public static final String HBA1C="HbA1c";
-    public static final String LIPIDS="Lipids";
+    public static final String LIPID_PROFILE="Lipid Profile";
     public static final String RENAL_FUNCTION_TEST = "Renal Function Test";
-    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90, Constants.LIPIDS, 365, Constants.RENAL_FUNCTION_TEST, 365);
+    public static final Map<String,Integer> LAB_TEST_INTENSIFICATION_CRITERIA = Map.of(Constants.HBA1C, 90, Constants.LIPID_PROFILE, 365, Constants.RENAL_FUNCTION_TEST, 365);
 
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
