@@ -28,4 +28,7 @@ public class Category extends BaseEntity implements Serializable{
     
     @Column(name = FieldConstants.NAME)
     private String name;
+
+    @Column(name = FieldConstants.DISPLAY_ORDER)
+    private int displayOrder;
 }
