@@ -47,6 +47,9 @@ public class ModelQuestions extends BaseEntity {
     @Column(name =  FieldConstants.TYPE)
     private String type;
 
+    @Column(name =  FieldConstants.WORKFLOW)
+    private String workflow;
+
     @Column(name = FieldConstants.IS_MANDATORY)
     private boolean isMandatory;
     

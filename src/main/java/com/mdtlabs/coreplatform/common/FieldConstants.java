@@ -436,6 +436,7 @@ public final class FieldConstants {
     public static final String ASSESSMENT_LANDMARK = "assessment_landmark";
     public static final String RISK_ALGORITHM = "risk_algorithm";
     public static final String MENU = "menus";
+    public static final String META = "meta";
     public static final String ROLE_NAME = "role_name";
 
     public static final String ICON = "icon";

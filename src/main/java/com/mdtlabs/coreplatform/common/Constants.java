@@ -719,6 +719,7 @@ public final class Constants {
     public static final String CULTURE_VALUE_MEDICAL_COMPLIANCES = "MedicalCompliance";
     public static final String CULTURE_VALUE_DIAGNOSIS = "Diagnosis";
     public static final String CULTURE_VALUE_REASONS = "Reasons";
+    public static final String DOSAGE_FREQUENCY = "DosageFrequency";
     public static final String CULTURE_VALUE_COMORBIDITIES = "Comorbidity";
     public static final String CULTURE_VALUE_COMPLAINTS = "Complaints";
     public static final String CULTURE_VALUE_CURRENT_MEDICATION = "CurrentMedication";

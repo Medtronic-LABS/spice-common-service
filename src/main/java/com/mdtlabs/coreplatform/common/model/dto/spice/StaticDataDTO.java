@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.common.model.dto.spice;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
@@ -41,12 +42,6 @@ public class StaticDataDTO {
 
     private List<Diagnosis> diagnosis;
 
-    private List<Country> countries;
-
-    private List<County> counties;
-
-    private List<Subcounty> subcounties;
-
     private List<DosageForm> dosageForm;
 
     private List<DosageFrequency> dosageFrequency;
@@ -60,30 +55,29 @@ public class StaticDataDTO {
     private List<Symptom> symptoms;
 
     private Map<String, Object> cvdRiskAlgorithms;
-    
+
     private Site defaultSite;
-    
+
     private List<SiteResponseDTO> sites;
-    
+
     private Long accountId;
-    
+
     private Long operatingUnitId;
-    
+
     private Map<String, Boolean> clinicalWorkflow;
-    
+
     private List<Map<String, Object>> customizedWorkflow;
-    
+
     private Map<String, String> enrollment;
-    
+
     private Map<String, String> screening;
-    
+
     private Map<String, String> assessment;
-    
+
     private List<Map<String, String>> mentalHealth;
-    
+
     private List<CultureDTO> cultures;
 
-//    
     public List<ProgramStaticDataDTO> getPrograms() {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(programs, new TypeToken<List<ProgramStaticDataDTO>>() {
@@ -91,80 +85,103 @@ public class StaticDataDTO {
     }
 
     public List<MedicalComplianceListDTO> getMedicalCompliances() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(medicalCompliances, new TypeToken<List<MedicalComplianceListDTO>>() {
-        }.getType());
+        if (!Objects.isNull(medicalCompliances)) {
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(medicalCompliances, new TypeToken<List<MedicalComplianceListDTO>>() {
+            }.getType());
+        }
+        return null;
     }
 
     public List<DiagnosisListDTO> getDiagnosis() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(diagnosis, new TypeToken<List<DiagnosisListDTO>>() {
-        }.getType());
-    }
+        if (!Objects.isNull(diagnosis)) {
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(diagnosis, new TypeToken<List<DiagnosisListDTO>>() {
+            }.getType());
+        }
+        return null;
 
-    public List<CountryDTO> getCountries() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(countries, new TypeToken<List<CountryDTO>>() {
-        }.getType());
-    }
-
-    public List<CountyDTO> getCounties() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(counties, new TypeToken<List<CountyDTO>>() {
-        }.getType());
-    }
-
-    public List<SubCountyListDTO> getSubcounties() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(subcounties, new TypeToken<List<SubCountyListDTO>>() {
-        }.getType());
     }
 
     public List<DosageFormDTO> getDosageForm() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(dosageForm, new TypeToken<List<DosageFormDTO>>() {
-        }.getType());
+        if (!Objects.isNull(dosageForm)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(dosageForm, new TypeToken<List<DosageFormDTO>>() {
+            }.getType());
+        }
+        return null;
+
     }
 
     public List<DosageFrequencyDTO> getDosageFrequency() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(dosageFrequency, new TypeToken<List<DosageFrequencyDTO>>() {
-        }.getType());
+        if (!Objects.isNull(dosageFrequency)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(dosageFrequency, new TypeToken<List<DosageFrequencyDTO>>() {
+            }.getType());
+        }
+        return null;
     }
 
     public List<ReasonDTO> getReasons() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(reasons, new TypeToken<List<ReasonDTO>>() {
-        }.getType());
+        if (!Objects.isNull(reasons)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(reasons, new TypeToken<List<ReasonDTO>>() {
+            }.getType());
+        }
+        return null;
+
     }
 
     public List<UnitDTO> getUnits() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(units, new TypeToken<List<UnitDTO>>() {
-        }.getType());
+        if (!Objects.isNull(units)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(units, new TypeToken<List<UnitDTO>>() {
+            }.getType());
+        }
+        return null;
     }
 
     public List<NutritionLifestyleDTO> getNutritionLifestyle() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(nutritionLifestyle, new TypeToken<List<NutritionLifestyleDTO>>() {
-        }.getType());
+        if (!Objects.isNull(nutritionLifestyle)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(nutritionLifestyle, new TypeToken<List<NutritionLifestyleDTO>>() {
+            }.getType());
+        }
+        return null;
     }
 
     public List<SymptomListDTO> getSymptoms() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(symptoms, new TypeToken<List<SymptomListDTO>>() {
-        }.getType());
+        if (!Objects.isNull(symptoms)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(symptoms, new TypeToken<List<SymptomListDTO>>() {
+            }.getType());
+        }
+        return null;
     }
-    
+
     public List<SiteResponseDTO> getOperatingSites() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(operatingSites, new TypeToken<List<SiteResponseDTO>>() {
-        }.getType());
+        if (!Objects.isNull(operatingSites)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(operatingSites, new TypeToken<List<SiteResponseDTO>>() {
+            }.getType());
+        }
+        return null;
     }
-    
+
     public SiteResponseDTO getDefaultSite() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(defaultSite, SiteResponseDTO.class);
+        if (!Objects.isNull(defaultSite)) {
+
+            ModelMapper modelMapper = new ModelMapper();
+            return modelMapper.map(defaultSite, SiteResponseDTO.class);
+        }
+        return null;
     }
-    
+
 }
