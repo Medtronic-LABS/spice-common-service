@@ -45,6 +45,7 @@ public class ScreenedPatientDTO {
     private Date createdAt;
     private Float hba1c;
     private Long programId;
+    private String hba1cUnit;
 
     public void setDateOfBirth(Date dateOfBirth) {
         if (Objects.nonNull(dateOfBirth)) {
