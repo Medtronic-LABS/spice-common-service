@@ -37,4 +37,8 @@ public class SideMenu extends BaseEntity {
 	
 	@Transient
 	private transient Object cultureValues;
+	
+	@Column(name = FieldConstants.DISPLAY_ORDER, columnDefinition = "jsonb")
+	@Type(type = "jsonb")
+	private Map<String, Integer> displayOrder;
 }
