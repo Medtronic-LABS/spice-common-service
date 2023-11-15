@@ -43,8 +43,10 @@ public class CfrRequestDTO {
     private List<Long> siteTenants;
     private List<Long> removedSites;
     private String username;
-    private Boolean isQuicksightRoleRemove;
-    private Boolean isQuicksightRoleAssign;
+    private Boolean isQuicksightSpiceRoleRemove;
+    private Boolean isQuicksightSpiceRoleAssign;
+    private Boolean isQuicksightTcRoleRemove;
+    private Boolean isQuicksightTcRoleAssign;
     @NotNull(message = ErrorConstants.GROUP_ID_NOT_NULL)
     private Long groupId;
     @NotNull(message = ErrorConstants.MAIN_TRACKER_ID_NOT_NULL)

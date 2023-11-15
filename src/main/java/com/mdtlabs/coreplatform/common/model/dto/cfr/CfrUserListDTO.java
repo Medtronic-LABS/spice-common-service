@@ -17,7 +17,8 @@ public class CfrUserListDTO {
     private String firstName;
     private String lastName;
     private Boolean isAssigned;
-    private Boolean isQuicksightUser;
+    private Boolean isQuicksightSpiceUser;
+    private Boolean isQuicksightTcUser;
     private Boolean isEmrUserSiteAdmin;
     private String applicationName;
     private String orgName;
