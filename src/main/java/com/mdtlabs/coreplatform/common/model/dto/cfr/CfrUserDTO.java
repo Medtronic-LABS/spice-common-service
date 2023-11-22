@@ -18,4 +18,5 @@ public class CfrUserDTO {
     private String username;
     private Long countryId;
     private Long tenantId;
+    private String countryCode;
 }
