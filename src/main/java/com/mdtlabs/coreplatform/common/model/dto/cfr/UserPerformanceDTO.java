@@ -18,4 +18,7 @@ public class UserPerformanceDTO {
     private Long bpAssessmentCount;
     private Long bgAssessmentCount;
     private Long medicalReviewCount;
+    private Long nutritionLifestyleCount;
+    private Long labTestCount;
+    private Long prescriptionCount;
 }
