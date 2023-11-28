@@ -134,4 +134,8 @@ public class CfrConstants {
         = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN", "EMR_SITE_USER", "SITE_ADMIN");
     public static final String SPICE = "SPICE";
     public static final String NEXT_MEDICAL_REVIEW_DATE = "Next Medical Review Date";
+    public static final String NUTRITION_LIFESTYLE_COUNT = "Nutrition Lifestyle Count";
+    public static final String LAB_TEST_COUNT = "Lab test Count";
+    public static final String PRESCRIPTION_COUNT = "Prescription Count";
+
 }
