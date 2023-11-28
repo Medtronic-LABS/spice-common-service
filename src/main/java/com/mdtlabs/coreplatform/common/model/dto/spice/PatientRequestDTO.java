@@ -49,4 +49,5 @@ public class PatientRequestDTO extends PaginateDTO {
 
     private String searchQRValue;
 
+    private Long accountId;
 }
