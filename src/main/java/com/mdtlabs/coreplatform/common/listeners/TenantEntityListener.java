@@ -1,8 +1,10 @@
 package com.mdtlabs.coreplatform.common.listeners;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.model.entity.TenantBaseEntity;
-import java.util.Objects;
 import com.mdtlabs.coreplatform.common.contexts.UserSelectedTenantContextHolder;
+
+import java.util.Objects;
 
 import javax.persistence.EntityNotFoundException;
 import javax.persistence.PrePersist;
@@ -20,10 +22,9 @@ public class TenantEntityListener {
     @PrePersist
     @PreUpdate
     public void prePersistAndUpdate(Object object) {
-        if (object instanceof TenantBaseEntity tenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == null) {
-            tenantBaseEntity.setTenantId(UserSelectedTenantContextHolder.get());
-        } else if (object instanceof TenantBaseEntity tenantBaseEntity && ((TenantBaseEntity) object).getTenantId() == 0) {
-            tenantBaseEntity.setTenantId(null);
+        if(object instanceof TenantBaseEntity tenantBaseEntity){
+            Long tenantId = Objects.isNull(tenantBaseEntity.getTenantId()) ? UserSelectedTenantContextHolder.get() : tenantBaseEntity.getTenantId();
+            tenantBaseEntity.setTenantId(tenantId == Constants.LONG_ZERO ? null : tenantId);
         }
     }
 

@@ -97,6 +97,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		if (isOpenUri(request)) {
+			UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
             UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
 			SecurityContextHolder.getContext().setAuthentication(auth);
 			filterChain.doFilter(request, response);
@@ -489,8 +490,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 			}
 		}
 
-		if (StringUtils.isNotBlank(tenantId) && tenantId.matches("[\\d]+")) {
-			UserSelectedTenantContextHolder.set(Long.parseLong(tenantId));
-		}
+		UserSelectedTenantContextHolder.set(StringUtils.isNotBlank(tenantId) && tenantId.matches("[\\d]+")
+				? Long.parseLong(tenantId) : Constants.LONG_ZERO);
 	}
 }
