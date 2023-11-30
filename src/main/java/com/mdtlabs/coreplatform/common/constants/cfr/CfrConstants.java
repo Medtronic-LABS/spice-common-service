@@ -137,5 +137,6 @@ public class CfrConstants {
     public static final String NUTRITION_LIFESTYLE_COUNT = "Nutrition Lifestyle Count";
     public static final String LAB_TEST_COUNT = "Lab test Count";
     public static final String PRESCRIPTION_COUNT = "Prescription Count";
-
+    public static final String NEXT_BP_ASSESSMENT_DATE = "Next BP Assessment Date";
+    public static final String NEXT_BG_ASSESSMENT_DATE = "Next BG Assessment Date";
 }
