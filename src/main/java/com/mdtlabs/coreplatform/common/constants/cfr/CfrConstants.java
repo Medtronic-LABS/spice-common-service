@@ -131,7 +131,7 @@ public class CfrConstants {
     public static final String EMAIL = "Email";
     public static final String USER_PERFORMANCE_REPORT = "User Performance Report";
     public static final List<String> NOT_INVOLVED_ROLES 
-        = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_ADMIN", "EMR_SITE_USER", "SITE_ADMIN");
+        = List.of("RED_RISK_USER", "EMR_SITE_ADMIN", "EMR_QUICKSIGHT_SPICE_ADMIN", "EMR_QUICKSIGHT_TC_ADMIN", "EMR_SITE_USER", "SITE_ADMIN");
     public static final String SPICE = "SPICE";
     public static final String NEXT_MEDICAL_REVIEW_DATE = "Next Medical Review Date";
     public static final String NUTRITION_LIFESTYLE_COUNT = "Nutrition Lifestyle Count";
