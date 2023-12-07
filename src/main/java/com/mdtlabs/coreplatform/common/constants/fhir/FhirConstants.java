@@ -27,4 +27,5 @@ public class FhirConstants {
     public static final String NO_SUCH_ALGORITHM = "No such algorithm Exception occurred : \n";
     public static final String FHIR_ENROLLMENT_DATA="Fhir-Enrollment data:";
     public static final String ENROLLMENT_DATA="Enrollment_Data";
+    public static final String FHIR_ASSESSMENT_DATA="In AssessmentServiceImpl, Fhir data :";
 }
