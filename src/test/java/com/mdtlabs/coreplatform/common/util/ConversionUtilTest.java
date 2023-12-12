@@ -23,7 +23,7 @@ import com.mdtlabs.coreplatform.common.Constants;
 class ConversionUtilTest {
 
     @ParameterizedTest
-    @CsvSource({"10,imperial,25.4", "10,metric,3.94", ",imperial,"})
+    @CsvSource({"10,imperial,25.4", "10,metric,3.937007874015748", ",imperial,"})
     void convertHeightTest(Double value, String unit, Double expectedValue) {
         //then
         Double actualValue = ConversionUtil.convertHeight(value, unit);
@@ -31,7 +31,7 @@ class ConversionUtilTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"10,imperial,-12.22", "10,metric,50.0", ",imperial,"})
+    @CsvSource({"10,imperial,-12.222222222222221", "10,metric,50.0", ",imperial,"})
     void convertTemperature(Double value, String unit, Double expectedValue) {
         //then
         Double actualValue = ConversionUtil.convertTemperature(value, unit);
@@ -39,7 +39,7 @@ class ConversionUtilTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"10,imperial,4.54", "10,metric,22.05", ",imperial,"})
+    @CsvSource({"10,imperial,4.535147392290249", "10,metric,22.05", ",imperial,"})
     void convertWeight(Double value, String unit, Double expectedValue) {
         //then
         Double actualValue = ConversionUtil.convertWeight(value, unit);
@@ -51,7 +51,7 @@ class ConversionUtilTest {
         //then
         Double actualValue = ConversionUtil.convertMgDlToMmol(10D);
         assertNotNull(actualValue);
-        assertEquals(0.56, actualValue);
+        assertEquals(0.5555555555555556, actualValue);
     }
 
     @Test

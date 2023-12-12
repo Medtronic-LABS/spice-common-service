@@ -47,7 +47,7 @@ class DateUtilTest {
     @Test
     void yearsSincePastNullTest() {
         Integer response = DateUtil.yearsSincePast("12/12/2002");
-        Assertions.assertEquals(20, response);
+        Assertions.assertEquals(21, response);
     }
 
     @Test

@@ -22,6 +22,7 @@ import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.common.model.entity.spice.GlucoseLog;
+import com.mdtlabs.coreplatform.common.UnitConstants;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -393,4 +394,19 @@ public class CommonUtil {
         && (!Objects.isNull(glucoseLog.getGlucoseValue())
         || !Objects.isNull(glucoseLog.getHba1c()));
     }
+
+    /**
+     * Used to convert glucose value to mmol
+     * @param unit
+     * @param glucoseLog
+     * @return GlucoseLog
+     */
+    public static GlucoseLog convertGlucoseLogUnit(String unit, GlucoseLog glucoseLog) {
+        if (UnitConstants.IMPERIAL.equals(unit) && !Objects.isNull(glucoseLog.getGlucoseValue())) {
+            glucoseLog.setGlucoseValue(ConversionUtil.convertMgDlToMmol(glucoseLog.getGlucoseValue()));
+            glucoseLog.setGlucoseUnit(Constants.MMOL_L);
+        }
+        return glucoseLog;
+    }
+
 }
