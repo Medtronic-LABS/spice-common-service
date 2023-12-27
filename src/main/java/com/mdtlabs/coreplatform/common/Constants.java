@@ -837,5 +837,11 @@ public final class Constants {
 
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
+    
+    public static final String MINIMAL = "Minimal";
+    public static final String MILD = "Mild";
+    public static final String MODERATELY_SEVERE = "Moderately severe";
+    public static final String SEVERE = "Severe";
+    public static final String NORMAL = "Normal";
 
 }
