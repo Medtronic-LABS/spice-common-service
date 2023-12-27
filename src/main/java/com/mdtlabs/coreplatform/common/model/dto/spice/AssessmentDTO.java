@@ -64,6 +64,7 @@ public class AssessmentDTO extends CommonRequestDTO {
 	private Long siteId;
 
 	private Long operatingUnitId;
+	private Long accountId;
 
 	private List<Map<String, Object>> customizedWorkflows;
 
