@@ -28,4 +28,16 @@ public class FhirConstants {
     public static final String FHIR_ENROLLMENT_DATA="Fhir-Enrollment data:";
     public static final String ENROLLMENT_DATA="Enrollment_Data";
     public static final String FHIR_ASSESSMENT_DATA="In AssessmentServiceImpl, Fhir data :";
+    public static final String FHIR_QUEUE_ENTERING_MESSAGE ="Inside the FHIR Queue";
+    public static final String FHIR_USER_SERVICE_DATA="Fhir-User-service data:";
+    public static final String ROLE_HRIO="HRIO";
+    public static final String ROLE_PHYSICIAN_PRESCRIBER="PHYSICIAN_PRESCRIBER";
+    public static final String ROLE_PROVIDER="PROVIDER";
+    public static final String ROLE_NURSE= "NURSE";
+    public static final String ROLE_PHARMACIST="PHARMACIST";
+    public static final String ROLE_LAB_TECHNICIAN="LAB_TECHNICIAN";
+    public static final String ROLE_NUTRITIONIST="NUTRITIONIST";
+    public static final String ROLE_HEALTH_COACH="HEALTH_COACH";
+    public static final String ROLE_COUNSELOR="COUNSELOR";
+
 }
