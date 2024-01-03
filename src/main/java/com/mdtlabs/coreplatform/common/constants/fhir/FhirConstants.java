@@ -39,5 +39,6 @@ public class FhirConstants {
     public static final String ROLE_NUTRITIONIST="NUTRITIONIST";
     public static final String ROLE_HEALTH_COACH="HEALTH_COACH";
     public static final String ROLE_COUNSELOR="COUNSELOR";
+    public static final int SIERRA_LEONE_COUNTRY_ID = 2;
 
 }
