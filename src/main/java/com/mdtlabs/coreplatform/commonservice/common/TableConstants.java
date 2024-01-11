@@ -1,0 +1,43 @@
+package com.mdtlabs.coreplatform.commonservice.common;
+
+public final class TableConstants {
+
+    private TableConstants() {
+    }
+
+    public static final String TABLE_SUBCOUNTY = "subcounty";
+    public static final String TABLE_ORGANIZATION = "organization";
+    public static final String TABLE_USER_FILTER_LOCK = "user_filter_lock";
+    public static final String TIMEZONE_OFFSET = "timezone_offset";
+    public static final String TABLE_API_ROLE_PERMISSION = "api_role_permission";
+    public static final String TABLE_ROLE = "role";
+    public static final String TABLE_USER = "\"user\"";
+    public static final String TABLE_USER_ROLE = "user_role";
+    public static final String TABLE_USER_ORGANIZATION = "user_organization";
+    public static final String TABLE_NOTIFICATION = "notification";
+    public static final String TABLE_EMAIL_TEMPLATE = "email_template";
+    public static final String TABLE_COUNTRY = "country";
+    public static final String TABLE_UNIT = "unit";
+    public static final String TABLE_TENANT = "tenant";
+    public static final String TABLE_STATE = "state";
+    public static final String TABLE_DISTRICT = "district";
+    public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
+    public static final String TABLE_AUDIT = "audit";
+
+   
+    // OutBoundsms
+    public static final String TABLE_OUTBOUND_SMS = "outbound_sms";
+    public static final String TABLE_OUTBOUND_EMAIL = "outbound_email";
+   
+    public static final String TABLE_USER_TOKEN = "user_token";
+    public static final String TABLE_SMS_TEMPLATE = "sms_template";
+    public static final String TABLE_SMS_TEMPLATE_VALUES = "sms_template_values";
+
+    public static final String TABLE_USER_SUITE_ACCESS = "user_suite_access";
+    public static final String TABLE_TIMEZONE = "timezone";
+
+    public static final String TABLE_HEALTH_FACILITY = "health_facility";
+    public static final String MERGE_TABLE_HF_VILLAGE = "health_facility_village";
+    public static final String TABLE_VILLAGE = "village";
+    public static final String TABLE_USER_VILLAGE = "user_village";
+}

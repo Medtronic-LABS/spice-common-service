@@ -1,0 +1,29 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.dto;
+
+import lombok.Data;
+
+@Data
+public class SearchRequestDTO extends PaginateDTO {
+
+	private Long id;
+
+	private String name;
+
+	private Long countryId;
+
+	private Long healthFacilityId;
+	
+	private Long tenantId;
+
+    private String userType;
+
+	private boolean isUserBased;
+
+	private boolean isAdmin;
+
+	private String email;
+
+	private Long siteTenantId;
+
+	private Long chifedomTenantId;
+}

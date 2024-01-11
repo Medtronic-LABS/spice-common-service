@@ -1,0 +1,119 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.dto;
+
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.modelmapper.ModelMapper;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
+
+import lombok.Data;
+
+@Data
+public class UserDTO {
+    private Long id;
+	
+	private String username;
+	
+
+	private Set<Role> roles = new HashSet<>();
+
+	private boolean active; 
+	
+	private Date blockedDate;
+
+	@JsonIgnore
+	private String authorization;
+
+	private long currentDate;
+
+	// private String firstName;
+
+	// private String lastName;
+
+	// private String middleName;
+
+	// private String subject;
+
+	// private String phoneNumber;
+
+	private Country country;
+
+	private Timezone timezone;
+
+	private Set<Organization> organizations = new HashSet<>();
+	
+	// private Boolean isBlocked;
+
+    private String countryCode;
+
+    // private Long deviceInfoId;
+    
+    private long tenantId;
+    
+    private Boolean isSuperUser = false;
+    
+	private Set<String> suiteAccess = new HashSet<>();
+
+	private String client;
+
+	public TimezoneDTO getTimezone() {
+		ModelMapper modelMapper = new ModelMapper();
+		if (Objects.isNull(timezone)) {
+            return null;
+        }
+		return modelMapper.map(timezone, TimezoneDTO.class);
+	}
+	
+	public Set<RoleDTO> getRoles() {
+	    if (Objects.isNull(roles)) {
+            return Collections.emptySet();
+        }
+        return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
+	}
+
+	public CountryDTO getCountry() {
+		ModelMapper modelMapper = new ModelMapper();
+		if (Objects.isNull(country)) {
+			return null;
+		}
+		return modelMapper.map(country, CountryDTO.class);
+	}
+	
+	 /**
+     * This method is used to get user value
+     * 
+     * @return String - user value
+     */
+    @JsonIgnore
+    public long getUserValue() {
+        if (null != UserContextHolder.getUserDto()) {
+            return UserContextHolder.getUserDto().getId();
+        }
+        return Constants.ZERO;
+    }
+
+	@JsonIgnore
+	public RoleDTO getDefaultRole() {
+		ModelMapper modelMapper = new ModelMapper();
+		List<String> roleNames = roles.stream().map(Role::getName).toList();
+		Map<String,String> roleMap = new HashMap<>(Constants.SPICE_WEB_ROLES);
+		roleMap.putAll(Constants.SPICE_MOBILE_ROLES);
+		String roleName = roleNames.stream().filter(roleMap.values()::contains).findFirst().orElse(null);
+		Role defaultRole =  roles.stream().filter(role -> role.getName().equals(roleName)).findFirst().orElse(null);
+		return Objects.isNull(defaultRole) ? null : modelMapper.map(defaultRole, RoleDTO.class);
+	}
+}
