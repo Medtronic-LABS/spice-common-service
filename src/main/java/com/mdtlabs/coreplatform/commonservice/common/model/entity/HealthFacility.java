@@ -6,6 +6,7 @@ import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -14,10 +15,18 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+/**
+ * <p>
+ * The HealthFacility class represents a health facility entity with various attributes such as name,
+ * type, code, address, and linked villages.
+ * </p>
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_HEALTH_FACILITY)
+@NoArgsConstructor
 public class HealthFacility extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
@@ -25,6 +34,9 @@ public class HealthFacility extends TenantBaseEntity {
 
     @Column(name = FieldConstants.TYPE)
     private String type;
+
+    @Column(name = FieldConstants.CODE)
+    private String code;
 
     @Column(name = FieldConstants.PHU_FOCAL_PERSON_NAME)
     private String phuFocalPersonName;
@@ -35,11 +47,17 @@ public class HealthFacility extends TenantBaseEntity {
     @Column(name = FieldConstants.ADDRESS)
     private String address;
 
-    @Column(name = FieldConstants.DISTRICT_ID)
-    private Long districtId;
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = FieldConstants.COUNTRY_ID)
+    private Country country;
 
-    @Column(name = FieldConstants.CHIEFDOM_ID)
-    private Long chiefdomId;
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = FieldConstants.DISTRICT_ID)
+    private District district;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = FieldConstants.CHIEFDOM_ID)
+    private Chiefdom chiefdom;
 
     @Column(name = FieldConstants.CITY_ID)
     private Long cityId;
@@ -56,10 +74,6 @@ public class HealthFacility extends TenantBaseEntity {
     @Column(name = FieldConstants.LANGUAGE)
     private String language;
 
-    @ManyToOne
-    @JoinColumn(name = FieldConstants.COUNTRY_ID)
-    private Country country;
-
     @ManyToMany 
     @JoinTable(name = TableConstants.MERGE_TABLE_HF_VILLAGE, joinColumns = {
         @JoinColumn(name= FieldConstants.HEALTH_FACILITY_ID)}, inverseJoinColumns = {
@@ -67,4 +81,11 @@ public class HealthFacility extends TenantBaseEntity {
         })
     private List<Village> linkedVillages;
 
+    public HealthFacility(String name, String code, Country country, District district, Chiefdom chiefdom) {
+        this.name = name;
+        this.code = code;
+        this.country = country;
+        this.district = district;
+        this.chiefdom =chiefdom;
+    }
 }

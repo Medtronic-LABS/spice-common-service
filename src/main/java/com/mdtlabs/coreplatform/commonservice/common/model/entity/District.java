@@ -1,0 +1,48 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.entity;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.BaseEntity;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+
+/**
+ * <p>
+ * The District class represents a district entity with properties such as name, code, and a reference
+ * to a country entity.
+ * </p>
+ */
+@Entity
+@Table(name = TableConstants.TABLE_DISTRICT)
+@Data
+@NoArgsConstructor
+public class District extends BaseEntity {
+
+    @Column(name = FieldConstants.NAME)
+    private String name;
+
+    @Column(name = FieldConstants.CODE)
+    private String code;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = FieldConstants.COUNTRY_ID)
+    private Country country;
+
+    public District(String name) {
+        this.name = name;
+    }
+    public District(String name, String code, Country country) {
+        this.name = name;
+        this.code = code;
+        this.country = country;
+    }
+}

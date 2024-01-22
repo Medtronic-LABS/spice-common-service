@@ -21,6 +21,7 @@ public final class TableConstants {
     public static final String TABLE_TENANT = "tenant";
     public static final String TABLE_STATE = "state";
     public static final String TABLE_DISTRICT = "district";
+    public static final String TABLE_CHIEFDOM = "chiefdom";
     public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
     public static final String TABLE_AUDIT = "audit";
 

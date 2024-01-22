@@ -1,25 +1,42 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
-import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
-import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import lombok.Data;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+
+/**
+ * <p>
+ * The Country class represents a country entity with properties such as name, country code, unit
+ * measurement, and region code.
+ * </p>
+ *
+ * @author Karthick
+ */
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_COUNTRY)
+@NoArgsConstructor
 public class Country extends TenantBaseEntity {
-	
+
     @Column(name = FieldConstants.NAME)
-	private String name;
+    private String name;
 
     @Column(name = FieldConstants.COUNTRY_CODE)
-	private String countryCode;
+    private String countryCode;
 
     @Column(name = FieldConstants.UNIT_MEASUREMENT)
-	private String unitMeasurement;
-    
+    private String unitMeasurement;
+
+    @Column(name = FieldConstants.REGION_CODE)
+    private String regionCode;
+
+    public Country(String name) {
+        this.name = name;
+    }
 }
