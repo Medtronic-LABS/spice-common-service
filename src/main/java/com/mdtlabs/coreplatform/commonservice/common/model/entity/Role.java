@@ -23,7 +23,7 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
     private String name;
 
     @Column(name = FieldConstants.LEVEL)
-    private String level;
+    private Long level;
 
 	@Column(name = FieldConstants.SUITE_ACCESS_NAME)
 	private String suiteAccessName;
@@ -63,7 +63,7 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 
 	public Role() {}
 
-	public Role(Long id, String name, String level) {
+	public Role(Long id, String name, Long level) {
 		super(id);
 		this.name = name;
 		this.level = level;

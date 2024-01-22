@@ -10,7 +10,8 @@ public class RoleDTO {
 
     private String name;
 	
-    private String level;
+    private Long level;
+
     @Transient
     private String authority;
     
