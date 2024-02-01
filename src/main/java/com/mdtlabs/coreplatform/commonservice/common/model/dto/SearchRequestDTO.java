@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
+import java.util.List;
+
 import lombok.Data;
 
 @Data
@@ -23,7 +25,9 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private String email;
 
-	private Long siteTenantId;
+	private Long healthFacilityTenantId;
 
 	private Long chifedomTenantId;
+
+	private List<Long> tenantIds;
 }

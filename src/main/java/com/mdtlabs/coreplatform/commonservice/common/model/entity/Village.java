@@ -31,6 +31,9 @@ public class Village extends BaseEntity {
     @Column(name = FieldConstants.CODE)
     private String code;
 
+    @Column(name = FieldConstants.TYPE)
+    private String type;
+
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = FieldConstants.COUNTRY_ID)
     private Country country;

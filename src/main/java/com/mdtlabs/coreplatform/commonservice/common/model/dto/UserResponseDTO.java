@@ -41,6 +41,8 @@ public class UserResponseDTO {
 
 	private Set<SuiteAccessDTO> application;
 
+    private UserResponseDTO supervisor;
+
     public Set<RoleDTO> getRoles() {
 		return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
 	}

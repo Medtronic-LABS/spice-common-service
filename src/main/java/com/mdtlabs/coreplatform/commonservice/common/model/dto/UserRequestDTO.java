@@ -3,8 +3,7 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 import java.util.List;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.SuiteAccess;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Village;
 
 import lombok.Data;
@@ -37,5 +36,9 @@ public class UserRequestDTO {
     private List<Village> villages;
 
     private Country country;
+
+    private Timezone timezone;
+
+    private Long supervisorId;
     
 }

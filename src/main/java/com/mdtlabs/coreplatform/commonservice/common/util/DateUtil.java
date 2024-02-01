@@ -358,6 +358,9 @@ public class DateUtil {
      * @return long - difference in hours
      */
     public static long getDiffInHours(Date fromDate, Date toDate) {
+        if (null == fromDate || null == toDate) {
+            return 0;
+        }
         long difference = fromDate.getTime() - toDate.getTime();
         return TimeUnit.MILLISECONDS.toHours(difference) % Constants.TWENTY_FOUR;
     }

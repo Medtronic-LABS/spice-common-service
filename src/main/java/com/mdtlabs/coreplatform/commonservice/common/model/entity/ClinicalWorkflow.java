@@ -1,0 +1,27 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.entity;
+
+import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = TableConstants.TABLE_CLINICAL_WORKFLOW)
+public class ClinicalWorkflow extends BaseEntity {
+
+    @Column(name = FieldConstants.NAME)
+    private String name;
+
+    @Column(name = FieldConstants.TYPE)
+    private String moduleType;
+
+    @Column(name = FieldConstants.WORKFLOW_NAME)
+    private String workflowName;
+
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
+}

@@ -69,7 +69,7 @@ public final class FieldConstants {
     public static final String KEY = "key";
     
     // country fields
-    public static final String COUNTRY_CODE = "country_code";
+    public static final String PHONE_NUMBER_CODE = "phone_number_code";
     public static final String CODE = "code";
     public static final String UNIT_MEASUREMENT = "unit_measurement";
  
@@ -105,6 +105,14 @@ public final class FieldConstants {
     public static final String PARENT_ORGANIZATION_ID = "parent_organization_id";
     public static final String SEQUENCE = "sequence";
     public static final String REGION_CODE = "region_code";
+    public static final String COUNTRY_CODE = "country_code";
     public static final String HEALTH_FACILITY = "health_facility";
 
+    public static final String MODULE_TYPE = "module_type";
+    public static final String CUSTOMIZED = "customized";
+    public static final String WORKFLOW_NAME = "workflow_name";
+    // public static final String WORKFLOW_ID = "workfl"
+    public static final String CLINICAL_WORFKLOW_ID = "clinical_workflow_id";
+    public static final String SUPERVISOR_ID = "supervisor_id";
+    public static final String SERVICE_NAME = "service_name";
 }

@@ -5,17 +5,17 @@ import java.util.List;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 /**
  * <p>
@@ -26,7 +26,6 @@ import lombok.NoArgsConstructor;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_HEALTH_FACILITY)
-@NoArgsConstructor
 public class HealthFacility extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
@@ -81,6 +80,12 @@ public class HealthFacility extends TenantBaseEntity {
         })
     private List<Village> linkedVillages;
 
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinTable(name = TableConstants.MERGE_TABLE_HF_VILLAGE, joinColumns = {
+            @JoinColumn(name = FieldConstants.HEALTH_FACILITY_ID) }, inverseJoinColumns = {
+                    @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
+    private List<ClinicalWorkflow> clinicalWorkflows;
+
     public HealthFacility(String name, String code, Country country, District district, Chiefdom chiefdom) {
         this.name = name;
         this.code = code;
@@ -88,4 +93,10 @@ public class HealthFacility extends TenantBaseEntity {
         this.district = district;
         this.chiefdom =chiefdom;
     }
+
+    public HealthFacility() {
+
+    }
+    
+
 }

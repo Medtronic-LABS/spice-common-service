@@ -9,9 +9,11 @@ public class CountryDTO {
 	
 	private String name;
 
-	private String countryCode;
+	private String phoneNumberCode;
 
 	private String unitMeasurement;
+
+    private String regionCode;
     
     private Long tenantId;
 }

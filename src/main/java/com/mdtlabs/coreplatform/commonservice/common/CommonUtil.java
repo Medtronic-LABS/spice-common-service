@@ -246,8 +246,8 @@ public class CommonUtil {
      */
     public static boolean isValidSearchData(String searchTerm, String searchRegex) {
         boolean isMatches = true;
-        if(StringUtils.isNotBlank(searchTerm)) {
-            Pattern pattern = Pattern.compile(searchRegex);
+                if(StringUtils.isNotBlank(searchTerm)) {
+                        Pattern pattern = Pattern.compile(searchRegex);
             Matcher matcher = pattern.matcher(searchTerm);
             isMatches = !matcher.matches();
         }

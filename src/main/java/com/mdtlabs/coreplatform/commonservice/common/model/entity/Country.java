@@ -27,8 +27,8 @@ public class Country extends TenantBaseEntity {
     @Column(name = FieldConstants.NAME)
     private String name;
 
-    @Column(name = FieldConstants.COUNTRY_CODE)
-    private String countryCode;
+    @Column(name = FieldConstants.PHONE_NUMBER_CODE)
+    private String phoneNumberCode;
 
     @Column(name = FieldConstants.UNIT_MEASUREMENT)
     private String unitMeasurement;

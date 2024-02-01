@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.commonservice.common.exception;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.List;
+
 import java.util.Map;
 
 import jakarta.annotation.PostConstruct;
@@ -13,6 +14,7 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.json.JSONObject;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpHeaders;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -23,11 +25,16 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.client.HttpClientErrorException.Unauthorized;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 import com.mdtlabs.coreplatform.commonservice.common.util.StringUtil;
 
+
+import feign.FeignException;
+import jakarta.annotation.PostConstruct;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * <p>
@@ -354,19 +361,6 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return new JSONObject(exception.contentUTF8()).toMap();
     }
 
-    /**
-     * <p>
-     * The function handles a FeignException.Conflict exception by setting the response status and
-     * returning a map of the exception content.
-     * </p>
-     *
-     * @param exception The "exception" parameter is the FeignException that was thrown. It contains
-     *                  information about the exception, such as the HTTP status code and the response content.
-     * @param response  The `response` parameter is an instance of the `HttpServletResponse` class, which
-     *                  represents the HTTP response that will be sent back to the client. It is used to set the status code
-     *                  of the response using the `setStatus()` method.
-     * @return A Map<String, Object> is being returned.
-     */
     @ResponseStatus(HttpStatus.CONFLICT)
     @ExceptionHandler(FeignException.Conflict.class)
     @ResponseBody

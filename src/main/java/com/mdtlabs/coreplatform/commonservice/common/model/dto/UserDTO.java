@@ -35,20 +35,19 @@ public class UserDTO {
 	
 	private Date blockedDate;
 
-	@JsonIgnore
 	private String authorization;
 
 	private long currentDate;
 
-	// private String firstName;
+	private String firstName;
 
-	// private String lastName;
+	private String lastName;
 
 	// private String middleName;
 
 	// private String subject;
 
-	// private String phoneNumber;
+	private String phoneNumber;
 
 	private Country country;
 

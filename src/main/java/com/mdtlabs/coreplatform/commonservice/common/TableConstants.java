@@ -24,6 +24,7 @@ public final class TableConstants {
     public static final String TABLE_CHIEFDOM = "chiefdom";
     public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
     public static final String TABLE_AUDIT = "audit";
+    public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";
 
    
     // OutBoundsms
@@ -39,6 +40,10 @@ public final class TableConstants {
 
     public static final String TABLE_HEALTH_FACILITY = "health_facility";
     public static final String MERGE_TABLE_HF_VILLAGE = "health_facility_village";
+    public static final String MERGE_TABLE_HF_WORKFLOW = "health_facility_workflow";
     public static final String TABLE_VILLAGE = "village";
     public static final String TABLE_USER_VILLAGE = "user_village";
+    public static final String TABLE_USER_SUPERVISOR = "user_supervisor";
+
+    
 }

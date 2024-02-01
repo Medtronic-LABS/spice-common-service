@@ -23,7 +23,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 @Table(name = TableConstants.TABLE_CHIEFDOM)
 @Data
 @NoArgsConstructor
-public class Chiefdom extends BaseEntity {
+public class Chiefdom extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
     private String name;

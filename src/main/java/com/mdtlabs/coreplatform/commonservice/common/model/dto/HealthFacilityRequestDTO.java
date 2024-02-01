@@ -2,6 +2,10 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import java.util.List;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Chiefdom;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.District;
+
 import lombok.Data;
 
 @Data
@@ -19,9 +23,9 @@ public class HealthFacilityRequestDTO {
     
     private String address;
 
-    private Long districtId;
+    private District district;
 
-    private Long chiefdomId;
+    private Chiefdom chiefdom;
 
     private String latitude;
 
@@ -40,5 +44,9 @@ public class HealthFacilityRequestDTO {
     private Long parentTenantId;
 
     private Long tenantId;
+
+    private Country country;
+
+    private List<Long> clinicalWorkflowIds;
    
 }

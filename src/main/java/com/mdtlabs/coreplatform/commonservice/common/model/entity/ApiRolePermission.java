@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
+import java.util.List;
+
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
@@ -35,5 +37,8 @@ public class ApiRolePermission {
 	private String api;
 	
 	@Column(name = FieldConstants.ROLES)
-	private String roles;
+	private List<String> roles;
+
+	@Column(name = FieldConstants.SERVICE_NAME)
+	private String serviceName;
 }

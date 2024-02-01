@@ -82,6 +82,7 @@ public final class Constants {
     public static final String HEADER_CLIENT = "client";
 
     // AESKEY
+    public static final String CORE_PLATFORM = "REMOVED";
     public static final String AES_KEY = "REMOVED";
     public static final String AES_KEY_TOKEN = "REMOVED";
 
@@ -341,6 +342,7 @@ public final class Constants {
 
   
     public static final String SPICE = "spice";
+    public static final String GROUP_NAME_SPICE = "SPICE";
     public static final String LOGIN = "login";
    
     public static final String ACTIVATE = "Activate";
@@ -439,6 +441,7 @@ public final class Constants {
     public static final String GENDER = "gender";
     public static final String OTHER = "other";
     public static final String ID = "id";
+    public static final String CLINICAL = "clinical";
     
 
 }

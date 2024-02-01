@@ -12,8 +12,6 @@ import lombok.NoArgsConstructor;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.BaseEntity;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 
 /**
  * <p>
@@ -25,7 +23,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 @Table(name = TableConstants.TABLE_DISTRICT)
 @Data
 @NoArgsConstructor
-public class District extends BaseEntity {
+public class District extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
     private String name;

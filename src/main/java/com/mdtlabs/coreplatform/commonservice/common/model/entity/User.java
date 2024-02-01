@@ -15,6 +15,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.CustomAuthorityDeserializer;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -60,8 +61,8 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private String username;
 
     @ColumnTransformer(forColumn = "", read = "public.pgp_sym_decrypt(password::bytea, " + "'"
-        + "SL" + "'"
-        + ")", write = "public.pgp_sym_encrypt(?, " + "'" + "SL" + "'" + ")")
+        + Constants.CORE_PLATFORM + "'"
+        + ")", write = "public.pgp_sym_encrypt(?, " + "'" + Constants.CORE_PLATFORM + "'" + ")")
     @Column(name = FieldConstants.PASSWORD, columnDefinition  = "bytea")
     private String password;
 
