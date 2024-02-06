@@ -236,6 +236,15 @@ public class CommonUtil {
         return Constants.BEARER + UserContextHolder.getUserDto().getAuthorization();
     }
 
+    /**
+     * To get the user client
+     * 
+     * @return String
+     */
+    public static String getClient() {
+        return UserContextHolder.getUserDto().getClient();
+    }
+
 
     /**
      * Validate the given string with the given regex
