@@ -16,7 +16,7 @@ public class ClinicalWorkflow extends BaseEntity {
     @Column(name = FieldConstants.NAME)
     private String name;
 
-    @Column(name = FieldConstants.TYPE)
+    @Column(name = FieldConstants.MODULE_TYPE)
     private String moduleType;
 
     @Column(name = FieldConstants.WORKFLOW_NAME)
