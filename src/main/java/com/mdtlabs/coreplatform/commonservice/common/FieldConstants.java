@@ -107,6 +107,8 @@ public final class FieldConstants {
     public static final String REGION_CODE = "region_code";
     public static final String COUNTRY_CODE = "country_code";
     public static final String HEALTH_FACILITY = "health_facility";
+    
+    public static final String LAST_LOGGED_IN = "last_logged_in";
 
     public static final String MODULE_TYPE = "module_type";
     public static final String CUSTOMIZED = "customized";

@@ -98,6 +98,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 
     @Column(name = FieldConstants.PASSWORD_RESET_ATTEMPTS)
     private int passwordResetAttempts = 0;
+    
+    @Column(name = FieldConstants.LAST_LOGGED_IN)
+    private Date lastLoggedIn;
 
     @ManyToOne
     @JoinColumn(name = FieldConstants.COUNTRY_ID)

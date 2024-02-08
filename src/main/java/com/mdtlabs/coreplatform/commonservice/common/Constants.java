@@ -444,5 +444,6 @@ public final class Constants {
     public static final String ID = "id";
     public static final String CLINICAL = "clinical";
     
-
+    public static final String IS_PASSWORD_SET = "isPasswordSet";
+    public static final List<String> TEMPLATE_LIST = null;
 }

@@ -68,4 +68,7 @@ public class ErrorConstants {
     //File
     public static final String INVALID_DATA = "The data is invalid";
     public static final String INVALID_FILE = "The provided file is invalid";
+    
+    public static final String PASSWORD_RESET_ERROR_MESSAGE = "Password reset attempt exceeded. Please try after sometime";
+    
 }

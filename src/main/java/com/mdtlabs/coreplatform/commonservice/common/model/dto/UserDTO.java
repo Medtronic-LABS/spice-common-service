@@ -61,6 +61,8 @@ public class UserDTO {
 
     // private Long deviceInfoId;
     
+    private Date lastLoggedIn;
+    
     private long tenantId;
     
     private Boolean isSuperUser = false;
