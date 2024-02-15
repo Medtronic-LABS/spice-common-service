@@ -44,6 +44,7 @@ public final class TableConstants {
     public static final String TABLE_VILLAGE = "village";
     public static final String TABLE_USER_VILLAGE = "user_village";
     public static final String TABLE_USER_SUPERVISOR = "user_supervisor";
+    public static final String TABLE_OFFLINE_SYNC = "offline_sync";
 
-    
+
 }

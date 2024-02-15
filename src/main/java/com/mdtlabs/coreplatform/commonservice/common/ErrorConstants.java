@@ -70,5 +70,5 @@ public class ErrorConstants {
     public static final String INVALID_FILE = "The provided file is invalid";
     
     public static final String PASSWORD_RESET_ERROR_MESSAGE = "Password reset attempt exceeded. Please try after sometime";
-    
+    public static final String INVALID_OFFLINE_SYNC_MESSAGE = "Error while construct the offline message : ";
 }
