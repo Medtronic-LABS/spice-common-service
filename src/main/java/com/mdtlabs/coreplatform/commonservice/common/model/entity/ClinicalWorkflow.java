@@ -24,4 +24,7 @@ public class ClinicalWorkflow extends BaseEntity {
 
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
+
+    @Column(name = FieldConstants.DISPLAY_ORDER)
+    private Long displayOrder;
 }

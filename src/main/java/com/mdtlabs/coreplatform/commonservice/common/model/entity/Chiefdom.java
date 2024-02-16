@@ -31,22 +31,21 @@ public class Chiefdom extends TenantBaseEntity {
     @Column(name = FieldConstants.CODE)
     private String code;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.COUNTRY_ID)
-    private Country country;
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.DISTRICT_ID)
-    private District district;
+    @Column(name = FieldConstants.DISTRICT_ID)
+    private Long districtId;
 
     public Chiefdom(String name) {
         this.name = name;
     }
 
-    public Chiefdom(String name, String code, Country country, District district) {
+    public Chiefdom(String name, String code, Long countryId, Long districtId, Long tenantId) {
         this.name = name;
         this.code = code;
-        this.country = country;
-        this.district = district;
+        this.countryId = countryId;
+        this.districtId = districtId;
+        this.tenantId = tenantId;
     }
 }

@@ -65,7 +65,7 @@ public class HealthFacility extends TenantBaseEntity {
     private String latitude;
 
     @Column(name = FieldConstants.LONGITUDE)
-    private String longitide;
+    private String longitude;
 
     @Column(name = FieldConstants.POSTAL_CODE)
     private String postalCode;
@@ -81,7 +81,7 @@ public class HealthFacility extends TenantBaseEntity {
     private List<Village> linkedVillages;
 
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinTable(name = TableConstants.MERGE_TABLE_HF_VILLAGE, joinColumns = {
+    @JoinTable(name = TableConstants.MERGE_TABLE_HF_WORKFLOW, joinColumns = {
             @JoinColumn(name = FieldConstants.HEALTH_FACILITY_ID) }, inverseJoinColumns = {
                     @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
     private List<ClinicalWorkflow> clinicalWorkflows;

@@ -2,8 +2,11 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import lombok.Data;
 
+/**
+ * This is DTO class for organization entity.
+ */
 @Data
-public class OrganiationDTO {
+public class OrganizationDTO {
 
     private Long id;
 
@@ -13,5 +16,5 @@ public class OrganiationDTO {
 
 	private Long sequence;
 
-	private Long tenantId;
+	private Long parentOrganizationId;
 }

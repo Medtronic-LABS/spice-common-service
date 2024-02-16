@@ -31,16 +31,16 @@ public class District extends TenantBaseEntity {
     @Column(name = FieldConstants.CODE)
     private String code;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.COUNTRY_ID)
-    private Country country;
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
 
     public District(String name) {
         this.name = name;
     }
-    public District(String name, String code, Country country) {
+    public District(String name, String code, Long countryId, Long tenantId) {
         this.name = name;
         this.code = code;
-        this.country = country;
+        this.countryId = countryId;
+        this.tenantId = tenantId;
     }
 }

@@ -1,8 +1,10 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 
@@ -12,6 +14,10 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 
 import lombok.Data;
 
+/**
+ * This a DTO class for User entity for response.
+ * 
+ */
 @Data
 public class UserResponseDTO {
     
@@ -39,12 +45,31 @@ public class UserResponseDTO {
 
 	private Long tenantId;
 
-	private Set<SuiteAccessDTO> application;
+	private List<String> suiteAccess;
 
     private UserResponseDTO supervisor;
 
-    public Set<RoleDTO> getRoles() {
-		return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
+    public List<RoleDTO> getRoles() {
+        ModelMapper mapper = new ModelMapper();
+        if (Objects.isNull(roles)) {
+            return new ArrayList<>();
+        }
+		return roles.stream().map(role -> mapper.map(role, RoleDTO.class)).toList();
 	}
+
+    public List<OrganizationDTO> getOrganizations() {
+        ModelMapper mapper = new ModelMapper();
+        if (Objects.isNull(this.organizations)) {
+            return new ArrayList<>();
+        }
+        return organizations.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
+    }
+
+    public CountryDTO getCountry() {
+        if (!Objects.isNull(this.country)) {
+            return new ModelMapper().map(this.country, CountryDTO.class);
+        }
+        return null;
+    }
 
 }

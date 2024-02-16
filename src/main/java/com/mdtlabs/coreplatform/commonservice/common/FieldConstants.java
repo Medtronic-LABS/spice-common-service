@@ -123,4 +123,8 @@ public final class FieldConstants {
     public static final String ERROR_MESSAGE = "error_message";
     public static final String TOKEN = "token";
 
+    public static final String COUNTRY_NAME = "country_name";
+    public static final String DISTRICT_NAME = "district_name";
+    public static final String CHIEFDOM_NAME = "chiefdom_name";
+    public static final String DISPLAY_ORDER = "display_order";
 }

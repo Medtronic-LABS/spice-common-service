@@ -33,20 +33,22 @@ public class Village extends BaseEntity {
 
     @Column(name = FieldConstants.TYPE)
     private String type;
+    
+    @Column(name = FieldConstants.COUNTRY_ID)
+    private Long countryId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.COUNTRY_ID)
-    private Country country;
+    @Column(name = FieldConstants.DISTRICT_ID)
+    private Long districtId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.DISTRICT_ID)
-    private District district;
+    @Column(name = FieldConstants.CHIEFDOM_ID)
+    private Long chiefdomId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.CHIEFDOM_ID)
-    private Chiefdom chiefdom;
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = FieldConstants.HEALTH_FACILITY_ID)
-    private HealthFacility healthFacility;
+	public Village(String name, String code, String type, Long countryId, Long districtId, Long chiefdomId) {
+		this.name = name;
+		this.code = code;
+		this.type = type;
+		this.countryId = countryId;
+		this.districtId = districtId;
+		this.chiefdomId = chiefdomId;
+	}
 }

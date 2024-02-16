@@ -30,4 +30,8 @@ public class SearchRequestDTO extends PaginateDTO {
 	private Long chifedomTenantId;
 
 	private List<Long> tenantIds;
+
+	private List<Long> ids;
+
+	private List<String> metaNames;
 }

@@ -1,6 +1,6 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 
@@ -79,11 +78,11 @@ public class UserDTO {
 		return modelMapper.map(timezone, TimezoneDTO.class);
 	}
 	
-	public Set<RoleDTO> getRoles() {
+	public List<RoleDTO> getRoles() {
 	    if (Objects.isNull(roles)) {
-            return Collections.emptySet();
+            return new ArrayList<>();
         }
-        return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
+        return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).toList();
 	}
 
 	public CountryDTO getCountry() {

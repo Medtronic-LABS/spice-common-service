@@ -24,6 +24,13 @@ public class Organization extends BaseEntity {
 		this.parentOrganizationId = parentOrganizationId;
 	}
 
+	public Organization(Long formDataId, String formName, String name, Long parentOrganizationId) {
+		this.formDataId = formDataId;
+		this.formName = formName;
+		this.name = name;
+		this.parentOrganizationId = parentOrganizationId;
+	}
+
 	@Column(name = FieldConstants.FORM_DATA_ID)
 	private Long formDataId;
 
