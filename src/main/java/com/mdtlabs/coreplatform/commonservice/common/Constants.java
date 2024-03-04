@@ -416,14 +416,8 @@ public final class Constants {
     public static final String METHOD_GET = "GET";
     public static final String METHOD_DELETE = "DELETE";
     public static final String DATE_FORMAT_OLD_SCREENING_LOG = "yyyy-MM-dd'T'HH:mm:ss";
-
-   
-    
-    
-  
     public static final String USERNAME = "username";
     public static final String PASSWORD = "password";
-    public static final String AUTH_SERVICE = "AUTH-SERVICE";
     public static final String SESSION_PATH = "/session";
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
@@ -447,4 +441,15 @@ public final class Constants {
     public static final String IS_PASSWORD_SET = "isPasswordSet";
     public static final List<String> TEMPLATE_LIST = null;
     public static final String JOB_USER="superuser@test.com";
+    public static final String SPICE_SERVICE = "SPICE_SERVICE";
+    public static final String ADMIN_SERVICE = "ADMIN_SERVICE";
+    public static final String USER_SERVICE = "USER_SERVICE";
+    public static final String AUTH_SERVICE = "AUTH_SERVICE";
+    public static final String NOTIFICATION_SERVICE = "NOTIFICATION_SERVICE";
+    public static final String OFFLINE_SERVICE = "OFFLINE_SERVICE";
+    public static final String FHIR_MAPPER_SERVICE = "FHIR_MAPPER_SERVICE";
+    public static final String OPEN_URI = "OPEN_URI";
+    public static final String API_PERMISSION = "API_PERMISSION";
+    public static final String API_PERMISSION_KEY = "api_permission";
+    public static final String OPEN_URI_KEY = "open_uri";
 }

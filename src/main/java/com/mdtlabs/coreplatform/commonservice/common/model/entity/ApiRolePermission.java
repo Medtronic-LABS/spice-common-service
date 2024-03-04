@@ -41,4 +41,8 @@ public class ApiRolePermission {
 
 	@Column(name = FieldConstants.SERVICE_NAME)
 	private String serviceName;
+
+	@Column(name = FieldConstants.TYPE)
+	private String type;
+
 }

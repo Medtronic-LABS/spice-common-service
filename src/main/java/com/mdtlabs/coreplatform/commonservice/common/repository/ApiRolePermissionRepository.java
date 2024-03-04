@@ -9,7 +9,17 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermiss
 
 @Repository
 public interface ApiRolePermissionRepository extends JpaRepository<ApiRolePermission, Long> {
-
+    /**
+     * This method is used to get api roles permission by service name
+     *
+     * @return List<ApiRolePermission> - list of ApiRolePermission entity
+     */
     List<ApiRolePermission> findByServiceName(String serviceName);
-    
+
+    /**
+     * This method is used to get api roles permission by service name and type
+     *
+     * @return List<ApiRolePermission> - list of ApiRolePermission entity
+     */
+    List<ApiRolePermission> findByServiceNameAndType(String serviceName, String type);
 }

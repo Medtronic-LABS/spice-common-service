@@ -1,0 +1,27 @@
+package com.mdtlabs.coreplatform.commonservice.apiinterface;
+
+import feign.FeignException;
+import feign.Headers;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
+
+@FeignClient(name = "auth-service", url = "${auth-service}")
+public interface AuthServiceApiInterface {
+    
+    @PostMapping("/authenticate")
+    public ContextsDTO validateToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client) throws FeignException;
+
+    @PostMapping("/session")
+    @Headers("Content-Type: application/x-www-form-urlencoded")
+    ResponseEntity<String> login(@RequestBody MultiValueMap formData, @RequestHeader String client);
+
+    @PostMapping("/remove-token/{username}/{userId}")
+    void deleteUserToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client, @PathVariable("username") String username, @PathVariable("userId") Long userId) throws FeignException;
+}
