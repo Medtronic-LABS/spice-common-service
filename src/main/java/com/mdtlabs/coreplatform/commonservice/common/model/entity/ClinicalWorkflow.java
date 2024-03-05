@@ -1,7 +1,13 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
+import java.util.List;
+import java.util.Map;
+
+import org.hibernate.annotations.Type;
+
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,4 +33,8 @@ public class ClinicalWorkflow extends BaseEntity {
 
     @Column(name = FieldConstants.DISPLAY_ORDER)
     private Long displayOrder;
+
+    @Type(value = JsonBinaryType.class)
+	@Column(name = FieldConstants.CONDITIONS, columnDefinition = "jsonb")
+	private List<Map<String, Object>> conditions;
 }

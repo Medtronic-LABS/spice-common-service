@@ -17,10 +17,18 @@ import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSeriali
 import org.springframework.data.redis.serializer.RedisSerializationContext.SerializationPair;
 import redis.clients.jedis.JedisPoolConfig;
 
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+
+
+
+
 /**
  * <p>
  * Redis configuration on user token.
  * </p>
+ *
+ * @author Prabu Created on 04 Jan 2023
+ *
  */
 @Configuration
 @EnableRedisRepositories
@@ -53,7 +61,7 @@ public class RedisConfig {
         JedisClientConfiguration jedisClientConfig = jedisConfig.build();
         return new JedisConnectionFactory(redisStandaloneconfiguration, jedisClientConfig);
     }
-
+    
     /**
      * <p>
      * Redis cache manager builder customizer bean is to register builder.
@@ -79,7 +87,7 @@ public class RedisConfig {
         return RedisCacheConfiguration.defaultCacheConfig().disableCachingNullValues()
                 .serializeValuesWith(SerializationPair.fromSerializer(new GenericJackson2JsonRedisSerializer()));
     }
-
+    
     /**
      * <p>
      * Redis template bean is to register redis template.
@@ -112,17 +120,17 @@ public class RedisConfig {
 
     /**
      * <p>
-     * Redis template bean is to register redis template for Open URI.
+     * Redis template bean is to register redis template.
      * </p>
      *
      * @return RedisTemplate - bean
      */
     @Bean
-    RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate() {
-        final RedisTemplate<String, Map<String, List<String>>> template = new RedisTemplate<>();
+    RedisTemplate<String, Map<Long, List<Long>>> redisTemplateForOrganization() {
+        final RedisTemplate<String, Map<Long, List<Long>>> template = new RedisTemplate<>();
         template.setConnectionFactory(connectionFactory());
         template.afterPropertiesSet();
         return template;
     }
-
+    
 }

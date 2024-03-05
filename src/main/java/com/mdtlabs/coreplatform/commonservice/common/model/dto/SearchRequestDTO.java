@@ -34,4 +34,13 @@ public class SearchRequestDTO extends PaginateDTO {
 	private List<Long> ids;
 
 	private List<String> metaNames;
+
+	private List<String> workflowNames;
+
+	private boolean isTenantBased;
+
+	private String phoneNumber;
+
+	private Long districtId;
+
 }

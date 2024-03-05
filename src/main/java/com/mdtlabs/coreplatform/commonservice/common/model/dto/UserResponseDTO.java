@@ -49,6 +49,18 @@ public class UserResponseDTO {
 
     private UserResponseDTO supervisor;
 
+    @Data
+    public static class RoleDTO {
+        
+            private Long id;
+
+            private String name;
+            
+            private Long level;
+
+            private String groupName;        
+    }
+
     public List<RoleDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {

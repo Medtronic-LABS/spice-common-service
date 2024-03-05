@@ -296,7 +296,7 @@ public final class Constants {
         ROLE_PROVIDER, ROLE_PROVIDER, ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_COUNSELOR);
 
 
-    public static final String ROLE_ACCOUNT_ADMIN = "ACCOUNT_ADMIN";
+    public static final String ROLE_PEER_SUPERVISOR = "PEER_SUPERVISOR";
     public static final String ROLE_SITE_ADMIN = "SITE_ADMIN";
     public static final String ROLE_OPERATING_UNIT_ADMIN = "OPERATING_UNIT_ADMIN";
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";
@@ -309,7 +309,7 @@ public final class Constants {
     public static final String EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
     public static final String EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
     public static final String EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
-    public static final Map<String, String> SPICE_WEB_ROLES = Map.of(ROLE_ACCOUNT_ADMIN, ROLE_ACCOUNT_ADMIN,
+    public static final Map<String, String> SPICE_WEB_ROLES = Map.of(
             ROLE_OPERATING_UNIT_ADMIN, ROLE_OPERATING_UNIT_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
             ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN, ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN, ROLE_SYSTEM_ADMIN,
             ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_SITE_ADMIN, ROLE_SITE_ADMIN);
@@ -422,6 +422,8 @@ public final class Constants {
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
     public static final String ROLE_REDIS_KEY = "roles";
+    public static final String ORGANIZATION_REDIS_KEY = "organization";
+
     public static final String CREATED_BY = "createdBy";
     public static final String UPDATED_BY = "updatedBy";
     public static final String CREDENTIALS_EXPIRED = "credentialsExpired";
@@ -452,4 +454,6 @@ public final class Constants {
     public static final String API_PERMISSION = "API_PERMISSION";
     public static final String API_PERMISSION_KEY = "api_permission";
     public static final String OPEN_URI_KEY = "open_uri";
+    public static final String FORM_NAME_COUNTRY = "country";
+    public static final String FORM_NAME_HEALTH_FACILITY  = "healthfacility";
 }

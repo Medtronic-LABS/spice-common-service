@@ -46,27 +46,27 @@ public class HealthFacility extends TenantBaseEntity {
     @Column(name = FieldConstants.ADDRESS)
     private String address;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = FieldConstants.COUNTRY_ID)
     private Country country;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.DETACH)
     @JoinColumn(name = FieldConstants.DISTRICT_ID)
     private District district;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.DETACH)
     @JoinColumn(name = FieldConstants.CHIEFDOM_ID)
     private Chiefdom chiefdom;
 
-    @Column(name = FieldConstants.CITY_ID)
-    private Long cityId;
+    @Column(name = FieldConstants.CITY_NAME)
+    private String cityName;
 
     @Column(name = FieldConstants.LATITUDE)
     private String latitude;
 
     @Column(name = FieldConstants.LONGITUDE)
     private String longitude;
-
+    
     @Column(name = FieldConstants.POSTAL_CODE)
     private String postalCode;
 

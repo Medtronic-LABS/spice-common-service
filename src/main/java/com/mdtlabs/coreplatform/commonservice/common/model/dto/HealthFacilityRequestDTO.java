@@ -27,9 +27,11 @@ public class HealthFacilityRequestDTO {
 
     private Chiefdom chiefdom;
 
+    private String cityName;
+
     private String latitude;
 
-    private String longitide;
+    private String longitude;
 
     private String postalCode;
 
