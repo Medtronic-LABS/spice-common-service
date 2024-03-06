@@ -1,10 +1,5 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
-import static java.util.Map.entry;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -456,4 +451,11 @@ public final class Constants {
     public static final String OPEN_URI_KEY = "open_uri";
     public static final String FORM_NAME_COUNTRY = "country";
     public static final String FORM_NAME_HEALTH_FACILITY  = "healthfacility";
+    public static final String FHIR_MAPPER_OPENAPI_TITLE ="FhirMapper API";
+    public static final String NOTIFICATION_SERVICE_OPENAPI_TITLE ="Notification Service API";
+    public static final String OFFLINE_SERVICE_OPENAPI_TITLE ="Offline service API";
+    public static final String SPICE_SERVICE_OPENAPI_TITLE ="Spice Service API";
+    public static final String ADMIN_SERVICE_OPENAPI_TITLE="Admin Service API";
+    public static final String USER_SERVICE_OPENAPI_TITLE="User Service API";
+    public static final String OPEN_API_VERSION="1.0.0";
 }
