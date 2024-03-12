@@ -458,4 +458,5 @@ public final class Constants {
     public static final String ADMIN_SERVICE_OPENAPI_TITLE="Admin Service API";
     public static final String USER_SERVICE_OPENAPI_TITLE="User Service API";
     public static final String OPEN_API_VERSION="1.0.0";
+
 }

@@ -263,6 +263,30 @@ public class CommonUtil {
         return isMatches;
     }
 
-    
+    /**
+     * Checks whether the text is alphabet or not
+     *
+     * @param searchText String
+     * @return Boolean
+     */
+    public static boolean isAllAlphabetic(String searchText) {
+        if (searchText.isEmpty()) {
+            return false;
+        }
+        return searchText.chars().allMatch(Character::isLetter);
+    }
+
+    /**
+     * Checks whether the text is numeric or not
+     *
+     * @param searchText String
+     * @return Boolean
+     */
+    public static boolean isAllNumeric(String searchText) {
+        if (searchText.isEmpty()) {
+            return false;
+        }
+        return searchText.chars().allMatch(Character::isDigit);
+    }
 
 }
