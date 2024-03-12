@@ -18,6 +18,7 @@ import org.springframework.data.redis.serializer.RedisSerializationContext.Seria
 import redis.clients.jedis.JedisPoolConfig;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.MetaCodeDetails;
 
 
 
@@ -132,5 +133,22 @@ public class RedisConfig {
         template.afterPropertiesSet();
         return template;
     }
+
+    /**
+     * <p>
+     * Redis template bean is to register redis template.
+     * </p>
+     *
+     * @return RedisTemplate - bean
+     */
+    @Bean
+    RedisTemplate<String, Map<String, List<MetaCodeDetails>>> redisTemplateForMetaCode() {
+        final RedisTemplate<String, Map<String, List<MetaCodeDetails>>> template = new RedisTemplate<>();
+        template.setConnectionFactory(connectionFactory());
+        template.afterPropertiesSet();
+        return template;
+    }
+
+
     
 }

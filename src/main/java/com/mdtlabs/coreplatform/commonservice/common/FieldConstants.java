@@ -130,4 +130,9 @@ public final class FieldConstants {
     public static final String CONDITIONS = "conditions";
     public static final String CITY_NAME = "city_name";
     public static final String REFERENCE_ID = "reference_id";
+
+    public static final String DISPLAY = "display";
+    public static final String CODE_NAME = "code_name";
+    public static final String SYSTEM = "system";
+
 }
