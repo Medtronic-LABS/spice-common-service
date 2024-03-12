@@ -2,11 +2,11 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import java.util.List;
 
+import lombok.Data;
+
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Village;
-
-import lombok.Data;
 
 @Data
 public class UserRequestDTO {
@@ -28,6 +28,8 @@ public class UserRequestDTO {
     private String countryCode;
 
     private List<Long> roleIds;
+
+    private String fhirId;
 
     private Long tenantId;
 

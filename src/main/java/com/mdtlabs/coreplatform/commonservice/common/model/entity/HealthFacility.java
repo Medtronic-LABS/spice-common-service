@@ -2,9 +2,6 @@ package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import java.util.List;
 
-import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
-import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,7 +12,11 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 import lombok.Data;
+
+import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 /**
  * <p>
@@ -60,6 +61,9 @@ public class HealthFacility extends TenantBaseEntity {
 
     @Column(name = FieldConstants.CITY_NAME)
     private String cityName;
+
+    @Column(name = FieldConstants.FHIR_ID)
+    private String fhirId;
 
     @Column(name = FieldConstants.LATITUDE)
     private String latitude;

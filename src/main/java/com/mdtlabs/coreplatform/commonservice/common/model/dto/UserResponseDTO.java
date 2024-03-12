@@ -6,13 +6,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import lombok.Data;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
-
-import lombok.Data;
 
 /**
  * This a DTO class for User entity for response.
@@ -44,6 +43,8 @@ public class UserResponseDTO {
     private Set<Organization> organizations;
 
 	private Long tenantId;
+
+    private String fhirId;
 
 	private List<String> suiteAccess;
 

@@ -9,17 +9,16 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
 import org.modelmapper.ModelMapper;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
-
-import lombok.Data;
 
 @Data
 public class UserDTO {
@@ -67,6 +66,8 @@ public class UserDTO {
     private Boolean isSuperUser = false;
     
 	private Set<String> suiteAccess = new HashSet<>();
+
+	private String fhirId;
 
 	private String client;
 

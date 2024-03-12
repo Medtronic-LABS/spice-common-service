@@ -8,18 +8,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.hibernate.annotations.ColumnTransformer;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
-
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import com.mdtlabs.coreplatform.commonservice.common.CustomAuthorityDeserializer;
-import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
-import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,7 +20,19 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.Data;
+import org.hibernate.annotations.ColumnTransformer;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.CustomAuthorityDeserializer;
+import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 
 @Data
@@ -59,6 +59,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
 
     @Column(name = FieldConstants.USERNAME)
     private String username;
+
+    @Column(name = FieldConstants.FHIR_ID)
+    private String fhirId;
 
     @ColumnTransformer(forColumn = "", read = "public.pgp_sym_decrypt(password::bytea, " + "'"
         + Constants.CORE_PLATFORM + "'"
