@@ -129,4 +129,5 @@ public final class FieldConstants {
     public static final String DISPLAY_ORDER = "display_order";
     public static final String CONDITIONS = "conditions";
     public static final String CITY_NAME = "city_name";
+    public static final String REFERENCE_ID = "reference_id";
 }
