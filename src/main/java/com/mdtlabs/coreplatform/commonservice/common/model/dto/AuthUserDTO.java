@@ -62,6 +62,8 @@ public class AuthUserDTO {
     
     private String client;
 
+    private String fhirId;
+
     public Set<RoleDTO> getRoles() {
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
     }

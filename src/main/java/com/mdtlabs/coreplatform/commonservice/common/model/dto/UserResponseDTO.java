@@ -50,6 +50,8 @@ public class UserResponseDTO {
 
     private UserResponseDTO supervisor;
 
+    private List<VillageDTO> villages;
+
     @Data
     public static class RoleDTO {
         

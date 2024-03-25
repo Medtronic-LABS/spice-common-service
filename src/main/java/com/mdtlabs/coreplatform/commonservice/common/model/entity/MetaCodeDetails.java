@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
+import java.io.Serializable;
+
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
@@ -19,7 +21,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_META_CODE_DETAILS)
-public class MetaCodeDetails {
+public class MetaCodeDetails implements Serializable {
     
     @Id
     @Column(name = FieldConstants.ID)
