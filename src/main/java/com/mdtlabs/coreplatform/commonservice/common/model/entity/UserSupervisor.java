@@ -19,9 +19,10 @@ public class UserSupervisor extends TenantBaseEntity {
     @Column(name = FieldConstants.SUPERVISOR_ID)
     private Long supervisorId;
 
-    public UserSupervisor(Long userId, Long supervisorId) {
+    public UserSupervisor(Long userId, Long supervisorId, Long tenantId) {
         this.userId = userId;
         this.supervisorId = supervisorId;
+        super.tenantId = tenantId;
     }
 
     public UserSupervisor() {

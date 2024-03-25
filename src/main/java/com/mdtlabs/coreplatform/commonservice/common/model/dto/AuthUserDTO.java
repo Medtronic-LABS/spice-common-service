@@ -18,6 +18,11 @@ import lombok.Data;
 public class AuthUserDTO {
        private long id;
 
+    private String firstName;
+    
+    private String lastName;
+
+
     private String username;
 
     // private String gender;
@@ -26,23 +31,9 @@ public class AuthUserDTO {
 
     private boolean active;
 
-    // private boolean accountExpired;
-
-    // private boolean accountLocked;
-
-    // private boolean credentialsExpired;
-
     private String authorization;
 
     private long currentDate;
-
-    // private String middleName;
-
-    // private String subject;
-
-    // private String phoneNumber;
-
-    private Timezone timezone;
 
     private Set<Organization> organizations;
 
@@ -50,11 +41,7 @@ public class AuthUserDTO {
 
     private String countryCode;
 
-    // private Boolean isBlocked;
-
     private Country country;
-
-    // private Long deviceInfoId;
 
     private Boolean isSuperUser = false;
     
@@ -66,11 +53,6 @@ public class AuthUserDTO {
 
     public Set<RoleDTO> getRoles() {
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
-    }
-
-    public TimezoneDTO getTimezone() {
-        ModelMapper modelMapper = new ModelMapper();
-        return modelMapper.map(timezone, TimezoneDTO.class);
     }
 
     public CountryDTO getCountry() {

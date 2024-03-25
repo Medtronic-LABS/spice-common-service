@@ -61,7 +61,10 @@ public class UserResponseDTO {
             
             private Long level;
 
-            private String groupName;        
+            private String groupName;  
+
+            private String displayName;        
+
     }
 
     public List<RoleDTO> getRoles() {
