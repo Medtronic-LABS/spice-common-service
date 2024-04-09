@@ -114,7 +114,7 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private Timezone timezone;
 
     @Column(name = FieldConstants.SUITE_ACCESS, columnDefinition = "varchar[]")
-    private List<String> suiteAccess = new ArrayList<>();
+    private Set<String> suiteAccess = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)

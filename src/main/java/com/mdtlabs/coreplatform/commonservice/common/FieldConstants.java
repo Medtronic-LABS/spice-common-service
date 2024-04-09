@@ -28,6 +28,7 @@ public final class FieldConstants {
     public static final String IS_ACTIVE = "is_active";
     public static final String USERNAME = "username";
     public static final String PASSWORD = "password";
+
     public static final String USER_ID = "user_id";
     public static final String ROLE_ID = "role_id";
     public static final String ORGANIZATION_ID = "organization_id";

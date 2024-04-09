@@ -27,7 +27,7 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private Long healthFacilityTenantId;
 
-	private Long chifedomTenantId;
+	private Long chiefdomTenantId;
 
 	private List<Long> tenantIds;
 
@@ -42,5 +42,13 @@ public class SearchRequestDTO extends PaginateDTO {
 	private String phoneNumber;
 
 	private Long districtId;
+
+	private Long userId;
+
+	private String newPassword;
+
+	private String oldPassword;
+
+	private String username;
 
 }
