@@ -103,7 +103,7 @@ public class DateUtil {
         DateFormat df = null;
         Date date = null;
         try {
-            if (!CommonUtil.isNull(dateStr, formatStr)) {
+            if (!Objects.isNull(dateStr) && !Objects.isNull(formatStr)) {
                 df = new SimpleDateFormat(formatStr);
                 date = df.parse(dateStr);
                 date = new Date(date.getTime() - Calendar.getInstance().getTimeZone().getOffset(date.getTime()));

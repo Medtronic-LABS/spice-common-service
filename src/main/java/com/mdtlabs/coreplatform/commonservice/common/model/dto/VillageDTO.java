@@ -14,12 +14,17 @@ public class VillageDTO {
 
     private String name;
 
-    private String code;
+    private String villagecode;
 
     private Long chiefdomId;
 
     private Long countryId;
 
     private Long districtId;
+
+    private String chiefdomCode;
+
+    private String districtCode;
+
     
 }
