@@ -1,9 +1,13 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import java.io.Serializable;
+import java.util.List;
+
+import org.hibernate.annotations.Type;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,14 +35,22 @@ public class MetaCodeDetails implements Serializable {
     @Column(name = FieldConstants.NAME)
     private String name;
 
-    @Column(name = FieldConstants.CODE)
-    private String code;
+    @Type(value = JsonBinaryType.class)
+	@Column(name = FieldConstants.CODES, columnDefinition = "jsonb")
+    private List<Code> codes; 
 
-    @Column(name = FieldConstants.SYSTEM)
-    private String system;
+    @Column(name = FieldConstants.TEXT)
+    private String text;
 
-    @Column(name = FieldConstants.DISPLAY)
-    private String display;
+    @Data
+    public static class Code {
+
+        private String code;
+
+        private String system;
+
+        private String display; 
+    } 
 
 }
 

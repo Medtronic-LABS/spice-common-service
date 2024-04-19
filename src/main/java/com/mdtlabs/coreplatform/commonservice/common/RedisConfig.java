@@ -143,8 +143,8 @@ public class RedisConfig {
      * @return RedisTemplate - bean
      */
     @Bean
-    RedisTemplate<String, Map<String, List<MetaCodeDetails>>> redisTemplateForMetaCode() {
-        final RedisTemplate<String, Map<String, List<MetaCodeDetails>>> template = new RedisTemplate<>();
+    RedisTemplate<String, Map<String, MetaCodeDetails>> redisTemplateForMetaCode() {
+        final RedisTemplate<String, Map<String, MetaCodeDetails>> template = new RedisTemplate<>();
         template.setConnectionFactory(connectionFactory());
         template.afterPropertiesSet();
         return template;

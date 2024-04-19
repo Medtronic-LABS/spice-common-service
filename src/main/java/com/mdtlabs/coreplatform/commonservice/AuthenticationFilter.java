@@ -12,6 +12,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -318,10 +319,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             CustomDateSerializer.USER_ZONE_ID = userDto.getTimezone().getOffset();
         }
         UserContextHolder.setUserDto(userDto);
-        if (tenants instanceof List) {
-            List<Long> tenantIds = (List<Long>) tenants;
-            UserTenantsContextHolder.set(tenantIds);
-        }
+        UserTenantsContextHolder.set(userDto.getOrganizations().stream().map(BaseEntity::getId).toList());
         if (null != userDto.getAuthorization()) {
             String username = userDto.getUsername();
             if (username != null) {
