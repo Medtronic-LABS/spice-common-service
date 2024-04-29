@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
@@ -26,7 +27,10 @@ import lombok.Data;
 @Entity
 @Table(name = TableConstants.TABLE_META_CODE_DETAILS)
 public class MetaCodeDetails implements Serializable {
-    
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     @Id
     @Column(name = FieldConstants.ID)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,7 +47,7 @@ public class MetaCodeDetails implements Serializable {
     private String text;
 
     @Data
-    public static class Code {
+    public static class Code implements Serializable{
 
         private String code;
 

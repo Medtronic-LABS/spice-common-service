@@ -183,8 +183,12 @@
 			<artifactId>json</artifactId>
 			<version>20231013</version>
 		</dependency>
-		
-	</dependencies>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+
+    </dependencies>
 
 	<dependencyManagement>
 		<dependencies>

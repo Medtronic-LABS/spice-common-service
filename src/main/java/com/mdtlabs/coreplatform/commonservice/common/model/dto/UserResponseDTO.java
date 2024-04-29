@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
 
@@ -18,6 +19,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
  * 
  */
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserResponseDTO {
     
     private Long id;
@@ -51,6 +53,8 @@ public class UserResponseDTO {
     private UserResponseDTO supervisor;
 
     private List<VillageDTO> villages;
+
+    private Set<Long> healthFacilityIds;
 
     @Data
     public static class RoleDTO {

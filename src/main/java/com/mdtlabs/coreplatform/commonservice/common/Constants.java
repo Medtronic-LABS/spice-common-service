@@ -285,6 +285,7 @@ public final class Constants {
     public static final String ROLE_PROVIDER = "PROVIDER";
     public static final String ROLE_RED_RISK_USER = "RED_RISK_USER";
     public static final String ROLE_COUNSELOR = "COUNSELOR";
+    public static final String ROLE_CHW = "CHW";
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.of(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH,
         ROLE_HEALTH_SCREENER, ROLE_HEALTH_SCREENER, ROLE_HRIO, ROLE_HRIO, ROLE_LAB_TECHNICIAN, ROLE_LAB_TECHNICIAN,
         ROLE_NURSE, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PHARMACIST,
