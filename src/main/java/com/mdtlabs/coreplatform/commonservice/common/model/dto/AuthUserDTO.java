@@ -16,16 +16,16 @@ import lombok.Data;
 
 @Data
 public class AuthUserDTO {
-       private long id;
+
+    private long id;
 
     private String firstName;
-    
-    private String lastName;
 
+    private String lastName;
 
     private String username;
 
-    // private String gender;
+    private String phoneNumber;
 
     private Set<Role> roles = new HashSet<>();
 
@@ -44,9 +44,9 @@ public class AuthUserDTO {
     private Country country;
 
     private Boolean isSuperUser = false;
-    
+
     private Set<String> suiteAccess = new HashSet<>();
-    
+
     private String client;
 
     private String fhirId;
@@ -65,7 +65,9 @@ public class AuthUserDTO {
 
     public Set<AuthOrganizationDTO> getOrganizations() {
         if (!Objects.isNull(this.organizations)) {
-            return this.organizations.stream().map(org -> new ModelMapper().map(org, AuthOrganizationDTO.class)).collect(Collectors.toSet());
+            return this.organizations.stream()
+                    .map(org -> new ModelMapper().map(org, AuthOrganizationDTO.class))
+                    .collect(Collectors.toSet());
         }
         return new HashSet<>();
     }
