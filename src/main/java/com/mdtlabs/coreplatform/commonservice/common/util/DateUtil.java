@@ -51,6 +51,36 @@ public class DateUtil {
     }
 
     /**
+     * this is used to calculate days since particular date
+     *
+     * @param date - input date
+     * @return long - days since past
+     */
+    public static long daysSincePastInWeeks(Date date) {
+        if (null != date) {
+            LocalDate dateBefore = getZonedDateTime(date).toLocalDate();
+            LocalDate dateAfter = getZonedDateTime(new Date()).toLocalDate();
+            return ChronoUnit.WEEKS.between(dateBefore, dateAfter);
+        }
+        return Constants.ZERO;
+    }
+
+    /**
+     * this is used to calculate days since particular date
+     *
+     * @param date - input date
+     * @return long - days since past
+     */
+    public static long daysSincePastInMonths(Date date) {
+        if (null != date) {
+            LocalDate dateBefore = getZonedDateTime(date).toLocalDate();
+            LocalDate dateAfter = getZonedDateTime(new Date()).toLocalDate();
+            return ChronoUnit.MONTHS.between(dateBefore, dateAfter);
+        }
+        return Constants.ZERO;
+    }
+
+    /**
      * This method is used to calculate year since particular date in string.
      *
      * @param dateString - input date string
