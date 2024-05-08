@@ -137,5 +137,5 @@ public final class FieldConstants {
     public static final String SYSTEM = "system";
     public static final String CODES = "codes";
     public static final String TEXT = "text";
-
+    public static final String QUANTITY = "quantity";
 }

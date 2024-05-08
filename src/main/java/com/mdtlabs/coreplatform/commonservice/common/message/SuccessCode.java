@@ -11,8 +11,9 @@ package com.mdtlabs.coreplatform.commonservice.common.message;
  */
 public enum SuccessCode {
 
-	HEALTH_CHECK(9000);
-	
+	HEALTH_CHECK(9000),
+	PRESCRIPTION_SAVE(1011);
+
 	private int key;
 
 	SuccessCode(int key) {

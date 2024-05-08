@@ -46,7 +46,7 @@ public final class TableConstants {
     public static final String TABLE_USER_SUPERVISOR = "user_supervisor";
     public static final String TABLE_OFFLINE_SYNC = "offline_sync";
     public static final String TABLE_META_CODE_DETAILS = "meta_code_details";
-
+    public static final String DOSAGE_FREQUENCY = "dosage_frequency";
 
 
 }
