@@ -25,8 +25,7 @@ public class Logger extends BaseLogger {
      * @return String - prefix log
      */
     private static String getPrefix() {
-        // return MessageFormat.format(LOGGER_01, CommonUtil.getLoggedInEmployeeLog());
-        return "";
+         return MessageFormat.format(LOGGER_01, CommonUtil.getLoggedInEmployeeLog());
     }
     
     /**
@@ -59,7 +58,7 @@ public class Logger extends BaseLogger {
      */
     public static void logError(String message) {
         if (logger.isErrorEnabled()) {
-            // logger.error(MessageFormat.format(LOGGER_012, getPrefix(), CommonUtil.getLoggedInEmployeeLog(), message));
+             logger.error(MessageFormat.format(LOGGER_012, getPrefix(), CommonUtil.getLoggedInEmployeeLog(), message));
         }
     }
 

@@ -161,7 +161,7 @@ public class CommonUtil {
      * @return UserDTO - Logged in employee object.
      */
     public static UserDTO getLoggedInUser() {
-        return new UserDTO();
+        return Objects.isNull(UserContextHolder.getUserDto()) ? new UserDTO() : UserContextHolder.getUserDto();
     }
 
     /**
