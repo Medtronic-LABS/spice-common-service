@@ -438,7 +438,6 @@ public final class Constants {
     
     public static final String IS_PASSWORD_SET = "isPasswordSet";
     public static final List<String> TEMPLATE_LIST = null;
-    public static final String JOB_USER="superuser@test.com";
     public static final String SPICE_SERVICE = "SPICE_SERVICE";
     public static final String ADMIN_SERVICE = "ADMIN_SERVICE";
     public static final String USER_SERVICE = "USER_SERVICE";
