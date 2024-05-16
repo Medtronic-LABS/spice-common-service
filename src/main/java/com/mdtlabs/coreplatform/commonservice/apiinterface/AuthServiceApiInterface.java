@@ -2,6 +2,9 @@ package com.mdtlabs.coreplatform.commonservice.apiinterface;
 
 import feign.FeignException;
 import feign.Headers;
+
+import java.util.Map;
+
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.MultiValueMap;
@@ -24,4 +27,7 @@ public interface AuthServiceApiInterface {
 
     @PostMapping("/remove-token/{username}/{userId}")
     void deleteUserToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client, @PathVariable("username") String username, @PathVariable("userId") Long userId) throws FeignException;
+
+    @PostMapping("/users-remove-token")
+    void deleteUsersToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client, Map<Long, String> usernameIdMap) throws FeignException;
 }
