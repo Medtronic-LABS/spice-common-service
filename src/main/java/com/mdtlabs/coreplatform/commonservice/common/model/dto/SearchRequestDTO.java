@@ -35,7 +35,7 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private List<String> metaNames;
 
-	private List<String> workflowNames;
+	private List<Long> workflowIds;
 
 	private boolean isTenantBased;
 
@@ -51,4 +51,4 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private String username;
 
-}
+	}
