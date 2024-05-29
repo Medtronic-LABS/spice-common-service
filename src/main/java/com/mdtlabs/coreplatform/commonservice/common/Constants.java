@@ -446,6 +446,7 @@ public final class Constants {
     public static final String NOTIFICATION_SERVICE = "NOTIFICATION_SERVICE";
     public static final String OFFLINE_SERVICE = "OFFLINE_SERVICE";
     public static final String FHIR_MAPPER_SERVICE = "FHIR_MAPPER_SERVICE";
+    public static final String CQL_SERVICE = "CQL_SERVICE";
     public static final String OPEN_URI = "OPEN_URI";
     public static final String API_PERMISSION = "API_PERMISSION";
     public static final String API_PERMISSION_KEY = "api_permission";
