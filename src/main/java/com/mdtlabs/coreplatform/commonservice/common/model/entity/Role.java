@@ -1,15 +1,22 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Objects;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 import org.springframework.security.core.GrantedAuthority;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import lombok.Data;
@@ -33,6 +40,11 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 
 	@Column(name = FieldConstants.ROLE_GROUP_NAME)
 	private String groupName;
+
+	@OneToMany(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
+    @JoinColumn(name = FieldConstants.ROLE_ID)
+	private List<CountryRole> countryRoles;
 
     /** 
 	 * @return the name property (getAuthority required by Acegi's GrantedAuthority
@@ -77,5 +89,10 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
         return result;
     }
 
-    
+	public String getDisplayName() {
+		if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty()) {
+			return this.countryRoles.stream().filter(countryRole -> countryRole.getCountryId().equals(UserContextHolder.getUserDto().getCountry().getId())).findFirst().get().getDisplayName();
+		}
+		return this.displayName;
+	}  
 }

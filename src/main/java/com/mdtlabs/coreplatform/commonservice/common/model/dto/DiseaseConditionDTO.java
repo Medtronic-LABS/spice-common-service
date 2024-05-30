@@ -22,4 +22,6 @@ public class DiseaseConditionDTO implements Serializable {
     
     private Integer displayOrder;
 
+    private String value;
+
 }

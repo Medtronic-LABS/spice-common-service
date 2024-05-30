@@ -10,7 +10,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
 
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.CountryRole;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 
@@ -56,27 +58,12 @@ public class UserResponseDTO {
 
     private Set<Long> healthFacilityIds;
 
-    @Data
-    public static class RoleDTO {
-        
-            private Long id;
-
-            private String name;
-            
-            private Long level;
-
-            private String groupName;  
-
-            private String displayName;        
-
-    }
-
-    public List<RoleDTO> getRoles() {
+    public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
             return new ArrayList<>();
         }
-		return roles.stream().map(role -> mapper.map(role, RoleDTO.class)).toList();
+		return roles.stream().map(role -> mapper.map(role, RoleResponseDTO.class)).toList();
 	}
 
     public List<OrganizationDTO> getOrganizations() {
