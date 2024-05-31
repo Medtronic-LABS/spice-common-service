@@ -569,12 +569,30 @@ public class DateUtil {
         return (int) weeks;
     }
 
+    /**
+     * This method is used to add a specified number of minutes to the current date.
+     *
+     * @param minutes The number of minutes to add to the current date.
+     * @return A Date object representing the new date after adding the specified number of minutes to the current date.
+     */
     public static Date addMinutesToCurrentDate(int minutes) {
         Date date = new Date();
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.MINUTE, minutes);
         return cal.getTime();
+    }
+
+    /**
+     * This method is used to add a specified number of days to the current date.
+     *
+     * @param days The number of days to add to the current date.
+     * @return A Date object representing the new date after adding the specified number of days to the current date.
+     */
+    public static Date addDaysToCurrentDate(int days) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+        return calendar.getTime();
     }
 
 }
