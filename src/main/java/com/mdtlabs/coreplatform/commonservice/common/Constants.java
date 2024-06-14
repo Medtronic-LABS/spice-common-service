@@ -189,6 +189,7 @@ public final class Constants {
     public static final String IS_ACTIVE = "isActive";
     public static final String SEARCH_TERM_FIELD = "searchTerm";
     public static final String TENANT_IDS = "tenantIds";
+    public static final String COUNTRY_ID = "countryId";
     public static final String ENTITY_LIST = "entityList";
 
     // Tenant
