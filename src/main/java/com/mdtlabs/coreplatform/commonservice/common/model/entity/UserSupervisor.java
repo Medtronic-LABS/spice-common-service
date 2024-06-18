@@ -11,7 +11,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_USER_SUPERVISOR)
-public class UserSupervisor extends TenantBaseEntity {
+public class UserSupervisor extends BaseEntity {
     
     @Column(name = FieldConstants.USER_ID)
     private Long userId;
@@ -19,10 +19,9 @@ public class UserSupervisor extends TenantBaseEntity {
     @Column(name = FieldConstants.SUPERVISOR_ID)
     private Long supervisorId;
 
-    public UserSupervisor(Long userId, Long supervisorId, Long tenantId) {
+    public UserSupervisor(Long userId, Long supervisorId) {
         this.userId = userId;
         this.supervisorId = supervisorId;
-        super.tenantId = tenantId;
     }
 
     public UserSupervisor() {
