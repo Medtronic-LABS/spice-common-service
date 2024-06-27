@@ -191,6 +191,7 @@ public final class Constants {
     public static final String TENANT_IDS = "tenantIds";
     public static final String COUNTRY_ID = "countryId";
     public static final String ENTITY_LIST = "entityList";
+    public static final String VALUE = "value";
 
     // Tenant
     public static final String AUTHORIZATION_HEADER = "Authorization";
@@ -462,4 +463,31 @@ public final class Constants {
     public static final String USER_SERVICE_OPENAPI_TITLE="User Service API";
     public static final String OPEN_API_VERSION="1.0.0";
 
+    // Digimiles sms
+    public static final String USERNAME_URL = "?username=";
+    public static final String PASSWORD_URL = "&password=";
+    public static final String TYPE_URL = "&type=";
+    public static final String MESSAGE_URL = "&message=";
+    public static final String DLR_URL = "&dlr=";
+    public static final String DESTINATION_URL = "&destination=";
+    public static final String SOURCE_URL = "&source=";
+    public static final Map<String, String> RESPONSE_CODES = Map.ofEntries(
+        Map.entry("1701", " Success, Message Submitted successfully"),
+        Map.entry("1702", "Invalid URL Error"),
+        Map.entry("1703", "Invalid value in username or password field"),
+        Map.entry("1704", "Invalid value in \"type\" field"),
+        Map.entry("1705", "Invalid Message"),
+        Map.entry("1706", "Invalid Destination"),
+        Map.entry("1707", "Invalid Source (Sender)"),
+        Map.entry("1708", "Invalid value for \"dlr\" field"),
+        Map.entry("1709", "User validation failed"),
+        Map.entry("1710", "Internal Error"),
+        Map.entry("1725", "Insufficient Credit"),
+        Map.entry("1728", "Spam message content"),
+        Map.entry("1742", "Number blocked at operator end")
+    );
+    public static final String SUCCESS_CODE_DIGIMILES = "1701";
+    public static final String DIGIMILES_REGEX = "\\|";
+    public static final String SMS = "sms";
+    public static final String URL= "url";
 }
