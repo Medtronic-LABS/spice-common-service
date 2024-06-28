@@ -18,17 +18,17 @@ public class VillageDTO {
 
     private String villagecode;
 
-    private Long chiefdomId;
+    private Long subCountyId;
 
     private Long userId;
 
     private Long countryId;
 
-    private Long districtId;
+    private Long countyId;
 
-    private String chiefdomCode;
+    private String subCountyCode;
 
-    private String districtCode;
+    private String countyCode;
 
     public VillageDTO(Long id, String name, Long userId) {
         this.name = name;

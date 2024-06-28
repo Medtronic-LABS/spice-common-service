@@ -4,9 +4,9 @@ import java.util.List;
 
 import lombok.Data;
 
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.Chiefdom;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.District;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.County;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.SubCounty;
 
 @Data
 public class HealthFacilityRequestDTO {
@@ -23,9 +23,9 @@ public class HealthFacilityRequestDTO {
     
     private String address;
 
-    private District district;
+    private County county;
 
-    private Chiefdom chiefdom;
+    private SubCounty subCounty;
 
     private String cityName;
 

@@ -1,10 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import lombok.Data;
@@ -15,15 +12,15 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 /**
  * <p>
- * The District class represents a district entity with properties such as name, code, and a reference
+ * The County class represents a county entity with properties such as name, code, and a reference
  * to a country entity.
  * </p>
  */
 @Entity
-@Table(name = TableConstants.TABLE_DISTRICT)
+@Table(name = TableConstants.TABLE_COUNTY)
 @Data
 @NoArgsConstructor
-public class District extends TenantBaseEntity {
+public class County extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
     private String name;
@@ -34,10 +31,10 @@ public class District extends TenantBaseEntity {
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
 
-    public District(String name) {
+    public County(String name) {
         this.name = name;
     }
-    public District(String name, String code, Long countryId, Long tenantId) {
+    public County(String name, String code, Long countryId, Long tenantId) {
         this.name = name;
         this.code = code;
         this.countryId = countryId;
