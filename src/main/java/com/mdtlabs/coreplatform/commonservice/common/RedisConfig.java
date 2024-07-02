@@ -17,7 +17,6 @@ import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSeriali
 import org.springframework.data.redis.serializer.RedisSerializationContext.SerializationPair;
 import redis.clients.jedis.JedisPoolConfig;
 
-import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.MetaDataDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.MetaCodeDetails;
 
@@ -73,8 +72,7 @@ public class RedisConfig {
      */
     @Bean
     public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
-        return builder -> builder.withCacheConfiguration(Constants.TOKENS,
-                RedisCacheConfiguration.defaultCacheConfig());
+        return builder -> builder.withCacheConfiguration(Constants.TOKENS, RedisCacheConfiguration.defaultCacheConfig());
     }
 
     /**
