@@ -14,13 +14,24 @@ import java.util.LinkedList;
 import java.util.List;
 
 /**
+ * <p>
  * Deserialize the granted authority values in user service.
- * 
- * @author Vigneshkumar Created on 30 Jun 2022
- * 
+ * </p>
+ *
+ * @author Karthick Murugesan Created on Jan 11, 2024
  */
 public class CustomAuthorityDeserializer extends JsonDeserializer<Object> {
 
+	/**
+	 * <p>
+	 * Deserializes the JSON data from the user service into a list of GrantedAuthority objects.
+	 * </p>
+	 *
+	 * @param jsonParser The JsonParser that provides access to the JSON data.
+	 * @param deserializationContext The DeserializationContext that provides contextual information during deserialization.
+	 * @return A list of GrantedAuthority objects that represent the authorities granted to a user.
+	 * @throws IOException If an input or output exception occurred.
+	 */
 	@Override
 	public Object deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
 		ObjectMapper mapper = (ObjectMapper) jsonParser.getCodec();

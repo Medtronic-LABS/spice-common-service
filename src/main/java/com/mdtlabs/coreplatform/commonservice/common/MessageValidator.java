@@ -18,23 +18,24 @@ import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
  * from the application.properties file.
  * </p>
  * 
- * @author Vigneshkumar created on Jun 30, 2022
+ * @author Karthick Murugesan created on Jan 11, 2024
  *
  */
 public class MessageValidator {
 
 	private static MessageValidator messageValidator;
-
 	public static final String SUCCESS_PROPERTIES = "/success_messages.properties";
 	public static final String ERROR_PROPERTIES = "/error_messages.properties";
 
 	/**
-	 * <h1>Message validator singleton.</h1>
+	 * <p>
+	 * Message validator singleton.
+	 * </p>
 	 * <p>
 	 * Creating singleton for message validator.
 	 * </p>
-	 * 
-	 * @return - returns the message validator.
+	 *
+	 * @return returns the message validator.
 	 */
 	public static synchronized MessageValidator getInstance() {
 		if (messageValidator == null) {
@@ -44,10 +45,12 @@ public class MessageValidator {
 	}
 
 	/**
+	 * <p>
 	 * To get property file with respect to type
-	 * 
-	 * @param type - success or error type is passed
-	 * @return - property file name
+	 * </p>
+	 *
+	 * @param type success or error type is passed
+	 * @return property file name
 	 */
 	private String getPropertyFileByType(String type) {
 		String propFileName = ERROR_PROPERTIES;
@@ -58,11 +61,12 @@ public class MessageValidator {
 	}
 
 	/**
-	 * <h1>Get Message from SUCCESS_ERROR_PROPERTIES file based on the message key.
-	 * </h1>
-	 * 
-	 * @param messageKey - message key is passed in this attribute.
-	 * @return - returns the constructed message.
+	 * <p>
+	 * Get Message from SUCCESS_ERROR_PROPERTIES file based on the message key.
+	 * </p>
+	 *
+	 * @param messageKey message key is passed in this attribute.
+	 * @return returns the constructed message.
 	 */
 	public String getMessage(String messageKey, String type) {
 		final Properties configProp = new Properties();
@@ -78,13 +82,14 @@ public class MessageValidator {
 	}
 
 	/**
-	 * <h1>Get Message from SUCCESS_ERROR_PROPERTIES file based on the message key.
-	 * </h1>
-	 * 
-	 * @param messageKey - code or message key is passed in this attribute.
-	 * @param arg        - value to be appended with the chat message is passed in
+	 * <p>
+	 * Get Message from SUCCESS_ERROR_PROPERTIES file based on the message key.
+	 * </p>
+	 *
+	 * @param messageKey code or message key is passed in this attribute.
+	 * @param arg        value to be appended with the chat message is passed in
 	 *                   this attribute.
-	 * @return - returns the message constructed as response for chat.
+	 * @return returns the message constructed as response for chat.
 	 */
 	public String getMessage(String messageKey, String type, String... arg) {
 		final Properties configProp = new Properties();
@@ -100,13 +105,14 @@ public class MessageValidator {
 	}
 
 	/**
-	 * <h1>Get Message from SUCCESS_ERROR_PROPERTIES file based on the message key.
-	 * </h1>
-	 * 
-	 * @param messageKey - code or message key is passed in this attribute.
-	 * @param arg        - value to be appended with the chat message is passed in
+	 * <p>
+	 * Get Message from SUCCESS_ERROR_PROPERTIES file based on the message key.
+	 * </p>
+	 *
+	 * @param messageKey code or message key is passed in this attribute.
+	 * @param arg        value to be appended with the chat message is passed in
 	 *                   this attribute.
-	 * @return - returns the message constructed as response for chat.
+	 * @return returns the message constructed as response for chat.
 	 */
 	public String getMessage(String messageKey, String type, List<String> arg) {
 		final Properties configProp = new Properties();
@@ -123,12 +129,14 @@ public class MessageValidator {
 	}
 
 	/**
-	 * <h1>Getting Error Message With the Arguments.</h1>
-	 * 
-	 * @param messageKey -message key is passed in this attribute.
-	 * @param arg        - value to be appended with the error message is passed in
+	 * <p>
+	 * Getting Error Message With the Arguments.
+	 * </p>
+	 *
+	 * @param messageKey message key is passed in this attribute.
+	 * @param arg        value to be appended with the error message is passed in
 	 *                   this attribute.
-	 * @return - returns the constructed message.
+	 * @return returns the constructed message.
 	 */
 	public String getMessage(String messageKey, String type, String arg) {
 		final Properties configProp = new Properties();
@@ -144,6 +152,14 @@ public class MessageValidator {
 		return arguments;
 	}
 
+	/**
+	 * <p>
+	 * Retrieves a list of messages from a properties file based on the type.
+	 * </p>
+	 *
+	 * @param type The type of messages to retrieve (e.g., "success" or "error").
+	 * @return A list of messages from the properties file.
+	 */
 	public List<String> getMessage(String type) {
 		final String propFileName = getPropertyFileByType(type);
 		List<String> instructions = new ArrayList<>();

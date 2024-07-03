@@ -16,15 +16,23 @@ import org.slf4j.LoggerFactory;
 import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 
+/**
+ * <p>
+ * String utils for string validation etc.
+ * </p>
+ *
+ * @author Karthick Murugesan created on Jan 11, 2024
+ */
 public class StringUtil {
     
     private static final Logger logger = LoggerFactory.getLogger(StringUtil.class);
-	
+
 	/**
-	 * Used to convert the date to string format.
+	 * Converts a Date object into a string representation.
+	 * The format used for the conversion is specified in Constants.DATE_FORMAT_DD_MM_YYYY.
 	 *
-	 * @param date - date to be converted to string
-	 * @return String - string converted date
+	 * @param date The Date object to be converted into a string.
+	 * @return A string representation of the date. If the provided date is null, returns null.
 	 */
 	public static String convertToDateString(Date date) {
 		String dateString = null;
@@ -37,13 +45,13 @@ public class StringUtil {
 
 		return dateString;
 	}
-	
+
 	/**
-	 * This method is used to get date string
-	 * 
-	 * @param date      - input date
-	 * @param formatStr - format type of string
-	 * @return String - date string
+	 * Converts a Date object into a string representation using the provided format.
+	 *
+	 * @param date The Date object to be converted into a string.
+	 * @param formatStr The format to be used for the conversion.
+	 * @return A string representation of the date. If the provided date or format is null, returns null.
 	 */
 	public static String getDateString(Date date, String formatStr) {
 		String dateStr = null;
@@ -60,11 +68,12 @@ public class StringUtil {
 	}
 
 	/**
-	 * Used to get the date string using specific format
-	 * 
-	 * @param date      - input date
-	 * @param formatStr - format type
-	 * @return String - formatted date string
+	 * Formats a date string into a specific format.
+	 *
+	 * @param date The date string to be formatted.
+	 * @param formatStr The format to be used for formatting the date string.
+	 * @return A string representing the formatted date string.
+	 *         If the provided date string or format is null, returns null.
 	 */
 	public static String getFormattedDateString(String date, String formatStr) {
 		Date formattedDate = null;
@@ -81,20 +90,21 @@ public class StringUtil {
 	}
 
 	/**
-	 * This method is used to get date string
-	 * 
-	 * @param date - input date
-	 * @return String - date string
+	 * Converts a Date object into a string representation using the JSON date format.
+	 *
+	 * @param date The Date object to be converted into a string.
+	 * @return A string representation of the date. If the provided date is null, returns null.
 	 */
 	public static String getDateString(Date date) {
 		return getDateString(date, Constants.JSON_DATE_FORMAT);
 	}
-	
+
 	/**
-	 * Used to get list of comma separeted values.
+	 * Converts a list of values into a comma-separated string.
 	 *
-	 * @param listOfValues - input list
-	 * @return String - comman separated value
+	 * @param listOfValues The list of values to be converted into a string.
+	 * @return A string representing the list of values separated by commas.
+	 *         If the provided list is null, returns an empty string.
 	 */
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static String getCommaSepratedValues(List listOfValues) {
@@ -104,10 +114,13 @@ public class StringUtil {
 	}
 
 	/**
-	 * Used to get the object value as a string
-	 * 
-	 * @param object - input object
-	 * @return String - string converted from object value
+	 * Converts an object into a string representation.
+	 * The method handles different types of objects including String, Integer, Long, Double, Float, and Boolean.
+	 * If the object is not of any of these types, it uses the object's toString method.
+	 * If the object is null, it returns an empty string.
+	 *
+	 * @param object The object to be converted into a string.
+	 * @return A string representation of the object. If the provided object is null, returns an empty string.
 	 */
 	public static String getObjectValueAsString(Object object) {
 		String value = Constants.EMPTY;
@@ -138,13 +151,11 @@ public class StringUtil {
 
 
 	/**
-	 * <p>
-	 * Common method to append string using the ${@code StringJoiner} and return as
-	 * combine string.
-	 * </p>
+	 * Constructs a string by appending the provided strings with a space in between each string.
+	 * The method uses the StringJoiner class with a space as the delimiter.
 	 *
-	 * @param args - Get list of string.
-	 * @return String - Combine the string using String Joiner and return as string.
+	 * @param args The strings to be appended.
+	 * @return A string representing the appended strings with a space in between each string.
 	 */
 	public static String constructString(String... args) {
 		StringJoiner buildString = new StringJoiner(Constants.SPACE);
@@ -153,15 +164,13 @@ public class StringUtil {
 		}
 		return buildString.toString();
 	}
-	
+
 	/**
-	 * <p>
-	 * Common method to append string using the ${@code StringJoiner} and return as
-	 * combine string.
-	 * </p>
+	 * Constructs a string by appending the provided strings without any delimiter.
+	 * The method uses the StringJoiner class with an empty string as the delimiter.
 	 *
-	 * @param args - Get list of string.
-	 * @return String - Combine the string using String Joiner and return as string.
+	 * @param args The strings to be appended.
+	 * @return A string representing the appended strings without any delimiter.
 	 */
 	public static String concatString(String... args) {
 		StringJoiner buildString = new StringJoiner(Constants.EMPTY);
@@ -170,15 +179,14 @@ public class StringUtil {
 		}
 		return buildString.toString();
 	}
-	
+
 
 	/**
-	 * <p>
-	 * Used to construct a list from group strings.
-	 * </p>
-	 * 
-	 * @param args - input arguments
-	 * @return List<String> - converted list of string
+	 * Constructs a list from a group of strings.
+	 * The method uses the Collections.addAll method to add each string to the list.
+	 *
+	 * @param args The strings to be added to the list.
+	 * @return A list containing the provided strings.
 	 */
 	public static List<String> constructListFromGroupOfString(String... args) {
 		List<String> buildList = new ArrayList<>();
@@ -189,10 +197,12 @@ public class StringUtil {
 	}
 
 	/**
-	 * Used to convert time from double to string
-	 * 
-	 * @param time - input time
-	 * @return String - converted time
+	 * Converts a time from double to string.
+	 * The method replaces ".5" with ":30" and ".0" with ":00" in the string representation of the double.
+	 * If the hour part of the time string is a single digit, it prepends a zero to it.
+	 *
+	 * @param time The time to be converted into a string.
+	 * @return A string representing the time. If the provided time is null, returns null.
 	 */
 	public static String convertTimeDoubleToString(Double time) {
 		String timeString = time.toString().replace(".5", ":30").replace(".0", ":00");
@@ -202,11 +212,15 @@ public class StringUtil {
 	}
 
 	/**
-	 * This method is used to parse email template
-	 * 
-	 * @param htmlTemplate - html template structure
-	 * @param data         - content of email
-	 * @return String - parsed html template
+	 * Parses an email template by replacing placeholders with corresponding values from a map.
+	 * The placeholders in the template are in the format "{{key}}", where "key" is a key in the provided map.
+	 * The method replaces each placeholder with the value associated with the key in the map.
+	 * If the provided map is null or empty, the method returns the original template without any modifications.
+	 *
+	 * @param htmlTemplate The email template containing placeholders to be replaced.
+	 * @param data A map containing the keys and values to be used for replacing the placeholders in the template.
+	 * @return A string representing the parsed email template with placeholders replaced by the corresponding values from the map.
+	 *         If the provided map is null or empty, returns the original template.
 	 */
 	public static String parseEmailTemplate(String htmlTemplate, Map<String, String> data) {
 		if (data != null && !data.isEmpty()) {

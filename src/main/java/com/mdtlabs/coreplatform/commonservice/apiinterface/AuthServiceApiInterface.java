@@ -15,9 +15,17 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 
+/**
+ * <p>
+ * This an interface class in which you can implemented this class in any
+ * class.
+ * </p>
+ *
+ * @author Maria Antony Praveen created on Mar 04, 2024
+ */
 @FeignClient(name = "auth-service", url = "${auth-service}")
 public interface AuthServiceApiInterface {
-    
+
     @PostMapping("/authenticate")
     public ContextsDTO validateToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client) throws FeignException;
 

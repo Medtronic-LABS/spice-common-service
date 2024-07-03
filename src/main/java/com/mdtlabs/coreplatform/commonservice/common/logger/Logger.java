@@ -10,7 +10,7 @@ import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
  * Logger level with custom message.
  * </p>
  *
- * @author Vigneshkumar created on Jun 30, 2022
+ * @author Karthick Murugesan created on Jan 11, 2024
  *
  */
 public class Logger extends BaseLogger {
@@ -20,16 +20,20 @@ public class Logger extends BaseLogger {
     private static final String LOGGER_ERROR_01 = "{0} - Error Code : {1}";
 
     /**
+     * <p>
      * This method is used to get the prefix part of log.
+     * </p>
      *
      * @return String - prefix log
      */
     private static String getPrefix() {
          return MessageFormat.format(LOGGER_01, CommonUtil.getLoggedInEmployeeLog());
     }
-    
+
     /**
+     * <p>
      * This method is used to log debug part.
+     * </p>
      *
      * @param message - content of log
      * @param aClass  - entity class
@@ -41,7 +45,9 @@ public class Logger extends BaseLogger {
     }
 
     /**
+     * <p>
      * This method is used to log debug part.
+     * </p>
      *
      * @param message - content of log
      */
@@ -52,7 +58,9 @@ public class Logger extends BaseLogger {
     }
 
     /**
+     * <p>
      * This method is used to log error part.
+     * </p>
      *
      * @param message - content of log
      */
@@ -63,10 +71,12 @@ public class Logger extends BaseLogger {
     }
 
     /**
+     * <p>
      * This method is used to log error part with code.
+     * </p>
      *
      * @param statusCode - code of error on status
-     * @param message     - content of log
+     * @param message    - content of log
      */
     public static void logError(String statusCode, String message) {
         if (logger.isErrorEnabled()) {
@@ -74,9 +84,11 @@ public class Logger extends BaseLogger {
             logger.error(message);
         }
     }
-    
+
     /**
+     * <p>
      * This method is used to log error part.
+     * </p>
      *
      * @param exception - trace of exception
      */
@@ -85,9 +97,11 @@ public class Logger extends BaseLogger {
             logger.error(MessageFormat.format(LOGGER_01, getPrefix(), exception.getMessage()), exception);
         }
     }
-    
+
     /**
+     * <p>
      * This method is used to log error part with message.
+     * </p>
      *
      * @param message   - content of log
      * @param exception - trace of exception
@@ -99,7 +113,9 @@ public class Logger extends BaseLogger {
     }
 
     /**
+     * <p>
      * This method is used to log info part.
+     * </p>
      *
      * @param message - content of log
      * @param aClass  - class entity
@@ -111,7 +127,9 @@ public class Logger extends BaseLogger {
     }
 
     /**
-     * This method is used to get log info part.
+     * <p>
+     * This method is used to log warning part.
+     * </p>
      *
      * @param message - content of log
      */
@@ -122,7 +140,9 @@ public class Logger extends BaseLogger {
     }
 
     /**
+     * <p>
      * This method is used to log warning part.
+     * </p>
      *
      * @param message - content of log
      */
@@ -131,9 +151,15 @@ public class Logger extends BaseLogger {
             logger.warn(MessageFormat.format(LOGGER_01, getPrefix(), message));
         }
     }
-
-    /**
+/**
      * This method is used to log trace part.
+     *
+     * @param message - content of log
+     */
+    /**
+     * <p>
+     * This method is used to log trace part.
+     * </p>
      *
      * @param message - content of log
      */

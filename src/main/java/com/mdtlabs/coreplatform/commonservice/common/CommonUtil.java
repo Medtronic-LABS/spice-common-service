@@ -28,17 +28,19 @@ import lombok.NoArgsConstructor;
  * Common utils for date diff, data validation etc.
  * </p>
  * 
- * @author Vigneshkumar created on Jun 30, 2022
+ * @author Karthick Murugesan created on Jan 11, 2024
  *
  */
 @NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class CommonUtil {
 
     /**
+     * <p>
      * Used to check null condition
+     * </p>
      *
-     * @param pObj - object to be checked
-     * @return boolean - true or false on null check
+     * @param pObj object to be checked
+     * @return boolean  true or false on null check
      */
     public static boolean isNull(Object... pObj) {
         Boolean isNull = false;
@@ -66,20 +68,23 @@ public class CommonUtil {
     }
 
     /**
+     * <p>
      * Used to check not null condition
+     * </p>
      *
-     * @param pObj - object to be checked
-     * @return boolean - true or false on null check
+     * @param pObj object to be checked
+     * @return boolean  true or false on null check
      */
     public static boolean isNotNull(Object... pObj) {
         return !isNull(pObj);
     }
 
     /**
-     * Used to get list of comma separeted string values.
+     * Converts a comma-separated string into a list of strings.
      *
-     * @param commaSepratedValues - input string
-     * @return List<String> - list of string values
+     * @param commaSepratedValues The comma-separated string to be converted.
+     * @return A list of strings obtained by splitting the input string at each comma.
+     *         If the provided string is null, returns null.
      */
     public static List<String> getListOfStringValues(String commaSepratedValues) {
         List<String> listOfValues = null;
@@ -89,13 +94,12 @@ public class CommonUtil {
         return listOfValues;
     }
 
-
     /**
-     * This method is used to get rounded value
-     * 
-     * @param value     - input value
-     * @param precision - number of digits to round off
-     * @return double - rounded off value
+     * Rounds a given double value to a specified number of decimal places.
+     *
+     * @param value The double value to be rounded.
+     * @param precision The number of decimal places to which the value should be rounded.
+     * @return The rounded double value. If an exception occurs during rounding, the original value is returned.
      */
     public static double getRoundedValue(double value, int precision) {
         try {
@@ -107,29 +111,35 @@ public class CommonUtil {
     }
 
     /**
-     * This method is used to get rounded value
-     * 
-     * @param value - input value
-     * @return double - rounded off value
+     * Rounds a given double value to one decimal place.
+     *
+     * @param value The double value to be rounded.
+     * @return The rounded double value. If an exception occurs during rounding, the original value is returned.
      */
     public static double getRoundedValue(double value) {
         return getRoundedValue(value, Constants.ONE);
     }
 
     /**
-     * Used to get current time stamp
-     * 
-     * @return String - timestamp
+     * Retrieves the current timestamp in a specific format.
+     *
+     * @return A string representing the current timestamp in the format specified by Constants.CURRENT_TIMESTAMP_DATE_FORMAT.
      */
     public static String getCurrentTimeStamp() {
         return new SimpleDateFormat(Constants.CURRENT_TIMESTAMP_DATE_FORMAT).format(new Date());
     }
 
     /**
-     * Used to convert time from string to double
-     * 
-     * @param time - input time string
-     * @return Double - converted double value
+     * <p>
+     * Converts a time string into a double representation.
+     * The method replaces ":30" with ".5" and ":00" with ".0" in the input string, and then parses the result as a double.
+     * This is useful for converting time strings of the format "HH:MM" into decimal hours.
+     * </p>
+     *
+     * @param time The time string to be converted. Must be in the format "HH:MM".
+     * @return A double representation of the time. If the input string is "HH:30", the returned value will be "HH.5".
+     *         If the input string is "HH:00", the returned value will be "HH.0".
+     *         If an exception occurs during parsing, a NumberFormatException will be thrown.
      */
     public static Double convertTimeStringToDouble(String time) {
         return Double.parseDouble(time.replace(":30", ".5").replace(":00", ".0"));
@@ -138,11 +148,11 @@ public class CommonUtil {
     /**
      * <p>
      * Get the logged in employee from the spring {@code SecurityContextHolder} and
-     * construct the string with format '[employeId - employeeCompanyId]'.
+     * construct the string with format '[employeeId  employeeCompanyId]'.
      * </p>
      *
-     * @return String - Logged in employee as string with format '[employeId -
-     *         employeeCompanyId]'.
+     * @return String  Logged in employee as string with format '[employeeId
+     * employeeCompanyId]'.
      */
     public static String getLoggedInEmployeeLog() {
         UserDTO user = getLoggedInUser();
@@ -158,19 +168,19 @@ public class CommonUtil {
      * Get the logged in employee from the spring
      * </p>
      *
-     * @return UserDTO - Logged in employee object.
+     * @return UserDTO  Logged in employee object.
      */
     public static UserDTO getLoggedInUser() {
         return Objects.isNull(UserContextHolder.getUserDto()) ? new UserDTO() : UserContextHolder.getUserDto();
     }
 
     /**
-     * <p>
-     * This method returns the http entity for the current user This entity is used
-     * across for calling rest services
-     * </p>
-     * 
-     * @return HttpEntity<String> - current entity
+     * Constructs an HttpEntity object with the current user's authorization token as a header.
+     * The constructed HttpEntity can be used for making authenticated HTTP requests.
+     *
+     * @return An HttpEntity object with the current user's authorization token as a header.
+     *         The header key is HttpHeaders.AUTHORIZATION.
+     *         The header value is a concatenation of Constants.BEARER and the current user's authorization token.
      */
     public static HttpEntity<String> getCurrentEntity() {
         HttpHeaders headers = new HttpHeaders();
@@ -180,11 +190,11 @@ public class CommonUtil {
     }
 
     /**
-     * This method is used to create pagination
-     * 
-     * @param count            - size of entity
-     * @param gridDisplayValue - grid display value
-     * @return int - pagination
+     * Creates pagination for a given count of items and a specified grid display value.
+     *
+     * @param count The total count of items to be paginated.
+     * @param gridDisplayValue The number of items to be displayed per page.
+     * @return The total number of pages required to display all items. If there is a remainder when dividing the total count by the grid display value, an additional page is added.
      */
     public static int createPagination(int count, int gridDisplayValue) {
         int totalPageNumber = count / gridDisplayValue;
@@ -193,9 +203,11 @@ public class CommonUtil {
     }
 
     /**
+     * <p>
      * Validate the given string has only letters and numbers
-     * 
-     * @param values
+     * </p>
+     *
+     * @param values listValues
      * @return Boolean
      */
     public static boolean validatePatientSearchData(List<String> values) {
@@ -204,10 +216,11 @@ public class CommonUtil {
     }
 
     /**
-     * Validate the email
-     * 
-     * @param email
-     * @return Boolean
+     * Validates an email address against a predefined regular expression.
+     *
+     * @param email The email address to be validated.
+     * @return true if the email address is valid according to the regular expression defined in Constants.EMAIL_REGEX.
+     *         false otherwise.
      */
     public static boolean validateEmail(String email) {
         Pattern pattern = Pattern.compile(Constants.EMAIL_REGEX);
@@ -216,10 +229,11 @@ public class CommonUtil {
     }
 
     /**
-     * Validate the phone number for all country formats
-     * 
-     * @param phoneNo
-     * @return Boolean
+     * Validates a phone number against a predefined regular expression.
+     *
+     * @param phoneNo The phone number to be validated.
+     * @return true if the phone number is valid according to the regular expression defined in Constants.PHONE_NUMBER_REGEX.
+     *         false otherwise.
      */
     public static boolean validatePhoneNumber(String phoneNo) {
         Pattern pattern = Pattern.compile(Constants.PHONE_NUMBER_REGEX);
@@ -228,8 +242,10 @@ public class CommonUtil {
     }
 
     /**
+     * <p>
      * To get the user auth token
-     * 
+     * </p>
+     *
      * @return String
      */
     public static String getAuthToken() {
@@ -237,8 +253,10 @@ public class CommonUtil {
     }
 
     /**
+     * <p>
      * To get the user client
-     * 
+     * </p>
+     *
      * @return String
      */
     public static String getClient() {
@@ -247,10 +265,12 @@ public class CommonUtil {
 
 
     /**
+     * <p>
      * Validate the given string with the given regex
-     * 
-     * @param searchTerm
-     * @param searchRegex
+     * </p>
+     *
+     * @param searchTerm  searchTerm
+     * @param searchRegex regEx
      * @return Boolean
      */
     public static boolean isValidSearchData(String searchTerm, String searchRegex) {
@@ -264,10 +284,13 @@ public class CommonUtil {
     }
 
     /**
-     * Checks whether the text is alphabet or not
+     * <p>
+     * Checks whether the input string contains only alphabetic characters.
+     *  </p>
      *
-     * @param searchText String
-     * @return Boolean
+     * @param searchText The string to be checked.
+     * @return true if the string contains only alphabetic characters.
+     *         false if the string is empty or contains non-alphabetic characters.
      */
     public static boolean isAllAlphabetic(String searchText) {
         if (searchText.isEmpty()) {
@@ -277,10 +300,13 @@ public class CommonUtil {
     }
 
     /**
-     * Checks whether the text is numeric or not
+     * <p>
+     * Checks whether the input string contains only numeric characters.
+     * </p>
      *
-     * @param searchText String
-     * @return Boolean
+     * @param searchText The string to be checked.
+     * @return true if the string contains only numeric characters.
+     *         false if the string is empty or contains non-numeric characters.
      */
     public static boolean isAllNumeric(String searchText) {
         if (searchText.isEmpty()) {

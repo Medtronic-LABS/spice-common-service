@@ -4,8 +4,10 @@ import lombok.NoArgsConstructor;
 
 /**
  * <p>
- * The ErrorConstants class contains a list of constant error messages used in a Java application.
+ * To define the common static error parameter used all over the application.
  * </p>
+ *
+ * @author Karthick Murugesan created on Jan 11, 2024
  */
 @NoArgsConstructor
 public class ErrorConstants {

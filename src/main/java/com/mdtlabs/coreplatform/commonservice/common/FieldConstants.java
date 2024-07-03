@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
  * The FieldConstants class contains constants for various field names used in a Java application.
  * </p>
  *
- * @author Karthick
+ * @author Karthick Murugesan Created on Jan 11, 2024
  */
 @NoArgsConstructor
 public final class FieldConstants {

@@ -81,6 +81,18 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     org.apache.logging.log4j.Logger log = LogManager.getLogger(AuthenticationFilter.class);
 
+    /**
+     * <p>
+     * This is a Java function that filters incoming HTTP requests and checks for valid authentication
+     * tokens before allowing access to protected resources.
+     * </p>
+     *
+     * @param request     - An object representing the HTTP request made by the client.
+     * @param response    - The HttpServletResponse object represents the response that will be sent back to
+     *                    the client after the request has been processed
+     * @param filterChain - The filterChain parameter is an object that represents the chain of filters
+     *                    that will be applied to the request and response
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         if (isOpenUri(request)) {
@@ -115,11 +127,11 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This method is used to log request and response of api.
      * </p>
      *
-     * @param request     - api request
-     * @param response    - api response
-     * @param filterChain - the chain proceeding of flow
-     * @throws ServletException
-     * @throws IOException
+     * @param request     {@link ContentCachingRequestWrapper} api request
+     * @param response    {@link ContentCachingResponseWrapper} api response
+     * @param filterChain {@link FilterChain} the chain proceeding of flow
+     * @throws ServletException - servlet exception
+     * @throws IOException      - IO exception
      */
     protected void doLogApi(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response, FilterChain filterChain) throws ServletException, IOException {
         try {
@@ -136,9 +148,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This method is used to log the request details of api.
      * </p>
      *
-     * @param request  - api request
-     * @param response - api response
-     * @throws IOException
+     * @param request  {@link ContentCachingRequestWrapper} api request
+     * @param response {@link ContentCachingResponseWrapper} api response
+     * @throws IOException IO exception
      */
     protected void beforeRequest(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response) throws IOException {
         logRequestHeader(request, request.getRemoteAddr() + Constants.LOG_PREFIX_REQUEST);
@@ -148,10 +160,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * <p>
      * This method is used to log the response details of api.
      * </p>
+     * <p>
      *
-     * @param request  - api request
-     * @param response - api response
-     * @throws IOException
+     * @param request  {@link ContentCachingRequestWrapper} api request
+     * @param response {@link ContentCachingResponseWrapper} api response
      */
     protected void afterRequest(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response) {
         logRequestBody(request, request.getRemoteAddr() + Constants.LOG_PREFIX_REQUEST);
@@ -163,9 +175,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This method is used to log request header details of api.
      * </p>
      *
-     * @param request - api request
-     * @param prefix  - prefix text in log
-     * @throws IOException
+     * @param request {@link ContentCachingRequestWrapper} api request
+     * @param prefix  {@link String} prefix text in log
+     * @throws IOException IO exception
      */
     private void logRequestHeader(ContentCachingRequestWrapper request, String prefix) throws IOException {
         log.info("{} {} {}", prefix, request.getMethod(), request.getRequestURI());
@@ -179,8 +191,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This method is used to log request body details of api.
      * </p>
      *
-     * @param request - api request
-     * @param prefix  - prefix text in log
+     * @param request {@link ContentCachingRequestWrapper} api request
+     * @param prefix  {@link String} prefix text in log
      */
     private void logRequestBody(ContentCachingRequestWrapper request, String prefix) {
         byte[] content = request.getContentAsByteArray();
@@ -194,9 +206,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This method is used to log response details of api.
      * </p>
      *
-     * @param response - api response
-     * @param prefix   - prefix text in log
-     * @throws IOException
+     * @param response {@link ContentCachingResponseWrapper} api request
+     * @param prefix   {@link String} prefix text in log
      */
     private void logResponse(ContentCachingResponseWrapper response, String prefix) {
         int status = response.getStatus();
@@ -212,10 +223,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This method is used to print log on console.
      * </p>
      *
-     * @param content         - log content
-     * @param contentType     - content type
-     * @param contentEncoding - content encoding type
-     * @param prefix          - prefix text in log
+     * @param content         {@link byte[]} log content
+     * @param contentType     content type
+     * @param contentEncoding content encoding type
+     * @param prefix          prefix text in log
      */
     private void logContent(byte[] content, String contentType, String contentEncoding, String prefix) {
         MediaType mediaType = MediaType.valueOf(contentType);
@@ -241,10 +252,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * Sets log information value based on content string.
      * </p>
      *
-     * @param contentString - content string
-     * @param logInfo       - true or false
-     * @return boolean - true or false
-     * @throws JSONException
+     * @param contentString content string
+     * @param logInfo       true or false
+     * @return boolean  true or false
+     * @throws JSONException - Json exception
      */
     private boolean setLogInfo(String contentString, boolean logInfo) throws JSONException {
         if (contentString.startsWith("{") && contentString.endsWith("}")) {
@@ -264,9 +275,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * This is method is used to check whether valid role exist or not.
      * </p>
      *
-     * @param userDto
-     * @param request
-     * @return
+     * @param userDto {@link UserDTO} user DTO
+     * @param request - {@link HttpServletRequest} http request data
+     * @return Boolean
      */
     private boolean isValidRoleExist(UserDTO userDto, HttpServletRequest request) {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
@@ -295,8 +306,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * Used to find open uri to access directly without authorization.
      * </p>
      *
-     * @param request
-     * @return
+     * @param request {@link HttpServletRequest}
+     * @return boolean
      */
     private boolean isOpenUri(HttpServletRequest request) {
         Map<String, List<String>> openUriMap = getOpenUri();
@@ -309,8 +320,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * Used to set authentication in the security context.
      * </p>
      *
-     * @param userContexts
-     * @param tenantId
+     * @param userContexts  {@link ContextsDTO}
+     * @param tenantId {@link String}
      */
     private void setAuthenticationInSecurityContext(ContextsDTO userContexts, String tenantId) {
         UserDTO userDto = userContexts.getUserDetail();
@@ -332,10 +343,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * <p>
-     * This method is used to fetch API permission from redis
+     * This method is used to fetch API permissions from Redis. If the permissions are not present in Redis,
+     * it fetches them from the database, stores them in Redis for future use, and then returns them.
+     * The permissions are stored in a map where the key is the HTTP method and the value is another map.
+     * In the inner map, the key is the API endpoint and the value is a list of roles that have permission to access that endpoint.
      * </p>
      *
-     * @return API Permission data
+     * @return A map containing API permissions. The key is the HTTP method and the value is another map.
+     *         In the inner map, the key is the API endpoint and the value is a list of roles that have permission to access that endpoint.
      */
     private Map<String, Map<String, List<String>>> getApiPermission() {
         HashOperations<String, String, Map<String, Map<String, List<String>>>> hashOps = redisApiPermissionTemplate.opsForHash();
@@ -358,10 +373,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * <p>
-     * This method is used to fetch Open URI from redis
+     * This method is used to fetch Open URI from Redis. If the Open URI is not present in Redis,
+     * it fetches them from the database, stores them in Redis for future use, and then returns them.
+     * The Open URI are stored in a map where the key is the HTTP method and the value is a list of URIs that can be accessed directly without authorization.
      * </p>
      *
-     * @return Open URI data
+     * @return A map containing Open URI. The key is the HTTP method and the value is a list of URIs that can be accessed directly without authorization.
      */
     private Map<String, List<String>> getOpenUri() {
         HashOperations<String, String, Map<String, List<String>>> hashOps = redisOpenUriTemplate.opsForHash();
@@ -384,11 +401,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * <p>
-     * This method is used to collect the request details of api
+     * This method is used to wrap the incoming HttpServletRequest into a ContentCachingRequestWrapper.
+     * ContentCachingRequestWrapper is used to cache the content of the request, allowing it to be read multiple times.
      * </p>
      *
-     * @param request - api request
-     * @return ContentCachingRequestWrapper - request wrapper
+     * @param request the original HttpServletRequest that needs to be wrapped
+     * @return a ContentCachingRequestWrapper that contains the cached content of the original request. If the original request is already an instance of ContentCachingRequestWrapper, it is returned as is.
      */
     private static ContentCachingRequestWrapper wrapRequest(HttpServletRequest request) {
         if (request instanceof ContentCachingRequestWrapper contentCachingRequestWrapper) {
@@ -399,11 +417,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * <p>
-     * This method is used to collect the response details of api
+     * This method is used to wrap the incoming HttpServletResponse into a ContentCachingResponseWrapper.
+     * ContentCachingResponseWrapper is used to cache the content of the response, allowing it to be read multiple times.
      * </p>
      *
-     * @param response - api response
-     * @return ContentCachingResponseWrapper - response wrapper
+     * @param response the original HttpServletResponse that needs to be wrapped
+     * @return a ContentCachingResponseWrapper that contains the cached content of the original response. If the original response is already an instance of ContentCachingResponseWrapper, it is returned as is.
      */
     private static ContentCachingResponseWrapper wrapResponse(HttpServletResponse response) {
         if (response instanceof ContentCachingResponseWrapper contentCachingResponseWrapper) {

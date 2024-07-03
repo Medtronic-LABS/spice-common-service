@@ -1,9 +1,11 @@
 package com.mdtlabs.coreplatform.commonservice.common.exception;
 
 /**
+ * <p>
  * This class is used to define exception constants.
- * 
- * @author Vigneshkumar Created on 30 Jun 2022
+ * </p>
+ *
+ * @author Karthick Murugesan Created on Jan 11, 2024
  */
 public class ExceptionConstants {
 

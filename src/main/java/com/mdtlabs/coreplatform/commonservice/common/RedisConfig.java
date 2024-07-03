@@ -20,15 +20,12 @@ import redis.clients.jedis.JedisPoolConfig;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.MetaDataDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.MetaCodeDetails;
 
-
-
-
 /**
  * <p>
  * Redis configuration on user token.
  * </p>
  *
- * @author Prabu Created on 04 Jan 2023
+ * @author Maria Antony Praveen Created on 04 Mar 2024
  *
  */
 @Configuration
@@ -105,10 +102,13 @@ public class RedisConfig {
 
     /**
      * <p>
-     * Redis template bean is to register redis template for API role permission.
+     * Creates a RedisTemplate bean for API role permissions.
+     * This RedisTemplate is configured to handle a Map where the key is a String and the value is a Map.
+     * The inner Map's key is a String and its value is a List of Strings.
+     * The method sets the connection factory for the RedisTemplate and initializes it.
      * </p>
      *
-     * @return RedisTemplate - bean
+     * @return A RedisTemplate configured for handling API role permissions.
      */
     @Bean
     RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate() {
@@ -120,10 +120,13 @@ public class RedisConfig {
 
     /**
      * <p>
-     * Redis template bean is to register redis template.
+     * Creates a RedisTemplate bean for organization data.
+     * This RedisTemplate is configured to handle a Map where the key is a String and the value is a Map.
+     * The inner Map's key is a Long and its value is a List of Longs.
+     * The method sets the connection factory for the RedisTemplate and initializes it.
      * </p>
      *
-     * @return RedisTemplate - bean
+     * @return A RedisTemplate configured for handling organization data.
      */
     @Bean
     RedisTemplate<String, Map<Long, List<Long>>> redisTemplateForOrganization() {
@@ -135,10 +138,12 @@ public class RedisConfig {
 
     /**
      * <p>
-     * Redis template bean is to register redis template.
+     * Creates a RedisTemplate bean for MetaCodeDetails data.
+     * This RedisTemplate is configured to handle a Map where the key is a String and the value is MetaCodeDetails.
+     * The method sets the connection factory for the RedisTemplate and initializes it.
      * </p>
      *
-     * @return RedisTemplate - bean
+     * @return A RedisTemplate configured for handling MetaCodeDetails data.
      */
     @Bean
     RedisTemplate<String, Map<String, MetaCodeDetails>> redisTemplateForMetaCode() {
@@ -150,10 +155,12 @@ public class RedisConfig {
 
     /**
      * <p>
-     * Redis template bean is to register redis template.
+     * Creates a RedisTemplate bean for MetaDataDTO data.
+     * This RedisTemplate is configured to handle a Map where the key is a String and the value is a List of MetaDataDTO.
+     * The method sets the connection factory for the RedisTemplate and initializes it.
      * </p>
      *
-     * @return RedisTemplate - bean
+     * @return A RedisTemplate configured for handling MetaDataDTO data.
      */
     @Bean
     RedisTemplate<String, Map<String, List<MetaDataDTO>>> redisTemplateForMetaData() {

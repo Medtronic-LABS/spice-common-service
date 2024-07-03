@@ -6,41 +6,62 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 /**
- * The end user tenant id are stored in this context.
- * 
- * <br/>
- * <br/>
- * <b>Explanation:</b> Thread Local can be considered as a scope of access, like
- * a request scope or session scope. It’s a thread scope. You can set any object
- * in Thread Local and this object will be global and local to the specific
- * thread which is accessing this object. Global and local at the same time? :
- * 
- * <ul>
- * <li>Values stored in Thread Local are global to the thread, meaning that they
- * can be accessed from anywhere inside that thread. If a thread calls methods
- * from several classes, then all the methods can see the Thread Local variable
- * set by other methods (because they are executing in same thread). The value
- * need not be passed explicitly. It’s like how you use global variables.</li>
- * <li>Values stored in Thread Local are local to the thread, meaning that each
- * thread will have it’s own Thread Local variable. One thread can not
- * access/modify other thread’s Thread Local variables.</li>
- * </ul>
- * 
- * @author VigneshKumar created on Jun 30, 2022
+ * <p>
+ * This class is used to hold the context of the current user's tenant IDs in a ThreadLocal variable.
+ * ThreadLocal is used to create variables that can only be read and written by the same thread.
+ * Thus, even if two threads are executing the same code, and the code has a reference to a ThreadLocal variable,
+ * then the two threads cannot see each other's ThreadLocal variables.
+ * </p>
+ *
+ * <p>
+ * The class provides static methods to set, get, and clear the current user's tenant IDs context.
+ * The context is stored as a List of Long objects representing the tenant IDs.
+ * </p>
+ *
+ * <p>
+ * This class is particularly useful in situations where you have objects that are not thread-safe,
+ * but you wish to use them in a thread-safe manner without synchronizing access to the objects.
+ * </p>
+ *
+ * <p>
+ * Note: This class has a private constructor to prevent instantiation. It's a utility class and should be used in a static context.
+ * </p>
+ *
+ * @author Prabu created on Feb 16, 2022
  */
 @NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class UserTenantsContextHolder {
 
 	private static final ThreadLocal<List<Long>> USER_TENANTS_CONTEXT = new ThreadLocal<>();
 
+	/**
+	 * <p>
+	 * This static method is used to set the tenant IDs in the current thread's context.
+	 * </p>
+	 *
+	 * @param tenantIds the tenant IDs that need to be set in the current thread's context
+	 */
 	public static void set(List<Long> tenantIds) {
 		USER_TENANTS_CONTEXT.set(tenantIds);
 	}
 
+	/**
+	 * <p>
+	 * This static method is used to get the tenant IDs from the current thread's context.
+	 * </p>
+	 *
+	 * @return the tenant IDs that are set in the current thread's context. If no tenant IDs are set, it returns null.
+	 */
 	public static List<Long> get() {
 		return USER_TENANTS_CONTEXT.get();
 	}
 
+	/**
+	 * <p>
+	 * This static method is used to clear the tenant IDs from the current thread's context.
+	 * After this method is called, the tenant IDs will no longer be available in the current thread's context.
+	 * </p>
+	 */
 	public static void clear() {
 		USER_TENANTS_CONTEXT.remove();
 	}

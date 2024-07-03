@@ -2,8 +2,13 @@ package com.mdtlabs.coreplatform.commonservice.common.message;
 
 /**
  * <p>
- * Success code to fetch message from property. Property
- * file(application.property) present in resource folder.
+ * This enum represents the success codes used in the application.
+ * Each success code is associated with a message in the application's property file (application.property),
+ * which is located in the resource folder.
+ * </p>
+ *
+ * <p>
+ * The success codes are used to fetch the corresponding success messages from the property file.
  * </p>
  *
  * @author Sharveshkumar created on Apr 02, 2024

@@ -41,6 +41,8 @@ import jakarta.servlet.http.HttpServletResponse;
  * The `ServicesExceptionHandler` class is a Java exception handler that handles various exceptions and
  * returns appropriate error messages with specific HTTP status codes.
  * </p>
+ *
+ * @author Divya S Created on Jan 22, 2024
  */
 @ControllerAdvice
 public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
@@ -80,7 +82,15 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
-     * {@inheritDoc}
+     * <p>
+     * Handles the invalid method Argument exception.
+     * </p>
+     *
+     * @param ex      the exception
+     * @param headers the headers to be written to the response
+     * @param status  the selected response status
+     * @param request the current request
+     * @return Error message
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
@@ -352,7 +362,6 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
      *                  of the response using the `setStatus()` method.
      * @return A Map<String, Object> is being returned.
      */
-
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(FeignException.BadRequest.class)
     @ResponseBody
@@ -361,6 +370,20 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return new JSONObject(exception.contentUTF8()).toMap();
     }
 
+    /**
+     * <p>
+     * This Java function handles a FeignException of type Conflict by setting the HTTP response status
+     * and returning a map of the exception content.
+     *
+     * @param exception The parameter "exception" is an object of type FeignException, which is an
+     *                  exception thrown by the Feign client when a request to a remote service fails. It contains
+     *                  information about the HTTP response status code, headers, and body.
+     * @param response The `response` parameter is an instance of the `HttpServletResponse` class,
+     *                  which represents the response that will be sent back to the client after the request has been
+     *                  processed. It is used in this method to set the status of the response to the status code of the
+     *                  FeignException`
+     * @return A `Map<String, Object>` is being returned.
+     */
     @ResponseStatus(HttpStatus.CONFLICT)
     @ExceptionHandler(FeignException.Conflict.class)
     @ResponseBody

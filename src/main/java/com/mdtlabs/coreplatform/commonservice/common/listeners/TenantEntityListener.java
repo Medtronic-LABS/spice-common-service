@@ -12,13 +12,23 @@ import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenant
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.TenantBaseEntity;
 
 /**
+ * <p>
  * This class is for tenant entity listener
- * 
- * @author VigneshKumar created on Jun 30, 2022 
+ * </p>
  *
+ * @author Karthick Murugesan created on Jan 11, 2024
  */
 public class TenantEntityListener {
 
+    /**
+     * <p>
+     * This function sets the tenant ID for a given object before it is persisted or updated in the
+     * database.
+     * </p>
+     *
+     * @param object The "object" parameter is an instance of an entity class that is being persisted or
+     * updated in the database is given
+     */
     @PrePersist
     @PreUpdate
     public void prePersistAndUpdate(Object object) {
@@ -28,6 +38,14 @@ public class TenantEntityListener {
         }
     }
 
+    /**
+     * <p>
+     * This is a pre-remove hook in Java that checks if the entity being removed belongs to the current
+     * tenant, and throws an exception if it doesn't.
+     * </p>
+     *
+     * @param object The object being removed from the database.
+     */
     @PreRemove
     public void preRemove(Object object) {
         if (object instanceof TenantBaseEntity tenantBaseEntity &&

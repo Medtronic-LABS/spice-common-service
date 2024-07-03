@@ -8,13 +8,15 @@ import org.springframework.http.HttpStatus;
  * any class.
  * </p>
  * 
- * @author VigneshKumar created on Jun 30, 2022
+ * @author Karthick Murugesan created on Jan 11, 2024
  */
 public interface ExceptionResolver {
 
 	/**
+	 * <p>
 	 * This method is used to construct error resolver
-	 * 
+	 * </p>
+	 *
 	 * @param statusCode - status code of error
 	 * @param msg        - error trace
 	 * @return ErrorMessage - error message builder

@@ -1,5 +1,10 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
+/**
+ * <p>
+ * This has all the TableConstants
+ * </p>
+ */
 public final class TableConstants {
 
     private TableConstants() {

@@ -8,17 +8,16 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 /**
- * The audit information created before create or update the entity. That created 
- * information stored in this context. Once the operation will executed the audit 
- * context information stored in db using postFlush method in {@link AuditConfiguration}.
- * 
+ * The audit information created before create or update the entity. That created
+ * information stored in this context. Once the operation will execute the audit
+ * <p>
  * <br/>
  * <br/>
  * <b>Explanation:</b> Thread Local can be considered as a scope of access, like
  * a request scope or session scope. It’s a thread scope. You can set any object
  * in Thread Local and this object will be global and local to the specific
- * thread which is accessing this object. Global and local at the same time? :
- * 
+ * thread which is accessing this object. Global and local at the same time?
+ *
  * <ul>
  * <li>Values stored in Thread Local are global to the thread, meaning that they
  * can be accessed from anywhere inside that thread. If a thread calls methods
@@ -29,8 +28,8 @@ import lombok.NoArgsConstructor;
  * thread will have it’s own Thread Local variable. One thread can not
  * access/modify other thread’s Thread Local variables.</li>
  * </ul>
- * 
- * @author VigneshKumar created on Jun 30, 2022
+ *
+ * @author Prabu created on Feb 16, 2023
  */
 
 @NoArgsConstructor(access= AccessLevel.PRIVATE)
@@ -38,14 +37,33 @@ public class AuditContextHolder {
 
     private static final ThreadLocal<List<Audit>> AUDIT_CONTEXT = new ThreadLocal<>();
 
+	/**
+	 * <p>
+	 * This function sets a list of Audit objects in the AUDIT_CONTEXT.
+	 * </p>
+	 *
+	 * @param audit {@link List<Audit>}The parameter "audit" is a List of objects of type "Audit".
+	 */
 	public static void set(List<Audit> audit) {
 		AUDIT_CONTEXT.set(audit);
 	}
 
+	/**
+	 * <p>
+	 * The function returns a list of Audit objects from the AUDIT_CONTEXT.
+	 * </p>
+	 *
+	 * @return {@link List<Audit>} A List of Audit objects is being returned.
+	 */
 	public static List<Audit> get() {
 		return AUDIT_CONTEXT.get();
 	}
 
+	/**
+	 * <p>
+	 * The function clears the audit context.
+	 * </p>
+	 */
 	public static void clear() {
 		AUDIT_CONTEXT.remove();
 	}

@@ -16,15 +16,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 /**
+ * <p>
  * This is an implementation for converting date fields and its format respective to the user's timezone.
+ * </p>
  *
- * @author AkashGopinath Created on 25 Aug 2022
+ * @author Karthick Murugesan Created on Jan 11, 2024
  */
 @JsonComponent
 public class CustomDateSerializer extends StdSerializer<Date> {
 
     public static String USER_ZONE_ID;
-
 
     public CustomDateSerializer() {
         this(null);
@@ -34,6 +35,16 @@ public class CustomDateSerializer extends StdSerializer<Date> {
         super(t);
     }
 
+    /**
+     * <p>
+     * Serializes a Date object into a string representation, taking into account the user's timezone.
+     * </p>
+     *
+     * @param date The Date object to be serialized.
+     * @param gen The JsonGenerator that is used to output the serialized data.
+     * @param arg2 The SerializerProvider that can be used to find serializers for the types that this serializer instance does not handle.
+     * @throws IOException If an input or output exception occurred.
+     */
     @Override
     public void serialize(Date date, JsonGenerator gen, SerializerProvider arg2)
             throws IOException {

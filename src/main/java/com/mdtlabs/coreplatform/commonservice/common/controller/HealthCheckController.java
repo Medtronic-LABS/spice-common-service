@@ -11,17 +11,37 @@ import com.mdtlabs.coreplatform.commonservice.common.message.SuccessResponse;
 
 /**
  * <p>
- *  Health Check controller designed to provide information on the
- *  health and status of a server or application
+ * This is a REST controller that handles health check requests.
+ * It provides an endpoint to check the health status of the application.
+ * </p>
+ *
+ * <p>
+ * The health check endpoint is typically used for monitoring and alerting purposes,
+ * to ensure that the application is running and responding to HTTP requests.
+ * </p>
+ *
+ * <p>
+ * The controller is mapped to the "/health-check" URL path.
  * </p>
  *
  * @author Sharveshkumar created on 02 Apr 2024
- * 
  */
 @RestController
 @RequestMapping(value = "/health-check")
 public class HealthCheckController {
- 
+
+	/**
+	 * <p>
+	 * This method handles GET requests to the "/health-check" URL path.
+	 * </p>
+	 *
+	 * <p>
+	 * When called, it returns a success response with a status code of 200 (OK),
+	 * a success code indicating a successful health check, and a payload of true.
+	 * </p>
+	 *
+	 * @return a SuccessResponse object with a payload of true, indicating that the application is healthy
+	 */
     @GetMapping
 	public SuccessResponse<Boolean> healthCheck() {
 		return new SuccessResponse(SuccessCode.HEALTH_CHECK, 

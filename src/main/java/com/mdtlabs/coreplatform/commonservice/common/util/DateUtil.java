@@ -26,9 +26,11 @@ import com.mdtlabs.coreplatform.commonservice.common.Constants;
 
 
 /**
+ * <p>
  * This is used to calculate the past day from particular date
+ * </p>
  *
- * @author AkashGopinath Created on 25 Aug 2022
+ * @author Karthick Murugesan Created on Jan 11, 2024
  */
 public class DateUtil {
 
@@ -36,10 +38,12 @@ public class DateUtil {
     }
 
     /**
+     * <p>
      * this is used to calculate days since particular date
-     * 
-     * @param date - input date
-     * @return long - days since past
+     * </p>
+     *
+     * @param date  input date
+     * @return long  days since past
      */
     public static long daysSincePast(Date date) {
         if (null != date) {
@@ -51,10 +55,11 @@ public class DateUtil {
     }
 
     /**
-     * this is used to calculate days since particular date
+     * Calculates the number of weeks between the current date and the provided date.
      *
-     * @param date - input date
-     * @return long - days since past
+     * @param date The date from which to calculate the number of weeks until now.
+     * @return The number of weeks between the current date and the provided date.
+     *         If the provided date is null, returns zero.
      */
     public static long daysSincePastInWeeks(Date date) {
         if (null != date) {
@@ -66,10 +71,11 @@ public class DateUtil {
     }
 
     /**
-     * this is used to calculate days since particular date
+     * Calculates the number of months between the current date and the provided date.
      *
-     * @param date - input date
-     * @return long - days since past
+     * @param date The date from which to calculate the number of months until now.
+     * @return The number of months between the current date and the provided date.
+     *         If the provided date is null, returns zero.
      */
     public static long daysSincePastInMonths(Date date) {
         if (null != date) {
@@ -81,10 +87,12 @@ public class DateUtil {
     }
 
     /**
+     * <p>
      * This method is used to calculate year since particular date in string.
+     * </p>
      *
-     * @param dateString - input date string
-     * @return int - years since past input date
+     * @param dateString  input date string
+     * @return int  years since past input date
      */
     public static int yearsSincePast(String dateString) {
         if (StringUtils.isNotBlank(dateString)) {
@@ -96,10 +104,12 @@ public class DateUtil {
     }
 
     /**
+     * <p>
      * This method is used to calculate year since particular date.
+     * </p>
      *
-     * @param date -input date
-     * @return int - years since past
+     * @param date input date
+     * @return int  years since past
      */
     public static int yearsSincePast(Date date) {
         if (null != date) {
@@ -111,10 +121,12 @@ public class DateUtil {
     }
 
     /**
+     * <p>
      * This method is used to get zonedDateTime.
+     * </p>
      *
-     * @param date - input date
-     * @return ZonedDateTime - zoned date time response
+     * @param date  input date
+     * @return ZonedDateTime  zoned date time response
      */
     public static ZonedDateTime getZonedDateTime(Date date) {
         Instant timeStamp = date.toInstant();
@@ -123,11 +135,13 @@ public class DateUtil {
     }
 
     /**
+     * <p>
      * This method is used to format date.
+     * </p>
      *
-     * @param dateStr   - input date
-     * @param formatStr - format type
-     * @return Date - converted date into specified format
+     * @param dateStr    input date
+     * @param formatStr  format type
+     * @return Date  converted date into specified format
      */
     public static Date formatDate(String dateStr, String formatStr) {
         DateFormat df = null;
@@ -145,43 +159,48 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to format date on string.
+     * Formats the provided date string into a Date object.
      *
-     * @param dateStr - date to be formatted
-     * @return Date - formatted date
+     * @param dateStr The date string to be formatted.
+     * @return A Date object representing the formatted date string.
+     *         If the provided date string is null, returns null.
      */
     public static Date formatDate(String dateStr) {
         return !CommonUtil.isNull(dateStr) ? formatDate(dateStr, Constants.JSON_DATE_FORMAT) : null;
     }
 
     /**
+     * <p>
      * This method is used to format date on Date.
+     * </p>
      *
-     * @param date - date to be formatted
-     * @return Date - formatted date
+     * @param date  date to be formatted
+     * @return Date  formatted date
      */
     public static Date formatDate(Date date) {
         return !CommonUtil.isNull(date) ? formatDate(StringUtil.getDateString(date), Constants.JSON_DATE_FORMAT) : null;
     }
 
     /**
-     * This method is used to format date by given format.
+     * Formats the provided date into a string using the provided format.
      *
-     * @param date   - date to be formatted
-     * @param format - format type
-     * @return Date - formatted date
+     * @param date The date to be formatted.
+     * @param format The format to be used for formatting the date.
+     * @return A Date object representing the formatted date.
+     *         If the provided date is null, returns null.
      */
     public static Date formatDate(Date date, String format) {
         return !CommonUtil.isNull(date) ? formatDate(StringUtil.getDateString(date), format) : null;
     }
 
     /**
-     * Used to get the two dates difference days / month / year.
+     * Calculates the difference between two dates based on the provided type.
      *
-     * @param fromDate - start date
-     * @param toDate   - end date
-     * @param type     - type of difference
-     * @return int - difference in date
+     * @param fromDate The start date.
+     * @param toDate The end date.
+     * @param type The type of difference to be calculated (e.g., Calendar.YEAR for years, Calendar.MONTH for months, etc.).
+     * @return The difference between the two dates based on the provided type.
+     *         If either of the provided dates is null, returns zero.
      */
     public static int getCalendarDiff(Date fromDate, Date toDate, int type) {
         Calendar fromDateCalendar = Calendar.getInstance();
@@ -193,13 +212,14 @@ public class DateUtil {
         }
         return Constants.ZERO;
     }
-    
+
     /**
-     * Used to get the two dates difference days / month / year.
+     * Calculates the difference in days between two dates.
      *
-     * @param fromDate - start date
-     * @param toDate   - end date
-     * @return int - difference in date
+     * @param fromDate The start date.
+     * @param toDate The end date.
+     * @return The difference in days between the two dates.
+     *         If either of the provided dates is null, returns zero.
      */
     public static int getCalendarDiff(Date fromDate, Date toDate) {
         Instant fromDateInstant = fromDate.toInstant();
@@ -211,14 +231,13 @@ public class DateUtil {
         return Constants.ZERO;
     }
 
-    
+
     /**
-     * Used to check if the mentioned two dates are same or not.
+     * Checks if two dates are the same (i.e., they fall on the same day, month, and year).
      *
-     * @param fromDate - start date
-     * @param toDate   - end date
-     * @param type     - type of difference
-     * @return boolean - true or false based on the condition
+     * @param fromDate The first date.
+     * @param toDate The second date.
+     * @return true if the two dates are the same, false otherwise.
      */
     public static boolean isSameDate(Date fromDate, Date toDate) {
         Calendar fromDateCalendar = Calendar.getInstance();
@@ -231,22 +250,22 @@ public class DateUtil {
     }
 
     /**
-     * Used to get the two dates difference years.
+     * Calculates the difference in years between two dates.
      *
-     * @param fromDate - start date
-     * @param toDate   - end date
-     * @return int - difference in date
+     * @param fromDate The start date.
+     * @param toDate The end date.
+     * @return The difference in years between the two dates.
      */
     public static int getDiffYears(Date fromDate, Date toDate) {
         return getCalendarDiff(fromDate, toDate, Calendar.YEAR);
     }
 
     /**
-     * This method is used to subtract particular value in date
-     * 
-     * @param date           - from date
-     * @param daysToSubtract - count to be subtracted
-     * @return Date - subtracted date
+     * Subtracts a specified number of days from a date.
+     *
+     * @param date The date from which days will be subtracted.
+     * @param daysToSubtract The number of days to subtract from the date.
+     * @return A Date object representing the date after subtracting the specified number of days.
      */
     public static Date subtractDates(Date date, int daysToSubtract) {
         Calendar cal = Calendar.getInstance();
@@ -256,11 +275,11 @@ public class DateUtil {
     }
 
     /**
-     * Used to get the date field.
+     * Retrieves a specific field from a date.
      *
-     * @param date - input date
-     * @param type - type of date field
-     * @return Integer - date field value
+     * @param date The date from which the field will be retrieved.
+     * @param type The type of field to retrieve from the date.
+     * @return The value of the specified field in the date.
      */
     public static Integer getDateField(Date date, int type) {
         Integer value = null;
@@ -274,33 +293,33 @@ public class DateUtil {
     }
 
     /**
-     * Used to get the date field in specific format.
+     * Retrieves a specific field from a date string.
      *
-     * @param date       - input date
-     * @param dateFormat - date format
-     * @param type       - type of date field
-     * @return Integer - date field value
+     * @param date The date string from which the field will be retrieved.
+     * @param dateFormat The format of the date string.
+     * @param type The type of field to retrieve from the date string.
+     * @return The value of the specified field in the date string.
      */
     public static Integer getDateField(String date, String dateFormat, int type) {
         return getDateField(formatDate(date, dateFormat), type);
     }
 
     /**
-     * Used to get the date field.
+     * Retrieves a specific field from a date string.
      *
-     * @param date - input date
-     * @param type - type of date field
-     * @return Integer - date field value
+     * @param date The date string from which the field will be retrieved.
+     * @param type The type of field to retrieve from the date string.
+     * @return The value of the specified field in the date string.
      */
     public static Integer getDateField(String date, int type) {
         return getDateField(formatDate(date), type);
     }
 
     /**
-     * Gets Day of week
-     * 
-     * @param dayOfWeek - input day of week
-     * @return Date - Date with day of week
+     * Gets a Date object representing a specific day of the week.
+     *
+     * @param dayOfWeek The day of the week (1 = Sunday, 2 = Monday, ..., 7 = Saturday).
+     * @return A Date object representing the specified day of the week.
      */
     public static Date getDayOfWeek(int dayOfWeek) {
         Calendar c = Calendar.getInstance();
@@ -309,10 +328,10 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to get hours from string
-     * 
-     * @param loggedHours - input string
-     * @return float - hours value
+     * Converts a string representing hours into a float.
+     *
+     * @param loggedHours The string representing hours.
+     * @return The float value of the hours.
      */
     public static float getHoursFromString(String loggedHours) {
         loggedHours = loggedHours.replaceAll(Constants.HOUR_SEPERATOR, Constants.DOT);
@@ -320,10 +339,10 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to check the day is on future or not
-     * 
-     * @param loggedDate - input date
-     * @return boolean - true or false on value is future or not
+     * Checks if a specified date is in the future.
+     *
+     * @param loggedDate The date to check.
+     * @return true if the specified date is in the future, false otherwise.
      */
     public static boolean isDayOnFuture(String loggedDate) {
         Date formattedDate = formatDate(loggedDate, Constants.DATE_FORMAT_YYYY_MM_DD);
@@ -331,18 +350,18 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to get current day
-     * 
-     * @return date - current day
+     * Gets the current date.
+     *
+     * @return A Date object representing the current date.
      */
     public static Date getCurrentDay() {
         return new Date();
     }
 
     /**
-     * This method is used to get previous week start date
-     * 
-     * @return Date - start date of previous week
+     * Calculates the start date of the previous week.
+     *
+     * @return A Date object representing the start date of the previous week.
      */
     public static Date getPreviousWeekStartDate() {
         Date date = new Date();
@@ -355,9 +374,9 @@ public class DateUtil {
     }
 
     /**
-     * Calculates date for last weeks monday.
-     * 
-     * @return Date - first day of week
+     * Calculates the date for the first day of the last week (Monday).
+     *
+     * @return A Date object representing the first day of the last week.
      */
     public static Date getFirstDayOfWeek() {
         Date date = new Date();
@@ -369,11 +388,11 @@ public class DateUtil {
     }
 
     /**
-     * Used to get the two dates difference in minutes.
+     * Calculates the difference in minutes between two dates.
      *
-     * @param fromDate - start date
-     * @param toDate   - end date
-     * @return long - difference in minutes
+     * @param fromDate The start date.
+     * @param toDate The end date.
+     * @return The difference in minutes between the two dates.
      */
     public static long getDiffInMinutes(Date fromDate, Date toDate) {
         long difference = fromDate.getTime() - toDate.getTime();
@@ -381,11 +400,12 @@ public class DateUtil {
     }
 
     /**
-     * Used to get the two dates difference in hours.
+     * Calculates the difference in hours between two dates.
      *
-     * @param fromDate - start date
-     * @param toDate   - end date
-     * @return long - difference in hours
+     * @param fromDate The start date.
+     * @param toDate The end date.
+     * @return The difference in hours between the two dates.
+     *         If either of the provided dates is null, returns zero.
      */
     public static long getDiffInHours(Date fromDate, Date toDate) {
         if (null == fromDate || null == toDate) {
@@ -395,6 +415,12 @@ public class DateUtil {
         return TimeUnit.MILLISECONDS.toHours(difference) % Constants.TWENTY_FOUR;
     }
 
+    /**
+     * Returns the end of the day for a given timezone in ISO string format.
+     *
+     * @param timeZone The timezone for which the end of the day is to be calculated.
+     * @return A string representing the end of the day in the given timezone in ISO format.
+     */
     public static String getEndOfDay(String timeZone) {
         Calendar calendar = getCalendar(timeZone);
         calendar.set(Calendar.HOUR_OF_DAY, 23);
@@ -404,6 +430,12 @@ public class DateUtil {
         return getISOString(calendar);
     }
 
+    /**
+     * Returns a Calendar instance set to the current date and time in a given timezone.
+     *
+     * @param timeZone The timezone for which the Calendar instance is to be created.
+     * @return A Calendar instance set to the current date and time in the given timezone.
+     */
     public static Calendar getCalendar(String timeZone) {
         ZoneOffset zoneOffSet = ZoneOffset.of(timeZone);
         OffsetDateTime currentOffSetDateTime = OffsetDateTime.now(zoneOffSet);
@@ -415,6 +447,12 @@ public class DateUtil {
         return calendar;
     }
 
+    /**
+     * Returns the start of the day for a given timezone in ISO string format.
+     *
+     * @param timeZone The timezone for which the start of the day is to be calculated.
+     * @return A string representing the start of the day in the given timezone in ISO format.
+     */
     public static String getStartOfDay(String timeZone) {
         Calendar calendar = getCalendar(timeZone);
         calendar.set(Calendar.HOUR_OF_DAY, 0);
@@ -424,6 +462,12 @@ public class DateUtil {
         return getISOString(calendar);
     }
 
+    /**
+     * Converts a Calendar instance to an ISO string format.
+     *
+     * @param calendar The Calendar instance to be converted.
+     * @return A string representing the date and time of the Calendar instance in ISO format.
+     */
     public static String getISOString(Calendar calendar) {
         DateFormat df = new SimpleDateFormat(Constants.JSON_DATE_FORMAT); // Quoted "Z" to indicate UTC, no timezone
                                                                           // offset
@@ -432,11 +476,11 @@ public class DateUtil {
     }
 
     /**
-     * Used to add the date.
-     * 
-     * @param date
-     * @param daysToAdd
-     * @return Date
+     * Adds a specified number of days to a given date.
+     *
+     * @param date The date to which days will be added.
+     * @param daysToAdd The number of days to add to the date.
+     * @return A Date object representing the new date after adding the specified number of days.
      */
     public static Date addDate(Date date, int daysToAdd) {
         Calendar cal = Calendar.getInstance();
@@ -445,6 +489,14 @@ public class DateUtil {
         return cal.getTime();
     }
 
+    /**
+     * Calculates the difference between two dates in minutes.
+     *
+     * @param dateFrom The start date.
+     * @param dateTo The end date.
+     * @return The difference in minutes between the two dates.
+     *         If either of the provided dates is null, returns zero.
+     */
     public static long getDateDiffInMinutes(Date dateFrom, Date dateTo) {
 
         if (null == dateFrom || null == dateTo) {
@@ -463,11 +515,12 @@ public class DateUtil {
     }
 
     /**
-     * Calculates the next date for the treatment plan.
+     * Calculates the next date for the treatment plan based on the provided period and duration.
      *
-     * @param frequency - entity
-     * @return date next treatment review date
-     * @author Niraimathi S
+     * @param period The period to be used for the calculation. It can be "day", "week", or any other period.
+     * @param duration The duration to be used for the calculation. It represents the number of periods.
+     * @return A Date object representing the next date for the treatment plan.
+     *         If the provided period is not recognized, returns null.
      */
     public static Date getTreatmentPlanFollowupDate(String period, Integer duration) {
         Calendar calendar = Calendar.getInstance();
@@ -487,11 +540,13 @@ public class DateUtil {
     }
 
     /**
-     * Calculates the next date for the treatment plan.
+     * Calculates the next date for the treatment plan based on the provided period, duration, and assessment date.
      *
-     * @param frequency - entity
-     * @return date next treatment review date
-     * @author Nandhakumar K
+     * @param period The period to be used for the calculation. It can be "day", "week", or any other period.
+     * @param duration The duration to be used for the calculation. It represents the number of periods.
+     * @param assessmentdate The date of the assessment.
+     * @return A Date object representing the next date for the treatment plan.
+     *         If the provided period is not recognized, or if the assessment date is null, returns null.
      */
     public static Date getTreatmentPlanFollowupDateForAssessment(String period, Integer duration, Date assessmentdate) {
         Calendar calendar = Calendar.getInstance();
@@ -512,11 +567,11 @@ public class DateUtil {
 
         return date;
     }
-    
+
     /**
-     * Used to get the start date based on UTC.
-     * 
-     * @return Date
+     * Returns the start of the current day in UTC timezone in ISO string format.
+     *
+     * @return A string representing the start of the current day in UTC timezone in ISO format.
      */
     public static String getStartOfDay() {
         Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
@@ -526,11 +581,11 @@ public class DateUtil {
         calander.set(Calendar.MILLISECOND, 0);
         return DateUtil.getISOString(calander);
     }
-    
+
     /**
-     * Used to get the end date based on UTC.
-     * 
-     * @return Date
+     * Returns the end of the current day in UTC timezone in ISO string format.
+     *
+     * @return A string representing the end of the current day in UTC timezone in ISO format.
      */
     public static String getEndOfDay() {
         Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
@@ -542,10 +597,10 @@ public class DateUtil {
     }
 
     /**
-     * Get years diff based on date.
-     * @param date - input date
-     * @return int
-     * @author Gopinath R
+     * Calculates the difference in years between the current date and the provided date.
+     *
+     * @param date The date from which to calculate the difference in years until now.
+     * @return The difference in years between the current date and the provided date.
      */
     public static int getYearDiff(Date date) {
         LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -555,9 +610,10 @@ public class DateUtil {
     }
 
     /**
-     * Get current weeks from the provided date
-     * @param date - input date
-     * @return int
+     * Calculates the number of weeks between the current date and the provided date.
+     *
+     * @param date The date from which to calculate the number of weeks until now.
+     * @return The number of weeks between the current date and the provided date.
      */
     public static int getWeeks(Date date) {
         Calendar calendar = Calendar.getInstance();
@@ -570,7 +626,7 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to add a specified number of minutes to the current date.
+     * Adds a specified number of minutes to the current date.
      *
      * @param minutes The number of minutes to add to the current date.
      * @return A Date object representing the new date after adding the specified number of minutes to the current date.
@@ -584,7 +640,7 @@ public class DateUtil {
     }
 
     /**
-     * This method is used to add a specified number of days to the current date.
+     * Adds a specified number of days to the current date.
      *
      * @param days The number of days to add to the current date.
      * @return A Date object representing the new date after adding the specified number of days to the current date.

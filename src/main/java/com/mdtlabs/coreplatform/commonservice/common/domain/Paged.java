@@ -7,7 +7,7 @@ import java.util.List;
  * Paged Interface
  * </p>
  *
- * @author Vigneshkumar created on Oct 16, 2020
+ * @author Jeyaharini Ananthakrishnan created on Feb 08, 2024
  */
 public interface Paged<T> {
 

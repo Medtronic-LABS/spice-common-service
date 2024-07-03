@@ -7,19 +7,32 @@ import org.springframework.stereotype.Repository;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
 
+/**
+ * <p>
+ * This interface defines the repository for ApiRolePermission entities.
+ * It extends JpaRepository to leverage Spring Data JPA's methods for database operations.
+ * It includes custom methods to fetch ApiRolePermission entities based on service name and type.
+ * </p>
+ *
+ * @author Karthick Murugesan created on Jan 11, 2024
+ */
 @Repository
 public interface ApiRolePermissionRepository extends JpaRepository<ApiRolePermission, Long> {
+
     /**
-     * This method is used to get api roles permission by service name
+     * Fetches a list of ApiRolePermission entities based on the provided service name.
      *
-     * @return List<ApiRolePermission> - list of ApiRolePermission entity
+     * @param serviceName The name of the service for which ApiRolePermission entities are to be fetched.
+     * @return List<ApiRolePermission> - A list of ApiRolePermission entities matching the provided service name.
      */
     List<ApiRolePermission> findByServiceName(String serviceName);
 
     /**
-     * This method is used to get api roles permission by service name and type
+     * Fetches a list of ApiRolePermission entities based on the provided service name and type.
      *
-     * @return List<ApiRolePermission> - list of ApiRolePermission entity
+     * @param serviceName The name of the service for which ApiRolePermission entities are to be fetched.
+     * @param type The type of the ApiRolePermission entities to be fetched.
+     * @return List<ApiRolePermission> - A list of ApiRolePermission entities matching the provided service name and type.
      */
     List<ApiRolePermission> findByServiceNameAndType(String serviceName, String type);
 }

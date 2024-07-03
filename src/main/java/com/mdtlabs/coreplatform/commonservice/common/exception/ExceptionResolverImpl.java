@@ -13,7 +13,7 @@ import java.time.ZonedDateTime;
  * module and perform all the user operation here.
  * </p>
  * 
- * @author VigneshKumar created on Jun 30, 2022
+ * @author Karthick Murugesan created on Jan 11, 2024
  */
 public class ExceptionResolverImpl implements ExceptionResolver {
 

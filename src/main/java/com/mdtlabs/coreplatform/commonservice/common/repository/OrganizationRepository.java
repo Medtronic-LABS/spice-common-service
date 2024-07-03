@@ -7,9 +7,24 @@ import org.springframework.stereotype.Repository;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 
+/**
+ * <p>
+ * This Repository interface maintains connection between Organization entity and
+ * database.
+ * </p>
+ *
+ * @author Karthick Murugesan created on Jan 11, 2024
+ */
 @Repository(value = "organizationRepo")
 public interface OrganizationRepository extends JpaRepository<Organization, Long> {
 
+    /**
+     * <p>
+     * Gets the organization based on is active and is deleted.
+     * </p>
+     *
+     * @return {@link List<Organization>}  list of entities
+     */
     List<Organization> findByIsDeletedFalseAndIsActiveTrue();
     
 }
