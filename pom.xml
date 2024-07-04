@@ -25,8 +25,8 @@
 		<sonar.jacoco.reportPath>${project.basedir}/../target/jacoco.exec</sonar.jacoco.reportPath>
 		<sonar.language>java</sonar.language>
 		<sonar.coverage.exclusions>**/model/*/*/*.java,**/model/*/*.java,
-			**/exception/*.java,**/contexts/*.java,**/logger/*.java,**/*Constants.java,**/*CommonLists.java,**/domain/*.java,
-			**/response/*.java,**/message/*.java,**/SuccessMessage.java
+			**/exception/*.java,**/contexts/*.java,**/logger/*.java,**/*Constants.java,**/domain/*.java,
+			**/message/*.java,**/SuccessMessage.java,**/AuthenticationFilter.java
 		</sonar.coverage.exclusions>
 		<argLine>-Dnet.bytebuddy.experimental=true</argLine>
 	</properties>
