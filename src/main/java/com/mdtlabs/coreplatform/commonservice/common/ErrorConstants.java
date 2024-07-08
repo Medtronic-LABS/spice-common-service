@@ -73,4 +73,5 @@ public class ErrorConstants {
     
     public static final String PASSWORD_RESET_ERROR_MESSAGE = "Password reset attempt exceeded. Please try after sometime";
     public static final String INVALID_OFFLINE_SYNC_MESSAGE = "Error while construct the offline message : ";
+    public static final String EXECUTION_EXCEPTION_MESSAGE = "Error while fetching concurrent data : ";
 }
