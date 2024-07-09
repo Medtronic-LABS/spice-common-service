@@ -24,6 +24,8 @@ public class MetaDataDTO implements Serializable {
 
     private String category;
 
+    private String diseaseType;
+
     private Integer displayOrder;
 
     private String formInput;
