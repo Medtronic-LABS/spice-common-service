@@ -13,6 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 
@@ -22,6 +23,7 @@ import com.mdtlabs.coreplatform.commonservice.common.util.StringUtil;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.springframework.stereotype.Component;
 
 /**
  * <p>
@@ -31,8 +33,20 @@ import lombok.NoArgsConstructor;
  * @author Karthick Murugesan created on Jan 11, 2024
  *
  */
+
+@Component
 @NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class CommonUtil {
+
+    public static String jobUserName;
+
+    /**
+     * This setter is used to set job username
+     */
+    @Value("${app.jobUserName:}")
+    private void setJobUserName(String userName) {
+        jobUserName = userName;
+    }
 
     /**
      * <p>

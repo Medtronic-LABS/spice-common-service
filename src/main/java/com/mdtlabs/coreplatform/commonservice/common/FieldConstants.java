@@ -119,6 +119,7 @@ public final class FieldConstants {
     public static final String SUPERVISOR_ID = "supervisor_id";
     public static final String SERVICE_NAME = "service_name";
     public static final String REQUEST_DATA = "request_data";
+    public static final String REQUEST_TIME = "request_time";
     public static final String REQUEST_ID = "request_id";
     public static final String FHIR_ID = "fhir_id";
     public static final String ERROR_MESSAGE = "error_message";
@@ -131,6 +132,7 @@ public final class FieldConstants {
     public static final String CONDITIONS = "conditions";
     public static final String CITY_NAME = "city_name";
     public static final String REFERENCE_ID = "reference_id";
+    public static final String APP_VERSION = "app_version";
 
     public static final String DISPLAY = "display";
     public static final String CODE_NAME = "code_name";

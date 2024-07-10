@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
+import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -72,22 +74,21 @@ public class BaseEntity implements Serializable {
 
     /**
      * This method is used to get user value
-     * 
+     *
      * @return String - user value
      */
     @JsonIgnore
     public long getUserValue() {
-        if (null != UserContextHolder.getUserDto()) {
-            return UserContextHolder.getUserDto().getId();
-        }
-        return Constants.ZERO;
+        return (!StringUtils.isEmpty(CommonUtil.jobUserName) && Objects.nonNull(createdBy)) ? createdBy :
+                Objects.nonNull(UserContextHolder.getUserDto()) ? UserContextHolder.getUserDto().getId() :
+                        Constants.ZERO;
     }
 
     @PrePersist
     @PreUpdate
     public void prePersistAndUpdate() {
-        if (!Objects.isNull(UserContextHolder.getUserDto())) {
-            this.updatedBy = UserContextHolder.getUserDto().getId();
-        }
+        this.updatedBy = (!StringUtils.isEmpty(CommonUtil.jobUserName) && Objects.nonNull(updatedBy)) ? updatedBy :
+                Objects.nonNull(UserContextHolder.getUserDto()) ? UserContextHolder.getUserDto().getId() :
+                        updatedBy;
     }
 }
