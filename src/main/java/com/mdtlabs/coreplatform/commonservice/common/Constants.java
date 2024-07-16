@@ -110,6 +110,7 @@ public final class Constants {
     public static final String BEARER = "Bearer ";
     public static final long AUTH_TOKEN_EXPIRY_MINUTES = 120;
     public static final long REFRESH_TOKEN_EXPIRY_HOURS = 8;
+    public static final String AUTH_COOKIE_NAME = "AuthCookie";
     public static final String CONTENT_TYPE = "application/json;charset=UTF-8";
     public static final String MESSAGE = "message";
     public static final String INFO_USER_EXIST = "Login employee isEnabled : ";
@@ -273,6 +274,8 @@ public final class Constants {
     public static final String SEARCH_TERM = "[^a-zA-Z0-9-()\\s]*";
     public static final String USER_SEARCH_TERM = "[^[^_.@%]a-zA-Z0-9-\\s]*";
 
+    public static final String CLIENT_ADMIN = "admin";
+    public static final String CLIENT_CFR = "cfr";
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
     public static final String CLIENT_SPICE_WEB = "spice web";
     public static final String CLIENT_CFR_WEB = "cfr web";
@@ -494,6 +497,7 @@ public final class Constants {
     public static final String DIGIMILES_REGEX = "\\|";
     public static final String SMS = "sms";
     public static final String URL= "url";
+    public static final String DEV_ENVIRONMENT = "dev";
     public static final String LATE_PRETERM = "Late Preterm";
     public static final String MODERATE_PRETERM = "Moderate Preterm";
     public static final String VERY_PRETERM = "Very Preterm";
