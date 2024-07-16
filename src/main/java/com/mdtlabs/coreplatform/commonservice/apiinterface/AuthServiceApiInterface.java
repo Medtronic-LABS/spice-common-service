@@ -27,7 +27,8 @@ import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 public interface AuthServiceApiInterface {
 
     @PostMapping("/authenticate")
-    public ContextsDTO validateToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client) throws FeignException;
+    ContextsDTO validateToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client,
+            @RequestHeader(value = "auth-cookie", required = false) String cookie) throws FeignException;
 
     @PostMapping("/session")
     @Headers("Content-Type: application/x-www-form-urlencoded")

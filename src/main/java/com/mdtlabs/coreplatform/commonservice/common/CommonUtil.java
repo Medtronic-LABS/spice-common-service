@@ -266,6 +266,17 @@ public class CommonUtil {
 
     /**
      * <p>
+     * To get the user auth cookie
+     * </p>
+     *
+     * @return String
+     */
+    public static String getAuthCookie() {
+        return UserContextHolder.getUserDto().getCookie();
+    }
+
+    /**
+     * <p>
      * To get the user client
      * </p>
      *

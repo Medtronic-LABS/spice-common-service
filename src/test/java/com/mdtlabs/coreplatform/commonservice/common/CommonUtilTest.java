@@ -176,6 +176,20 @@ class CommonUtilTest {
     }
 
     @Test
+    void getAuthCookie() {
+        //given
+        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        UserDTO userDTO = new UserDTO();
+        userDTO.setCookie(Constants.AUTHORIZATION);
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+
+        //then
+        String response = commonUtil.getAuthCookie();
+        Assertions.assertNotNull(response);
+        userContextHolder.close();
+    }
+
+    @Test
     void getClient() {
         //given
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);

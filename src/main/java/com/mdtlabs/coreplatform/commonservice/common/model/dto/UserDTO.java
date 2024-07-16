@@ -71,6 +71,8 @@ public class UserDTO {
 
 	private String client;
 
+	private String cookie;
+
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();
 		if (Objects.isNull(timezone)) {

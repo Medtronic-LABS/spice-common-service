@@ -120,6 +120,7 @@ public final class Constants {
     public static final String RSA = "RSA";
     public static final String ACCESS_CONTROL_EXPOSE_HEADERS = "Access-Control-Expose-Headers";
     public static final String AUTHORIZATION = "Authorization";
+    public static final String COOKIE_HEADER = "Cookie";
     public static final String USER_ID_PARAM = "userId";
     public static final String USER_DATA = "userData";
     public static final String APPLICATION_TYPE = "applicationType";

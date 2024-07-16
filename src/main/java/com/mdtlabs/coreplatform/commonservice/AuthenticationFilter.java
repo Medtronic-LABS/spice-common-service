@@ -16,6 +16,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Getter;
@@ -26,11 +27,13 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -40,8 +43,10 @@ import org.springframework.web.util.ContentCachingResponseWrapper;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -75,6 +80,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     @Getter
     private String serviceName = Constants.AUTH_SERVICE;
 
+    @Value("${app.domain-name:}")
+    private String domainName;
+
+    @Value("${app.environment:}")
+    private String environment;
+
     private static final List<MediaType> VISIBLE_TYPES = Arrays.asList(MediaType.valueOf(Constants.TEXT),
             MediaType.APPLICATION_FORM_URLENCODED, MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML,
             MediaType.valueOf(Constants.APPLICATIONJSON), MediaType.valueOf(Constants.APPLICATION_XML), MediaType.MULTIPART_FORM_DATA);
@@ -101,18 +112,31 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             SecurityContextHolder.getContext().setAuthentication(auth);
             filterChain.doFilter(request, response);
         } else {
-            String token = request.getHeader(HttpHeaders.AUTHORIZATION);
+            String token;
             String client = request.getHeader(Constants.HEADER_CLIENT);
+            ResponseCookie cookie = null;
+            String cookieString = null;
+
+            if (Constants.CLIENT_ADMIN.equals(client) || Constants.CLIENT_CFR.equals(client)) {
+                cookie = getValidCookie(request);
+                cookieString = cookie.toString();
+                token = new String(Base64.getDecoder().decode(cookie.getValue()));
+            } else {
+                token = request.getHeader(HttpHeaders.AUTHORIZATION);
+            }
             if (StringUtils.isBlank(token) || !token.startsWith(Constants.BEARER)) {
                 throw new Validation(20001);
             }
             String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
             try {
-                ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client);
+                ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
                 setAuthenticationInSecurityContext(userContexts, tenantId);
                 boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
                 if (!isExist) {
                     throw new Validation(20001);
+                }
+                if (Objects.nonNull(cookie)){
+                    setCookie(token, response);
                 }
                 doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
             } catch (Exception e) {
@@ -120,6 +144,56 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 throw new Validation(20001);
             }
         }
+    }
+
+    /**
+     * <p>
+     * This method is used to set the expiry time of the cookie and add it to the response.
+     * </p>
+     *
+     * @param authToken The authentication token to set in the cookie.
+     * @param response The HTTP response object to which the cookie will be added.
+     */
+    private void setCookie(String authToken, HttpServletResponse response) {
+        ResponseCookie cookie;
+        if (Constants.DEV_ENVIRONMENT.equals(environment)) {
+            cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
+                            Base64.getEncoder().encodeToString(authToken.getBytes()))
+                    .sameSite(org.springframework.boot.web.server.Cookie.SameSite.NONE.attributeValue())
+                    .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
+                    .maxAge(Duration.ofMinutes(Constants.AUTH_TOKEN_EXPIRY_MINUTES)).path(Constants.FORWARD_SLASH)
+                    .build();
+        } else {
+            cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
+                            Base64.getEncoder().encodeToString(authToken.getBytes()))
+                    .domain(domainName)
+                    .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
+                    .maxAge(Duration.ofMinutes(Constants.AUTH_TOKEN_EXPIRY_MINUTES)).path(Constants.FORWARD_SLASH)
+                    .build();
+        }
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+    }
+
+    /**
+     * <p>
+     * This method is used to retrieve a valid authentication cookie from the request.
+     * </p>
+     *
+     * @param request The HTTP request object from which the cookie will be retrieved.
+     * @return Cookie The valid authentication cookie.
+     * @throws Validation If the authentication cookie is not found or is invalid.
+     */
+    private ResponseCookie getValidCookie(HttpServletRequest request) {
+        if (Objects.isNull(request.getCookies()) || Constants.ZERO == request.getCookies().length) {
+            throw new Validation(20001);
+        }
+        Cookie validCookie = Arrays.stream(request.getCookies())
+                .filter(cookie -> Constants.AUTH_COOKIE_NAME.equals(cookie.getName()))
+                .findAny().orElseThrow(() -> new Validation(20001));
+        return ResponseCookie.from(validCookie.getName(), validCookie.getValue())
+                .domain(validCookie.getDomain()).httpOnly(validCookie.isHttpOnly()).secure(validCookie.getSecure())
+                .maxAge(validCookie.getMaxAge()).path(validCookie.getPath())
+                .build();
     }
 
     /**
