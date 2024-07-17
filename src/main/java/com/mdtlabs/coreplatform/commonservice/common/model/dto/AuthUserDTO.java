@@ -53,6 +53,8 @@ public class AuthUserDTO {
 
     private String fhirId;
 
+    private Timezone timezone;
+
     public Set<RoleDTO> getRoles() {
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
     }

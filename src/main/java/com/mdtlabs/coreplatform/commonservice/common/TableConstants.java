@@ -25,7 +25,7 @@ public final class TableConstants {
     public static final String TABLE_TENANT = "tenant";
     public static final String TABLE_STATE = "state";
     public static final String TABLE_COUNTY = "county";
-    public static final String TABLE_SUB_COUNTY = "sub-county";
+    public static final String TABLE_SUB_COUNTY = "subCounty";
     public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
     public static final String TABLE_AUDIT = "audit";
     public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";

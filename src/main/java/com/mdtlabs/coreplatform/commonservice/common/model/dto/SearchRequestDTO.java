@@ -71,4 +71,5 @@ public class SearchRequestDTO extends PaginateDTO {
 
 
 
+	private String roleType;
 }

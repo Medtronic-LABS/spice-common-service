@@ -47,12 +47,12 @@ public class ErrorConstants {
     public static final String SITE_NOT_NULL = "Site should not be empty";
     public static final String POSTAL_CODE_NOT_NULL = "Postal code should not be empty";
     public static final String SITE_TYPE_NOT_NULL = "Site type should not be empty";
-    public static final String ACCOUNT_ID_NOT_NULL = "Account ID should not be empty";
+    public static final String ACCOUNT_ID_NOT_NULL = "County ID should not be empty";
     public static final String OPERATING_UNIT_NOT_NULL = "Operating unit should not be empty";
     public static final String OPERATING_UNIT_ID_NOT_NULL = "Operating unit ID should not be empty";
     public static final String CULTURE_NOT_NULL = "Culture should not be empty";
     public static final String USER_MIN_SIZE = "Site should have atleast one user";
-    public static final String ACCOUNT_USER_MIN_SIZE = "Account should have atleast one user";
+    public static final String COUNTY_USER_MIN_SIZE = "County should have atleast one user";
     public static final String OU_USER_MIN_SIZE = "Operating Unit should have atleast one user";
     public static final String REGION_USER_MIN_SIZE = "Region should have atleast one user";
     public static final String RANGE_MIN_VALUE_NOT_NULL = "Labtest result range minimum value should not be empty";
@@ -74,4 +74,6 @@ public class ErrorConstants {
     public static final String PASSWORD_RESET_ERROR_MESSAGE = "Password reset attempt exceeded. Please try after sometime";
     public static final String INVALID_OFFLINE_SYNC_MESSAGE = "Error while construct the offline message : ";
     public static final String EXECUTION_EXCEPTION_MESSAGE = "Error while fetching concurrent data : ";
+    public static final String COUNTY_NAME_NOT_NULL = "County name should not be empty";
+    public static final String COUNTRY_ID_NOT_NULL = "Country id must not be null";
 }

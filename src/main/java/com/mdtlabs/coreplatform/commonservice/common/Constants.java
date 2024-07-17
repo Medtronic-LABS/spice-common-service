@@ -262,9 +262,9 @@ public final class Constants {
     public static final String NUT = "nut";
     public static final String HOURS_PER_WEEK = "hrs/week";
 
-    public static final String ACCOUNT = "account";
+    public static final String COUNTY = "county";
     public static final String REGION = "Country";
-    public static final String OPERATING_UNIT = "operatingunit";
+    public static final String SUB_COUNTY = "subCounty";
     public static final String COUNTRY = "country";
     public static final String SESSION_ALIVE = "Session alive";
     public static final String COUNT = "count";
@@ -407,7 +407,6 @@ public final class Constants {
     public static final String RESPONSE = "Response";
     public static final String VIEW = "View";
     public static final String RESULT = "Result";
-    public static final String COUNTY = "County";
     public static final Number SUCCESS_STATUS_CODE = 200;
     public static final String DISPLAY_POSITION = "DisplayPosition";
     public static final String ADDRESS = "Address";
@@ -471,6 +470,13 @@ public final class Constants {
     public static final String USER_SERVICE_OPENAPI_TITLE="User Service API";
     public static final String CFR_SERVICE_OPENAPI_TITLE="Cfr Service API";
     public static final String OPEN_API_VERSION="1.0.0";
+    public static final String COUNTY_ID="countyId";
+    public static final String COUNTY_IDS = "countyIds";
+    public static final String ROLE_COUNTY_ADMIN = "COUNTY_ADMIN";
+    public static final String FORM_NAME_COUNTY  = "county";
+    public static final String SUB_COUNTY_IDS = "subCountyIds";
+    public static final String HEALTH_FACILITY_IDS = "healthFacilityIds";
+
 
     // Digimiles sms
     public static final String USERNAME_URL = "?username=";

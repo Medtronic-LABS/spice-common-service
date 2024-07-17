@@ -31,6 +31,12 @@ public class County extends TenantBaseEntity {
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
 
+    @Column(name = FieldConstants.STATUS)
+    private String status;
+
+    @Column(name = FieldConstants.REASON)
+    private String reason;
+
     public County(String name) {
         this.name = name;
     }

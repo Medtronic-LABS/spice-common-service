@@ -145,4 +145,5 @@ public final class FieldConstants {
     public static final String QUANTITY = "quantity";
     public static final String DATA = "data";
     public static final String PREFERENCE = "preference";
+    public static final String REASON = "reason";
 }
