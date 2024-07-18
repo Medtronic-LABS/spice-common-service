@@ -133,6 +133,7 @@ public final class FieldConstants {
     public static final String CITY_NAME = "city_name";
     public static final String REFERENCE_ID = "reference_id";
     public static final String APP_VERSION = "app_version";
+    public static final String LAST_SYNC_TIME = "last_sync_time";
 
     public static final String DISPLAY = "display";
     public static final String CODE_NAME = "code_name";
