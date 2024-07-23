@@ -194,6 +194,7 @@ public final class Constants {
     public static final String COUNTRY_ID = "countryId";
     public static final String ENTITY_LIST = "entityList";
     public static final String VALUE = "value";
+    public static final String COUNTRY_IDS = "countryIds";
 
     // Tenant
     public static final String AUTHORIZATION_HEADER = "Authorization";
@@ -291,16 +292,18 @@ public final class Constants {
     public static final String ROLE_PROVIDER = "PROVIDER";
     public static final String ROLE_RED_RISK_USER = "RED_RISK_USER";
     public static final String ROLE_COUNSELOR = "COUNSELOR";
-    public static final String ROLE_CHW = "CHW";
+    public static final String ROLE_CHP = "COMMUNITY_HEALTH_PROMOTER";
+    public static final String ROLE_CHA = "COMMUNITY_HEALTH_ASSISTANT";
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.of(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH,
         ROLE_HEALTH_SCREENER, ROLE_HEALTH_SCREENER, ROLE_HRIO, ROLE_HRIO, ROLE_LAB_TECHNICIAN, ROLE_LAB_TECHNICIAN,
         ROLE_NURSE, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PHARMACIST,
         ROLE_PROVIDER, ROLE_PROVIDER, ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_COUNSELOR);
 
 
-    public static final String ROLE_PEER_SUPERVISOR = "PEER_SUPERVISOR";
+    public static final String ROLE_COMMUNITY_HEALTH_ASSISTANT = "COMMUNITY_HEALTH_ASSISTANT";
+    public static final String ROLE_COUNTY_ADMIN = "COUNTY_ADMIN";
     public static final String ROLE_SITE_ADMIN = "SITE_ADMIN";
-    public static final String ROLE_OPERATING_UNIT_ADMIN = "OPERATING_UNIT_ADMIN";
+    public static final String ROLE_SUB_COUNTY_ADMIN = "SUB_COUNTY_ADMIN";
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";
     public static final String ROLE_REPORT_ADMIN = "REPORT_ADMIN";
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
@@ -314,9 +317,10 @@ public final class Constants {
     public static final String EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
     public static final String ROLE_HEALTH_FACILITY_ADMIN = "HEALTH_FACILITY_ADMIN";
     public static final Map<String, String> SPICE_WEB_ROLES = Map.of(
-            ROLE_OPERATING_UNIT_ADMIN, ROLE_OPERATING_UNIT_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
+            ROLE_SUB_COUNTY_ADMIN, ROLE_SUB_COUNTY_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
             ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN, ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN, ROLE_SYSTEM_ADMIN,
-            ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_SITE_ADMIN, ROLE_SITE_ADMIN);
+            ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_SITE_ADMIN, ROLE_SITE_ADMIN,
+            ROLE_COUNTY_ADMIN, ROLE_COUNTY_ADMIN);
 
     public static final Map<String, String> SPICE_EMR_ROLES = Map.of(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN,
             EMR_FACILITY_ADMIN, EMR_FACILITY_ADMIN, EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN,
@@ -472,7 +476,6 @@ public final class Constants {
     public static final String OPEN_API_VERSION="1.0.0";
     public static final String COUNTY_ID="countyId";
     public static final String COUNTY_IDS = "countyIds";
-    public static final String ROLE_COUNTY_ADMIN = "COUNTY_ADMIN";
     public static final String FORM_NAME_COUNTY  = "county";
     public static final String SUB_COUNTY_IDS = "subCountyIds";
     public static final String HEALTH_FACILITY_IDS = "healthFacilityIds";

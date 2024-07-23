@@ -140,6 +140,12 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
             @JoinColumn(name = FieldConstants.VILLAGE_ID) })
     private List<Village> villages = new ArrayList<>();
 
+    @Column(name = FieldConstants.CULTURE_ID)
+    private Long cultureId;
+
+    @Column(name = FieldConstants.COMMUNITY_UNIT_ID)
+    private Long communityUnitId;
+
     @Override
     @Transient
     @JsonDeserialize(using = CustomAuthorityDeserializer.class)

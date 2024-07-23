@@ -42,5 +42,9 @@ public class UserRequestDTO {
     private Timezone timezone;
 
     private Long supervisorId;
-    
+
+    private Long communityUnitId;
+
+    private Long cultureId;
+
 }

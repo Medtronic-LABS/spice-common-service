@@ -72,4 +72,11 @@ public class SearchRequestDTO extends PaginateDTO {
 
 
 	private String roleType;
+
+	private List<String> roleNames;
+
+	private boolean isSiteUsers;
+
+	private Long parentRegionId;
+
 }

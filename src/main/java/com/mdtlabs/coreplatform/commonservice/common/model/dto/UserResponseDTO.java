@@ -10,9 +10,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
 
-import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.CountryRole;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 
@@ -58,6 +57,8 @@ public class UserResponseDTO {
 
     private Set<Long> healthFacilityIds;
 
+    private Culture culture;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
@@ -77,6 +78,13 @@ public class UserResponseDTO {
     public CountryDTO getCountry() {
         if (!Objects.isNull(this.country)) {
             return new ModelMapper().map(this.country, CountryDTO.class);
+        }
+        return null;
+    }
+
+    public CultureDTO getCulture() {
+        if (!Objects.isNull(this.culture)) {
+            return new ModelMapper().map(this.culture, CultureDTO.class);
         }
         return null;
     }

@@ -4,6 +4,13 @@ import java.util.List;
 
 import lombok.Data;
 
+/**
+ * <p>
+ * This class is used to encapsulate the data transfer object for country-related operations
+ * </p>
+ *
+ * @author Divya S created on July 19, 2024
+ */
 @Data
 public class CountryRequestDTO {
 
@@ -11,7 +18,7 @@ public class CountryRequestDTO {
 
     private String name;
 
-    private String countryCode;
+    private String phoneNumberCode;
 
     private String unitMeasurement;
 

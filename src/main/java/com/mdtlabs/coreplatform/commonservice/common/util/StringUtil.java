@@ -233,4 +233,21 @@ public class StringUtil {
 		return htmlTemplate;
 	}
 
+	/**
+	 * <p>
+	 * Used to capitalize the first letter in string literal.
+	 * </p>
+	 *
+	 * @param word - A string literal to be capitalized
+	 * @return The converted string is returned
+	 */
+	public static String capitalizeEachWord(String word) {
+		String[] words = word.split(Constants.SPACE);
+		for (int i = 0; i < words.length; i++) {
+			if (!words[i].isEmpty()) {
+				words[i] = words[i].substring(0, 1).toUpperCase() + words[i].substring(1).toLowerCase();
+			}
+		}
+		return String.join(Constants.SPACE, words);
+	}
 }

@@ -7,6 +7,8 @@ package com.mdtlabs.coreplatform.commonservice.common;
  */
 public final class TableConstants {
 
+    public static final String TABLE_COMMUNITY_UNIT = "community_unit";
+
     private TableConstants() {
     }
 
@@ -25,7 +27,7 @@ public final class TableConstants {
     public static final String TABLE_TENANT = "tenant";
     public static final String TABLE_STATE = "state";
     public static final String TABLE_COUNTY = "county";
-    public static final String TABLE_SUB_COUNTY = "subCounty";
+    public static final String TABLE_SUB_COUNTY = "sub_county";
     public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
     public static final String TABLE_AUDIT = "audit";
     public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";
@@ -54,5 +56,7 @@ public final class TableConstants {
     public static final String TABLE_COUNTRY_ROLE = "country_role";
     public static final String TABLE_OFFLINE_SYNC_LOG = "offline_sync_log";
     public static final String TABLE_USER_PREFERENCES = "user_preferences";
+    public static final String TABLE_COMMUNITY_UNIT_VILLAGE = "community_unit_village";
+    public static final String TABLE_CULTURE = "culture";
 
 }
