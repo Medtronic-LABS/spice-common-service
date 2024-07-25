@@ -90,6 +90,12 @@ public class HealthFacility extends TenantBaseEntity {
                     @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
     private List<ClinicalWorkflow> clinicalWorkflows;
 
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinTable(name = TableConstants.MERGE_TABLE_HF_CUSTOMIZED_WORKFLOW, joinColumns = {
+            @JoinColumn(name = FieldConstants.HEALTH_FACILITY_ID) }, inverseJoinColumns = {
+                    @JoinColumn(name = FieldConstants.CUSTOMIZED_WORFKLOW_ID) })
+    private List<ClinicalWorkflow> customizedWorkflows;
+
     public HealthFacility(String name, String code, Country country, County county, SubCounty subCounty) {
         this.name = name;
         this.code = code;

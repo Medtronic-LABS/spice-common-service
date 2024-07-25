@@ -14,6 +14,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 
 /**
  * This a DTO class for User entity for response.
@@ -57,7 +58,9 @@ public class UserResponseDTO {
 
     private Set<Long> healthFacilityIds;
 
-    private Culture culture;
+	private CultureDTO culture;
+
+    private Timezone timezone;
 
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
@@ -82,11 +85,12 @@ public class UserResponseDTO {
         return null;
     }
 
-    public CultureDTO getCulture() {
-        if (!Objects.isNull(this.culture)) {
-            return new ModelMapper().map(this.culture, CultureDTO.class);
+    public TimezoneDTO getTimezone() {
+		ModelMapper modelMapper = new ModelMapper();
+		if (Objects.isNull(timezone)) {
+            return null;
         }
-        return null;
-    }
+		return modelMapper.map(timezone, TimezoneDTO.class);
+	}
 
 }

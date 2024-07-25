@@ -79,4 +79,7 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private Long parentRegionId;
 
+    private boolean isNonNcdWorkflowEnabled;
+
+	private Long cultureId;
 }

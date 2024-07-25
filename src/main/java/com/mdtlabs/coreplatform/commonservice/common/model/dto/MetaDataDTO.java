@@ -3,6 +3,13 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 
 import lombok.Data;
 
@@ -14,6 +21,7 @@ import lombok.Data;
  * @author Nandhakumar Created on Apr 05, 2024.
  */
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class MetaDataDTO implements Serializable {
 
     private Long id;
@@ -28,10 +36,74 @@ public class MetaDataDTO implements Serializable {
 
     private Integer displayOrder;
 
+    private String description;
+    
+	private Map<String, Boolean> categories;
+
+	private Long countryId;
+
+	private Map<String, Object> cvdRiskAlgorithm;
+
+    private List<MetaDataDTO> modelAnswers;
+
+    private int value;
+
+    private boolean isDefault;
+
+    private String answer;
+
+    private List<Map<String, Object>> answers;
+
+    private boolean isAnswerDependent;
+
+    private Integer duration;
+
+    private String period;
+
+    private String riskLevel;
+
+    private boolean status;
+
+    private Long parentComplianceId;
+
+    private String workflow;
+
     private String formInput;
 
-    private String value;
+    private List<DiseaseConditionDTO> diseaseCondition;
 
-    private List<DiseaseConditionDTO> diseaseCondition = new ArrayList<>();
+    @JsonIgnore
+    private Map<String, String> displayValues;
 
+    private String displayValue;
+
+    private List<String> meta;
+
+    private List<String> metaForms;
+
+    @JsonIgnore
+    private Map<String, String> jsonDisplayValues;
+
+    private Object jsonDisplayValue;
+
+    public String getDisplayValue() {
+        System.out.println("setter for display values");
+        String name = this.name;
+        if (CommonUtil.isCultureCodeNull()) {
+            if (!Objects.isNull(this.displayValues) && this.displayValues.containsKey(UserContextHolder.getUserDto().getCulture().getCode())) {
+                name =  this.displayValues.get(UserContextHolder.getUserDto().getCulture().getCode());
+            }
+        } 
+        return name;
+    }
+
+    public Object getJsonDisplayValue() {
+        String jsonname = null;
+        if (CommonUtil.isCultureCodeNull()) {
+            if (!Objects.isNull(this.jsonDisplayValues) && this.jsonDisplayValues.containsKey(UserContextHolder.getUserDto().getCulture().getCode())) {
+                jsonname =  this.jsonDisplayValues.get(UserContextHolder.getUserDto().getCulture().getCode());
+            }
+        }
+        return jsonname;
+    }
 }

@@ -32,7 +32,6 @@ public final class TableConstants {
     public static final String TABLE_AUDIT = "audit";
     public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";
 
-   
     // OutBoundsms
     public static final String TABLE_OUTBOUND_SMS = "outbound_sms";
     public static final String TABLE_OUTBOUND_EMAIL = "outbound_email";
@@ -47,6 +46,8 @@ public final class TableConstants {
     public static final String TABLE_HEALTH_FACILITY = "health_facility";
     public static final String MERGE_TABLE_HF_VILLAGE = "health_facility_village";
     public static final String MERGE_TABLE_HF_WORKFLOW = "health_facility_clinical_workflow";
+    public static final String MERGE_TABLE_HF_CUSTOMIZED_WORKFLOW = "health_facility_customized_workflow";
+
     public static final String TABLE_VILLAGE = "village";
     public static final String TABLE_USER_VILLAGE = "user_village";
     public static final String TABLE_USER_SUPERVISOR = "user_supervisor";
@@ -58,5 +59,9 @@ public final class TableConstants {
     public static final String TABLE_USER_PREFERENCES = "user_preferences";
     public static final String TABLE_COMMUNITY_UNIT_VILLAGE = "community_unit_village";
     public static final String TABLE_CULTURE = "culture";
-
+    public static final String TABLE_PROGRAM = "program";
+    public static final String TABLE_DELETED_HEALTH_FACILITY_PROGRAM = "deleted_health_facility_program";
+    public static final String TABLE_HEALTH_FACILITY_PROGRAM = "health_facility_program";
+    public static final String TABLE_COUNTRY_CUSTOMIZATION = "country_customization";
+    public static final String TABLE_WORKFLOW_CUSTOMIZATION = "workflow_customization";
 }

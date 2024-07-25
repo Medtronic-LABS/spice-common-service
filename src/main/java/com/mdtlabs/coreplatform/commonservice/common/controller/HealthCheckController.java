@@ -1,13 +1,10 @@
 package com.mdtlabs.coreplatform.commonservice.common.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import com.mdtlabs.coreplatform.commonservice.common.message.SuccessCode;
-import com.mdtlabs.coreplatform.commonservice.common.message.SuccessResponse;
-
 
 /**
  * <p>
@@ -43,8 +40,7 @@ public class HealthCheckController {
 	 * @return a SuccessResponse object with a payload of true, indicating that the application is healthy
 	 */
     @GetMapping
-	public SuccessResponse<Boolean> healthCheck() {
-		return new SuccessResponse(SuccessCode.HEALTH_CHECK, 
-				Boolean.TRUE, HttpStatus.OK);
+	public ResponseEntity<String> healthCheck() {
+		return new ResponseEntity<String>("Health Check succeeded.", HttpStatus.OK);
 	}
 }   

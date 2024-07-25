@@ -5,6 +5,7 @@ import java.util.List;
 import lombok.Data;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Village;
 
@@ -45,6 +46,6 @@ public class UserRequestDTO {
 
     private Long communityUnitId;
 
-    private Long cultureId;
+    private Culture culture;
 
 }

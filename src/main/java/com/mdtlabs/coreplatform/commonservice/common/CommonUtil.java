@@ -338,4 +338,9 @@ public class CommonUtil {
         return searchText.chars().allMatch(Character::isDigit);
     }
 
+    public static boolean isCultureCodeNull() {
+        return !Objects.isNull(UserContextHolder.getUserDto().getCulture()) 
+                && !Objects.isNull(UserContextHolder.getUserDto().getCulture().getCode());
+    }
+
 }
