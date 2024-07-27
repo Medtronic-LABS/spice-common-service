@@ -421,6 +421,8 @@ public final class Constants {
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
     public static final String ROLE_REDIS_KEY = "roles";
+    public static final String VILLAGE = "village";
+    public static final String USERS = "users";
     public static final String ORGANIZATION_REDIS_KEY = "organization";
 
     public static final String CREATED_BY = "createdBy";
@@ -508,4 +510,5 @@ public final class Constants {
     public static final String DISTRICT_ID = "districtId";
     public static final String CHIEFDOM_ID = "chiefdomId";
     public static final String HEALTHFACILITY_ID = "healthFacilityId";
+    public static final String PERFORMANCE_MONITORING = "Performance Monitoring";
 }

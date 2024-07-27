@@ -141,4 +141,6 @@ public final class FieldConstants {
     public static final String CODES = "codes";
     public static final String TEXT = "text";
     public static final String QUANTITY = "quantity";
+    public static final String DATA = "data";
+    public static final String PREFERENCE = "preference";
 }
