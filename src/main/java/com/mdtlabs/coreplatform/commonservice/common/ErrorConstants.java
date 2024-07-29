@@ -76,4 +76,5 @@ public class ErrorConstants {
     public static final String EXECUTION_EXCEPTION_MESSAGE = "Error while fetching concurrent data : ";
     public static final String COUNTY_NAME_NOT_NULL = "County name should not be empty";
     public static final String COUNTRY_ID_NOT_NULL = "Country id must not be null";
+    public static final String SUB_COUNTY_NOT_FOUND = "No sub county found for this ID - ";
 }

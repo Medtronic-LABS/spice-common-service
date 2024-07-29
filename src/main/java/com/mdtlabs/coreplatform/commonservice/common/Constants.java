@@ -479,6 +479,9 @@ public final class Constants {
     public static final String FORM_NAME_COUNTY  = "county";
     public static final String SUB_COUNTY_IDS = "subCountyIds";
     public static final String HEALTH_FACILITY_IDS = "healthFacilityIds";
+    public static final String SUB_COUNTY_ID = "subCountyId";
+    public static final int NUMBER_TEN = 10;
+    public static final String FORM_NAME_SUB_COUNTY  = "subCounty";
 
 
     // Digimiles sms
