@@ -339,7 +339,7 @@ public class CommonUtil {
                 if (age >= 37 && age <= 38) yield Constants.EARLY_TERM;
                 if (age >= 39 && age <= 40) yield Constants.FULL_TERM;
                 if (age == 41) yield Constants.LATE_PRETERM;
-                if (age == 42) yield Constants.POST_TERM;
+                if (age >= 42) yield Constants.POST_TERM;
                 yield null;
             }
         };
