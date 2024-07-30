@@ -505,4 +505,7 @@ public final class Constants {
     public static final String ELBW = "Extremely Low Birth Weight";
     public static final String NBW = "Normal Birth Weight";
     public static final String HBW = "High Birth Weight";
+    public static final String DISTRICT_ID = "districtId";
+    public static final String CHIEFDOM_ID = "chiefdomId";
+    public static final String HEALTHFACILITY_ID = "healthFacilityId";
 }

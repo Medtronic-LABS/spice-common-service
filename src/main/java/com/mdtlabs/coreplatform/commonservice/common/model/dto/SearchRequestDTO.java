@@ -51,4 +51,8 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private String username;
 
-	}
+	private List<Long> healthFacilityLinkedVillages;
+
+	private List<Long> linkedVillageIds;
+
+}
