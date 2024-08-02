@@ -50,8 +50,6 @@ public class MetaDataDTO implements Serializable {
 
     private boolean isDefault;
 
-    private String answer;
-
     private List<Map<String, Object>> answers;
 
     private boolean isAnswerDependent;
@@ -82,12 +80,13 @@ public class MetaDataDTO implements Serializable {
     private List<String> metaForms;
 
     @JsonIgnore
-    private Map<String, String> jsonDisplayValues;
+    private Map<String, Object> jsonDisplayValues;
 
     private Object jsonDisplayValue;
 
+    private List<Map<String, Object>> menus;
+
     public String getDisplayValue() {
-        System.out.println("setter for display values");
         String name = this.name;
         if (CommonUtil.isCultureCodeNull()) {
             if (!Objects.isNull(this.displayValues) && this.displayValues.containsKey(UserContextHolder.getUserDto().getCulture().getCode())) {
@@ -97,13 +96,25 @@ public class MetaDataDTO implements Serializable {
         return name;
     }
 
-    public Object getJsonDisplayValue() {
-        String jsonname = null;
-        if (CommonUtil.isCultureCodeNull()) {
+    public Object getMenus() {
+        Object jsonname = this.menus;
+        if (CommonUtil.isCultureCodeNull() && !Objects.isNull(this.menus)) {
             if (!Objects.isNull(this.jsonDisplayValues) && this.jsonDisplayValues.containsKey(UserContextHolder.getUserDto().getCulture().getCode())) {
                 jsonname =  this.jsonDisplayValues.get(UserContextHolder.getUserDto().getCulture().getCode());
-            }
+            } 
         }
         return jsonname;
     }
+
+    public Object getAnswers() {
+        Object jsonname = this.answers;
+        if (CommonUtil.isCultureCodeNull() && !Objects.isNull(this.answers)) {
+            if (!Objects.isNull(this.jsonDisplayValues) && this.jsonDisplayValues.containsKey(UserContextHolder.getUserDto().getCulture().getCode())) {
+                jsonname =  this.jsonDisplayValues.get(UserContextHolder.getUserDto().getCulture().getCode());
+            } 
+        }
+        return jsonname;
+    }
+
+
 }
