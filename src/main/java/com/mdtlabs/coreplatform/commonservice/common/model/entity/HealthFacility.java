@@ -77,6 +77,10 @@ public class HealthFacility extends TenantBaseEntity {
     @Column(name = FieldConstants.LANGUAGE)
     private String language;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = FieldConstants.CULTURE_ID)
+    private Culture culture;
+
     @ManyToMany 
     @JoinTable(name = TableConstants.MERGE_TABLE_HF_VILLAGE, joinColumns = {
         @JoinColumn(name= FieldConstants.HEALTH_FACILITY_ID)}, inverseJoinColumns = {
@@ -84,13 +88,13 @@ public class HealthFacility extends TenantBaseEntity {
         })
     private List<Village> linkedVillages;
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(name = TableConstants.MERGE_TABLE_HF_WORKFLOW, joinColumns = {
             @JoinColumn(name = FieldConstants.HEALTH_FACILITY_ID) }, inverseJoinColumns = {
                     @JoinColumn(name = FieldConstants.CLINICAL_WORFKLOW_ID) })
     private List<ClinicalWorkflow> clinicalWorkflows;
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(name = TableConstants.MERGE_TABLE_HF_CUSTOMIZED_WORKFLOW, joinColumns = {
             @JoinColumn(name = FieldConstants.HEALTH_FACILITY_ID) }, inverseJoinColumns = {
                     @JoinColumn(name = FieldConstants.CUSTOMIZED_WORFKLOW_ID) })

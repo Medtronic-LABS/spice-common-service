@@ -6,6 +6,7 @@ import lombok.Data;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.County;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SubCounty;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 
@@ -58,5 +59,5 @@ public class HealthFacilityRequestDTO {
 
     private Long communityId;
 
-    private Long cultureId;
+    private Culture cultureId;
 }
