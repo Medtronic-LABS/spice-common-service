@@ -7,7 +7,6 @@ import org.hibernate.annotations.Type;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
-import com.vladmihalcea.hibernate.type.array.ListArrayType;
 import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 
 import jakarta.persistence.Column;
@@ -39,7 +38,6 @@ public class ClinicalWorkflow extends BaseEntity {
 	@Column(name = FieldConstants.CONDITIONS, columnDefinition = "jsonb")
 	private List<Map<String, Object>> conditions;
 
-    @Type(value = ListArrayType.class)
     @Column(name = FieldConstants.VIEW_SCREENS, columnDefinition = "varchar[]")
     private List<String> viewScreens;
 
