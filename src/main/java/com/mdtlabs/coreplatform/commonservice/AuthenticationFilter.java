@@ -357,7 +357,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     private boolean isValidRoleExist(UserDTO userDto, HttpServletRequest request) {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
         String apiRequest = Constants.EMPTY;
-        if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser())) {
+        if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) {
             return true;
         } else if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
             Set<String> requestTypeSet = apiPermissionMap.get(request.getMethod()).keySet();

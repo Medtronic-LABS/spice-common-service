@@ -45,6 +45,8 @@ public class AuthUserDTO {
 
     private Boolean isSuperUser = false;
 
+    private Boolean isJobUser = false;
+
     private Set<String> suiteAccess = new HashSet<>();
 
     private String client;

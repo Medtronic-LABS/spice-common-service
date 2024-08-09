@@ -306,6 +306,7 @@ public final class Constants {
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
     public static final String ROLE_SUPER_USER = "SUPER_USER";
+    public static final String ROLE_JOB_USER = "JOB_USER";
     public static final String EMR_ACCOUNT_ADMIN = "EMR_ACCOUNT_ADMIN";
     public static final String EMR_FACILITY_ADMIN = "EMR_FACILITY_ADMIN";
     public static final String EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";

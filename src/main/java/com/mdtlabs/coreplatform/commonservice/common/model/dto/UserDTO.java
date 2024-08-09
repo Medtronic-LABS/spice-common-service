@@ -64,6 +64,8 @@ public class UserDTO {
     private long tenantId;
     
     private Boolean isSuperUser = false;
+
+	private Boolean isJobUser = false;
     
 	private Set<String> suiteAccess = new HashSet<>();
 
