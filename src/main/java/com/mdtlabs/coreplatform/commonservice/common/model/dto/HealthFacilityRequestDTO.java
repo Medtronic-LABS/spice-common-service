@@ -5,9 +5,9 @@ import java.util.List;
 import lombok.Data;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.County;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.District;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.SubCounty;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Chiefdom;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 
 @Data
@@ -25,9 +25,9 @@ public class HealthFacilityRequestDTO {
     
     private String address;
 
-    private County county;
+    private District district;
 
-    private SubCounty subCounty;
+    private Chiefdom chiefdom;
 
     private String cityName;
 

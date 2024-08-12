@@ -13,7 +13,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 /**
  * <p>
  * The Village class represents a village entity with various attributes such as name, code, and
- * associations with other entities like Country, County, SubCounty, and HealthFacility.
+ * associations with other entities like Country, District, Chiefdom, and HealthFacility.
  * </p>
  */
 @Entity
@@ -34,18 +34,18 @@ public class Village extends BaseEntity {
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
 
-    @Column(name = FieldConstants.COUNTY_ID)
-    private Long countyId;
+    @Column(name = FieldConstants.DISTRICT_ID)
+    private Long districtId;
 
-    @Column(name = FieldConstants.SUB_COUNTY_ID)
-    private Long subCountyId;
+    @Column(name = FieldConstants.CHIEFDOM_ID)
+    private Long chiefdomId;
 
-	public Village(String name, String code, String type, Long countryId, Long countyId, Long subCountyId) {
+	public Village(String name, String code, String type, Long countryId, Long districtId, Long chiefdomId) {
 		this.name = name;
 		this.code = code;
 		this.type = type;
 		this.countryId = countryId;
-		this.countyId = countyId;
-		this.subCountyId = subCountyId;
+		this.districtId = districtId;
+		this.chiefdomId = chiefdomId;
 	}
 }

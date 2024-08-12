@@ -10,10 +10,10 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class CountyOrganizationDTO {
+public class DistrictOrganizationDTO {
     private Long id;
     
-    @NotBlank(message = ErrorConstants.COUNTY_NAME_NOT_NULL)
+    @NotBlank(message = ErrorConstants.DISTRICT_NAME_NOT_NULL)
     private String name;
     
     private Long tenantId;
@@ -21,7 +21,7 @@ public class CountyOrganizationDTO {
     @NotNull(message = ErrorConstants.COUNTRY_ID_NOT_NULL)
     private Long countryId;
     
-    @Size(min = 1, message = ErrorConstants.COUNTY_USER_MIN_SIZE)
+    @Size(min = 1, message = ErrorConstants.DISTRICT_USER_MIN_SIZE)
     @Valid
     private List<UserRequestDTO> users;
     

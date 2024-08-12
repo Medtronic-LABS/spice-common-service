@@ -39,6 +39,6 @@ public class WorkflowCustomization extends TenantBaseEntity {
     @Column(name = FieldConstants.CLINICAL_WORFKLOW_ID)
     private Long clinicalWorkflowId;
 
-    @Column(name = FieldConstants.COUNTY_ID)
-    private Long countyId;
+    @Column(name = FieldConstants.DISTRICT_ID)
+    private Long districtId;
 }

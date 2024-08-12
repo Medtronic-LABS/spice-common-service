@@ -12,15 +12,15 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 /**
  * <p>
- * The Sub county class represents a subCounty entity with properties such as name, code, country, and
- * county.
+ * The District class represents a district entity with properties such as name, code, and a reference
+ * to a country entity.
  * </p>
  */
 @Entity
-@Table(name = TableConstants.TABLE_SUB_COUNTY)
+@Table(name = TableConstants.TABLE_DISTRICT)
 @Data
 @NoArgsConstructor
-public class SubCounty extends TenantBaseEntity {
+public class District extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
     private String name;
@@ -31,18 +31,19 @@ public class SubCounty extends TenantBaseEntity {
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
 
-    @Column(name = FieldConstants.COUNTY_ID)
-    private Long countyId;
+    @Column(name = FieldConstants.STATUS)
+    private String status;
 
-    public SubCounty(String name) {
+    @Column(name = FieldConstants.REASON)
+    private String reason;
+
+    public District(String name) {
         this.name = name;
     }
-
-    public SubCounty(String name, String code, Long countryId, Long countyId, Long tenantId) {
+    public District(String name, String code, Long countryId, Long tenantId) {
         this.name = name;
         this.code = code;
         this.countryId = countryId;
-        this.countyId = countyId;
         this.tenantId = tenantId;
     }
 }

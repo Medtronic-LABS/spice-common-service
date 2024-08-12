@@ -263,9 +263,9 @@ public final class Constants {
     public static final String NUT = "nut";
     public static final String HOURS_PER_WEEK = "hrs/week";
 
-    public static final String COUNTY = "county";
+    public static final String DISTRICT = "district";
     public static final String REGION = "Country";
-    public static final String SUB_COUNTY = "subCounty";
+    public static final String CHIEFDOM = "chiefdom";
     public static final String COUNTRY = "country";
     public static final String SESSION_ALIVE = "Session alive";
     public static final String COUNT = "count";
@@ -301,9 +301,9 @@ public final class Constants {
 
 
     public static final String ROLE_COMMUNITY_HEALTH_ASSISTANT = "COMMUNITY_HEALTH_ASSISTANT";
-    public static final String ROLE_COUNTY_ADMIN = "COUNTY_ADMIN";
+    public static final String ROLE_DISTRICT_ADMIN = "DISTRICT_ADMIN";
     public static final String ROLE_SITE_ADMIN = "SITE_ADMIN";
-    public static final String ROLE_SUB_COUNTY_ADMIN = "SUB_COUNTY_ADMIN";
+    public static final String ROLE_CHIEFDOM_ADMIN = "CHIEFDOM_ADMIN";
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";
     public static final String ROLE_REPORT_ADMIN = "REPORT_ADMIN";
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
@@ -317,10 +317,10 @@ public final class Constants {
     public static final String EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
     public static final String ROLE_HEALTH_FACILITY_ADMIN = "HEALTH_FACILITY_ADMIN";
     public static final Map<String, String> SPICE_WEB_ROLES = Map.of(
-            ROLE_SUB_COUNTY_ADMIN, ROLE_SUB_COUNTY_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
+            ROLE_CHIEFDOM_ADMIN, ROLE_CHIEFDOM_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
             ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN, ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN, ROLE_SYSTEM_ADMIN,
             ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_SITE_ADMIN, ROLE_SITE_ADMIN,
-            ROLE_COUNTY_ADMIN, ROLE_COUNTY_ADMIN);
+            ROLE_DISTRICT_ADMIN, ROLE_DISTRICT_ADMIN);
 
     public static final Map<String, String> SPICE_EMR_ROLES = Map.of(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN,
             EMR_FACILITY_ADMIN, EMR_FACILITY_ADMIN, EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN,
@@ -474,14 +474,14 @@ public final class Constants {
     public static final String USER_SERVICE_OPENAPI_TITLE="User Service API";
     public static final String CFR_SERVICE_OPENAPI_TITLE="Cfr Service API";
     public static final String OPEN_API_VERSION="1.0.0";
-    public static final String COUNTY_ID="countyId";
-    public static final String COUNTY_IDS = "countyIds";
-    public static final String FORM_NAME_COUNTY  = "county";
-    public static final String SUB_COUNTY_IDS = "subCountyIds";
+    public static final String DISTRICT_ID="districtId";
+    public static final String DISTRICT_IDS = "districtIds";
+    public static final String FORM_NAME_DISTRICT  = "district";
+    public static final String CHIEFDOM_IDS = "chiefdomIds";
     public static final String HEALTH_FACILITY_IDS = "healthFacilityIds";
-    public static final String SUB_COUNTY_ID = "subCountyId";
+    public static final String CHIEFDOM_ID = "chiefdomId";
     public static final int NUMBER_TEN = 10;
-    public static final String FORM_NAME_SUB_COUNTY  = "subCounty";
+    public static final String FORM_NAME_CHIEFDOM  = "chiefdom";
 
 
     // Digimiles sms
@@ -531,4 +531,8 @@ public final class Constants {
     public static final String PERFORMANCE_MONITORING = "Performance Monitoring";
     public static final String APP_VERSION = "App-Version";
     public static final String LETTER_TEXT ="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    public static final List<String> SPICE_ADMIN_ROLE_FILTER = List.of(ROLE_REGION_ADMIN, ROLE_DISTRICT_ADMIN, ROLE_CHIEFDOM_ADMIN, ROLE_HEALTH_FACILITY_ADMIN);
+    public static final List<String> SPICE_MOBILE_ROLE_FILTER = List.of(ROLE_HEALTH_COACH, ROLE_HEALTH_SCREENER, ROLE_HRIO,
+            ROLE_LAB_TECHNICIAN, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PROVIDER,
+            ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_CHP, ROLE_CHA);
 }

@@ -52,12 +52,12 @@ public class HealthFacility extends TenantBaseEntity {
     private Country country;
 
     @ManyToOne(cascade = CascadeType.DETACH)
-    @JoinColumn(name = FieldConstants.COUNTY_ID)
-    private County county;
+    @JoinColumn(name = FieldConstants.DISTRICT_ID)
+    private District district;
 
     @ManyToOne(cascade = CascadeType.DETACH)
-    @JoinColumn(name = FieldConstants.SUB_COUNTY_ID)
-    private SubCounty subCounty;
+    @JoinColumn(name = FieldConstants.CHIEFDOM_ID)
+    private Chiefdom chiefdom;
 
     @Column(name = FieldConstants.CITY_NAME)
     private String cityName;
@@ -100,12 +100,12 @@ public class HealthFacility extends TenantBaseEntity {
                     @JoinColumn(name = FieldConstants.CUSTOMIZED_WORFKLOW_ID) })
     private List<ClinicalWorkflow> customizedWorkflows;
 
-    public HealthFacility(String name, String code, Country country, County county, SubCounty subCounty) {
+    public HealthFacility(String name, String code, Country country, District district, Chiefdom chiefdom) {
         this.name = name;
         this.code = code;
         this.country = country;
-        this.county = county;
-        this.subCounty = subCounty;
+        this.district = district;
+        this.chiefdom = chiefdom;
     }
 
     public HealthFacility() {

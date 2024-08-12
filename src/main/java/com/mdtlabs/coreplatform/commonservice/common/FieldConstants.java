@@ -50,7 +50,7 @@ public final class FieldConstants {
     public static final String LAST_NAME = "last_name";
 
     public static final String COUNTRY_ID = "country_id";
-    public static final String COUNTY_ID = "county_id";
+    public static final String DISTRICT_ID = "district_id";
     public static final String MIDDLE_NAME = "middle_name";
     public static final String FORGET_PASSWORD_TOKEN = "forget_password_token";
     public static final String FORGET_PASSWORD_SHORT_TOKEN = "forget_password_short_token";
@@ -93,7 +93,7 @@ public final class FieldConstants {
     //health facility params
     public static final String PHU_FOCAL_PERSON_NAME = "phu_focal_person_name";
     public static final String PHU_FOCAL_PERSON_NUMBER = "phu_focal_person_number";
-    public static final String SUB_COUNTY_ID = "sub_county_id";
+    public static final String CHIEFDOM_ID = "chiefdom_id";
     public static final String LATITUDE = "latitude";
     public static final String LONGITUDE = "longitude";
     public static final String POSTAL_CODE = "postal_code";
@@ -127,8 +127,8 @@ public final class FieldConstants {
     public static final String TOKEN = "token";
 
     public static final String COUNTRY_NAME = "country_name";
-    public static final String COUNTY_NAME = "county_name";
-    public static final String SUB_COUNTY_NAME = "sub_county_name";
+    public static final String DISTRICT_NAME = "district_name";
+    public static final String CHIEFDOM_NAME = "chiefdom_name";
     public static final String DISPLAY_ORDER = "display_order";
     public static final String CONDITIONS = "conditions";
     public static final String CITY_NAME = "city_name";

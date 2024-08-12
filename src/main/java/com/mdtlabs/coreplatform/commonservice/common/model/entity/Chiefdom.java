@@ -12,15 +12,15 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 /**
  * <p>
- * The County class represents a county entity with properties such as name, code, and a reference
- * to a country entity.
+ * The Chiefdom class represents a chiefdom entity with properties such as name, code, country, and
+ * district.
  * </p>
  */
 @Entity
-@Table(name = TableConstants.TABLE_COUNTY)
+@Table(name = TableConstants.TABLE_CHIEFDOM)
 @Data
 @NoArgsConstructor
-public class County extends TenantBaseEntity {
+public class Chiefdom extends TenantBaseEntity {
 
     @Column(name = FieldConstants.NAME)
     private String name;
@@ -31,19 +31,18 @@ public class County extends TenantBaseEntity {
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
 
-    @Column(name = FieldConstants.STATUS)
-    private String status;
+    @Column(name = FieldConstants.DISTRICT_ID)
+    private Long districtId;
 
-    @Column(name = FieldConstants.REASON)
-    private String reason;
-
-    public County(String name) {
+    public Chiefdom(String name) {
         this.name = name;
     }
-    public County(String name, String code, Long countryId, Long tenantId) {
+
+    public Chiefdom(String name, String code, Long countryId, Long districtId, Long tenantId) {
         this.name = name;
         this.code = code;
         this.countryId = countryId;
+        this.districtId = districtId;
         this.tenantId = tenantId;
     }
 }
