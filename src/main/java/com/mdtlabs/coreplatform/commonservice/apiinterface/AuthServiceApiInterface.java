@@ -35,8 +35,8 @@ public interface AuthServiceApiInterface {
     ResponseEntity<String> login(@RequestBody MultiValueMap formData, @RequestHeader String client);
 
     @PostMapping("/remove-token/{username}/{userId}")
-    void deleteUserToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client, @PathVariable("username") String username, @PathVariable("userId") Long userId) throws FeignException;
+    void deleteUserToken(@RequestHeader("Authorization") String token, @RequestHeader(value = "auth-cookie", required = false) String cookie, @RequestHeader("client") String client, @PathVariable("username") String username, @PathVariable("userId") Long userId) throws FeignException;
 
     @PostMapping("/users-remove-token")
-    void deleteUsersToken(@RequestHeader("Authorization") String token, @RequestHeader("client") String client, @RequestBody Map<Long, String> usernameIdMap) throws FeignException;
+    void deleteUsersToken(@RequestHeader("Authorization") String token, @RequestHeader(value = "auth-cookie", required = false) String cookie, @RequestHeader("client") String client, @RequestBody Map<Long, String> usernameIdMap) throws FeignException;
 }
