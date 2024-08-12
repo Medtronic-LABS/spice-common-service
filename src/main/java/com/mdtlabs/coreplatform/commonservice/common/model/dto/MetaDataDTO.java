@@ -46,7 +46,7 @@ public class MetaDataDTO implements Serializable {
 
     private List<MetaDataDTO> modelAnswers;
 
-    private int value;
+    private Object value;
 
     private boolean isDefault;
 
