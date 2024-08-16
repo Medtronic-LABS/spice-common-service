@@ -6,6 +6,9 @@ import java.util.List;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.util.StringUtil;
+
 /**
  * This class is for user preferences DTO
  *
@@ -19,23 +22,25 @@ public class UserVillageResponseDTO {
 
     private String username;
 
-    private String firstName;
-
-    private String lastName;
+    private String name;
 
     private List<VillageDTO> villages;
 
     private String fhirId;
 
+    private String firstName;
+
+    private String lastName;
+
     public UserVillageResponseDTO(Long id, String username, String firstName,
                                                             String lastName, String fhirId) {
         this.id = id;
         this.username = username;
+        this.name = StringUtil.concatString(firstName, Constants.SPACE, lastName);
+        this.fhirId = fhirId;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.fhirId = fhirId;
         this.villages = new ArrayList<>();
-
     }
 
 }
