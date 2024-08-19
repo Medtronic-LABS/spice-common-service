@@ -532,6 +532,7 @@ public final class Constants {
     public static final String PERFORMANCE_MONITORING = "Performance Monitoring";
     public static final String APP_VERSION = "App-Version";
     public static final String LETTER_TEXT ="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    
     public static final List<String> SPICE_ADMIN_ROLE_FILTER = List.of(ROLE_REGION_ADMIN, ROLE_DISTRICT_ADMIN, ROLE_CHIEFDOM_ADMIN, ROLE_HEALTH_FACILITY_ADMIN);
     public static final List<String> SPICE_MOBILE_ROLE_FILTER = List.of(ROLE_HEALTH_COACH, ROLE_HEALTH_SCREENER, ROLE_HRIO,
             ROLE_LAB_TECHNICIAN, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PROVIDER,

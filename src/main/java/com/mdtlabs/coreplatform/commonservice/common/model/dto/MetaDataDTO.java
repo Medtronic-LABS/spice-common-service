@@ -79,6 +79,8 @@ public class MetaDataDTO implements Serializable {
 
     private List<String> metaForms;
 
+    private boolean isChildExists;
+
     @JsonIgnore
     private Map<String, Object> jsonDisplayValues;
 
