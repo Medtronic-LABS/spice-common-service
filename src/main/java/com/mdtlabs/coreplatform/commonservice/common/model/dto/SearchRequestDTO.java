@@ -82,4 +82,6 @@ public class SearchRequestDTO extends PaginateDTO {
     private boolean isNonNcdWorkflowEnabled;
 
 	private Long cultureId;
+
+	private String formName;
 }

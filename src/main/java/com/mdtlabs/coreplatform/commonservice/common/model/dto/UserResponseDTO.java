@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
 
@@ -61,6 +62,8 @@ public class UserResponseDTO {
 
     private Timezone timezone;
 
+    private boolean isRedRisk;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
@@ -91,5 +94,10 @@ public class UserResponseDTO {
         }
 		return modelMapper.map(timezone, TimezoneDTO.class);
 	}
+
+    public boolean isRedRisk() {
+        isRedRisk = roles.stream().anyMatch(role -> role.getName().equals(Constants.ROLE_RED_RISK_USER));
+        return isRedRisk;
+    }
 
 }

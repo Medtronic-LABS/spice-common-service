@@ -352,6 +352,7 @@ public final class Constants {
   
     public static final String SPICE = "spice";
     public static final String GROUP_NAME_SPICE = "SPICE";
+    public static final String GROUP_NAME_SPICE_INSIGHTS = "SPICE INSIGHTS";
     public static final String LOGIN = "login";
    
     public static final String ACTIVATE = "Activate";
