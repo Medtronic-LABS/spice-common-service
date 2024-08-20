@@ -517,4 +517,5 @@ public final class Constants {
     public static final String CHIEFDOM_ID = "chiefdomId";
     public static final String HEALTHFACILITY_ID = "healthFacilityId";
     public static final String PERFORMANCE_MONITORING = "Performance Monitoring";
+    public static final String APP_VERSION = "App-Version";
 }

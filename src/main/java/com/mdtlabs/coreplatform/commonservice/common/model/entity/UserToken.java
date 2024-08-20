@@ -28,4 +28,7 @@ public class UserToken extends BaseEntity implements Serializable {
     @Column(name = "auth_token")
     private String authToken;
 
+    @Column(name = "app_version")
+    private String appVersion;
+
 }
