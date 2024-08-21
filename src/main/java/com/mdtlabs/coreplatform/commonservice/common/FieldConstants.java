@@ -158,4 +158,6 @@ public final class FieldConstants {
     public static final String IS_NCD_WORKFLOW = "is_ncd_workflow";
     public static final String DISPLAY_VALUES = "display_values";
     public static final String JSON_DISPLAY_VALUES = "json_display_values";
+    public static final String JSON_CULTURE_VALUE = "json_culture_value";
+    public static final String CULTURE_VALUE = "culture_value";
 }

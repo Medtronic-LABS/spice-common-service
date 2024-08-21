@@ -76,6 +76,8 @@ public class UserDTO {
 	private String cookie;
 	private CultureDTO culture;
 
+	private Long cultureId;
+
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();
 		if (Objects.isNull(timezone)) {
