@@ -144,6 +144,8 @@ public final class Constants {
     public static final String LOGGER = "Logger";
     public static final int ZERO = 0;
     public static final int ONE = 1;
+    public static final String STRING_ONE = "1";
+    public static final Long LONG_ONE = 1l;
     public static final int TWO = 2;
     public static final int INT_THREE = 3;
     public static final int FOUR = 4;

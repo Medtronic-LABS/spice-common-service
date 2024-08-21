@@ -20,6 +20,7 @@ public final class FieldConstants {
     public static final String UPDATED_BY = "updated_by";
     public static final String UPDATED_AT = "updated_at";
     public static final String TENANT_ID = "tenant_id";
+    public static final String NOTIFICATION_ID = "notification_id";
     public static final String NAME = "name";
     public static final String ABBREVIATION = "abbreviation";
     public static final String OFFSET = "\"offset\"";
@@ -89,6 +90,9 @@ public final class FieldConstants {
     public static final String ENTITY_ID = "entity_id";
     public static final String DISPLAY_NAME = "display_name";
     public static final String IS_DELETED = "is_deleted";
+    public static final String ENCOUNTER_ID = "encounter_id";
+    public static final String MEMBER_ID = "member_id";
+    public static final String PATIENT_ID = "patient_id";
 
     //health facility params
     public static final String PHU_FOCAL_PERSON_NAME = "phu_focal_person_name";

@@ -23,11 +23,12 @@ public class SmsDTO {
 	
 	private Long tenantId;
 	
-	private Long formDataId;
+	private String formDataId;
 	
 	private Long notificationId;
 
-	public SmsDTO(String toPhoneNo, String userName, long tenantId, long formDataId, long notificationId) {
+	public SmsDTO(String body, String toPhoneNo, String userName, long tenantId, String formDataId, Long notificationId) {
+		this.body = body;
 		this.toPhoneNo = toPhoneNo;
 		this.userName = userName;
 		this.tenantId = tenantId;
@@ -38,13 +39,13 @@ public class SmsDTO {
 	public SmsDTO() {
 	}
 
-    public SmsDTO(String body, String toPhoneNo, Long tenantId, Long formDataId, String userName) {
-        super();
-        this.body = body;
-        this.toPhoneNo = toPhoneNo;
-        this.tenantId = tenantId;
-        this.formDataId = formDataId;
-        this.userName = userName;
-    }
+	public SmsDTO(String userName, String body, String toPhoneNo, Long tenantId, String formDataId) {
+		super();
+		this.userName = userName;
+		this.body = body;
+		this.toPhoneNo = toPhoneNo;
+		this.tenantId = tenantId;
+		this.formDataId = formDataId;
+	}
 
 }

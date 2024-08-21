@@ -43,8 +43,11 @@ public class OutBoundSMS implements Serializable {
 	@Column(name = FieldConstants.TENANT_ID)
 	private Long tenantId;
 
+	@Column(name = FieldConstants.NOTIFICATION_ID)
+	private Long notificationId;
+
 	@Column(name = FieldConstants.FORM_DATA_ID)
-	private Long formDataId;
+	private String formDataId;
 
 	@Column(name = FieldConstants.IS_PROCESSED)
 	private boolean isProcessed = false;

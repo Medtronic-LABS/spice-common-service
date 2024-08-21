@@ -31,6 +31,7 @@ public final class TableConstants {
     public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
     public static final String TABLE_AUDIT = "audit";
     public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";
+    public static final String TABLE_RED_RISK_NOTIFICATION = "red_risk_notification";
 
     // OutBoundsms
     public static final String TABLE_OUTBOUND_SMS = "outbound_sms";
