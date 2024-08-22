@@ -53,6 +53,7 @@ public final class FieldConstants {
     public static final String DISTRICT_ID = "district_id";
     public static final String MIDDLE_NAME = "middle_name";
     public static final String FORGET_PASSWORD_TOKEN = "forget_password_token";
+    public static final String FORGET_PASSWORD_SHORT_TOKEN = "forget_password_short_token";
     public static final String FORGET_PASSWORD_TIME = "forget_password_time";
     public static final String FORGET_PASSWORD_COUNT = "forget_password_count";
     public static final String IS_BLOCKED = "is_blocked";

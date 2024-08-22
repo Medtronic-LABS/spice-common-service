@@ -277,7 +277,7 @@ public final class Constants {
 
     public static final String CLIENT_ADMIN = "admin";
     public static final String CLIENT_CFR = "cfr";
-    public static final String CLIENT_SPICE_MOBILE = "spice mobile";
+    public static final String CLIENT_SPICE_MOBILE = "mob";
     public static final String CLIENT_SPICE_WEB = "spice web";
     public static final String CLIENT_CFR_WEB = "cfr web";
     public static final String ROLE_HEALTH_COACH = "HEALTH_COACH";
@@ -518,4 +518,5 @@ public final class Constants {
     public static final String HEALTHFACILITY_ID = "healthFacilityId";
     public static final String PERFORMANCE_MONITORING = "Performance Monitoring";
     public static final String APP_VERSION = "App-Version";
+    public static final String LETTER_TEXT ="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 }
