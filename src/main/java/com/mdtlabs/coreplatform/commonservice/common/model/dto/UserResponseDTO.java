@@ -64,6 +64,8 @@ public class UserResponseDTO {
 
     private boolean isRedRisk;
 
+    private String defaultRoleName;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
@@ -98,6 +100,18 @@ public class UserResponseDTO {
     public boolean isRedRisk() {
         isRedRisk = roles.stream().anyMatch(role -> role.getName().equals(Constants.ROLE_RED_RISK_USER));
         return isRedRisk;
+    }
+
+    public String getDefaultRoleName() {
+        List<String> roleNames = roles.stream().map(Role::getName).toList();
+        defaultRoleName = roleNames.stream().filter(Constants.SPICE_WEB_ROLES.values()::contains).findFirst().orElse(null);
+        defaultRoleName = Objects.isNull(defaultRoleName)
+                ? roleNames.stream().filter(Constants.SPICE_MOBILE_ROLES.values()::contains).findFirst().orElse(null)
+                : defaultRoleName;
+        defaultRoleName = Objects.isNull(defaultRoleName)
+                ? roleNames.stream().filter(Constants.SPICE_EMR_ROLES.values()::contains).findFirst().orElse(null)
+                : defaultRoleName;
+        return defaultRoleName;
     }
 
 }

@@ -1,7 +1,10 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static java.util.Map.entry;
 
 
 /**
@@ -296,10 +299,21 @@ public final class Constants {
     public static final String ROLE_COUNSELOR = "COUNSELOR";
     public static final String ROLE_CHP = "COMMUNITY_HEALTH_PROMOTER";
     public static final String ROLE_CHA = "COMMUNITY_HEALTH_ASSISTANT";
-    public static final Map<String, String> SPICE_MOBILE_ROLES = Map.of(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH,
-        ROLE_HEALTH_SCREENER, ROLE_HEALTH_SCREENER, ROLE_HRIO, ROLE_HRIO, ROLE_LAB_TECHNICIAN, ROLE_LAB_TECHNICIAN,
-        ROLE_NURSE, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PHARMACIST,
-        ROLE_PROVIDER, ROLE_PROVIDER, ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_COUNSELOR);
+
+    public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
+            entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),
+            entry(ROLE_HEALTH_SCREENER, ROLE_HEALTH_SCREENER),
+            entry(ROLE_HRIO, ROLE_HRIO),
+            entry(ROLE_LAB_TECHNICIAN, ROLE_LAB_TECHNICIAN),
+            entry(ROLE_NURSE, ROLE_NURSE),
+            entry(ROLE_NUTRITIONIST, ROLE_NUTRITIONIST),
+            entry(ROLE_PHARMACIST, ROLE_PHARMACIST),
+            entry(ROLE_PROVIDER, ROLE_PROVIDER),
+            entry(ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER),
+            entry(ROLE_COUNSELOR, ROLE_COUNSELOR),
+            entry(ROLE_CHP, ROLE_CHP),
+            entry(ROLE_CHA, ROLE_CHA)
+    );
 
 
     public static final String ROLE_COMMUNITY_HEALTH_ASSISTANT = "COMMUNITY_HEALTH_ASSISTANT";
@@ -485,6 +499,7 @@ public final class Constants {
     public static final String CHIEFDOM_ID = "chiefdomId";
     public static final int NUMBER_TEN = 10;
     public static final String FORM_NAME_CHIEFDOM  = "chiefdom";
+    public static final String ROLE_ACCOUNT_ADMIN = "ACCOUNT_ADMIN";
 
 
     // Digimiles sms

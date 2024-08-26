@@ -84,4 +84,8 @@ public class SearchRequestDTO extends PaginateDTO {
 	private Long cultureId;
 
 	private String formName;
+
+	private Long parentOrganizationId;
+
+	private Long ignoreTenantId;
 }
