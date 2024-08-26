@@ -19,8 +19,6 @@ import lombok.Data;
  */
 @Data
 public class OutBoundEmailDTO {
-    
-    private Long id;
 
     @CreationTimestamp
     private Date createdAt;

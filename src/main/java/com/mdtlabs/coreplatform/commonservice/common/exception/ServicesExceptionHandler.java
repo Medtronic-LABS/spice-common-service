@@ -222,6 +222,25 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
+    /**
+     * <p>
+     * This function handles ForbiddenException by logging the error and returning an error message with the
+     * corresponding HTTP status code.
+     * </p>
+     *
+     * @param exception {@link ForbiddenException} The "exception" parameter is an instance of the ForbiddenException class, which is thrown
+     *                  when a forbidden action was performed.
+     * @return {@link ErrorMessage}The method is returning an instance of the ErrorMessage class.
+     */
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ExceptionHandler(value = ForbiddenException.class)
+    @ResponseBody
+    protected final ErrorMessage handleForbiddenException(ForbiddenException exception) {
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
+        return resolver.resolveError(HttpStatus.FORBIDDEN, exception.getMessage());
+    }
+
 
     /**
      * <p>
@@ -388,6 +407,28 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(FeignException.Conflict.class)
     @ResponseBody
     public Map<String, Object> handleFeignConflictException(FeignException exception, HttpServletResponse response) {
+        response.setStatus(exception.status());
+        return new JSONObject(exception.contentUTF8()).toMap();
+    }
+
+    /**
+     * <p>
+     * This Java function handles a FeignException of type Forbidden by setting the HTTP response status
+     * and returning a map of the exception content.
+     *
+     * @param exception The parameter "exception" is an object of type FeignException, which is an
+     *                  exception thrown by the Feign client when a request to a remote service fails. It contains
+     *                  information about the HTTP response status code, headers, and body.
+     * @param response The `response` parameter is an instance of the `HttpServletResponse` class,
+     *                  which represents the response that will be sent back to the client after the request has been
+     *                  processed. It is used in this method to set the status of the response to the status code of the
+     *                  FeignException`
+     * @return A `Map<String, Object>` is being returned.
+     */
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ExceptionHandler(FeignException.Forbidden.class)
+    @ResponseBody
+    public Map<String, Object> handleFeignForbiddenException(FeignException exception, HttpServletResponse response) {
         response.setStatus(exception.status());
         return new JSONObject(exception.contentUTF8()).toMap();
     }

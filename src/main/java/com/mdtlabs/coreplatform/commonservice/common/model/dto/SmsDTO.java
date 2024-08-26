@@ -38,12 +38,13 @@ public class SmsDTO {
 	public SmsDTO() {
 	}
 
-    public SmsDTO(String body, String toPhoneNo, Long tenantId, Long formDataId) {
+    public SmsDTO(String body, String toPhoneNo, Long tenantId, Long formDataId, String userName) {
         super();
         this.body = body;
         this.toPhoneNo = toPhoneNo;
         this.tenantId = tenantId;
         this.formDataId = formDataId;
+        this.userName = userName;
     }
 
 }
