@@ -39,7 +39,7 @@ public class SmsDTO {
 	public SmsDTO() {
 	}
 
-	public SmsDTO(String userName, String body, String toPhoneNo, Long tenantId, String formDataId) {
+	public SmsDTO(String body, String toPhoneNo, Long tenantId, String formDataId, String userName) {
 		super();
 		this.userName = userName;
 		this.body = body;

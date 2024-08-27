@@ -12,6 +12,7 @@ import org.mockito.quality.Strictness;
 import org.springframework.http.HttpStatus;
 
 import com.mdtlabs.coreplatform.commonservice.common.message.SuccessResponse;
+import org.springframework.http.ResponseEntity;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -23,7 +24,7 @@ class HealthCheckControllerTest {
     @Test
     void healthCheck() {
         //then
-        SuccessResponse<Boolean> response = healthCheckController.healthCheck();
+        ResponseEntity<String> response = healthCheckController.healthCheck();
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
