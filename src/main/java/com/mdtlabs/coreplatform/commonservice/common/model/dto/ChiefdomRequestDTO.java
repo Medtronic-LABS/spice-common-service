@@ -4,6 +4,8 @@ import lombok.Data;
 
 import java.util.List;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Village;
+
 /**
  * This is a DTO class for Chiefdom entity.
  * 
@@ -25,5 +27,7 @@ public class ChiefdomRequestDTO {
     private Long districtId;
 
     private Long parentOrganizationId;
+
+    private List<Village> villages;
 
 }
