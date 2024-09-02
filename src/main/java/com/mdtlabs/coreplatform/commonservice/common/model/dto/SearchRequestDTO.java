@@ -14,6 +14,8 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private Long countryId;
 
+	private String countryCode;
+
 	private Long healthFacilityId;
 	
 	private Long tenantId;
