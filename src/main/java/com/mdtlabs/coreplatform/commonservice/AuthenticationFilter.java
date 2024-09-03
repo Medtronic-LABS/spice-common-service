@@ -117,7 +117,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             ResponseCookie cookie = null;
             String cookieString = null;
 
-            if (Constants.CLIENT_ADMIN.equals(client) || Constants.CLIENT_CFR.equals(client)) {
+            if ((Constants.CLIENT_ADMIN.equals(client) || Constants.CLIENT_CFR.equals(client)) && !Objects.isNull(request.getCookies()) && Constants.ZERO != request.getCookies().length) {
                 cookie = getValidCookie(request);
                 cookieString = cookie.toString();
                 token = new String(Base64.getDecoder().decode(cookie.getValue()));
@@ -185,9 +185,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @throws Validation If the authentication cookie is not found or is invalid.
      */
     private ResponseCookie getValidCookie(HttpServletRequest request) {
-        if (Objects.isNull(request.getCookies()) || Constants.ZERO == request.getCookies().length) {
-            throw new Validation(20001);
-        }
         Cookie validCookie = Arrays.stream(request.getCookies())
                 .filter(cookie -> Constants.AUTH_COOKIE_NAME.equals(cookie.getName()))
                 .findAny().orElseThrow(() -> new Validation(20001));

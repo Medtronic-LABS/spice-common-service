@@ -281,11 +281,9 @@ public final class Constants {
     public static final String SEARCH_TERM = "[^a-zA-Z0-9-()\\s]*";
     public static final String USER_SEARCH_TERM = "[^[^_.@%]a-zA-Z0-9-\\s]*";
 
-    public static final String CLIENT_ADMIN = "admin";
-    public static final String CLIENT_CFR = "cfr";
+    public static final String CLIENT_ADMIN = "spice web";
+    public static final String CLIENT_CFR = "cfr web";
     public static final String CLIENT_SPICE_MOBILE = "spice mobile";
-    public static final String CLIENT_SPICE_WEB = "spice web";
-    public static final String CLIENT_CFR_WEB = "cfr web";
     public static final String ROLE_HEALTH_COACH = "HEALTH_COACH";
     public static final String ROLE_HEALTH_SCREENER = "HEALTH_SCREENER";
     public static final String ROLE_HRIO = "HRIO";
