@@ -50,7 +50,7 @@ public class UserResponseDTO {
 
     private String fhirId;
 
-	private List<String> suiteAccess;
+	private Set<String> suiteAccess;
 
     private UserResponseDTO supervisor;
 
