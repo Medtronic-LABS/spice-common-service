@@ -90,4 +90,6 @@ public class SearchRequestDTO extends PaginateDTO {
 	private Long parentOrganizationId;
 
 	private Long ignoreTenantId;
+
+	private String roleName;
 }
