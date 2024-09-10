@@ -551,4 +551,5 @@ public final class Constants {
     public static final List<String> SPICE_MOBILE_ROLE_FILTER = List.of(ROLE_HEALTH_COACH, ROLE_HEALTH_SCREENER, ROLE_HRIO,
             ROLE_LAB_TECHNICIAN, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PROVIDER,
             ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_CHP, ROLE_CHA);
+    public static final String CUSTOMIZED = "customized";
 }

@@ -55,6 +55,8 @@ public class HealthFacilityRequestDTO {
 
     private List<Long> clinicalWorkflowIds;
 
+    private List<Long> customizedWorkflowIds;
+
     private Timezone timezone;
 
     private Long communityId;
