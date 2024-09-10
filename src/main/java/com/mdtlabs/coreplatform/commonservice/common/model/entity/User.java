@@ -149,6 +149,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
         return authorities;
     }
 
+    @Transient
+    private String shortenUrl;
+
     @Override
     public boolean isAccountNonExpired() {
         return false;
