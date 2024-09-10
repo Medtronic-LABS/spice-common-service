@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.domain.Pageable;
+
 import static java.util.Map.entry;
 
 
@@ -333,7 +335,7 @@ public final class Constants {
     public static final Map<String, String> SPICE_WEB_ROLES = Map.of(
             ROLE_CHIEFDOM_ADMIN, ROLE_CHIEFDOM_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
             ROLE_REPORT_ADMIN, ROLE_REPORT_ADMIN, ROLE_SUPER_ADMIN, ROLE_SUPER_ADMIN, ROLE_SYSTEM_ADMIN,
-            ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_SITE_ADMIN, ROLE_SITE_ADMIN,
+            ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_HEALTH_FACILITY_ADMIN, ROLE_HEALTH_FACILITY_ADMIN,
             ROLE_DISTRICT_ADMIN, ROLE_DISTRICT_ADMIN);
 
     public static final Map<String, String> SPICE_EMR_ROLES = Map.of(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN,
@@ -552,4 +554,5 @@ public final class Constants {
             ROLE_LAB_TECHNICIAN, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PROVIDER,
             ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_CHP, ROLE_CHA);
     public static final String CUSTOMIZED = "customized";
+    public static final String SUPER_USER_USERNAME = "superuser@test.com";
 }
