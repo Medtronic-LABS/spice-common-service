@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.util;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 
 import org.junit.jupiter.api.Assertions;
@@ -91,7 +92,7 @@ class DateUtilTest {
 
     @Test
     void getEndOfDay() {
-        String response = DateUtil.getEndOfDay();
+        Date response = DateUtil.getEndOfDay();
         Assertions.assertNotNull(response);
     }
 
@@ -109,7 +110,7 @@ class DateUtilTest {
 
     @Test
     void getStartOfDayTest() {
-        String response = DateUtil.getStartOfDay();
+        Date response = DateUtil.getStartOfDay();
         Assertions.assertNotNull(response);
     }
 
@@ -347,5 +348,10 @@ class DateUtilTest {
     void getDateFieldWithTwoValues() {
         Integer response = DateUtil.getDateField("12-12-2020", 2);
         Assertions.assertNull(response);
+    }
+
+    @Test
+    void gettest() {
+        System.out.println(DateUtil.getISOString(Calendar.getInstance()));
     }
 }

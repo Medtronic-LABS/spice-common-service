@@ -469,7 +469,7 @@ public class DateUtil {
      * @return A string representing the date and time of the Calendar instance in ISO format.
      */
     public static String getISOString(Calendar calendar) {
-        DateFormat df = new SimpleDateFormat(Constants.JSON_DATE_FORMAT); // Quoted "Z" to indicate UTC, no timezone
+        DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_TIMEZONE); // Quoted "Z" to indicate UTC, no timezone
                                                                           // offset
         df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
         return df.format(calendar.getTime());
@@ -573,13 +573,13 @@ public class DateUtil {
      *
      * @return A string representing the start of the current day in UTC timezone in ISO format.
      */
-    public static String getStartOfDay() {
+    public static Date getStartOfDay() {
         Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         calander.set(Calendar.HOUR_OF_DAY, 0);
         calander.set(Calendar.MINUTE, 0);
         calander.set(Calendar.SECOND, 0);
         calander.set(Calendar.MILLISECOND, 0);
-        return DateUtil.getISOString(calander);
+        return calander.getTime();
     }
 
     /**
@@ -587,13 +587,13 @@ public class DateUtil {
      *
      * @return A string representing the end of the current day in UTC timezone in ISO format.
      */
-    public static String getEndOfDay() {
+    public static Date getEndOfDay() {
         Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         calander.set(Calendar.HOUR_OF_DAY, 23);
         calander.set(Calendar.MINUTE, 59);
         calander.set(Calendar.SECOND, 59);
         calander.set(Calendar.MILLISECOND, 999);
-        return DateUtil.getISOString(calander);
+        return calander.getTime();
     }
 
     /**
@@ -648,6 +648,19 @@ public class DateUtil {
     public static Date addDaysToCurrentDate(int days) {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.DAY_OF_MONTH, days);
+        return calendar.getTime();
+    }
+
+    /**
+     * Converts a Calendar instance to an ISO string format.
+     *
+     * @param calendar The Calendar instance to be converted.
+     * @return A string representing the date and time of the Calendar instance in ISO format.
+     */
+    public static Date getISODate(Calendar calendar) {
+        DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_TIMEZONE); // Quoted "Z" to indicate UTC, no timezone
+                                                                          // offset
+        df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
         return calendar.getTime();
     }
 
