@@ -65,27 +65,33 @@ public class AuditListener implements PostInsertEventListener, PostUpdateEventLi
 
     @Override
     public void onPostUpdate(PostUpdateEvent event) {
-        List<Audit> auditListToBeSaved = new ArrayList<>();
-        String[] propertyNames = event.getPersister().getPropertyNames();
-        Object[] currentState = event.getState();
-        Object[] previousState = event.getOldState();
-        for (int i = 0; i < currentState.length; i++) {
-            if (!Objects.deepEquals(currentState[i], previousState[i])
-                    && Objects.nonNull(currentState[i])
-                    && (Objects.nonNull(currentState[i]) && Objects.nonNull(previousState[i]))) {
-                Audit audit = new Audit();
-                audit.setEntityId(Long.parseLong(event.getId().toString()));
-                audit.setAction(Constants.UPDATE.toUpperCase());
-                audit.setEntity(event.getEntity().getClass().getSimpleName());
-                audit.setColumnName(propertyNames[i]);
-                audit.setOldValue(String.valueOf(previousState[i]));
-                audit.setNewValue(String.valueOf(currentState[i]));
-                auditListToBeSaved.add(audit);
+        try {
+            if (!event.getEntity().getClass().isAnnotationPresent(RestrictAudit.class)) {
+                List<Audit> auditListToBeSaved = new ArrayList<>();
+                String[] propertyNames = event.getPersister().getPropertyNames();
+                Object[] currentState = event.getState();
+                Object[] previousState = event.getOldState();
+                for (int i = 0; i < currentState.length; i++) {
+                    if (!Objects.deepEquals(currentState[i], previousState[i])
+                            && Objects.nonNull(currentState[i])
+                            && (Objects.nonNull(currentState[i]) && Objects.nonNull(previousState[i]))) {
+                        Audit audit = new Audit();
+                        audit.setEntityId(Long.parseLong(event.getId().toString()));
+                        audit.setAction(Constants.UPDATE.toUpperCase());
+                        audit.setEntity(event.getEntity().getClass().getSimpleName());
+                        audit.setColumnName(propertyNames[i]);
+                        audit.setOldValue(String.valueOf(previousState[i]));
+                        audit.setNewValue(String.valueOf(currentState[i]));
+                        auditListToBeSaved.add(audit);
+                    }
+                }
+                if (!auditListToBeSaved.isEmpty()) {
+                    auditLogRepository.saveAll(auditListToBeSaved);
+                    auditListToBeSaved.clear();
+                }
             }
-        }
-        if (!auditListToBeSaved.isEmpty()) {
-            auditLogRepository.saveAll(auditListToBeSaved);
-            auditListToBeSaved.clear();
+        } catch (Exception e) {
+            Logger.logInfo(e.getMessage());
         }
     }
 
