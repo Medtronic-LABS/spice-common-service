@@ -109,7 +109,7 @@ public class UserResponseDTO {
                 ? roleNames.stream().filter(Constants.SPICE_MOBILE_ROLES.values()::contains).findFirst().orElse(null)
                 : defaultRoleName;
         defaultRoleName = Objects.isNull(defaultRoleName)
-                ? roleNames.stream().filter(Constants.SPICE_EMR_ROLES.values()::contains).findFirst().orElse(null)
+                ? roleNames.stream().filter(Constants.SPICE_CFR_ROLES.values()::contains).findFirst().orElse(null)
                 : defaultRoleName;
         return defaultRoleName;
     }

@@ -1,10 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import org.springframework.data.domain.Pageable;
 
 import static java.util.Map.entry;
 
@@ -327,7 +324,6 @@ public final class Constants {
 
     public static final String ROLE_COMMUNITY_HEALTH_ASSISTANT = "COMMUNITY_HEALTH_ASSISTANT";
     public static final String ROLE_DISTRICT_ADMIN = "DISTRICT_ADMIN";
-    public static final String ROLE_SITE_ADMIN = "SITE_ADMIN";
     public static final String ROLE_CHIEFDOM_ADMIN = "CHIEFDOM_ADMIN";
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";
     public static final String ROLE_REPORT_ADMIN = "REPORT_ADMIN";
@@ -335,11 +331,12 @@ public final class Constants {
     public static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
     public static final String ROLE_SUPER_USER = "SUPER_USER";
     public static final String ROLE_JOB_USER = "JOB_USER";
-    public static final String EMR_ACCOUNT_ADMIN = "EMR_ACCOUNT_ADMIN";
-    public static final String EMR_FACILITY_ADMIN = "EMR_FACILITY_ADMIN";
-    public static final String EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
-    public static final String EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
-    public static final String EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
+    public static final String CFR_DISTRICT_ADMIN = "CFR_DISTRICT_ADMIN";
+    public static final String CFR_HEALTH_FACILITY_ADMIN = "CFR_HEALTH_FACILITY_ADMIN";
+    public static final String CFR_CHIEFDOM_ADMIN = "CFR_CHIEFDOM_ADMIN";
+    public static final String CFR_REGION_ADMIN = "CFR_REGION_ADMIN";
+    public static final String CFR_REPORT_ADMIN = "CFR_REPORT_ADMIN";
+
     public static final String ROLE_HEALTH_FACILITY_ADMIN = "HEALTH_FACILITY_ADMIN";
     public static final Map<String, String> SPICE_WEB_ROLES = Map.of(
             ROLE_CHIEFDOM_ADMIN, ROLE_CHIEFDOM_ADMIN, ROLE_REGION_ADMIN, ROLE_REGION_ADMIN,
@@ -347,23 +344,20 @@ public final class Constants {
             ROLE_SYSTEM_ADMIN, ROLE_SUPER_USER, ROLE_SUPER_USER, ROLE_HEALTH_FACILITY_ADMIN, ROLE_HEALTH_FACILITY_ADMIN,
             ROLE_DISTRICT_ADMIN, ROLE_DISTRICT_ADMIN);
 
-    public static final Map<String, String> SPICE_EMR_ROLES = Map.of(EMR_ACCOUNT_ADMIN, EMR_ACCOUNT_ADMIN,
-            EMR_FACILITY_ADMIN, EMR_FACILITY_ADMIN, EMR_OPERATING_UNIT_ADMIN, EMR_OPERATING_UNIT_ADMIN,
-            EMR_REGION_ADMIN, EMR_REGION_ADMIN, EMR_REPORT_ADMIN, EMR_REPORT_ADMIN);
+    public static final Map<String, String> SPICE_CFR_ROLES = Map.of(CFR_DISTRICT_ADMIN, CFR_DISTRICT_ADMIN, CFR_HEALTH_FACILITY_ADMIN, CFR_HEALTH_FACILITY_ADMIN, CFR_CHIEFDOM_ADMIN, CFR_CHIEFDOM_ADMIN,
+            CFR_REGION_ADMIN, CFR_REGION_ADMIN, CFR_REPORT_ADMIN, CFR_REPORT_ADMIN);
 
-    public static final String ROLE_EMR_REPORT_ADMIN = "EMR_REPORT_ADMIN";
-    public static final String ROLE_EMR_REGION_ADMIN = "EMR_REGION_ADMIN";
-    public static final String ROLE_EMR_ACCOUNT_ADMIN = "EMR_ACCOUNT_ADMIN";
-    public static final String ROLE_EMR_OPERATING_UNIT_ADMIN = "EMR_OPERATING_UNIT_ADMIN";
-    public static final String ROLE_EMR_SITE_ADMIN = "EMR_SITE_ADMIN";
-    public static final String ROLE_EMR_QUICKSIGHT_ADMIN = "EMR_QUICKSIGHT_ADMIN";
-    public static final String ROLE_EMR_USER_SITE_ADMIN = "EMR_USER_SITE_ADMIN";
-    public static final String ROLE_EMR_SITE_USER = "EMR_SITE_USER";
-    public static final Map<String, String> CFR_WEB_ROLES = Map.of(ROLE_EMR_REPORT_ADMIN, ROLE_EMR_REPORT_ADMIN,
-            ROLE_EMR_REGION_ADMIN, ROLE_EMR_REGION_ADMIN, ROLE_EMR_ACCOUNT_ADMIN, ROLE_EMR_ACCOUNT_ADMIN,
-            ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_OPERATING_UNIT_ADMIN, ROLE_EMR_SITE_ADMIN, ROLE_EMR_SITE_ADMIN,
-            ROLE_EMR_QUICKSIGHT_ADMIN, ROLE_EMR_QUICKSIGHT_ADMIN, ROLE_EMR_USER_SITE_ADMIN, ROLE_EMR_USER_SITE_ADMIN,
-            ROLE_EMR_SITE_USER, ROLE_EMR_SITE_USER);
+    public static final String ROLE_CFR_REPORT_ADMIN = "CFR_REPORT_ADMIN";
+    public static final String ROLE_CFR_REGION_ADMIN = "CFR_REGION_ADMIN";
+    public static final String ROLE_CFR_DISTRICT_ADMIN = "CFR_DISTRICT_ADMIN";
+    public static final String ROLE_CFR_CHIEFDOM_ADMIN = "CFR_CHIEFDOM_ADMIN";
+    public static final String ROLE_CFR_HEALTH_FACILITY_ADMIN = "CFR_HEALTH_FACILITY_ADMIN";
+    public static final String ROLE_CFR_QUICKSIGHT_ADMIN = "CFR_QUICKSIGHT_ADMIN";
+    public static final String ROLE_CFR_USER_HEALTH_FACILITY_ADMIN = "CFR_USER_HEALTH_FACILITY_ADMIN";
+    public static final String ROLE_CFR_HEALTH_FACILITY_USER = "CFR_HEALTH_FACILITY_USER";
+    public static final Map<String, String> CFR_WEB_ROLES = Map.of(ROLE_CFR_REPORT_ADMIN, ROLE_CFR_REPORT_ADMIN,
+            ROLE_CFR_REGION_ADMIN, ROLE_CFR_REGION_ADMIN, ROLE_CFR_DISTRICT_ADMIN, ROLE_CFR_DISTRICT_ADMIN, ROLE_CFR_CHIEFDOM_ADMIN, ROLE_CFR_CHIEFDOM_ADMIN, ROLE_CFR_HEALTH_FACILITY_ADMIN, ROLE_CFR_HEALTH_FACILITY_ADMIN,
+            ROLE_CFR_QUICKSIGHT_ADMIN, ROLE_CFR_QUICKSIGHT_ADMIN, ROLE_CFR_USER_HEALTH_FACILITY_ADMIN, ROLE_CFR_USER_HEALTH_FACILITY_ADMIN, ROLE_CFR_HEALTH_FACILITY_USER, ROLE_CFR_HEALTH_FACILITY_USER);
 
   
     public static final String PARENT_ORGANIZATION_ID = "parentOrganizationId";
@@ -508,7 +502,7 @@ public final class Constants {
     public static final String CHIEFDOM_ID = "chiefdomId";
     public static final int NUMBER_TEN = 10;
     public static final String FORM_NAME_CHIEFDOM  = "chiefdom";
-    public static final String ROLE_ACCOUNT_ADMIN = "ACCOUNT_ADMIN";
+
 
 
     // Digimiles sms
