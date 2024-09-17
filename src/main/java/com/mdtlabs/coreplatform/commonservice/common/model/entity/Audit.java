@@ -6,6 +6,7 @@ import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.CustomDateSerializer;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import com.mdtlabs.coreplatform.commonservice.common.audit.RestrictAudit;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 
 import lombok.Data;
@@ -33,6 +34,7 @@ import java.util.Date;
  */
 @Data
 @Entity
+@RestrictAudit
 @Table(name = TableConstants.TABLE_AUDIT)
 public class Audit implements Serializable {
 

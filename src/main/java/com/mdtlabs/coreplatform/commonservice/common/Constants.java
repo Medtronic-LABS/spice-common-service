@@ -283,9 +283,16 @@ public final class Constants {
     public static final String SEARCH_TERM = "[^a-zA-Z0-9-()\\s]*";
     public static final String USER_SEARCH_TERM = "[^[^_.@%]a-zA-Z0-9-\\s]*";
 
-    public static final String CLIENT_ADMIN = "spice web";
-    public static final String CLIENT_CFR = "cfr web";
-    public static final String CLIENT_SPICE_MOBILE = "spice mobile";
+    public static final String CLIENT_WEB = "web";
+    public static final String CLIENT_ADMIN = "admin";
+    public static final String CLIENT_CFR = "cfr";
+    public static final String CLIENT_JOB = "job";
+    public static final String CLIENT_SPICE_MOBILE = "mob";
+    public static final String CLIENT_SPICE_WEB = "spice web";
+    public static final String CLIENT_CFR_WEB = "cfr web";
+    public static final List<String> WEB_CLIENTS = List.of(CLIENT_WEB, CLIENT_CFR);
+    public static final List<String> MOB_CLIENTS = List.of(Constants.CLIENT_SPICE_MOBILE);
+    public static final List<String> JOB_CLIENTS = List.of(Constants.CLIENT_JOB);
     public static final String ROLE_HEALTH_COACH = "HEALTH_COACH";
     public static final String ROLE_HEALTH_SCREENER = "HEALTH_SCREENER";
     public static final String ROLE_HRIO = "HRIO";
@@ -299,6 +306,7 @@ public final class Constants {
     public static final String ROLE_COUNSELOR = "COUNSELOR";
     public static final String ROLE_CHP = "COMMUNITY_HEALTH_PROMOTER";
     public static final String ROLE_CHA = "COMMUNITY_HEALTH_ASSISTANT";
+    public static final String ROLE_CHW = "CHW";
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
             entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),
@@ -312,6 +320,7 @@ public final class Constants {
             entry(ROLE_PHYSICIAN_PRESCRIBER, ROLE_PHYSICIAN_PRESCRIBER),
             entry(ROLE_COUNSELOR, ROLE_COUNSELOR),
             entry(ROLE_CHP, ROLE_CHP),
+            entry(ROLE_CHW, ROLE_CHW),
             entry(ROLE_CHA, ROLE_CHA)
     );
 
@@ -555,4 +564,6 @@ public final class Constants {
             ROLE_PHYSICIAN_PRESCRIBER, ROLE_COUNSELOR, ROLE_CHP, ROLE_CHA);
     public static final String CUSTOMIZED = "customized";
     public static final String SUPER_USER_USERNAME = "superuser@test.com";
+    public static final String SHORT_URL ="shortUrl";
+    public static final String APP ="SPICE SL";
 }

@@ -117,7 +117,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             ResponseCookie cookie = null;
             String cookieString = null;
 
-            if ((Constants.CLIENT_ADMIN.equals(client) || Constants.CLIENT_CFR.equals(client)) && !Objects.isNull(request.getCookies()) && Constants.ZERO != request.getCookies().length) {
+            if (Constants.CLIENT_WEB.equals(client) && !Objects.isNull(request.getCookies()) && Constants.ZERO != request.getCookies().length) {
                 cookie = getValidCookie(request);
                 cookieString = cookie.toString();
                 token = new String(Base64.getDecoder().decode(cookie.getValue()));
