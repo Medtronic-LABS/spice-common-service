@@ -19,6 +19,7 @@ public final class TableConstants {
     public static final String TABLE_USER = "\"user\"";
     public static final String TABLE_USER_ROLE = "user_role";
     public static final String TABLE_USER_ORGANIZATION = "user_organization";
+    public static final String TABLE_SUPERSET_USER_ORGANIZATION = "superset_user_organization";
     public static final String TABLE_NOTIFICATION = "notification";
     public static final String TABLE_EMAIL_TEMPLATE = "email_template";
     public static final String TABLE_COUNTRY = "country";
