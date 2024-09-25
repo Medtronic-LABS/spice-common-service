@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import java.util.List;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import lombok.Data;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
@@ -42,5 +43,9 @@ public class UserRequestDTO {
     private Timezone timezone;
 
     private Long supervisorId;
+
+    private List<Long> supersetUserOrganizationIds;
+
+    private List<Organization> supersetUserOrganization;
     
 }
