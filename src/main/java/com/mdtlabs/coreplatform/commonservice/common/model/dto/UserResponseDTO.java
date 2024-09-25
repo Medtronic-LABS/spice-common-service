@@ -58,6 +58,10 @@ public class UserResponseDTO {
 
     private Set<Long> healthFacilityIds;
 
+    private List<OrganizationDTO> supersetUserOrganization;
+
+    private Integer supersetId;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
@@ -79,6 +83,14 @@ public class UserResponseDTO {
             return new ModelMapper().map(this.country, CountryDTO.class);
         }
         return null;
+    }
+
+    public List<OrganizationDTO> getSuperSetUserOrganization() {
+        ModelMapper mapper = new ModelMapper();
+        if (Objects.isNull(this.supersetUserOrganization)) {
+            return new ArrayList<>();
+        }
+        return supersetUserOrganization.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
     }
 
 }
