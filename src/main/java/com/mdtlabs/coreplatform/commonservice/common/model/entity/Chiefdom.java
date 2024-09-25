@@ -45,4 +45,11 @@ public class Chiefdom extends TenantBaseEntity {
         this.districtId = districtId;
         this.tenantId = tenantId;
     }
+
+    public Chiefdom(String name, Long countryId, Long districtId, Long tenantId) {
+        this.name = name;
+        this.countryId = countryId;
+        this.districtId = districtId;
+        this.tenantId = tenantId;
+    }
 }

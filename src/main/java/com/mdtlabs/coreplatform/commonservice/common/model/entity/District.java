@@ -46,4 +46,10 @@ public class District extends TenantBaseEntity {
         this.countryId = countryId;
         this.tenantId = tenantId;
     }
+
+    public District(String name, Long countryId, Long tenantId) {
+        this.name = name;
+        this.countryId = countryId;
+        this.tenantId = tenantId;
+    }
 }

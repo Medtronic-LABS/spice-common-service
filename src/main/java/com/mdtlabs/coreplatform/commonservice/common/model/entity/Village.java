@@ -48,4 +48,11 @@ public class Village extends BaseEntity {
 		this.districtId = districtId;
 		this.chiefdomId = chiefdomId;
 	}
+
+    public Village(String name, Long countryId, Long districtId, Long chiefdomId) {
+        this.name = name;
+        this.countryId = countryId;
+        this.districtId = districtId;
+        this.chiefdomId = chiefdomId;
+    }
 }
