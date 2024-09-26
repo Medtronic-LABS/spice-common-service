@@ -283,11 +283,16 @@ public final class Constants {
     public static final String CLIENT_WEB = "web";
     public static final String CLIENT_ADMIN = "admin";
     public static final String CLIENT_CFR = "cfr";
+    public static final String CLIENT_CFR_USER = "cfr_user";
+    public static final String CLIENT_CFR_ADMIN = "cfr_admin";
+    public static final String CLIENT_CFR_QUICKSIGHT_ADMIN = "cfr_quicksight_admin";
+
+
     public static final String CLIENT_JOB = "job";
     public static final String CLIENT_SPICE_MOBILE = "mob";
     public static final String CLIENT_SPICE_WEB = "spice web";
     public static final String CLIENT_CFR_WEB = "cfr web";
-    public static final List<String> WEB_CLIENTS = List.of(CLIENT_WEB, CLIENT_CFR);
+    public static final List<String> WEB_CLIENTS = List.of(CLIENT_WEB, CLIENT_CFR, CLIENT_CFR_USER, CLIENT_CFR_ADMIN, CLIENT_CFR_QUICKSIGHT_ADMIN);
     public static final List<String> MOB_CLIENTS = List.of(Constants.CLIENT_SPICE_MOBILE);
     public static final List<String> JOB_CLIENTS = List.of(Constants.CLIENT_JOB);
     public static final String ROLE_HEALTH_COACH = "HEALTH_COACH";
