@@ -117,6 +117,7 @@ public final class FieldConstants {
     public static final String LAST_LOGGED_IN = "last_logged_in";
 
     public static final String MODULE_TYPE = "module_type";
+    public static final String GROUP_NAME = "group_name";
     public static final String CUSTOMIZED = "customized";
     public static final String WORKFLOW_NAME = "workflow_name";
     // public static final String WORKFLOW_ID = "workfl"
