@@ -12,6 +12,8 @@ public class RoleDTO {
 	
     private Long level;
 
+    private String suiteAccessName;
+
     @Transient
     private String authority;
     
