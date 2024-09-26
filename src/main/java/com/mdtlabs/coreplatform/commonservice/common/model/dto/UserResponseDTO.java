@@ -85,7 +85,7 @@ public class UserResponseDTO {
         return null;
     }
 
-    public List<OrganizationDTO> getSuperSetUserOrganization() {
+    public List<OrganizationDTO> getSupersetUserOrganization() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(this.supersetUserOrganization)) {
             return new ArrayList<>();
