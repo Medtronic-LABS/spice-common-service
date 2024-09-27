@@ -160,6 +160,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
                             Base64.getEncoder().encodeToString(authToken.getBytes()))
                     .sameSite(org.springframework.boot.web.server.Cookie.SameSite.NONE.attributeValue())
+                    .domain(domainName)
                     .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
                     .maxAge(Duration.ofMinutes(Constants.AUTH_TOKEN_EXPIRY_MINUTES)).path(Constants.FORWARD_SLASH)
                     .build();
