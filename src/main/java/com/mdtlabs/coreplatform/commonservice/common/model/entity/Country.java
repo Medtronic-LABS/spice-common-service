@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
+import java.util.List;
+
 /**
  * <p>
  * The Country class represents a country entity with properties such as name, country code, unit
@@ -35,6 +37,9 @@ public class Country extends TenantBaseEntity {
 
     @Column(name = FieldConstants.REGION_CODE)
     private String regionCode;
+
+    @Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
+    private List<String> appType;
 
     public Country(String name) {
         this.name = name;

@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_TIMEZONE)
@@ -21,6 +23,9 @@ public class Timezone extends BaseEntity {
 
 	@Column(name = FieldConstants.OFFSET)
 	private String offset;
+
+    @Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
+    private List<String> appType;
 
     public Timezone(Long id) {
         super(id);

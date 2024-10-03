@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * This is a entity class for culture.
  * 
@@ -23,4 +25,7 @@ public class Culture extends BaseEntity {
 
     @Column(name = FieldConstants.CODE)
     private String code;
+
+    @Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
+    private List<String> appType;
 }

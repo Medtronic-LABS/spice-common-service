@@ -46,6 +46,9 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
     @JoinColumn(name = FieldConstants.ROLE_ID)
 	private List<CountryRole> countryRoles;
 
+	@Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
+	private List<String> appType;
+
     /** 
 	 * @return the name property (getAuthority required by Acegi's GrantedAuthority
 	 *         interface)
