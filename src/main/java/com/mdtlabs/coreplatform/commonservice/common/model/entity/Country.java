@@ -38,8 +38,8 @@ public class Country extends TenantBaseEntity {
     @Column(name = FieldConstants.REGION_CODE)
     private String regionCode;
 
-    @Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
-    private List<String> appType;
+    @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
+    private List<String> appTypes;
 
     public Country(String name) {
         this.name = name;

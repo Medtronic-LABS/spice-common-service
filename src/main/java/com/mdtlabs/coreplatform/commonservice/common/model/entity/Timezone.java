@@ -24,8 +24,8 @@ public class Timezone extends BaseEntity {
 	@Column(name = FieldConstants.OFFSET)
 	private String offset;
 
-    @Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
-    private List<String> appType;
+    @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
+    private List<String> appTypes;
 
     public Timezone(Long id) {
         super(id);

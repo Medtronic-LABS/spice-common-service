@@ -26,6 +26,6 @@ public class Culture extends BaseEntity {
     @Column(name = FieldConstants.CODE)
     private String code;
 
-    @Column(name = FieldConstants.APP_TYPE, columnDefinition = "text[]")
-    private List<String> appType;
+    @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
+    private List<String> appTypes;
 }

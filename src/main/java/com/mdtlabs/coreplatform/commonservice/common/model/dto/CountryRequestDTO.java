@@ -26,4 +26,6 @@ public class CountryRequestDTO {
 
     private Long tenantId;
 
+    private List<String> appTypes;
+
 }
