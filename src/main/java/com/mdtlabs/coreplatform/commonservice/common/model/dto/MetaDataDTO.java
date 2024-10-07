@@ -88,6 +88,8 @@ public class MetaDataDTO implements Serializable {
 
     private List<Map<String, Object>> menus;
 
+    private List<String> appTypes;
+
     public String getDisplayValue() {
         String name = this.name;
         if (CommonUtil.isCultureCodeNull()) {

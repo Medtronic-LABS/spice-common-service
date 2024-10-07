@@ -565,4 +565,7 @@ public final class Constants {
     public static final String SUPER_USER_USERNAME = "superuser@test.com";
     public static final String SHORT_URL ="shortUrl";
     public static final String APP ="SPICE SL";
+
+    public static final String APP_TYPE_COMMUNITY = "COMMUNITY";
+    public static final String APP_TYPE_NON_COMMUNITY = "NON_COMMUNITY";
 }
