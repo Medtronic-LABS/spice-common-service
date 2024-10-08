@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
+import com.vladmihalcea.hibernate.type.array.ListArrayType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -9,6 +10,7 @@ import lombok.NoArgsConstructor;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import org.hibernate.annotations.Type;
 
 import java.util.List;
 
@@ -38,6 +40,7 @@ public class Country extends TenantBaseEntity {
     @Column(name = FieldConstants.REGION_CODE)
     private String regionCode;
 
+    @Type(value = ListArrayType.class)
     @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
     private List<String> appTypes;
 

@@ -29,6 +29,8 @@ public class RoleResponseDTO {
     private String displayName;
 
 	private String suiteAccessName;
+
+    private List<String> appTypes;
     
     @JsonIgnore
     private List<CountryRole> countryRoles;

@@ -84,11 +84,12 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 		this.level = level;
 	}
 
-	public Role(Long id, String name, Long level, String suiteAccessName) {
+	public Role(Long id, String name, Long level, String suiteAccessName, List<String> appTypes) {
 		super(id);
 		this.name = name;
 		this.level = level;
 		this.suiteAccessName = suiteAccessName;
+		this.appTypes = appTypes;
 	}
 
 

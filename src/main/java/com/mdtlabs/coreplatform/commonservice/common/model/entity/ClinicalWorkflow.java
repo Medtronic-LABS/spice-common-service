@@ -47,9 +47,6 @@ public class ClinicalWorkflow extends BaseEntity {
     @Column(name = FieldConstants.IS_DEFAULT)
     private boolean isDefault;
 
-    @Column(name = FieldConstants.IS_NCD_WORKFLOW)
-    private boolean isNcdWorkflow;
-
     @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
     private List<String> appTypes;
 
