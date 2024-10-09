@@ -41,12 +41,9 @@ public class AppTypeConfiguration {
      * </p>
      *
      * @param joinPoint {@link JoinPoint} object represents the execution of a method in Spring AOP is given.
-     * @param body The `body` represents the request body of a REST API call is given
      */
-    @Before("@annotation(com.mdtlabs.coreplatform.commonservice.common.annotations.ConfigureAppType)  "
-            + "&& args(.., @RequestBody body)")
-    @TenantValidation
-    public void validateAspect(JoinPoint joinPoint, final Object body) {
+    @Before("@annotation(com.mdtlabs.coreplatform.commonservice.common.annotations.ConfigureAppType)")
+    public void validateAspect(JoinPoint joinPoint) {
         Long selectedTenantId = UserSelectedTenantContextHolder.get();
         HealthFacility healthFacility =
                 healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(selectedTenantId);
