@@ -250,4 +250,12 @@ public class StringUtil {
 		}
 		return String.join(Constants.SPACE, words);
 	}
+
+    public static boolean isBlank(String value) {
+		return value == null || value.isEmpty();
+    }
+
+	public static boolean isNotBlank(String value) {
+		return value != null && !value.isEmpty();
+	}
 }
