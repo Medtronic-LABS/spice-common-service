@@ -111,6 +111,8 @@ public class HealthFacility extends TenantBaseEntity {
     public HealthFacility() {
 
     }
-    
 
+    public HealthFacility(Long id) {
+        super(id);
+    }
 }

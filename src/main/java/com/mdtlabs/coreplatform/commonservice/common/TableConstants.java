@@ -66,4 +66,5 @@ public final class TableConstants {
     public static final String TABLE_COUNTRY_CUSTOMIZATION = "country_customization";
     public static final String TABLE_WORKFLOW_CUSTOMIZATION = "workflow_customization";
     public static final String TABLE_CULTURE_VALUES = "culture_values";
+    public static final String TABLE_PATIENT_TRANSFER = "patient_transfer";
 }

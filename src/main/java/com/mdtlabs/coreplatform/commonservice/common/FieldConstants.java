@@ -165,4 +165,14 @@ public final class FieldConstants {
     public static final String JSON_DISPLAY_VALUES = "json_display_values";
     public static final String JSON_CULTURE_VALUE = "json_culture_value";
     public static final String CULTURE_VALUE = "culture_value";
+    public static final String PATIENT_FHIR_ID = "patient_fhir_id";
+    public static final String TRANSFER_TO = "transfer_to";
+    public static final String TRANSFER_BY = "transfer_by";
+    public static final String TRANSFER_SITE = "transfer_site";
+    public static final String OLD_SITE = "old_site";
+    public static final String TRANSFER_REASON = "transfer_reason";
+    public static final String TRANSFER_REJECT_REASON = "reject_reason";
+    public static final String TRANSFER_STATUS = "transfer_status";
+    public static final String IS_SHOW = "is_show";
+    public static final String OLD_PROGRAM_ID = "old_program_id";
 }

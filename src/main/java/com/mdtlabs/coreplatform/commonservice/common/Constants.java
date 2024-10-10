@@ -565,4 +565,17 @@ public final class Constants {
     public static final String SUPER_USER_USERNAME = "superuser@test.com";
     public static final String SHORT_URL ="shortUrl";
     public static final String APP ="SPICE SL";
+
+    // Patient transfer
+    public static final String INCOMINGPATIENTLIST = "incomingPatientList";
+    public static final String OUTGOINGPATIENTLIST = "outgoingPatientList";
+    public static final String TRANSFERSTATUS = "transferStatus";
+    public static final String TRANSFERREASON = "transferReason";
+    public static final String PATIENT = "patient";
+    public static final String TRANSFERBY = "transferBy";
+    public static final String TRANSFERTO = "transferTo";
+    public static final String OLDSITE = "oldSite";
+    public static final String TRANSFERSITE = "transferSite";
+    public static final String PARAM_FIRST_NAME = "firstName";
+    public static final String AGE = "age";
 }
