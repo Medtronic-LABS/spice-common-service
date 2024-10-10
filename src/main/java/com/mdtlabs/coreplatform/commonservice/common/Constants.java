@@ -451,7 +451,6 @@ public final class Constants {
     public static final String DATE_FORMAT_OLD_SCREENING_LOG = "yyyy-MM-dd'T'HH:mm:ss";
     public static final String USERNAME = "username";
     public static final String PASSWORD = "password";
-    public static final String SESSION_PATH = "/session";
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
     public static final String ROLE_REDIS_KEY = "roles";

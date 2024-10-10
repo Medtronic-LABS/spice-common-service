@@ -35,7 +35,7 @@ public class RoleResponseDTO {
 
     public String getDisplayName() {
         if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty()) {
-            return this.countryRoles.stream().filter(countryRole -> countryRole.getCountryId().equals(UserContextHolder.getUserDto().getCountry().getId())).findFirst().get().getDisplayName();
+            return this.countryRoles.stream().filter(countryRole -> countryRole.getCountryId().equals(UserContextHolder.getUserDto().getCountry().getId())).findFirst().orElse(new CountryRole()).getDisplayName();
         }
         return this.displayName;
     }

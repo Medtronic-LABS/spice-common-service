@@ -16,6 +16,8 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.repository.OrganizationRepository;
 
+import static java.util.Objects.nonNull;
+
 /**
  * <p>
  * Utility class for handling operations related to Organization entities.
@@ -26,15 +28,18 @@ import com.mdtlabs.coreplatform.commonservice.common.repository.OrganizationRepo
 @Component
 public class OrganizationUtil {
 
-    @Autowired
-    private RedisTemplate<String, Map<Long, List<Long>>> redisTemplate;
+    private final RedisTemplate<String, Map<Long, List<Long>>> redisTemplate;
 
-    @Autowired
-    public OrganizationRepository organizationRepository;
+    public final OrganizationRepository organizationRepository;
 
     private List<Organization> organizationList = new ArrayList<>();
 
     private Map<Long, List<Long>> parentChildTenantMap = new HashMap<>();
+
+    public OrganizationUtil(RedisTemplate<String, Map<Long, List<Long>>> redisTemplate, OrganizationRepository organizationRepository) {
+        this.redisTemplate = redisTemplate;
+        this.organizationRepository = organizationRepository;
+    }
 
     /**
      * <p>
@@ -135,10 +140,8 @@ public class OrganizationUtil {
      * The method retrieves the roles map from Redis. If the roles map is null or empty, it reloads the data into Redis.
      * The resulting roles map is then returned.
      * </p>
-     *
-     * @return A map where the key is a role ID and the value is a list of tenant IDs associated with that role.
      */
-    private Map<Long, List<Long>> initiateRolesMap() {
+    private void initiateRolesMap() {
         List<Map<Long, List<Long>>> roleListRedis = new ArrayList<>();
         try {
             roleListRedis = redisTemplate.opsForList()
@@ -150,8 +153,8 @@ public class OrganizationUtil {
         if (!Objects.isNull(roleListRedis)  && roleListRedis.isEmpty()) {
             roleListRedis = loadRedisData(roleListRedis);
         }
-        parentChildTenantMap = roleListRedis.get(Constants.ZERO);
-        return roleListRedis.get(Constants.ZERO);
+        if (nonNull(roleListRedis))
+            roleListRedis.getFirst();
     }
 
     /**

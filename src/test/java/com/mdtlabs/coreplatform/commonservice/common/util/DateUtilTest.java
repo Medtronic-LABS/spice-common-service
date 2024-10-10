@@ -349,9 +349,4 @@ class DateUtilTest {
         Integer response = DateUtil.getDateField("12-12-2020", 2);
         Assertions.assertNull(response);
     }
-
-    @Test
-    void gettest() {
-        System.out.println(DateUtil.getISOString(Calendar.getInstance()));
-    }
 }

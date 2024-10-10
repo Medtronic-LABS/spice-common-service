@@ -64,17 +64,13 @@ import java.util.stream.Stream;
 @Component
 public class AuthenticationFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private AuthServiceApiInterface authServiceApiInterface;
+    private final AuthServiceApiInterface authServiceApiInterface;
 
-    @Autowired
-    private RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate;
+    private final RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate;
 
-    @Autowired
-    private RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate;
+    private final RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate;
 
-    @Autowired
-    private ApiRolePermissionRepository apiRolePermissionRepository;
+    private final ApiRolePermissionRepository apiRolePermissionRepository;
 
     @Setter
     @Getter
@@ -91,6 +87,13 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             MediaType.valueOf(Constants.APPLICATIONJSON), MediaType.valueOf(Constants.APPLICATION_XML), MediaType.MULTIPART_FORM_DATA);
 
     org.apache.logging.log4j.Logger log = LogManager.getLogger(AuthenticationFilter.class);
+
+    public AuthenticationFilter(AuthServiceApiInterface authServiceApiInterface, RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate, RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate, ApiRolePermissionRepository apiRolePermissionRepository) {
+        this.authServiceApiInterface = authServiceApiInterface;
+        this.redisApiPermissionTemplate = redisApiPermissionTemplate;
+        this.redisOpenUriTemplate = redisOpenUriTemplate;
+        this.apiRolePermissionRepository = apiRolePermissionRepository;
+    }
 
     /**
      * <p>
@@ -207,10 +210,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     protected void doLogApi(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response, FilterChain filterChain) throws ServletException, IOException {
         try {
-            // beforeRequest(request, response);
             filterChain.doFilter(request, response);
         } finally {
-            // afterRequest(request, response);
             response.copyBodyToResponse();
         }
     }
@@ -395,9 +396,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @param userContexts  {@link ContextsDTO}
      * @param tenantId {@link String}
      */
-    private void setAuthenticationInSecurityContext(ContextsDTO userContexts, String tenantId) {
+    private static void setAuthenticationInSecurityContext(ContextsDTO userContexts, String tenantId) {
         UserDTO userDto = userContexts.getUserDetail();
-        Object tenants = userContexts.getTenants();
         if (null != userDto.getTimezone()) {
             CustomDateSerializer.USER_ZONE_ID = userDto.getTimezone().getOffset();
         }
