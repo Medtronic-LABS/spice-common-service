@@ -328,6 +328,7 @@ public final class Constants {
 
 
     public static final String ROLE_COMMUNITY_HEALTH_ASSISTANT = "COMMUNITY_HEALTH_ASSISTANT";
+    public static final String PEER_SUPERVISOR = "PEER_SUPERVISOR";
     public static final String ROLE_DISTRICT_ADMIN = "DISTRICT_ADMIN";
     public static final String ROLE_CHIEFDOM_ADMIN = "CHIEFDOM_ADMIN";
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";

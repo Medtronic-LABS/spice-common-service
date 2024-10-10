@@ -64,6 +64,8 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private List<Long> linkedVillageIds;
 
+	private List<String> appTypes;
+
 	public SearchRequestDTO() {}
 
 	public SearchRequestDTO(String name, Long countryId) {
