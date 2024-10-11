@@ -23,12 +23,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_API_ROLE_PERMISSION)
-public class ApiRolePermission {
-    
-    @Id
-	@Column(name = FieldConstants.ID)
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
+public class ApiRolePermission extends BaseEntity {
 	
 	@Column(name = FieldConstants.METHOD)
 	private String method;

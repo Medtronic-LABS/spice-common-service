@@ -25,7 +25,7 @@ public interface ApiRolePermissionRepository extends JpaRepository<ApiRolePermis
      * @param serviceName The name of the service for which ApiRolePermission entities are to be fetched.
      * @return List<ApiRolePermission> - A list of ApiRolePermission entities matching the provided service name.
      */
-    List<ApiRolePermission> findByServiceName(String serviceName);
+    List<ApiRolePermission> findByServiceNameAndIsActiveTrueAndIsDeletedFalse(String serviceName);
 
     /**
      * Fetches a list of ApiRolePermission entities based on the provided service name and type.
@@ -34,5 +34,5 @@ public interface ApiRolePermissionRepository extends JpaRepository<ApiRolePermis
      * @param type The type of the ApiRolePermission entities to be fetched.
      * @return List<ApiRolePermission> - A list of ApiRolePermission entities matching the provided service name and type.
      */
-    List<ApiRolePermission> findByServiceNameAndType(String serviceName, String type);
+    List<ApiRolePermission> findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(String serviceName, String type);
 }

@@ -433,7 +433,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         Map<String, Map<String, Map<String, List<String>>>> apiPermission = hashOps.entries(Constants.API_PERMISSION_KEY);
         if (Objects.isNull(apiPermission) || Objects.isNull(apiPermission.get(this.getServiceName()))) {
             Map<String, Map<String, List<String>>> apiPermissionMap = new HashMap<>();
-            List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndType(serviceName, Constants.API_PERMISSION);
+            List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.API_PERMISSION);
             apiRolePermissions.stream().forEach(api -> {
                 Map<String, List<String>> apiRoleMap = apiPermissionMap.get(api.getMethod()) == null ? new HashMap<>()
                         : apiPermissionMap.get(api.getMethod());
@@ -461,7 +461,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         Map<String, Map<String, List<String>>> openUri = hashOps.entries(Constants.OPEN_URI_KEY);
         if (Objects.isNull(openUri) || Objects.isNull(openUri.get(this.getServiceName()))) {
             Map<String, List<String>> openUriMap = new HashMap<>();
-            List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndType(serviceName, Constants.OPEN_URI);
+            List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.OPEN_URI);
             apiRolePermissions.stream().forEach(api -> {
                 List<String> uriMap = openUriMap.get(api.getMethod()) == null ? new ArrayList<>()
                         : openUriMap.get(api.getMethod());

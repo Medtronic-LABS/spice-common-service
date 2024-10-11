@@ -26,7 +26,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_META_CODE_DETAILS)
-public class MetaCodeDetails implements Serializable {
+public class MetaCodeDetails extends BaseEntity implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

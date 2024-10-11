@@ -24,22 +24,7 @@ import java.util.List;
 @Data
 @Table(name = TableConstants.TABLE_SMS_TEMPLATE)
 @Entity
-public class SMSTemplate {
-
-	@Id
-	@Column(name = FieldConstants.ID)
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
-
-	@Column(name = FieldConstants.CREATED_AT, columnDefinition = "TIMESTAMP", nullable = false, updatable = false)
-	@CreationTimestamp
-	@Temporal(TemporalType.TIMESTAMP)
-	private Date createdAt;
-
-	@Column(name = FieldConstants.UPDATED_AT, columnDefinition = "TIMESTAMP")
-	@UpdateTimestamp
-	@Temporal(TemporalType.TIMESTAMP)
-	private Date updatedAt;
+public class SMSTemplate extends BaseEntity {
 
 	@Column(name = FieldConstants.BODY)
 	private String body;
