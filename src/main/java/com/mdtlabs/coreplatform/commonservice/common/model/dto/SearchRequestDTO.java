@@ -62,7 +62,18 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private List<Long> linkedVillageIds;
 
+	private Long count;
+
 	public SearchRequestDTO() {}
+
+	public SearchRequestDTO(Long id) {
+		this.id = id;
+	}
+
+	public SearchRequestDTO(Long id, Long count) {
+        this.id = id;
+		this.count = count;
+    }
 
 	public SearchRequestDTO(String name, Long countryId) {
 		this.name = name;

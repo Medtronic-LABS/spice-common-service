@@ -30,6 +30,8 @@ public class VillageDTO {
 
     private String districtCode;
 
+    private Long memberSequence;
+
     public VillageDTO(Long id, String name, Long userId) {
         this.name = name;
         this.id = id;
