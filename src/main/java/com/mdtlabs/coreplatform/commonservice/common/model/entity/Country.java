@@ -40,7 +40,6 @@ public class Country extends TenantBaseEntity {
     @Column(name = FieldConstants.REGION_CODE)
     private String regionCode;
 
-    @Type(value = ListArrayType.class)
     @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
     private List<String> appTypes;
 
