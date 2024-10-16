@@ -146,6 +146,15 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @ManyToOne
     @JoinColumn(name = FieldConstants.CULTURE_ID)
     private Culture culture;
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @Fetch(FetchMode.SELECT)
+    @JoinTable(name = TableConstants.TABLE_SUPERSET_USER_ORGANIZATION, joinColumns = {
+            @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
+            @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
+    private List<Organization> supersetUserOrganization = new ArrayList<>();
+
+    @Column(name = FieldConstants.SUPERSET_ID)
+    private Integer supersetId;
 
     @Override
     @Transient

@@ -65,6 +65,9 @@ public class UserResponseDTO {
     private boolean isRedRisk;
 
     private String defaultRoleName;
+    private List<OrganizationDTO> supersetUserOrganization;
+
+    private Integer supersetId;
 
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
@@ -112,6 +115,14 @@ public class UserResponseDTO {
                 ? roleNames.stream().filter(Constants.SPICE_CFR_ROLES.values()::contains).findFirst().orElse(null)
                 : defaultRoleName;
         return defaultRoleName;
+    }
+    
+    public List<OrganizationDTO> getSupersetUserOrganization() {
+        ModelMapper mapper = new ModelMapper();
+        if (Objects.isNull(this.supersetUserOrganization)) {
+            return new ArrayList<>();
+        }
+        return supersetUserOrganization.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
     }
 
 }

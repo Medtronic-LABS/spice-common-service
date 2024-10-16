@@ -40,6 +40,9 @@ public class Village extends BaseEntity {
     @Column(name = FieldConstants.CHIEFDOM_ID)
     private Long chiefdomId;
 
+    @Column(name = FieldConstants.MEMBER_SEQUENCE)
+    private long memberSequence = 0;
+
 	public Village(String name, String code, String type, Long countryId, Long districtId, Long chiefdomId) {
 		this.name = name;
 		this.code = code;

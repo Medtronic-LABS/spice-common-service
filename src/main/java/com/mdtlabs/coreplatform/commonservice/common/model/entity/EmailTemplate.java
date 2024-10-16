@@ -27,14 +27,9 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_EMAIL_TEMPLATE)
-public class EmailTemplate implements Serializable {
+public class EmailTemplate extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
-
-    @Id
-    @Column(name = FieldConstants.ID)
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
 
     @Column(name = FieldConstants.TYPE)
     private String type;

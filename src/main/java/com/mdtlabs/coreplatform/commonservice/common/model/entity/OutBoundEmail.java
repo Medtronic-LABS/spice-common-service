@@ -21,7 +21,7 @@ import java.util.Date;
 @Data
 @Entity
 @Table(name = TableConstants.TABLE_OUTBOUND_EMAIL)
-public class OutBoundEmail implements Serializable {
+public class OutBoundEmail extends BaseEntity implements Serializable {
 
 	private static final long serialVersionUID = 4174505913611242103L;
 
@@ -29,16 +29,6 @@ public class OutBoundEmail implements Serializable {
 	@Column(name = FieldConstants.ID)
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	@Column(name = FieldConstants.CREATED_AT, columnDefinition = "TIMESTAMP", nullable = false, updatable = false)
-	@CreationTimestamp
-	@Temporal(TemporalType.TIMESTAMP)
-	private Date createdAt;
-
-	@Column(name = FieldConstants.UPDATED_AT, columnDefinition = "TIMESTAMP")
-	@UpdateTimestamp
-	@Temporal(TemporalType.TIMESTAMP)
-	private Date updatedAt;
 
 	@Column(name = FieldConstants.TENANT_ID)
 	private Long tenantId;

@@ -116,7 +116,7 @@ public final class FieldConstants {
     public static final String HEALTH_FACILITY = "health_facility";
     
     public static final String LAST_LOGGED_IN = "last_logged_in";
-
+    public static final String SUPERSET_ID = "superset_id";
     public static final String MODULE_TYPE = "module_type";
     public static final String GROUP_NAME = "group_name";
     public static final String CUSTOMIZED = "customized";
@@ -151,6 +151,7 @@ public final class FieldConstants {
     public static final String QUANTITY = "quantity";
     public static final String DATA = "data";
     public static final String PREFERENCE = "preference";
+    public static final String MEMBER_SEQUENCE = "member_sequence";
     public static final String REASON = "reason";
     public static final String COMMUNITY_UNIT_ID = "community_unit_id";
     public static final String PARENT_REGION_ID = "parent_region_id";
