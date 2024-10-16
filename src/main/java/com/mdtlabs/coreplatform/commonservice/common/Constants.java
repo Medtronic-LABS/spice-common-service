@@ -401,6 +401,7 @@ public final class Constants {
     public static final String ZONED_UTC_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx";
     public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
     public static final String NUMBER_REGEX = "[0-9]+";
+    public static final String NUMBER_ZERO_REGEX = "0+";
     public static final String EMAIL_REGEX = "^(.+)@(.+)$";
     public static final String PHONE_NUMBER_REGEX = "[0-9]+";
     public static final String SCREEN_TYPES = "screenTypes";
