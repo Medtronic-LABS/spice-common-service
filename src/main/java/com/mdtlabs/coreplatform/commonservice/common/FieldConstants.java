@@ -146,4 +146,5 @@ public final class FieldConstants {
     public static final String DATA = "data";
     public static final String PREFERENCE = "preference";
     public static final String MEMBER_SEQUENCE = "member_sequence";
+    public static final String HOUSEHOLD_SEQUENCE = "household_sequence";
 }

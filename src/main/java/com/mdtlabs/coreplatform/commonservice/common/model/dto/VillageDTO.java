@@ -32,6 +32,8 @@ public class VillageDTO {
 
     private long memberSequence;
 
+    private long householdSequence;
+
     public VillageDTO(Long id, String name, Long userId) {
         this.name = name;
         this.id = id;
