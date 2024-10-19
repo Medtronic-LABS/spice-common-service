@@ -152,6 +152,7 @@ public final class FieldConstants {
     public static final String DATA = "data";
     public static final String PREFERENCE = "preference";
     public static final String MEMBER_SEQUENCE = "member_sequence";
+    public static final String HOUSEHOLD_SEQUENCE = "household_sequence";
     public static final String REASON = "reason";
     public static final String COMMUNITY_UNIT_ID = "community_unit_id";
     public static final String PARENT_REGION_ID = "parent_region_id";
