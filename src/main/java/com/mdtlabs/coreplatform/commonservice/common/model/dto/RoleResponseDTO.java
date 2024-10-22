@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.CountryRole;
 
@@ -36,7 +35,7 @@ public class RoleResponseDTO {
     private List<CountryRole> countryRoles;
 
     public String getDisplayName() {
-        if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty()) {
+        if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty() && Objects.nonNull(UserContextHolder.getUserDto().getCountry())) {
             return this.countryRoles.stream().filter(countryRole -> countryRole.getCountryId().equals(UserContextHolder.getUserDto().getCountry().getId())).findFirst().get().getDisplayName();
         }
         return this.displayName;

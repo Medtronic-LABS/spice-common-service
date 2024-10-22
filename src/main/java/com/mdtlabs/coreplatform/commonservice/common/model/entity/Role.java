@@ -102,7 +102,7 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
     }
 
 	public String getDisplayName() {
-		if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty()) {
+		if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty() && Objects.nonNull(UserContextHolder.getUserDto().getCountry())) {
 			return this.countryRoles.stream().filter(countryRole -> countryRole.getCountryId().equals(UserContextHolder.getUserDto().getCountry().getId())).findFirst().get().getDisplayName();
 		}
 		return this.displayName;
