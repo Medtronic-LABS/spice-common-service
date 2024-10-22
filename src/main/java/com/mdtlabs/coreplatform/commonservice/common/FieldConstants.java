@@ -176,4 +176,5 @@ public final class FieldConstants {
     public static final String IS_SHOW = "is_show";
     public static final String OLD_PROGRAM_ID = "old_program_id";
     public static final String IS_TERMS_AND_CONDITION_ACCEPTED = "is_terms_and_conditions_accepted";
+    public static final String DESIGNATION_ID = "designation_id";
 }

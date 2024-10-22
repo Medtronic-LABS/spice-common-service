@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
@@ -36,6 +37,8 @@ public class UserOrganizationDTO {
     private Timezone timezone;
 
     private Boolean isTermsAndConditionsAccepted;
+    
+    private Designation designation;
 
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();
@@ -50,4 +53,11 @@ public class UserOrganizationDTO {
         return modelMapper.map(country, CountryDTO.class);
     }
 
+    public CommonResponseDTO getDesignation() {
+        ModelMapper modelMapper = new ModelMapper();
+        if (Objects.isNull(designation)) {
+            return new CommonResponseDTO();
+        }
+        return modelMapper.map(designation, CommonResponseDTO.class);
+    }
 }

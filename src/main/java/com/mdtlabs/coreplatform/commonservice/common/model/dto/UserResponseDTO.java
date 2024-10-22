@@ -12,6 +12,7 @@ import lombok.Data;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
@@ -67,6 +68,8 @@ public class UserResponseDTO {
     private String defaultRoleName;
 
     private Boolean isTermsAndConditionsAccepted;
+    
+    private Designation designation;
 
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
@@ -114,6 +117,14 @@ public class UserResponseDTO {
                 ? roleNames.stream().filter(Constants.SPICE_CFR_ROLES.values()::contains).findFirst().orElse(null)
                 : defaultRoleName;
         return defaultRoleName;
+    }
+
+    public CommonResponseDTO getDesignation() {
+        ModelMapper modelMapper = new ModelMapper();
+        if (Objects.isNull(designation)) {
+            return new CommonResponseDTO();
+        }
+        return modelMapper.map(designation, CommonResponseDTO.class);
     }
 
 }

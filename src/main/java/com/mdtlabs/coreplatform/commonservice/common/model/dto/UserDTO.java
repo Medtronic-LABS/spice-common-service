@@ -16,6 +16,7 @@ import org.modelmapper.ModelMapper;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
@@ -79,6 +80,8 @@ public class UserDTO {
 	private Long cultureId;
 
 	private Boolean isTermsAndConditionsAccepted;
+	
+	private Designation designation;
 
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();
@@ -125,5 +128,13 @@ public class UserDTO {
 		String roleName = roleNames.stream().filter(roleMap.values()::contains).findFirst().orElse(null);
 		Role defaultRole =  roles.stream().filter(role -> role.getName().equals(roleName)).findFirst().orElse(null);
 		return Objects.isNull(defaultRole) ? null : modelMapper.map(defaultRole, RoleDTO.class);
+	}
+
+	public CommonResponseDTO getDesignation() {
+		ModelMapper modelMapper = new ModelMapper();
+		if (Objects.isNull(designation)) {
+			return new CommonResponseDTO();
+		}
+		return modelMapper.map(designation, CommonResponseDTO.class);
 	}
 }

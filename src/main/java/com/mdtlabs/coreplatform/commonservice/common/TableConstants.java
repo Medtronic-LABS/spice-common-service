@@ -68,4 +68,5 @@ public final class TableConstants {
     public static final String TABLE_CULTURE_VALUES = "culture_values";
     public static final String TABLE_PATIENT_TRANSFER = "patient_transfer";
     public static final String TABLE_USER_TERMS_AND_CONDITION = "user_terms_and_conditions";
+    public static final String TABLE_DESIGNATION = "designation";
 }

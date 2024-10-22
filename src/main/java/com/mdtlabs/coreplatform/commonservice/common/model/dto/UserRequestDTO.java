@@ -6,6 +6,7 @@ import lombok.Data;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Village;
 
@@ -47,5 +48,7 @@ public class UserRequestDTO {
     private Long communityUnitId;
 
     private Culture culture;
+
+    private Designation designation;
 
 }
