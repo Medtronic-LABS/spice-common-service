@@ -78,4 +78,5 @@ public class ErrorConstants {
     public static final String DISTRICT_NAME_NOT_NULL = "District name should not be empty";
     public static final String COUNTRY_ID_NOT_NULL = "Country id must not be null";
     public static final String CHIEFDOM_NOT_FOUND = "No chiefdom found for this ID - ";
+    public static final String FORM_INPUT_NOT_NULL = "Form input should not be empty ";
 }

@@ -78,6 +78,8 @@ public class UserDTO {
 
 	private Long cultureId;
 
+	private Boolean isTermsAndConditionsAccepted;
+
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();
 		if (Objects.isNull(timezone)) {

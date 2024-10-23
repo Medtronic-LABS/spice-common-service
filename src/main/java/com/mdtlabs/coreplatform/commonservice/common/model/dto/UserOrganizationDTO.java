@@ -35,6 +35,8 @@ public class UserOrganizationDTO {
 
     private Timezone timezone;
 
+    private Boolean isTermsAndConditionsAccepted;
+
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper.map(timezone, TimezoneDTO.class);

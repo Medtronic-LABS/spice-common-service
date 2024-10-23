@@ -147,6 +147,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @JoinColumn(name = FieldConstants.CULTURE_ID)
     private Culture culture;
 
+    @Column(name = FieldConstants.IS_TERMS_AND_CONDITION_ACCEPTED)
+    private Boolean isTermsAndConditionsAccepted = false;
+
     @Override
     @Transient
     @JsonDeserialize(using = CustomAuthorityDeserializer.class)

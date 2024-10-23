@@ -57,6 +57,8 @@ public class AuthUserDTO {
 
     private CultureDTO culture;
 
+    private Boolean isTermsAndConditionsAccepted;
+
     public Set<RoleDTO> getRoles() {
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
     }

@@ -66,6 +66,8 @@ public class UserResponseDTO {
 
     private String defaultRoleName;
 
+    private Boolean isTermsAndConditionsAccepted;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
