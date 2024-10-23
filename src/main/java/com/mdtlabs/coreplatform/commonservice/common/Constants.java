@@ -453,7 +453,6 @@ public final class Constants {
     public static final String DATE_FORMAT_OLD_SCREENING_LOG = "yyyy-MM-dd'T'HH:mm:ss";
     public static final String USERNAME = "username";
     public static final String PASSWORD = "password";
-    public static final String SESSION_PATH = "/session";
     public static final String ROLE_LEVEL = "role level";
     public static final String LOGGED_USER_ROLE_NAME = "logged user name";
     public static final String ROLE_REDIS_KEY = "roles";
@@ -568,6 +567,19 @@ public final class Constants {
     public static final String SUPER_USER_USERNAME = "superuser@test.com";
     public static final String SHORT_URL ="shortUrl";
     public static final String APP ="SPICE SL";
+
+    // Patient transfer
+    public static final String INCOMINGPATIENTLIST = "incomingPatientList";
+    public static final String OUTGOINGPATIENTLIST = "outgoingPatientList";
+    public static final String TRANSFERSTATUS = "transferStatus";
+    public static final String TRANSFERREASON = "transferReason";
+    public static final String PATIENT = "patient";
+    public static final String TRANSFERBY = "transferBy";
+    public static final String TRANSFERTO = "transferTo";
+    public static final String OLDSITE = "oldSite";
+    public static final String TRANSFERSITE = "transferSite";
+    public static final String PARAM_FIRST_NAME = "firstName";
+    public static final String AGE = "age";
 
     public static final String APP_TYPE_COMMUNITY = "COMMUNITY";
     public static final String APP_TYPE_NON_COMMUNITY = "NON_COMMUNITY";

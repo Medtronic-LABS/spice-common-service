@@ -3,12 +3,9 @@ package com.mdtlabs.coreplatform.commonservice.apiinterface;
 import feign.FeignException;
 import feign.Headers;
 
-import java.util.Map;
-
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.MultiValueMap;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -32,5 +29,5 @@ public interface AuthServiceApiInterface {
 
     @PostMapping("/session")
     @Headers("Content-Type: application/x-www-form-urlencoded")
-    ResponseEntity<String> login(@RequestBody MultiValueMap formData, @RequestHeader String client);
+    ResponseEntity<String> login(@RequestBody MultiValueMap<String, String> formData, @RequestHeader String client);
 }

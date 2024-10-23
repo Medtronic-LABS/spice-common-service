@@ -34,7 +34,7 @@ public class TenantEntityListener {
     public void prePersistAndUpdate(Object object) {
         if(object instanceof TenantBaseEntity tenantBaseEntity){
             Long tenantId = Objects.isNull(tenantBaseEntity.getTenantId()) ? UserSelectedTenantContextHolder.get() : tenantBaseEntity.getTenantId();
-            tenantBaseEntity.setTenantId(tenantId == Constants.LONG_ZERO ? null : tenantId);
+            tenantBaseEntity.setTenantId(Constants.LONG_ZERO.equals(tenantId) ? null : tenantId);
         }
     }
 

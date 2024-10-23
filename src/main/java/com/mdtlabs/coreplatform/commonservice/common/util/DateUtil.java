@@ -22,7 +22,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
-
+import org.springframework.boot.autoconfigure.web.format.DateTimeFormatters;
 
 
 /**
@@ -427,7 +427,7 @@ public class DateUtil {
         calendar.set(Calendar.MINUTE, 59);
         calendar.set(Calendar.SECOND, 59);
         calendar.set(Calendar.MILLISECOND, 999);
-        return getISOString(calendar);
+        return getISOString(calendar, timeZone);
     }
 
     /**
@@ -459,7 +459,7 @@ public class DateUtil {
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
         calendar.set(Calendar.MILLISECOND, 0);
-        return getISOString(calendar);
+        return getISOString(calendar, timeZone);
     }
 
     /**
@@ -468,11 +468,9 @@ public class DateUtil {
      * @param calendar The Calendar instance to be converted.
      * @return A string representing the date and time of the Calendar instance in ISO format.
      */
-    public static String getISOString(Calendar calendar) {
-        DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_TIMEZONE); // Quoted "Z" to indicate UTC, no timezone
-                                                                          // offset
-        df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
-        return df.format(calendar.getTime());
+    public static String getISOString(Calendar calendar, String timezone) {
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(Constants.DATE_FORMAT_TIMEZONE);// Quoted "Z" to indicate UTC, no timezone// offset
+        return calendar.getTime().toInstant().atZone(ZoneId.of(timezone)).format(dateTimeFormatter);
     }
 
     /**

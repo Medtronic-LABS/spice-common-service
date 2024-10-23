@@ -16,13 +16,17 @@ import org.aspectj.lang.annotation.Before;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+
+import static java.util.Objects.nonNull;
 
 /**
  * <p>
@@ -112,7 +116,7 @@ public class UserTenantPermissionValidation {
         if (Objects.isNull(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
             throw new Validation(20006);
         }
-        List<String> childIds;
+        List<String> childIds = new ArrayList<>();
         List<Map<String, List<String>>> organizationListRedis = new ArrayList<>();
         try {
             organizationListRedis = redisTemplate.opsForList()
@@ -125,9 +129,12 @@ public class UserTenantPermissionValidation {
             organizationListRedis = redisTemplate.opsForList()
                     .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
         }
-        childIds = organizationListRedis.get(Constants.ZERO).get(UserContextHolder.getUserDto().getTenantId());
-        Logger.logInfo("Organization child ids: "+ childIds);
-        if(!childIds.contains(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
+        if (!CollectionUtils.isEmpty(organizationListRedis) && nonNull(organizationListRedis.getFirst())) {
+            childIds = organizationListRedis.getFirst().get(String.valueOf(UserContextHolder.getUserDto().getTenantId()));
+            Logger.logInfo("Organization child ids: "+ childIds);
+        }
+
+        if(!childIds.contains(String.valueOf(requestBody.get(Constants.TENANT_PARAMETER_NAME)))) {
             throw new Validation(20005);
         }
         childIds.clear();

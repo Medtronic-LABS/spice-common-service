@@ -12,6 +12,7 @@ import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * <p>
@@ -22,6 +23,7 @@ import lombok.Data;
  */
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@NoArgsConstructor
 public class MetaDataDTO implements Serializable {
 
     private Long id;
@@ -89,6 +91,10 @@ public class MetaDataDTO implements Serializable {
     private List<Map<String, Object>> menus;
 
     private List<String> appTypes;
+
+    public MetaDataDTO(String category) {
+        this.category = category;
+    }
 
     public String getDisplayValue() {
         String name = this.name;
