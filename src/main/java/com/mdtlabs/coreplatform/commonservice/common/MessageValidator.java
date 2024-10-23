@@ -26,6 +26,7 @@ public class MessageValidator {
 	private static MessageValidator messageValidator;
 	public static final String SUCCESS_PROPERTIES = "/success_messages.properties";
 	public static final String ERROR_PROPERTIES = "/error_messages.properties";
+	public static final String INSTRUCTION_TXT = "/high_risk_pregnancy_criteria_instruction.txt";
 
 	/**
 	 * <p>
@@ -56,6 +57,8 @@ public class MessageValidator {
 		String propFileName = ERROR_PROPERTIES;
 		if (type.equals(Constants.SUCCESS)) {
 			propFileName = SUCCESS_PROPERTIES;
+		} else if(type.equalsIgnoreCase(Constants.INSTRUCTIONS)) {
+			propFileName = INSTRUCTION_TXT;
 		}
 		return propFileName;
 	}

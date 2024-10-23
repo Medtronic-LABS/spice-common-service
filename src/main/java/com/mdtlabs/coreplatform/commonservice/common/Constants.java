@@ -580,4 +580,7 @@ public final class Constants {
     public static final String PARAM_FIRST_NAME = "firstName";
     public static final String PARAM_LAST_NAME = "lastName";
     public static final String AGE = "age";
+
+    // others
+    public static final String INSTRUCTIONS = "instructions";
 }
