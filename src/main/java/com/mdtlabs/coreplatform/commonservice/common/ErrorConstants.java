@@ -79,4 +79,6 @@ public class ErrorConstants {
     public static final String COUNTRY_ID_NOT_NULL = "Country id must not be null";
     public static final String CHIEFDOM_NOT_FOUND = "No chiefdom found for this ID - ";
     public static final String FORM_INPUT_NOT_NULL = "Form input should not be empty ";
+    public static final String PATIENT_VALIDATION_ALERT_MESSAGE = "Entered National ID already exists in %s. Are you sure you want to override?";
+    public static final String PATIENT_ALREADY_EXIST = "Patient already exist. ";
 }
