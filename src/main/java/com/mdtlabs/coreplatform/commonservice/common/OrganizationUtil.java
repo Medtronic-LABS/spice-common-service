@@ -153,8 +153,9 @@ public class OrganizationUtil {
         if (!Objects.isNull(roleListRedis)  && roleListRedis.isEmpty()) {
             roleListRedis = loadRedisData(roleListRedis);
         }
-        if (nonNull(roleListRedis))
-            roleListRedis.getFirst();
+        if (nonNull(roleListRedis)) {
+            parentChildTenantMap = roleListRedis.getFirst();
+        }
     }
 
     /**
