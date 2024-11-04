@@ -48,6 +48,9 @@ public final class FieldConstants {
     public static final String SUBJECT = "subject";
     public static final String FIRST_NAME = "first_name";
     public static final String LAST_NAME = "last_name";
+    public static final String RESPONSE = "response";
+    public static final String METHOD_NAME = "method_name";
+    public static final String SYNC_MODE = "sync_mode";
 
     public static final String COUNTRY_ID = "country_id";
     public static final String DISTRICT_ID = "district_id";
