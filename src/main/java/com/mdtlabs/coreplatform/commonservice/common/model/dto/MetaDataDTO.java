@@ -91,6 +91,8 @@ public class MetaDataDTO implements Serializable {
     private List<Map<String, Object>> menus;
 
     private List<String> appTypes;
+    
+    private String gender;
 
     public MetaDataDTO(String category) {
         this.category = category;

@@ -12,6 +12,7 @@ import lombok.Data;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
@@ -69,6 +70,10 @@ public class UserResponseDTO {
 
     private Integer supersetId;
 
+    private Boolean isTermsAndConditionsAccepted;
+    
+    private Designation designation;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
@@ -123,6 +128,14 @@ public class UserResponseDTO {
             return new ArrayList<>();
         }
         return supersetUserOrganization.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
+    }
+
+    public CommonResponseDTO getDesignation() {
+        ModelMapper modelMapper = new ModelMapper();
+        if (Objects.isNull(designation)) {
+            return new CommonResponseDTO();
+        }
+        return modelMapper.map(designation, CommonResponseDTO.class);
     }
 
 }

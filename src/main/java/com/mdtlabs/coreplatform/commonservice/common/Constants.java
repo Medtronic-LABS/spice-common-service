@@ -579,6 +579,7 @@ public final class Constants {
     public static final String OLDSITE = "oldSite";
     public static final String TRANSFERSITE = "transferSite";
     public static final String PARAM_FIRST_NAME = "firstName";
+    public static final String PARAM_LAST_NAME = "lastName";
     public static final String AGE = "age";
 
     public static final String APP_TYPE_COMMUNITY = "COMMUNITY";

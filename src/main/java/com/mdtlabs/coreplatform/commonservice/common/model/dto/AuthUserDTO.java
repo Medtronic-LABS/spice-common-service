@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Timezone;
@@ -57,6 +58,10 @@ public class AuthUserDTO {
 
     private CultureDTO culture;
 
+    private Boolean isTermsAndConditionsAccepted;
+    
+    private Designation designation;
+
     public Set<RoleDTO> getRoles() {
         return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).collect(Collectors.toSet());
     }
@@ -76,5 +81,14 @@ public class AuthUserDTO {
                     .collect(Collectors.toSet());
         }
         return new HashSet<>();
+    }
+
+
+    public CommonResponseDTO getDesignation() {
+        ModelMapper modelMapper = new ModelMapper();
+        if (Objects.isNull(designation)) {
+            return new CommonResponseDTO();
+        }
+        return modelMapper.map(designation, CommonResponseDTO.class);
     }
 }

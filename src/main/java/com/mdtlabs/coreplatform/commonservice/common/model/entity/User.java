@@ -156,6 +156,13 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @Column(name = FieldConstants.SUPERSET_ID)
     private Integer supersetId;
 
+    @Column(name = FieldConstants.IS_TERMS_AND_CONDITION_ACCEPTED)
+    private Boolean isTermsAndConditionsAccepted = false;
+    
+    @ManyToOne
+    @JoinColumn(name = FieldConstants.DESIGNATION_ID)
+    private Designation designation;
+
     @Override
     @Transient
     @JsonDeserialize(using = CustomAuthorityDeserializer.class)

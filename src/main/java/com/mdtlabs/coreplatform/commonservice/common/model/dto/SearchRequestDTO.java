@@ -105,4 +105,6 @@ public class SearchRequestDTO extends PaginateDTO {
 	private Long ignoreTenantId;
 
 	private String roleName;
+
+	private Boolean isTermsAndConditionsAccepted;
 }
