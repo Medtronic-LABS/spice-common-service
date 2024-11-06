@@ -1,5 +1,8 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Collection;
@@ -16,12 +19,15 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.exception.SpiceValidation;
+import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.commonservice.common.util.StringUtil;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * <p>
@@ -343,4 +349,25 @@ public class CommonUtil {
                 && !Objects.isNull(UserContextHolder.getUserDto().getCulture().getCode());
     }
 
+    /**
+     * <p>
+     * Converts the multipart file to file.
+     *  </p>
+     *
+     * @param file The multipart file to be converted.
+     * @return Converted file is returned
+     */
+    public static File convertMultipartFileToFile(MultipartFile file) {
+        File convertedFile = null;
+        if (Objects.nonNull(file) && Objects.nonNull(file.getOriginalFilename())) {
+            convertedFile = new File(file.getOriginalFilename());
+            try (FileOutputStream fos = new FileOutputStream(convertedFile)) {
+                fos.write(file.getBytes());
+            } catch (IOException e) {
+                Logger.logError(e);
+                throw new SpiceValidation(1513, e.getMessage());
+            }
+        }
+        return convertedFile;
+    }
 }
