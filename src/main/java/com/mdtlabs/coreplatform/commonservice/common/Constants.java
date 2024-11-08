@@ -51,6 +51,7 @@ public final class Constants {
     // Date Formate
     public static final String JSON_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
     public static final String CURRENT_TIMESTAMP_DATE_FORMAT = "yyyy.MM.dd.HH.mm.ss";
+    public static final String FHIR_DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
     public static final String CURRENT_TIMESTAMP_DATE_FORMAT_CONSTRAINTS = "yyyy.MM.dd.HH";
     public static final String DATE = "DATE";
     public static final String DATE_FORMAT_YYYY_MM_DD = "yyyy-MM-dd";
@@ -234,10 +235,10 @@ public final class Constants {
     // Date Formate
     public static final String TEN_DIGITS_DECIMAL_FORMAT = "#.##########";
     public static final String COMMON_DATE_FORMAT = "yyyy-MM-dd";
-    public static final String WEEK = "WEEK";
+    public static final String WEEK = "wk";
     public static final String DATE_COLUMN = "date";
-    public static final String DAY = "DAY";
-    public static final String MONTH = "MONTH";
+    public static final String DAY = "d";
+    public static final String MONTH = "mo";
     public static final String YEARS = "YEARS";
     public static final String END = "End";
     public static final String BEGIN = "Begin";
@@ -588,4 +589,7 @@ public final class Constants {
     public static final String SUPERSET_LOGIN_PROVIDER_NAME = "db";
     public static final String SUPERSET_ID_KEY = "supersetId";
     public static final String INSIGHTS = "INSIGHTS";
+
+    // others
+    public static final String INSTRUCTIONS = "instructions";
 }

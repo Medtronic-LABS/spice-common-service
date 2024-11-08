@@ -573,10 +573,7 @@ public class DateUtil {
      */
     public static Date getStartOfDay() {
         Calendar calander = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-        calander.set(Calendar.HOUR_OF_DAY, 0);
-        calander.set(Calendar.MINUTE, 0);
-        calander.set(Calendar.SECOND, 0);
-        calander.set(Calendar.MILLISECOND, 0);
+        setStartOfTheDay(calander);
         return calander.getTime();
     }
 
@@ -661,5 +658,78 @@ public class DateUtil {
         df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
         return calendar.getTime();
     }
+
+    /**
+     * Gets a date from yesterday's start time.
+     *
+     * @return A Date representing the date and time.
+     */
+    public static Date getYesterdayStartOfTheDay() {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        setStartOfTheDay(calendar);
+        return calendar.getTime();
+    }
+
+    /**
+     * Gets a date from yesterday's end time.
+     *
+     * @return A Date representing the date and time.
+     */
+    public static Date getYesterdayEndOfTheDay() {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        setEndOfTheDay(calendar);
+        return calendar.getTime();
+
+    }
+
+    /**
+     * Gets a date of the starting day of the week.
+     *
+     * @return A Date representing the date and time.
+     */
+    public static Date getStartDayOfWeek() {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.set(Calendar.DAY_OF_WEEK, 1);
+        setEndOfTheDay(calendar);
+        return calendar.getTime();
+    }
+
+    /**
+     * Gets a date of the first day of the month.
+     *
+     * @return A Date representing the date and time.
+     */
+    public static Date getFirstDayOfMonth() {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.set(Calendar.DAY_OF_MONTH, 1);
+        setEndOfTheDay(calendar);
+        return calendar.getTime();
+    }
+
+
+    /**
+     * It helps the calendar instance to set the start time of the particular date.
+     *
+     */
+    private static void setStartOfTheDay(Calendar calendar) {
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.add(Calendar.DATE, -1);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+    }
+
+    /**
+     * It helps the calendar instance to set the end time of the particular date.
+     *
+     */
+    private static void setEndOfTheDay(Calendar calendar) {
+        calendar.add(Calendar.DATE, -1);
+        calendar.set(Calendar.HOUR_OF_DAY, 23);
+        calendar.set(Calendar.MINUTE, 59);
+        calendar.set(Calendar.SECOND, 59);
+        calendar.set(Calendar.MILLISECOND, 999);
+    }
+
 
 }

@@ -1,8 +1,13 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
+import java.io.File;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -13,6 +18,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.http.HttpEntity;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
@@ -28,7 +35,7 @@ class CommonUtilTest {
     void isNotNull() {
         //then
         Boolean response = commonUtil.isNotNull(null);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertFalse(response);
 
         //then
@@ -40,7 +47,7 @@ class CommonUtilTest {
     void getListOfStringValues() {
         //then
         List<String> response = commonUtil.getListOfStringValues(TestConstants.TEST);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertFalse(response.isEmpty());
     }
 
@@ -55,7 +62,7 @@ class CommonUtilTest {
     void getRoundedValue() {
         //then
         Double response = commonUtil.getRoundedValue(8.30);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertEquals(8.30, response);
     }
 
@@ -63,14 +70,14 @@ class CommonUtilTest {
     void getCurrentTimeStamp() {
         //then
         String response = commonUtil.getCurrentTimeStamp();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void convertTimeStringToDouble() {
         //then
         Double response = commonUtil.convertTimeStringToDouble("8.50");
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertEquals(8.5, response);
     }
 
@@ -99,7 +106,7 @@ class CommonUtilTest {
     void validateEmail() {
         //then
         Boolean response = commonUtil.validateEmail(TestConstants.TEST_MAIL_ID);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertTrue(response);
 
     }
@@ -108,7 +115,7 @@ class CommonUtilTest {
     void validatePhoneNumber() {
         //then
         Boolean response = commonUtil.validatePhoneNumber(TestConstants.TEST_MOBILE_NO);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertTrue(response);
 
     }
@@ -117,7 +124,7 @@ class CommonUtilTest {
     void isValidSearchData() {
         //then
         Boolean response = commonUtil.isValidSearchData("ane", Constants.EMAIL_REGEX);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertTrue(response);
     }
 
@@ -125,7 +132,7 @@ class CommonUtilTest {
     void isValidSearchDataTest() {
         //then
         Boolean response = commonUtil.isValidSearchData(TestConstants.EMPTY_STRING, Constants.EMAIL_REGEX);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         Assertions.assertTrue(response);
     }
 
@@ -137,7 +144,7 @@ class CommonUtilTest {
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
         HttpEntity<String> response = commonUtil.getCurrentEntity();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         userContextHolder.close();
     }
 
@@ -171,7 +178,7 @@ class CommonUtilTest {
 
         //then
         String response = commonUtil.getAuthToken();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         userContextHolder.close();
     }
 
@@ -185,7 +192,7 @@ class CommonUtilTest {
 
         //then
         String response = commonUtil.getAuthCookie();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         userContextHolder.close();
     }
 
@@ -199,7 +206,7 @@ class CommonUtilTest {
 
         //then
         String response = commonUtil.getClient();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         userContextHolder.close();
     }
 
@@ -215,7 +222,14 @@ class CommonUtilTest {
 
         //then
         String response = commonUtil.getLoggedInEmployeeLog();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
         userContextHolder.close();
+    }
+
+    @Test
+    void convertMultipartFileToFileNull() {
+        //then
+        File response = CommonUtil.convertMultipartFileToFile(null);
+        assertNull(response);
     }
 }
