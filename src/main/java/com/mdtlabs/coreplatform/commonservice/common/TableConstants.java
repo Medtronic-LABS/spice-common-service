@@ -7,11 +7,11 @@ package com.mdtlabs.coreplatform.commonservice.common;
  */
 public final class TableConstants {
 
-    public static final String TABLE_COMMUNITY_UNIT = "community_unit";
-
     private TableConstants() {
     }
 
+    public static final String TABLE_COMMUNITY_UNIT = "community_unit";
+    public static final String TABLE_SUBCOUNTY = "subcounty";
     public static final String TABLE_ORGANIZATION = "organization";
     public static final String TABLE_USER_FILTER_LOCK = "user_filter_lock";
     public static final String TIMEZONE_OFFSET = "timezone_offset";
@@ -59,6 +59,8 @@ public final class TableConstants {
     public static final String TABLE_COUNTRY_ROLE = "country_role";
     public static final String TABLE_OFFLINE_SYNC_LOG = "offline_sync_log";
     public static final String TABLE_USER_PREFERENCES = "user_preferences";
+    public static final String TABLE_WGS_DATA = "wgs_data";
+
     public static final String TABLE_COMMUNITY_UNIT_VILLAGE = "community_unit_village";
     public static final String TABLE_CULTURE = "culture";
     public static final String TABLE_PROGRAM = "program";
