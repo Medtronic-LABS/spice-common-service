@@ -544,7 +544,7 @@ public class DateUtil {
         calendar.set(Calendar.MINUTE, 59);
         calendar.set(Calendar.SECOND, 59);
         calendar.set(Calendar.MILLISECOND, 999);
-        return getISOString(calendar, timeZone);
+        return getISOStringWithoutMillisecond(calendar);
     }
 
     /**
@@ -576,7 +576,7 @@ public class DateUtil {
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
         calendar.set(Calendar.MILLISECOND, 0);
-        return getISOString(calendar, timeZone);
+        return getISOStringWithoutMillisecond(calendar);
     }
 
     /**
@@ -588,6 +588,30 @@ public class DateUtil {
     public static String getISOString(Calendar calendar, String timezone) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(Constants.DATE_FORMAT_TIMEZONE);// Quoted "Z" to indicate UTC, no timezone// offset
         return calendar.getTime().toInstant().atZone(ZoneId.of(timezone)).format(dateTimeFormatter);
+    }
+
+    /**
+     * Converts a Calendar instance to an ISO string format.
+     *
+     * @param calendar The Calendar instance to be converted.
+     * @return A string representing the date and time of the Calendar instance in ISO format.
+     */
+    public static String getISOStringWithoutMillisecond(Calendar calendar) {
+        DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_WITHOUT_MILLISECOND); // Quoted "Z" to indicate UTC, no timezone
+        // offset
+        df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
+        return df.format(calendar.getTime());
+    }
+
+    /**
+     * Used to convert Date to String
+     * @param date To convert the date
+     * @return dateString
+     */
+    public static String convertDateToString(Date date) {
+        DateFormat dateFormat = new SimpleDateFormat(Constants.JSON_DATE_FORMAT);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
+        return dateFormat.format(date);
     }
 
     /**
