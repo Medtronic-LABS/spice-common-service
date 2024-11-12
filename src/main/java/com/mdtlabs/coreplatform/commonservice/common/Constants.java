@@ -592,4 +592,5 @@ public final class Constants {
 
     // others
     public static final String INSTRUCTIONS = "instructions";
+    public static final String APP_TYPES = "appTypes";
 }
