@@ -50,6 +50,8 @@ public class UserRequestDTO {
 
     private List<Organization> supersetUserOrganization;
 
+    private List<Organization> reportUserOrganization;
+
     private Long communityUnitId;
 
     private Culture culture;
