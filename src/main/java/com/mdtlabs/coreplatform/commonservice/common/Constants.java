@@ -49,6 +49,7 @@ public final class Constants {
     public static final String UNDER_SCORE = "_";
 
     // Date Formate
+    public static final String DATE_FORMAT_WITHOUT_MILLISECOND = "yyyy-MM-dd'T'HH:mm:ss";
     public static final String JSON_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
     public static final String CURRENT_TIMESTAMP_DATE_FORMAT = "yyyy.MM.dd.HH.mm.ss";
     public static final String FHIR_DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";

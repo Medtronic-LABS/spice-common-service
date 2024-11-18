@@ -211,8 +211,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     protected void doLogApi(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response, FilterChain filterChain) throws ServletException, IOException {
         try {
+            beforeRequest(request, response);
             filterChain.doFilter(request, response);
         } finally {
+            afterRequest(request, response);
             response.copyBodyToResponse();
         }
     }

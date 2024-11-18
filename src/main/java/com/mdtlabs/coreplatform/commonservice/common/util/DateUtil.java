@@ -71,6 +71,123 @@ public class DateUtil {
     }
 
     /**
+     * Used to get time with user's timezone
+     * @param timezone
+     * @param subtractDay
+     * @param isEndTime
+     * @return
+     */
+    public static String getUserTimezoneTime(String timezone, int subtractDay, boolean isEndTime) {
+        Calendar calendar = getCalendar(timezone, subtractDay);
+        setCalenderValues(calendar, isEndTime);
+        return getISOString(calendar);
+    }
+
+    /**
+     * Sets a calender values by start and end time
+     *
+     * @param calendar
+     * @param isEndTime
+     */
+    public static void setCalenderValues(Calendar calendar, boolean isEndTime) {
+        calendar.set(Calendar.HOUR_OF_DAY, isEndTime ? 23 : 0);
+        calendar.set(Calendar.MINUTE, isEndTime ? 59: 0);
+        calendar.set(Calendar.SECOND, isEndTime ? 59 :0);
+        calendar.set(Calendar.MILLISECOND, isEndTime ? 999 : 0);
+    }
+
+    /**
+     * Used to get Calender
+     * @param timeZone
+     * @param subtractDay
+     * @return
+     */
+    public static Calendar getCalendar(String timeZone, int subtractDay) {
+        ZoneOffset zoneOffSet = ZoneOffset.of(timeZone);
+        OffsetDateTime currentOffSetDateTime = OffsetDateTime.now(zoneOffSet);
+
+        Date currentDate = Date.from(currentOffSetDateTime.toInstant());
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(currentDate);
+        calendar.add(Calendar.DATE, -subtractDay);
+        calendar.set(Calendar.ZONE_OFFSET, currentOffSetDateTime.getOffset().getTotalSeconds() * 1000);
+        return calendar;
+    }
+
+    /**
+     * Get a Iso date string format.
+     * 
+     * @return {@Link String} - Return the converted iso date format. 
+     */
+    public static String getISOString(Calendar calendar) {
+        DateFormat df = new SimpleDateFormat(Constants.FHIR_DATE_TIME_FORMAT);
+        // offset
+        df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
+        return df.format(calendar.getTime());
+    }
+
+    /**
+     * Gets start day of week based on user timezone
+     *
+     * @param timeZone
+     * @return
+     */
+    public static String getStartDayOfWeekByUserTimeZone(String timeZone) {
+        ZoneOffset zoneOffSet = ZoneOffset.of(timeZone);
+        OffsetDateTime currentOffSetDateTime = OffsetDateTime.now(zoneOffSet);
+        Date currentDate = Date.from(currentOffSetDateTime.toInstant());
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(currentDate);
+        int day = calendar.get(calendar.DAY_OF_WEEK);
+        calendar.add(Calendar.DATE, -day + 1);
+        calendar.set(Calendar.ZONE_OFFSET, currentOffSetDateTime.getOffset().getTotalSeconds() * 1000);
+        setCalenderValues(calendar, false);
+        return getISOString(calendar);
+    }
+
+    /**
+     * Used to convert Date to String
+     * @param date To convert the date
+     * @return dateString
+     */
+    public static String ConvertDateToString(Date date) {
+        DateFormat dateFormat = new SimpleDateFormat(Constants.FHIR_DATE_TIME_FORMAT);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
+        return dateFormat.format(date);
+    }
+
+    /**
+     * Used to add days from given date with given timezone
+     * @param date add days from this date
+     * @param daysToAdd days need to add
+     * @param timezone timezone
+     * @return Date
+     */
+    public static Date addDateWithTimezone(Date date, int daysToAdd, String timezone) {
+        ZoneOffset zoneOffSet = ZoneOffset.of(timezone);
+        OffsetDateTime currentOffSetDateTime = OffsetDateTime.now(zoneOffSet);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.add(Calendar.DATE, daysToAdd);
+        calendar.set(Calendar.ZONE_OFFSET, currentOffSetDateTime.getOffset().getTotalSeconds() * 1000);
+        setCalenderValues(calendar, true);
+        return calendar.getTime();
+    }
+
+    /**
+     * Gets start day of week based on user timezone
+     *
+     * @param timeZone
+     * @return
+     */
+    public static String getStartDayOfMonthByUserTimeZone(String timeZone) {
+        Calendar calendar = getCalendar(timeZone, 0);
+        calendar.set(Calendar.DATE, 1);
+        setCalenderValues(calendar, false);
+        return getISOString(calendar);
+    }
+
+    /**
      * Calculates the number of months between the current date and the provided date.
      *
      * @param date The date from which to calculate the number of months until now.
@@ -166,7 +283,7 @@ public class DateUtil {
      *         If the provided date string is null, returns null.
      */
     public static Date formatDate(String dateStr) {
-        return !CommonUtil.isNull(dateStr) ? formatDate(dateStr, Constants.JSON_DATE_FORMAT) : null;
+        return !CommonUtil.isNull(dateStr) ? formatDate(dateStr, Constants.FHIR_DATE_TIME_FORMAT) : null;
     }
 
     /**
@@ -427,7 +544,7 @@ public class DateUtil {
         calendar.set(Calendar.MINUTE, 59);
         calendar.set(Calendar.SECOND, 59);
         calendar.set(Calendar.MILLISECOND, 999);
-        return getISOString(calendar, timeZone);
+        return getISOStringWithoutMillisecond(calendar);
     }
 
     /**
@@ -459,7 +576,7 @@ public class DateUtil {
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
         calendar.set(Calendar.MILLISECOND, 0);
-        return getISOString(calendar, timeZone);
+        return getISOStringWithoutMillisecond(calendar);
     }
 
     /**
@@ -471,6 +588,30 @@ public class DateUtil {
     public static String getISOString(Calendar calendar, String timezone) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(Constants.DATE_FORMAT_TIMEZONE);// Quoted "Z" to indicate UTC, no timezone// offset
         return calendar.getTime().toInstant().atZone(ZoneId.of(timezone)).format(dateTimeFormatter);
+    }
+
+    /**
+     * Converts a Calendar instance to an ISO string format.
+     *
+     * @param calendar The Calendar instance to be converted.
+     * @return A string representing the date and time of the Calendar instance in ISO format.
+     */
+    public static String getISOStringWithoutMillisecond(Calendar calendar) {
+        DateFormat df = new SimpleDateFormat(Constants.DATE_FORMAT_WITHOUT_MILLISECOND); // Quoted "Z" to indicate UTC, no timezone
+        // offset
+        df.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
+        return df.format(calendar.getTime());
+    }
+
+    /**
+     * Used to convert Date to String
+     * @param date To convert the date
+     * @return dateString
+     */
+    public static String convertDateToString(Date date) {
+        DateFormat dateFormat = new SimpleDateFormat(Constants.JSON_DATE_FORMAT);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(Constants.TIMEZONE_UTC));
+        return dateFormat.format(date);
     }
 
     /**
@@ -666,7 +807,11 @@ public class DateUtil {
      */
     public static Date getYesterdayStartOfTheDay() {
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-        setStartOfTheDay(calendar);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.add(Calendar.DATE, -1);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
         return calendar.getTime();
     }
 
@@ -713,7 +858,6 @@ public class DateUtil {
      */
     private static void setStartOfTheDay(Calendar calendar) {
         calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.add(Calendar.DATE, -1);
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
         calendar.set(Calendar.MILLISECOND, 0);
