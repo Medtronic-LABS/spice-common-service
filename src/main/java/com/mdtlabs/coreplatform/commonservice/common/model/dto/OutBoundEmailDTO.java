@@ -28,7 +28,7 @@ public class OutBoundEmailDTO {
 
     private Long tenantId;
 
-    private Long formDataId;
+    private String formDataId;
 
     private boolean isProcessed = false;
 

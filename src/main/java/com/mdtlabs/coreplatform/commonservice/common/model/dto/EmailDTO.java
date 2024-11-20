@@ -52,7 +52,7 @@ public class EmailDTO implements Serializable {
 	
 	private String bccMails;
 	
-	private long formDataId;
+	private String formDataId;
 
 	private String formName;
 	
