@@ -48,6 +48,8 @@ public class UserRequestDTO {
 
     private List<Long> supersetUserOrganizationIds;
 
+    private List<Long> reportUserOrganizationIds;
+
     private List<Organization> supersetUserOrganization;
 
     private List<Organization> reportUserOrganization;
