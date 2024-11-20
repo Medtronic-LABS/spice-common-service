@@ -57,6 +57,9 @@ public class PatientTransfer extends TenantBaseEntity {
     @Column(name = FieldConstants.PATIENT_FHIR_ID)
     private String patientFhirId;
 
+    @Column(name = FieldConstants.MEMBER_ID)
+    private String memberId;
+
     @Enumerated(EnumType.STRING)
     @Column(name = FieldConstants.TRANSFER_STATUS)
     private PatientTransferStatus transferStatus;

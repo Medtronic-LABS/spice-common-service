@@ -178,6 +178,7 @@ public final class FieldConstants {
     public static final String JSON_CULTURE_VALUE = "json_culture_value";
     public static final String CULTURE_VALUE = "culture_value";
     public static final String PATIENT_FHIR_ID = "patient_fhir_id";
+    public static final String MEMBER_REFERENCE = "m";
     public static final String TRANSFER_TO = "transfer_to";
     public static final String TRANSFER_BY = "transfer_by";
     public static final String TRANSFER_SITE = "transfer_site";

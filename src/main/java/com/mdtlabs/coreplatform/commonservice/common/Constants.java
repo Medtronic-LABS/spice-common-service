@@ -583,6 +583,12 @@ public final class Constants {
     public static final String PARAM_FIRST_NAME = "firstName";
     public static final String PARAM_LAST_NAME = "lastName";
     public static final String AGE = "age";
+    public static final String NATIONAL_ID = "nationalId";
+    public static final String CONFIRMED_DIAGNOSIS = "confirmedDiagnosis";
+    public static final String PROGRAM_ID = "programId";
+    public static final String CVD_RISK_LEVEL = "cvdRiskLevel";
+    public static final String ENROLLMENT_AT = "enrollmentAt";
+    public static final String ASSESSMENT = "assessment";
 
     public static final String APP_TYPE_COMMUNITY = "COMMUNITY";
     public static final String APP_TYPE_NON_COMMUNITY = "NON_COMMUNITY";
