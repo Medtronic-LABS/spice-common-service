@@ -34,7 +34,7 @@ public class OutBoundEmail extends BaseEntity implements Serializable {
 	private Long tenantId;
 
 	@Column(name = FieldConstants.FORM_DATA_ID)
-	private Long formDataId;
+	private String formDataId;
 
 	@Column(name = FieldConstants.IS_PROCESSED)
 	private boolean isProcessed = false;

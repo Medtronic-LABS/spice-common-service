@@ -66,7 +66,10 @@ public class UserResponseDTO {
     private boolean isRedRisk;
 
     private String defaultRoleName;
+
     private List<OrganizationDTO> supersetUserOrganization;
+
+    private List<Organization> reportUserOrganization;
 
     private Integer supersetId;
 

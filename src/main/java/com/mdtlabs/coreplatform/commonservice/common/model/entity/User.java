@@ -153,6 +153,13 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
             @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
     private List<Organization> supersetUserOrganization = new ArrayList<>();
 
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @Fetch(FetchMode.SELECT)
+    @JoinTable(name = TableConstants.TABLE_REPORT_USER_ORGANIZATION, joinColumns = {
+            @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
+            @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
+    private List<Organization> reportUserOrganization = new ArrayList<>();
+
     @Column(name = FieldConstants.SUPERSET_ID)
     private Integer supersetId;
 
