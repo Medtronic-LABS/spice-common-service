@@ -8,6 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,8 +21,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
-
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.Data;
 import org.hibernate.annotations.ColumnTransformer;
 import org.hibernate.annotations.Fetch;
@@ -148,10 +147,10 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private Culture culture;
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)
-    @JoinTable(name = TableConstants.TABLE_SUPERSET_USER_ORGANIZATION, joinColumns = {
+    @JoinTable(name = TableConstants.TABLE_INSIGHT_USER_ORGANIZATION, joinColumns = {
             @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
             @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
-    private List<Organization> supersetUserOrganization = new ArrayList<>();
+    private List<Organization> insightUserOrganization = new ArrayList<>();
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)
@@ -160,8 +159,8 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
             @JoinColumn(name = FieldConstants.ORGANIZATION_ID) })
     private List<Organization> reportUserOrganization = new ArrayList<>();
 
-    @Column(name = FieldConstants.SUPERSET_ID)
-    private Integer supersetId;
+    @Column(name = FieldConstants.Insight_ID)
+    private Integer insightId;
 
     @Column(name = FieldConstants.IS_TERMS_AND_CONDITION_ACCEPTED)
     private Boolean isTermsAndConditionsAccepted = false;

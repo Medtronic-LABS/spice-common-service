@@ -67,11 +67,11 @@ public class UserResponseDTO {
 
     private String defaultRoleName;
 
-    private List<OrganizationDTO> supersetUserOrganization;
+    private List<OrganizationDTO> insightUserOrganization;
 
     private List<Organization> reportUserOrganization;
 
-    private Integer supersetId;
+    private Integer insightId;
 
     private Boolean isTermsAndConditionsAccepted;
     
@@ -125,12 +125,20 @@ public class UserResponseDTO {
         return defaultRoleName;
     }
     
-    public List<OrganizationDTO> getSupersetUserOrganization() {
+    public List<OrganizationDTO> getInsightUserOrganization() {
         ModelMapper mapper = new ModelMapper();
-        if (Objects.isNull(this.supersetUserOrganization)) {
+        if (Objects.isNull(this.insightUserOrganization)) {
             return new ArrayList<>();
         }
-        return supersetUserOrganization.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
+        return insightUserOrganization.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
+    }
+
+    public List<OrganizationDTO> getReportUserOrganization() {
+        ModelMapper mapper = new ModelMapper();
+        if (Objects.isNull(this.reportUserOrganization)) {
+            return new ArrayList<>();
+        }
+        return reportUserOrganization.stream().map(org ->mapper.map(org, OrganizationDTO.class)).toList();
     }
 
     public CommonResponseDTO getDesignation() {

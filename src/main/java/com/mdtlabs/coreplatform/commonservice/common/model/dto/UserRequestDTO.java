@@ -46,11 +46,11 @@ public class UserRequestDTO {
 
     private Long supervisorId;
 
-    private List<Long> supersetUserOrganizationIds;
+    private List<Long> insightUserOrganizationIds;
 
     private List<Long> reportUserOrganizationIds;
 
-    private List<Organization> supersetUserOrganization;
+    private List<Organization> insightUserOrganization;
 
     private List<Organization> reportUserOrganization;
 
