@@ -292,6 +292,16 @@ public class CommonUtil {
         return UserContextHolder.getUserDto().getClient();
     }
 
+    /**
+     * <p>
+     * To get the user tenantId
+     * </p>
+     *
+     * @return tenant id of the user
+     */
+    public static Long getTenantId() {
+        return UserContextHolder.getUserDto().getTenantId();
+    }
 
     /**
      * <p>

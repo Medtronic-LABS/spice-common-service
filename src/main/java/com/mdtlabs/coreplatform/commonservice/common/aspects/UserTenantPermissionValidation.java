@@ -134,9 +134,11 @@ public class UserTenantPermissionValidation {
             Logger.logInfo("Organization child ids: "+ childIds);
         }
 
-        if(!childIds.contains(String.valueOf(requestBody.get(Constants.TENANT_PARAMETER_NAME)))) {
-            throw new Validation(20005);
+        if (Objects.nonNull(childIds)) {
+            if (!childIds.contains(String.valueOf(requestBody.get(Constants.TENANT_PARAMETER_NAME)))) {
+                throw new Validation(20005);
+            }
+            childIds.clear();
         }
-        childIds.clear();
     }
 }
