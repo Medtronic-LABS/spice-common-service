@@ -60,4 +60,6 @@ public class UserRequestDTO {
 
     private Designation designation;
 
+    private List<String> appTypes;
+
 }

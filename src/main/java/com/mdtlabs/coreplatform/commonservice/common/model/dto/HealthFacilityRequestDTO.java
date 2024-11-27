@@ -62,4 +62,7 @@ public class HealthFacilityRequestDTO {
     private Long communityId;
 
     private Culture cultureId;
+
+    private List<String> appTypes;
+
 }

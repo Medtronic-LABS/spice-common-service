@@ -380,4 +380,16 @@ public class CommonUtil {
         }
         return convertedFile;
     }
+
+    /**
+     * This method is used for checking the appTypes
+     *
+     * @param appTypes The list of app types to check (can be null).
+     * @return Returns true if the list is not null, contains exactly one element,
+     *         and that element is equal to COMMUNITY. Otherwise, returns false.
+     */
+    public static boolean isCommunityApp(List<String> appTypes) {
+        return appTypes != null && appTypes.size() == Constants.ONE && Constants.APP_TYPE_COMMUNITY.equals(appTypes.get(Constants.ZERO));
+    }
+
 }
