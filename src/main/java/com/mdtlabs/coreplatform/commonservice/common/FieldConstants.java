@@ -190,4 +190,13 @@ public final class FieldConstants {
     public static final String OLD_PROGRAM_ID = "old_program_id";
     public static final String IS_TERMS_AND_CONDITION_ACCEPTED = "is_terms_and_conditions_accepted";
     public static final String DESIGNATION_ID = "designation_id";
+
+    // DEVICE DETAILS
+    public static final String MODEL = "model";
+    public static final String VERSION = "version";
+    public static final String AES_KEY = "aes_key";
+    public static final String RSA_PRIVATE_KEY = "rsa_private_key";
+    public static final String AUTH_TAG = "auth_tag";
+    public static final String RSA_PUBLIC_KEY = "rsa_public_key";
+    public static final String REF_ID = "ref_id";
 }
