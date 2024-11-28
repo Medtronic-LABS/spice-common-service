@@ -875,5 +875,17 @@ public class DateUtil {
         calendar.set(Calendar.MILLISECOND, 999);
     }
 
-
+    /**
+     * Converts a date string to a timestamp in milliseconds.
+     *
+     * @param date a {@link java.util.Date} represented as a string
+     * @return the corresponding timestamp in milliseconds as a {@link Long}, or {@code null} if the input is null
+     */
+    public static Long convertToTimestamp(String date) {
+        if (date != null) {
+            ZonedDateTime zonedDateTime = ZonedDateTime.parse(date, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+            return zonedDateTime.toInstant().toEpochMilli();
+        }
+        return null;
+    }
 }
