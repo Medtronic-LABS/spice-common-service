@@ -401,8 +401,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     private static void setAuthenticationInSecurityContext(ContextsDTO userContexts, String tenantId) {
         UserDTO userDto = userContexts.getUserDetail();
-        if (null != userDto.getTimezone()) {
+        if (Objects.nonNull(userDto.getTimezone())) {
             CustomDateSerializer.USER_ZONE_ID = userDto.getTimezone().getOffset();
+        } else {
+            CustomDateSerializer.USER_ZONE_ID = Constants.EMPTY;
         }
         UserContextHolder.setUserDto(userDto);
         UserTenantsContextHolder.set(userDto.getOrganizations().stream().map(BaseEntity::getId).toList());
