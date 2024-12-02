@@ -600,4 +600,5 @@ public final class Constants {
     // others
     public static final String INSTRUCTIONS = "instructions";
     public static final String APP_TYPES = "appTypes";
+    public static final String OTHER_VIILAGE = "Other";
 }
