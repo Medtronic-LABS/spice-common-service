@@ -53,7 +53,11 @@ public class UserDTO {
 	private Timezone timezone;
 
 	private Set<Organization> organizations = new HashSet<>();
-	
+
+	private Set<Organization> reportUserOrganization = new HashSet<> ();
+
+	private Set<Organization> insightUserOrganization = new HashSet<> ();
+
 	// private Boolean isBlocked;
 
     private String countryCode;
