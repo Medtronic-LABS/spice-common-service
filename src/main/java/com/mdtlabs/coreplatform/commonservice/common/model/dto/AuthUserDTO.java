@@ -38,6 +38,10 @@ public class AuthUserDTO {
 
     private Set<Organization> organizations;
 
+    private Set<Organization> reportUserOrganization;
+
+    private Set<Organization> insightUserOrganization;
+
     private long tenantId;
 
     private String countryCode;
