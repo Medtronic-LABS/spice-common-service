@@ -5,11 +5,11 @@ import lombok.Data;
 @Data
 public class ContextsDTO {
     
-    private UserDTO userDetail;
+    private UserContextDTO userDetail;
 
     private Object tenants;
 
-    public ContextsDTO(UserDTO userDetail, Object tenants) {
+    public ContextsDTO(UserContextDTO userDetail, Object tenants) {
         this.userDetail = userDetail;
         this.tenants = tenants;
     }

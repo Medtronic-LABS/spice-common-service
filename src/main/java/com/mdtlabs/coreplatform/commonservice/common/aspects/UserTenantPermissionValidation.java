@@ -6,7 +6,7 @@ import com.mdtlabs.coreplatform.commonservice.common.OrganizationUtil;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.repository.OrganizationRepository;
 
@@ -21,7 +21,6 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -79,7 +78,7 @@ public class UserTenantPermissionValidation {
     public void validateAspect(JoinPoint joinPoint, final Object body) {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
                 .getRequest();
-        UserDTO user = UserContextHolder.getUserDto();
+        UserContextDTO user = UserContextHolder.getUserDto();
         if ((Constants.METHOD_POST.equalsIgnoreCase(request.getMethod())
                 || Constants.METHOD_PUT.equalsIgnoreCase(request.getMethod())
                 || Constants.METHOD_DELETE.equalsIgnoreCase(request.getMethod())

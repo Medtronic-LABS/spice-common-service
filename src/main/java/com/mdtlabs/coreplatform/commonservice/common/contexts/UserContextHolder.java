@@ -1,7 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.contexts;
 
 
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -34,7 +34,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access= AccessLevel.PRIVATE)
 public class UserContextHolder {
 
-	private static final ThreadLocal<UserDTO> USER_CONTEXT = new ThreadLocal<>();
+	private static final ThreadLocal<UserContextDTO> USER_CONTEXT = new ThreadLocal<>();
 
 	/**
 	 * <p>
@@ -44,7 +44,7 @@ public class UserContextHolder {
 	 *
 	 * @param userDto the UserDTO object that needs to be set in the current thread's context
 	 */
-	public static void setUserDto(UserDTO userDto) {
+	public static void setUserDto(UserContextDTO userDto) {
 		USER_CONTEXT.set(userDto);
 	}
 
@@ -56,7 +56,7 @@ public class UserContextHolder {
 	 *
 	 * @return the UserDTO object that is set in the current thread's context. If no UserDTO object is set, it returns null.
 	 */
-	public static UserDTO getUserDto() {
+	public static UserContextDTO getUserDto() {
 		return USER_CONTEXT.get();
 	}
 

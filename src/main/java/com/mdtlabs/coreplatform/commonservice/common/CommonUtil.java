@@ -13,6 +13,7 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -21,7 +22,6 @@ import org.springframework.http.HttpHeaders;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.SpiceValidation;
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.commonservice.common.util.StringUtil;
 
 import lombok.AccessLevel;
@@ -173,7 +173,7 @@ public class CommonUtil {
      * employeeCompanyId]'.
      */
     public static String getLoggedInEmployeeLog() {
-        UserDTO user = getLoggedInUser();
+        UserContextDTO user = getLoggedInUser();
         String userId = String.valueOf(user.getId());
         String username = user.getUsername();
         
@@ -188,8 +188,8 @@ public class CommonUtil {
      *
      * @return UserDTO  Logged in employee object.
      */
-    public static UserDTO getLoggedInUser() {
-        return Objects.isNull(UserContextHolder.getUserDto()) ? new UserDTO() : UserContextHolder.getUserDto();
+    public static UserContextDTO getLoggedInUser() {
+        return Objects.isNull(UserContextHolder.getUserDto()) ? new UserContextDTO() : UserContextHolder.getUserDto();
     }
 
     /**

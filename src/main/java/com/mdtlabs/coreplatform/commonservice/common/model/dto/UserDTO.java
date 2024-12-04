@@ -14,7 +14,6 @@ import lombok.Data;
 import org.modelmapper.ModelMapper;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
@@ -27,7 +26,6 @@ public class UserDTO {
 	
 	private String username;
 	
-
 	private Set<Role> roles = new HashSet<>();
 
 	private boolean active; 
@@ -42,10 +40,6 @@ public class UserDTO {
 
 	private String lastName;
 
-	// private String middleName;
-
-	// private String subject;
-
 	private String phoneNumber;
 
 	private Country country;
@@ -58,12 +52,8 @@ public class UserDTO {
 
 	private Set<Organization> insightUserOrganization = new HashSet<> ();
 
-	// private Boolean isBlocked;
-
     private String countryCode;
 
-    // private Long deviceInfoId;
-    
     private Date lastLoggedIn;
     
     private long tenantId;
@@ -78,7 +68,6 @@ public class UserDTO {
 
 	private String client;
 
-	private String cookie;
 	private CultureDTO culture;
 
 	private Long cultureId;
@@ -109,19 +98,6 @@ public class UserDTO {
 		}
 		return modelMapper.map(country, CountryDTO.class);
 	}
-	
-	 /**
-     * This method is used to get user value
-     * 
-     * @return String - user value
-     */
-    @JsonIgnore
-    public long getUserValue() {
-        if (null != UserContextHolder.getUserDto()) {
-            return UserContextHolder.getUserDto().getId();
-        }
-        return Constants.ZERO;
-    }
 
 	@JsonIgnore
 	public RoleDTO getDefaultRole() {

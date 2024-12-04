@@ -8,11 +8,11 @@ import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenant
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserTenantsContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.BaseEntity;
 import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -26,7 +26,6 @@ import org.apache.logging.log4j.LogManager;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -355,7 +354,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @param request - {@link HttpServletRequest} http request data
      * @return Boolean
      */
-    private boolean isValidRoleExist(UserDTO userDto, HttpServletRequest request) {
+    private boolean isValidRoleExist(UserContextDTO userDto, HttpServletRequest request) {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
         String apiRequest = Constants.EMPTY;
         if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) {
@@ -400,14 +399,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @param tenantId {@link String}
      */
     private static void setAuthenticationInSecurityContext(ContextsDTO userContexts, String tenantId) {
-        UserDTO userDto = userContexts.getUserDetail();
+        UserContextDTO userDto = userContexts.getUserDetail();
         if (Objects.nonNull(userDto.getTimezone())) {
             CustomDateSerializer.USER_ZONE_ID = userDto.getTimezone().getOffset();
         } else {
             CustomDateSerializer.USER_ZONE_ID = Constants.EMPTY;
         }
         UserContextHolder.setUserDto(userDto);
-        UserTenantsContextHolder.set(userDto.getOrganizations().stream().map(BaseEntity::getId).toList());
+        UserTenantsContextHolder.set(userDto.getOrganizationIds().stream().toList());
         if (null != userDto.getAuthorization()) {
             String username = userDto.getUsername();
             if (username != null) {

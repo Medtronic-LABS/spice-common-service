@@ -5,10 +5,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
-import static org.mockito.Mockito.when;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,11 +17,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.http.HttpEntity;
-import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -140,7 +136,7 @@ class CommonUtilTest {
     void getCurrentEntity() {
         //then
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        UserDTO userDTO = new UserDTO();
+        UserContextDTO userDTO = new UserContextDTO();
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
         HttpEntity<String> response = commonUtil.getCurrentEntity();
@@ -172,7 +168,7 @@ class CommonUtilTest {
     void getAuthToken() {
         //given
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        UserDTO userDTO = new UserDTO();
+        UserContextDTO userDTO = new UserContextDTO();
         userDTO.setAuthorization(Constants.AUTHORIZATION);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
@@ -186,7 +182,7 @@ class CommonUtilTest {
     void getAuthCookie() {
         //given
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        UserDTO userDTO = new UserDTO();
+        UserContextDTO userDTO = new UserContextDTO();
         userDTO.setCookie(Constants.AUTHORIZATION);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
@@ -200,7 +196,7 @@ class CommonUtilTest {
     void getClient() {
         //given
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        UserDTO userDTO = new UserDTO();
+        UserContextDTO userDTO = new UserContextDTO();
         userDTO.setClient(TestConstants.CLIENT);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
@@ -214,7 +210,7 @@ class CommonUtilTest {
     void getLoggedInEmployeeLog() {
         //given
         MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
-        UserDTO userDTO = new UserDTO();
+        UserContextDTO userDTO = new UserContextDTO();
         userDTO.setId(TestConstants.ONE);
         userDTO.setClient(TestConstants.CLIENT);
         userDTO.setUsername(TestConstants.TEST_MAIL_ID);
