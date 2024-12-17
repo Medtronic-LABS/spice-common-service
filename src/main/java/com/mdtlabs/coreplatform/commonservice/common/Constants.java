@@ -601,4 +601,8 @@ public final class Constants {
     public static final String INSTRUCTIONS = "instructions";
     public static final String APP_TYPES = "appTypes";
     public static final String OTHER_VIILAGE = "Other";
+    public static final String HEALTH_FACILITY_TYPES = "healthFacilityTypes";
+    public static final String CLASSIFICATION_IDS = "classificationIds";
+    public static final String BRAND_IDS = "brandIds";
+    public static final String DOSAGE_FORM_IDS = "dosageFormIds";
 }

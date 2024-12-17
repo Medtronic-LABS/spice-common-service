@@ -107,4 +107,16 @@ public class SearchRequestDTO extends PaginateDTO {
 	private String roleName;
 
 	private Boolean isTermsAndConditionsAccepted;
+
+	private List<Long> classificationIds;
+
+	private List<Long> brandIds;
+
+	private List<Long> dosageFormIds;
+
+	private List<String> healthFacilityTypes;
+
+	private List<Long> districtIds;
+
+	private List<Long> chiefDomIds;
 }
