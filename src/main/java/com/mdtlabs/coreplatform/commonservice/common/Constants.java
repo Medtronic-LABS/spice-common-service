@@ -434,7 +434,7 @@ public final class Constants {
     public static final String STATE = "state";
     public static final String LOCATION_ID = "locationId";
     public static final String SUGGESTIONS = "suggestions";
-    public static final String QUERY = "&query=";
+    public static final String QUERY = "&q=";
     public static final String LOCATION_ID_URL = "&locationId=";
     public static final String LOCATION = "Location";
     public static final String MAX_RESULT_LIMIT = "&maxresults=20";
@@ -445,7 +445,13 @@ public final class Constants {
     public static final String DISPLAY_POSITION = "DisplayPosition";
     public static final String ADDRESS = "Address";
     public static final String GEOCODE_URL = "https://geocoder.ls.hereapi.com/6.2/geocode.json?apiKey=";
-    public static final String HERE_MAP_AUTOCOMPLETE_URL = "https://autocomplete.geocoder.ls.hereapi.com/6.2/suggest.json?apiKey=";
+    public static final String HERE_MAP_AUTOCOMPLETE_URL = "https://autocomplete.search.hereapi.com/v1/autocomplete?apiKey=";
+    public static final String RESULT_TYPE = "resultType";
+    public static final String LABEL = "label";
+    public static final String LOCALITY = "locality";
+    public static final String CITY_ADDRESS = "address";
+    public static final String ITEMS = "items";
+    public static final String TYPES_QUERY_PARAM = "&types=area&limit=20";
     public static final List<String> IGNORE_LOGS = List.of("/static-data", "/timezone", "/static-data/medical-review");
     public static final String METHOD_POST = "POST";
     public static final String METHOD_PUT = "PUT";
@@ -601,4 +607,6 @@ public final class Constants {
     public static final String INSTRUCTIONS = "instructions";
     public static final String APP_TYPES = "appTypes";
     public static final String OTHER_VIILAGE = "Other";
+
+    public static final String AWS_ENVIRONMENT_EKS = "eks";
 }
