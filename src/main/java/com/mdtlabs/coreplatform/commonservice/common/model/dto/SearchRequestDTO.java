@@ -118,5 +118,5 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private List<Long> districtIds;
 
-	private List<Long> chiefDomIds;
+	private List<Long> chiefdomIds;
 }
