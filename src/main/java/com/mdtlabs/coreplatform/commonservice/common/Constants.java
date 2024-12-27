@@ -589,8 +589,8 @@ public final class Constants {
     public static final String PARAM_FIRST_NAME = "firstName";
     public static final String PARAM_LAST_NAME = "lastName";
     public static final String AGE = "age";
-    public static final String NATIONAL_ID = "nationalId";
-    public static final String CONFIRMED_DIAGNOSIS = "confirmedDiagnosis";
+    public static final String IDENTITY_VALUE = "identityValue";
+    public static final String CONFIRM_DIAGNOSIS = "confirmDiagnosis";
     public static final String PROGRAM_ID = "programId";
     public static final String CVD_RISK_LEVEL = "cvdRiskLevel";
     public static final String ENROLLMENT_AT = "enrollmentAt";
@@ -609,4 +609,11 @@ public final class Constants {
     public static final String OTHER_VIILAGE = "Other";
 
     public static final String AWS_ENVIRONMENT_EKS = "eks";
+    public static final String CVD_RISK_SCORE_DISPLAY = "cvdRiskScoreDisplay";
+    public static final String CVD_RISK_SCORE = "cvdRiskScore";
+    public static final String PROVISIONAL_DIAGNOSIS = "provisionalDiagnosis";
+    public static final String RED_RISK_PATIENT = "isRedRiskPatient";
+    public static final String BMI = "bmi";
+    public static final String PREGNANCY_DETAILS = "pregnancyDetails";
+
 }
