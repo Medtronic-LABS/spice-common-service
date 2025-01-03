@@ -142,21 +142,21 @@ class DateUtilTest {
 
     @Test
     void getTreatmentPlanFollowupDate() {
-        Date dateResponse = DateUtil.getTreatmentPlanFollowupDate(Constants.WEEK, 2);
+        Date dateResponse = DateUtil.getTreatmentPlanFollowupDate(Constants.WEEK, 2, null);
         Assertions.assertNotNull(dateResponse);
         Assertions.assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDay() {
-        Date dateResponse = DateUtil.getTreatmentPlanFollowupDate(Constants.DAY, 2);
+        Date dateResponse = DateUtil.getTreatmentPlanFollowupDate(Constants.DAY, 2, null);
         Assertions.assertNotNull(dateResponse);
         Assertions.assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDayEmpty() {
-        Date dateResponse = DateUtil.getTreatmentPlanFollowupDate("", 2);
+        Date dateResponse = DateUtil.getTreatmentPlanFollowupDate("", 2, null);
         Assertions.assertNotNull(dateResponse);
         Assertions.assertEquals(Date.class, dateResponse.getClass());
     }

@@ -661,8 +661,11 @@ public class DateUtil {
      * @return A Date object representing the next date for the treatment plan.
      *         If the provided period is not recognized, returns null.
      */
-    public static Date getTreatmentPlanFollowupDate(String period, Integer duration) {
+    public static Date getTreatmentPlanFollowupDate(String period, Integer duration, Date assessmentdate) {
         Calendar calendar = Calendar.getInstance();
+        if (!Objects.isNull(assessmentdate)) {
+            calendar.setTime(assessmentdate);
+        }
         Date date = null;
         if (Constants.DAY.equalsIgnoreCase(period)) {
             calendar.add(Calendar.DATE, duration);
