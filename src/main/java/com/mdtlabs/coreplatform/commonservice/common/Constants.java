@@ -248,7 +248,7 @@ public final class Constants {
     public static final String TIMEZONE_UTC = "UTC";
     public static final String ACTIVE = "active";
 
-   
+
     public static final String NEW = "NEW";
     public static final String MEDICAL_REVIEW_COMPLETED = "MEDICAL_REVIEW_COMPLETED";
 
@@ -336,10 +336,12 @@ public final class Constants {
     public static final String ROLE_CHIEFDOM_ADMIN = "CHIEFDOM_ADMIN";
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";
     public static final String ROLE_REPORT_ADMIN = "REPORT_ADMIN";
+    public static final String ROLE_FACILITY_REPORT_ADMIN = "FACILITY_REPORT_ADMIN";
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
     public static final String ROLE_SUPER_USER = "SUPER_USER";
     public static final String ROLE_JOB_USER = "JOB_USER";
+    public static final String ROLE_REPORT_SUPER_ADMIN = "REPORT_SUPER_ADMIN";
     public static final String CFR_DISTRICT_ADMIN = "CFR_DISTRICT_ADMIN";
     public static final String CFR_HEALTH_FACILITY_ADMIN = "CFR_HEALTH_FACILITY_ADMIN";
     public static final String CFR_CHIEFDOM_ADMIN = "CFR_CHIEFDOM_ADMIN";
@@ -368,7 +370,7 @@ public final class Constants {
             ROLE_CFR_REGION_ADMIN, ROLE_CFR_REGION_ADMIN, ROLE_CFR_DISTRICT_ADMIN, ROLE_CFR_DISTRICT_ADMIN, ROLE_CFR_CHIEFDOM_ADMIN, ROLE_CFR_CHIEFDOM_ADMIN, ROLE_CFR_HEALTH_FACILITY_ADMIN, ROLE_CFR_HEALTH_FACILITY_ADMIN,
             ROLE_CFR_QUICKSIGHT_ADMIN, ROLE_CFR_QUICKSIGHT_ADMIN, ROLE_CFR_USER_HEALTH_FACILITY_ADMIN, ROLE_CFR_USER_HEALTH_FACILITY_ADMIN, ROLE_CFR_HEALTH_FACILITY_USER, ROLE_CFR_HEALTH_FACILITY_USER);
 
-  
+
     public static final String PARENT_ORGANIZATION_ID = "parentOrganizationId";
     public static final String INPUT_ID = "in_id";
 
@@ -377,19 +379,20 @@ public final class Constants {
 
 
 
-  
+
     public static final String SPICE = "spice";
     public static final String GROUP_NAME_SPICE = "SPICE";
     public static final String GROUP_NAME_SPICE_INSIGHTS = "SPICE INSIGHTS";
+    public static final String GROUP_NAME_REPORTS = "REPORTS";
     public static final String LOGIN = "login";
-   
+
     public static final String ACTIVATE = "Activate";
     public static final String DEACTIVATE = "Deactivate";
     public static final String LIST_ARRAY = "list-array";
     public static final String COLUMN_DEFINITION_TEXT = "text[]";
     public static final int MINUS_ONE = -1;
     public static final long MINUS_ONE_LONG = -1;
-    
+
     public static final String CATEGORY_TWO = "category2";
     public static final String CATEGORY_THREE = "category3";
     public static final String CATEGORY_FOUR = "category4";
@@ -400,7 +403,7 @@ public final class Constants {
     public static final String CATEGORY_FIVE_COUNT = "category5count";
     public static final String COLUMN_DEFINITION_VARCHAR = "varchar[]";
 
- 
+
     public static final String ZONED_UTC_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx";
     public static final String PATIENT_SEARCH_REGEX = "^[0-9a-zA-Z@._-]+$";
     public static final String NUMBER_REGEX = "[0-9]+";
@@ -424,7 +427,7 @@ public final class Constants {
     public static final String LOGOUT_MESSAGE = "Logout Successfully";
     public static final String IGNORE_TENANT = "ignoreTenantId";
 
-    
+
     public static final String FORM_NAME = "formName";
     public static final String NAME = "name";
     public static final String STATUS = "status";
@@ -483,7 +486,7 @@ public final class Constants {
     public static final String OTHER = "other";
     public static final String ID = "id";
     public static final String CLINICAL = "clinical";
-    
+
     public static final String IS_PASSWORD_SET = "isPasswordSet";
     public static final List<String> TEMPLATE_LIST = null;
     public static final String SPICE_SERVICE = "SPICE_SERVICE";
@@ -566,7 +569,7 @@ public final class Constants {
     public static final String APP_VERSION = "App-Version";
     public static final String LETTER_TEXT ="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     public static final String U_UPDATED_AT = "u.updatedAt";
-    
+
     public static final List<String> SPICE_ADMIN_ROLE_FILTER = List.of(ROLE_REGION_ADMIN, ROLE_DISTRICT_ADMIN, ROLE_CHIEFDOM_ADMIN, ROLE_HEALTH_FACILITY_ADMIN);
     public static final List<String> SPICE_MOBILE_ROLE_FILTER = List.of(ROLE_HEALTH_COACH, ROLE_HEALTH_SCREENER, ROLE_HRIO,
             ROLE_LAB_TECHNICIAN, ROLE_NURSE, ROLE_NUTRITIONIST, ROLE_PHARMACIST, ROLE_PROVIDER,
