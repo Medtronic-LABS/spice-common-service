@@ -81,6 +81,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     @Value("${app.environment:}")
     private String environment;
 
+    @Value("${app.auth-token-time-limit-in-minutes}")
+    private Long authTokenLimit;
+
     private static final List<MediaType> VISIBLE_TYPES = Arrays.asList(MediaType.valueOf(Constants.TEXT),
             MediaType.APPLICATION_FORM_URLENCODED, MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML,
             MediaType.valueOf(Constants.APPLICATIONJSON), MediaType.valueOf(Constants.APPLICATION_XML), MediaType.MULTIPART_FORM_DATA);
@@ -164,7 +167,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                     .sameSite(org.springframework.boot.web.server.Cookie.SameSite.NONE.attributeValue())
                     .domain(domainName)
                     .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
-                    .maxAge(Duration.ofMinutes(Constants.AUTH_TOKEN_EXPIRY_MINUTES)).path(Constants.FORWARD_SLASH)
+                    .maxAge(Duration.ofMinutes(authTokenLimit)).path(Constants.FORWARD_SLASH)
                     .build();
         } else {
             cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
@@ -172,7 +175,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                     .sameSite(org.springframework.boot.web.server.Cookie.SameSite.STRICT.attributeValue())
                     .domain(domainName)
                     .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
-                    .maxAge(Duration.ofMinutes(Constants.AUTH_TOKEN_EXPIRY_MINUTES)).path(Constants.FORWARD_SLASH)
+                    .maxAge(Duration.ofMinutes(authTokenLimit)).path(Constants.FORWARD_SLASH)
                     .build();
         }
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
