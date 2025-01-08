@@ -4,6 +4,7 @@ import jakarta.persistence.Transient;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Set;
 
 @Data
 public class RoleDTO {
@@ -17,6 +18,8 @@ public class RoleDTO {
     private String suiteAccessName;
 
     private List<String> appTypes;
+
+    private Set<String> reportPrivileges;
 
     @Transient
     private String authority;

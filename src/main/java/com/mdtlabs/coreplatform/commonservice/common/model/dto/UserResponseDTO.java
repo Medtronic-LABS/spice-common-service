@@ -77,6 +77,8 @@ public class UserResponseDTO {
     
     private Designation designation;
 
+    private Set<String> reportPrivileges;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {

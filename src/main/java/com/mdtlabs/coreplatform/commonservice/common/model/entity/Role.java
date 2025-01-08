@@ -1,9 +1,22 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+import lombok.Data;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.springframework.security.core.GrantedAuthority;
@@ -11,15 +24,6 @@ import org.springframework.security.core.GrantedAuthority;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
-import lombok.Data;
 
 @Data
 @Entity
@@ -48,6 +52,12 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 
 	@Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
 	private List<String> appTypes;
+
+	@ElementCollection
+	@CollectionTable(name = TableConstants.TABLE_REPORT_PRIVILEGES,
+			joinColumns = @JoinColumn(name = FieldConstants.ROLE_ID))
+	@Column(name = FieldConstants.REPORT_PRIVILEGES)
+	private Set<String> reportPrivileges = new HashSet<>();
 
     /** 
 	 * @return the name property (getAuthority required by Acegi's GrantedAuthority

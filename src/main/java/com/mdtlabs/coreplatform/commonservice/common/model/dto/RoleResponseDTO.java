@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
@@ -30,7 +31,9 @@ public class RoleResponseDTO {
 	private String suiteAccessName;
 
     private List<String> appTypes;
-    
+
+    private Set<String> reportPrivileges;
+
     @JsonIgnore
     private List<CountryRole> countryRoles;
 
