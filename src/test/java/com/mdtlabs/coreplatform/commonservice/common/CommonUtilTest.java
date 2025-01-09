@@ -3,10 +3,14 @@ package com.mdtlabs.coreplatform.commonservice.common;
 import java.io.File;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mockStatic;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.CultureDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -19,6 +23,7 @@ import org.mockito.quality.Strictness;
 import org.springframework.http.HttpEntity;
 
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
+import org.springframework.web.multipart.MultipartFile;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -26,6 +31,8 @@ class CommonUtilTest {
 
     @InjectMocks
     CommonUtil commonUtil;
+
+    private static MockedStatic<UserContextHolder> userContextHolder;
 
     @Test
     void isNotNull() {
@@ -135,7 +142,7 @@ class CommonUtilTest {
     @Test
     void getCurrentEntity() {
         //then
-        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        userContextHolder = mockStatic(UserContextHolder.class);
         UserContextDTO userDTO = new UserContextDTO();
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
@@ -167,7 +174,7 @@ class CommonUtilTest {
     @Test
     void getAuthToken() {
         //given
-        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        userContextHolder = mockStatic(UserContextHolder.class);
         UserContextDTO userDTO = new UserContextDTO();
         userDTO.setAuthorization(Constants.AUTHORIZATION);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
@@ -181,7 +188,7 @@ class CommonUtilTest {
     @Test
     void getAuthCookie() {
         //given
-        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        userContextHolder = mockStatic(UserContextHolder.class);
         UserContextDTO userDTO = new UserContextDTO();
         userDTO.setCookie(Constants.AUTHORIZATION);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
@@ -195,7 +202,7 @@ class CommonUtilTest {
     @Test
     void getClient() {
         //given
-        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        userContextHolder = mockStatic(UserContextHolder.class);
         UserContextDTO userDTO = new UserContextDTO();
         userDTO.setClient(TestConstants.CLIENT);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
@@ -209,7 +216,7 @@ class CommonUtilTest {
     @Test
     void getLoggedInEmployeeLog() {
         //given
-        MockedStatic<UserContextHolder> userContextHolder = mockStatic(UserContextHolder.class);
+        userContextHolder = mockStatic(UserContextHolder.class);
         UserContextDTO userDTO = new UserContextDTO();
         userDTO.setId(TestConstants.ONE);
         userDTO.setClient(TestConstants.CLIENT);
@@ -227,5 +234,68 @@ class CommonUtilTest {
         //then
         File response = CommonUtil.convertMultipartFileToFile(null);
         assertNull(response);
+    }
+
+    @Test
+    void isCultureCodeNull(){
+        //given
+        CultureDTO cultureDTO = new CultureDTO();
+        cultureDTO.setCode("12345");
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setId(1L);
+        userContextDTO.setCulture(cultureDTO);
+        userContextHolder = mockStatic(UserContextHolder.class);
+
+        //when
+        userContextHolder.when(UserContextHolder :: getUserDto).thenReturn(userContextDTO);
+
+        //then
+        boolean response = CommonUtil.isCultureCodeNull();
+        assertTrue(response);
+        userContextHolder.close();
+    }
+
+    @Test
+    void convertMultipartFileToFile(){
+        //given
+        MultipartFile multipartFile = TestDataProvider.getMockedSignatureFile();
+
+        //then
+        assertNotNull(CommonUtil.convertMultipartFileToFile(multipartFile));
+    }
+
+    @Test
+    void isCommunityApp() {
+        //given
+        List<String> appTypes = List.of(Constants.APP_TYPE_COMMUNITY);
+
+        //then
+        assertTrue(CommonUtil.isCommunityApp(appTypes));
+    }
+
+    @Test
+    void forNonCommunityApp() {
+        //given
+        List<String> appTypes = List.of(Constants.APP_TYPE_COMMUNITY, Constants.APP_TYPE_NON_COMMUNITY);
+
+        //then
+        assertFalse(CommonUtil.isCommunityApp(appTypes));
+    }
+
+    @Test
+    void getTenantId() {
+        //given
+        userContextHolder = mockStatic(UserContextHolder.class);
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setId(1L);
+        userContextDTO.setTenantId(1L);
+
+        //when
+        userContextHolder.when(UserContextHolder :: getUserDto).thenReturn(userContextDTO);
+
+        //then
+        Long response = CommonUtil.getTenantId();
+        assertEquals(userContextDTO.getTenantId(), response);
+        userContextHolder.close();
     }
 }

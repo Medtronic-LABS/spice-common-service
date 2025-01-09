@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.util;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -14,6 +15,11 @@ import org.mockito.quality.Strictness;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class DateUtilTest {
@@ -21,37 +27,37 @@ class DateUtilTest {
     @Test
     void daysSincePastTest() {
         Long response = DateUtil.daysSincePast(new Date());
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void daysSincePastInWeeks() {
         Long response = DateUtil.daysSincePastInWeeks((new Date()));
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
 
         response = DateUtil.daysSincePastInWeeks(null);
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void daysSincePastInMonths() {
         Long response = DateUtil.daysSincePastInMonths((new Date()));
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
 
         response = DateUtil.daysSincePastInMonths(null);
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void daysSincePastNullTest() {
         Long response = DateUtil.daysSincePast(null);
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void getCalendarDiff() {
         Integer calenderDiff = DateUtil.getCalendarDiff(new Date(), new Date(), 2);
-        Assertions.assertEquals(Integer.class, calenderDiff.getClass());
+        assertEquals(Integer.class, calenderDiff.getClass());
     }
 
     @Test
@@ -62,116 +68,116 @@ class DateUtilTest {
     @Test
     void getCalendarDiffWithTwoDates() {
         Integer calenderDiff = DateUtil.getCalendarDiff(new Date(), new Date());
-        Assertions.assertEquals(Integer.class, calenderDiff.getClass());
+        assertEquals(Integer.class, calenderDiff.getClass());
     }
 
     @Test
     void yearsSincePastTest() {
         Integer response = DateUtil.yearsSincePast(new Date());
-        Assertions.assertEquals(Constants.ZERO, response);
+        assertEquals(Constants.ZERO, response);
 
         //given
         Date date = null;
 
         //then
         response = DateUtil.yearsSincePast(date);
-        Assertions.assertEquals(Constants.ZERO, response);
+        assertEquals(Constants.ZERO, response);
     }
 
     @Test
     void yearsSincePastNullTest() {
         Integer response = DateUtil.yearsSincePast("12/12/2002");
-        Assertions.assertEquals(21, response);
+        assertEquals(LocalDate.now().getYear() - 1 - 2002, response);
     }
 
     @Test
     void yearsSincePastBlankTest() {
         Integer response = DateUtil.yearsSincePast("");
-        Assertions.assertEquals(0, response);
+        assertEquals(0, response);
     }
 
     @Test
     void getEndOfDay() {
         Date response = DateUtil.getEndOfDay();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getStartOfDay() {
         String response = DateUtil.getStartOfDay("+02:00");
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getEndOfDayTest() {
         String response = DateUtil.getEndOfDay("+02:00");
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getStartOfDayTest() {
         Date response = DateUtil.getStartOfDay();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void formatDateTest() {
         Date dateResponse = DateUtil.formatDate("12-12-2020", Constants.JSON_DATE_FORMAT);
-        Assertions.assertEquals(null, dateResponse);
+        assertEquals(null, dateResponse);
     }
 
     @Test
     void formatDateNullTest() {
         Date dateResponse = DateUtil.formatDate("12-12-2020", null);
-        Assertions.assertEquals(null, dateResponse);
+        assertEquals(null, dateResponse);
     }
 
     @Test
     void formatDateTestDate() {
         Date dateResponse = DateUtil.formatDate(new Date(), Constants.JSON_DATE_FORMAT);
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(new Date().getClass(), dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(new Date().getClass(), dateResponse.getClass());
     }
 
     @Test
     void formatDateTestNewDate() {
         Date dateResponse = DateUtil.formatDate(new Date());
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDate() {
         Date dateResponse = DateUtil.getTreatmentPlanFollowupDate(Constants.WEEK, 2, null);
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDay() {
         Date dateResponse = DateUtil.getTreatmentPlanFollowupDate(Constants.DAY, 2, null);
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDayEmpty() {
         Date dateResponse = DateUtil.getTreatmentPlanFollowupDate("", 2, null);
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getDateDiffInMinutesNullTest() {
         Long response = DateUtil.getDateDiffInMinutes(null, null);
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void getTreatmentPlanFollowupDateForAssessmentDateNull() {
         Date dateResponse = DateUtil.getTreatmentPlanFollowupDateForAssessment("", 2, null);
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
@@ -179,116 +185,116 @@ class DateUtilTest {
         Date periodEmptyResponse = DateUtil.getTreatmentPlanFollowupDateForAssessment("", 2, new Date());
         Date periodDayResponse = DateUtil.getTreatmentPlanFollowupDateForAssessment("DAY", 2, new Date());
         Date periodWeekResponse = DateUtil.getTreatmentPlanFollowupDateForAssessment("WEEK", 2, new Date());
-        Assertions.assertNotNull(periodEmptyResponse);
-        Assertions.assertEquals(Date.class, periodEmptyResponse.getClass());
-        Assertions.assertNotNull(periodDayResponse);
-        Assertions.assertEquals(Date.class, periodDayResponse.getClass());
-        Assertions.assertNotNull(periodWeekResponse);
-        Assertions.assertEquals(Date.class, periodWeekResponse.getClass());
+        assertNotNull(periodEmptyResponse);
+        assertEquals(Date.class, periodEmptyResponse.getClass());
+        assertNotNull(periodDayResponse);
+        assertEquals(Date.class, periodDayResponse.getClass());
+        assertNotNull(periodWeekResponse);
+        assertEquals(Date.class, periodWeekResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDateForAssessmentPeriodDay() {
         Date dateResponse = DateUtil.getTreatmentPlanFollowupDateForAssessment("DAY", 2, new Date());
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getTreatmentPlanFollowupDateForAssessmentPeriodWeek() {
         Date dateResponse = DateUtil.getTreatmentPlanFollowupDateForAssessment("WEEK", 2, new Date());
-        Assertions.assertNotNull(dateResponse);
-        Assertions.assertEquals(Date.class, dateResponse.getClass());
+        assertNotNull(dateResponse);
+        assertEquals(Date.class, dateResponse.getClass());
     }
 
     @Test
     void getDateDiffInMinutesNullTests() {
         Long response = DateUtil.getDateDiffInMinutes(new Date(), null);
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void getDateDiffInMinutesTest() {
         Long response = DateUtil.getDateDiffInMinutes(new Date(), new Date());
-        Assertions.assertEquals(0L, response);
+        assertEquals(0L, response);
     }
 
     @Test
     void addDateTest() {
         Date dateResponse = DateUtil.addDate(new Date(), 2);
-        Assertions.assertNotNull(dateResponse);
+        assertNotNull(dateResponse);
     }
 
     @Test
     void getDiffYears() {
         Integer dateResponse = DateUtil.getDiffYears(new Date(), new Date());
-        Assertions.assertNotNull(dateResponse);
+        assertNotNull(dateResponse);
     }
 
     @Test
     void subtractDates() {
         Date dateResponse = DateUtil.subtractDates(new Date(), 2);
-        Assertions.assertNotNull(dateResponse);
+        assertNotNull(dateResponse);
     }
 
     @Test
     void getDateField() {
         Integer dateResponse = DateUtil.getDateField(new Date(), 0);
-        Assertions.assertNotNull(dateResponse);
+        assertNotNull(dateResponse);
     }
 
     @Test
     void getDayOfWeek() {
         Date dateResponse = DateUtil.getDayOfWeek(0);
-        Assertions.assertNotNull(dateResponse);
+        assertNotNull(dateResponse);
     }
 
     @Test
     void formatDateString() {
         Date formatDate = DateUtil.formatDate(new Date().toString());
-        Assertions.assertEquals(null, formatDate);
+        assertEquals(null, formatDate);
     }
 
     @Test
     void getHoursFromString() {
         Float response = DateUtil.getHoursFromString("10");
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getCurrentDay() {
         Date response = DateUtil.getCurrentDay();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getPreviousWeekStartDate() {
         Date response = DateUtil.getPreviousWeekStartDate();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getFirstDayOfWeek() {
         Date response = DateUtil.getFirstDayOfWeek();
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getDiffInMinutes() {
         Long response = DateUtil.getDiffInMinutes(new Date(), new Date());
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getDiffInHours() {
         Long response = DateUtil.getDiffInHours(new Date(), new Date());
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getYearDiff() {
         Integer response = DateUtil.getYearDiff(new Date());
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
@@ -320,22 +326,22 @@ class DateUtilTest {
     @Test
     void addMinutesToCurrentDate() {
         Date response = DateUtil.addMinutesToCurrentDate(1);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void addDaysToCurrentDate() {
         Date response = DateUtil.addDaysToCurrentDate(1);
-        Assertions.assertNotNull(response);
+        assertNotNull(response);
     }
 
     @Test
     void getDiffInHoursWithNullValues() {
         Long response = DateUtil.getDiffInHours(null, new Date());
-        Assertions.assertEquals(0, response);
+        assertEquals(0, response);
 
         response = DateUtil.getDiffInHours(new Date(), null);
-        Assertions.assertEquals(0, response);
+        assertEquals(0, response);
     }
 
     @Test
@@ -349,4 +355,127 @@ class DateUtilTest {
         Integer response = DateUtil.getDateField("12-12-2020", 2);
         Assertions.assertNull(response);
     }
+
+    @Test
+    void getUserTimezoneTime() {
+        //given
+        String timezone = "+05:30";
+        int subtractDay = 10;
+        boolean isEndTime = true;
+
+        //then
+        String result = DateUtil.getUserTimezoneTime(timezone, subtractDay, isEndTime);
+        assertNotNull(result);
+    }
+
+    @Test
+    void getUserTimezoneTimeWhenIsSendTimeIsFalse() {
+        //given
+        String timezone = "+05:30";
+        int subtractDay = 1;
+        boolean isEndTime = false;
+
+        //then
+        String result = DateUtil.getUserTimezoneTime(timezone, subtractDay, isEndTime);
+        assertNotNull(result);
+    }
+
+    @Test
+    void convertDateToString() {
+        //given
+        Date date = new Date();
+
+        //then
+        String result = DateUtil.convertDateToString(date);
+        assertNotNull(result);
+    }
+
+    @Test
+    void convertDateToTheString() {
+        //given
+        Date date = new Date();
+
+        //then
+        String result = DateUtil.ConvertDateToString(date);
+        assertNotNull(result);
+    }
+
+    @Test
+    void getStartDayOfWeekByUserTimeZone() {
+        String timezone = "+05:30";
+
+        //then
+        String result = DateUtil.getStartDayOfWeekByUserTimeZone(timezone);
+        assertNotNull(result);
+    }
+
+    @Test
+    void addDateWithTimezone() {
+        //given
+        String timezone = "+05:30";
+        int daysToAdd = 1;
+        Date date = new Date();
+
+        //then
+        Date result = DateUtil.addDateWithTimezone(date, daysToAdd, timezone);
+        assertNotNull(result);
+    }
+
+    @Test
+    void getStartDayOfMonthByUserTimeZone() {
+        //given
+        String timezone = "+05:30";
+
+        //then
+        String result = DateUtil.getStartDayOfMonthByUserTimeZone(timezone);
+        assertNotNull(result);
+    }
+
+    @Test
+    void getISOStringThrowsException() {
+        //given
+        String timezone = "+05:30";
+        Calendar calendar = mock(Calendar.class);
+
+        //then
+        assertThrows(NullPointerException.class, () -> DateUtil.getISOString(calendar, timezone));
+    }
+
+    @Test
+    void getISODateThrowsException() {
+        //given
+        Calendar calendar = mock(Calendar.class);
+
+        //then
+        assertThrows(IllegalArgumentException.class, () -> DateUtil.getISODate(calendar));
+    }
+
+    @Test
+    void getYesterdayStartOfTheDay() {
+        //then
+        Date result = DateUtil.getYesterdayStartOfTheDay();
+        assertNotNull(result);
+    }
+
+    @Test
+    void getYesterdayEndOfTheDay() {
+        //then
+        Date result = DateUtil.getYesterdayEndOfTheDay();
+        assertNotNull(result);
+    }
+
+    @Test
+    void getStartDayOfWeek() {
+        //then
+        Date result = DateUtil.getStartDayOfWeek();
+        assertNotNull(result);
+    }
+
+    @Test
+    void getFirstDayOfMonth() {
+        //then
+        Date result = DateUtil.getFirstDayOfMonth();
+        assertNotNull(result);
+    }
+
 }

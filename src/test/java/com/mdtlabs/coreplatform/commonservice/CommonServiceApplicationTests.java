@@ -4,6 +4,7 @@ import static org.mockito.Mockito.times;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -21,6 +22,9 @@ class CommonServiceApplicationTests {
 
 	@Autowired
 	ConfigurableApplicationContext context;
+
+	@InjectMocks
+	CommonServiceApplication commonServiceApplication;
 
 	@Test
 	void main() {

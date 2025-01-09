@@ -56,7 +56,7 @@ public class UserDTO {
 
     private Date lastLoggedIn;
     
-    private long tenantId;
+    private Long tenantId;
     
     private Boolean isSuperUser = false;
 

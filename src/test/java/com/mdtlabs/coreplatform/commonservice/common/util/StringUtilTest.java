@@ -245,4 +245,68 @@ class StringUtilTest {
         String response = StringUtil.parseEmailTemplate("{{name}}", Map.of("name", "Test"));
         assertEquals("Test", response);
     }
+
+    @Test
+    void isBlank() {
+        //when
+        String value = "Test";
+        //then
+        assertFalse(StringUtil.isBlank(value));
+    }
+
+    @Test
+    void isBlankWhenValueIsNull() {
+        //then
+        assertTrue(StringUtil.isBlank(null));
+    }
+
+    @Test
+    void isBlankWhenValueIsEmpty() {
+        //when
+        String value = "";
+        //then
+        assertTrue(StringUtil.isBlank(value));
+    }
+
+    @Test
+    void isNotBlank() {
+        //when
+        String value = "Test";
+
+        //then
+        assertTrue(StringUtil.isNotBlank(value));
+    }
+
+    @Test
+    void isNotBlankWhenValueIsNull() {
+        //then
+        assertFalse(StringUtil.isNotBlank(null));
+    }
+
+    @Test
+    void isNotBlankWhenValueIsEmpty() {
+        //when
+        String value = "";
+
+        //then
+        assertFalse(StringUtil.isNotBlank(value));
+    }
+
+    @Test
+    void capitalizeEachWord() {
+        //given
+        String words = "test word";
+
+        //then
+        assertEquals("Test Word", StringUtil.capitalizeEachWord(words));
+    }
+
+    @Test
+    void capitalizeEachWordWhenWordIsEmpty() {
+        //given
+        String words = "";
+
+        //then
+        assertEquals("", StringUtil.capitalizeEachWord(words));
+    }
 }

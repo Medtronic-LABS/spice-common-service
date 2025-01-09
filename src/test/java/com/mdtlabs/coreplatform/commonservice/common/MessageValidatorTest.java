@@ -4,6 +4,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -65,5 +66,24 @@ class MessageValidatorTest {
         //then
         List<String> response = messageValidator.getMessage(TestConstants.ERROR_PROPERTIES);
         Assertions.assertNotNull(response);
+    }
+
+    @Test
+    void getMessagesWhenTypeIsSuccess() {
+        //then
+        String response = messageValidator.getMessage(TestConstants.ERROR_PROPERTIES, Constants.SUCCESS);
+        Assertions.assertNull(response);
+    }
+
+    @Test
+    void getMessagesWhenTypeIsInstruction() {
+        //then
+        assertThrows(NullPointerException.class, () -> messageValidator.getMessage(TestConstants.ERROR_PROPERTIES, Constants.INSTRUCTIONS));
+    }
+
+    @Test
+    void messageValidator(){
+        MessageValidator message = MessageValidator.getInstance();
+        assertNotNull(message);
     }
 }

@@ -9,6 +9,7 @@ import java.util.List;
 
 import static org.mockito.Mockito.mockStatic;
 
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import org.mockito.MockedStatic;
 import org.modelmapper.ModelMapper;
 import org.springframework.core.annotation.AnnotationUtils;
@@ -22,6 +23,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.TenantBaseEntity;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.User;
+import org.springframework.mock.web.MockMultipartFile;
 
 /**
  * <p>
@@ -51,14 +53,14 @@ public class TestDataProvider {
     }
 
     public static void getStaticMock() {
-        UserDTO userDTO = TestDataProvider.getUserDTO();
-        userDTO.setId(TestConstants.ONE);
-        userDTO.setIsSuperUser(Boolean.FALSE);
-        userDTO.setTenantId(TestConstants.ONE);
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setId(TestConstants.ONE);
+        userContextDTO.setIsSuperUser(Boolean.FALSE);
+        userContextDTO.setTenantId(TestConstants.ONE);
         commonUtil.when(CommonUtil::getAuthToken).thenReturn("BearerTest");
         userSelectedTenantContextHolder.when(UserSelectedTenantContextHolder::get).thenReturn(1L);
         userTenantsContextHolder.when(UserTenantsContextHolder::get).thenReturn(List.of(1L));
-        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userContextDTO);
     }
 
     public static void getMessageValidatorMock() {
@@ -165,5 +167,14 @@ public class TestDataProvider {
         organizations.add(organization);
 
         return organizations;
+    }
+
+    public static MockMultipartFile getMockedSignatureFile() {
+        return new MockMultipartFile(
+                "signatureFiles",
+                "signature.jpeg",
+                "text/plain",
+                "Sample Signature Data".getBytes()
+        );
     }
 }
