@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -13,6 +14,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 import org.hibernate.annotations.Type;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -42,6 +44,10 @@ public class Country extends TenantBaseEntity {
 
     @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
     private List<String> appTypes;
+
+    @Column(name = FieldConstants.DISPLAY_VALUES)
+    @Type(value = JsonBinaryType.class)
+    private Map<String, Object> displayValues;
 
     public Country(String name) {
         this.name = name;

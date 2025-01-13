@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Map;
 
 @Data
 public class CountryDTO {
@@ -20,4 +21,7 @@ public class CountryDTO {
     private List<String> appTypes;
     
     private Long tenantId;
+
+    private Map<String, Object> displayValues;
+
 }
