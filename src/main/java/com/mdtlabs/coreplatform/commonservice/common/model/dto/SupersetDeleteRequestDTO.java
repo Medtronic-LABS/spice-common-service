@@ -6,4 +6,6 @@ import lombok.Data;
 public class SupersetDeleteRequestDTO {
 
     private Integer supersetId;
+
+    private Boolean isActive;
 }
