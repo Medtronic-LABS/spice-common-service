@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -230,7 +231,7 @@ class CommonUtilTest {
     }
 
     @Test
-    void convertMultipartFileToFileNull() {
+    void convertMultipartFileToFileNull() throws IOException {
         //then
         File response = CommonUtil.convertMultipartFileToFile(null);
         assertNull(response);
@@ -256,7 +257,7 @@ class CommonUtilTest {
     }
 
     @Test
-    void convertMultipartFileToFile(){
+    void convertMultipartFileToFile() throws IOException {
         //given
         MultipartFile multipartFile = TestDataProvider.getMockedSignatureFile();
 

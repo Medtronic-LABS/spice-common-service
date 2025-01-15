@@ -367,7 +367,7 @@ public class CommonUtil {
      * @param file The multipart file to be converted.
      * @return Converted file is returned
      */
-    public static File convertMultipartFileToFile(MultipartFile file) {
+    public static File convertMultipartFileToFile(MultipartFile file) throws IOException {
         File convertedFile = null;
         if (Objects.nonNull(file) && Objects.nonNull(file.getOriginalFilename())) {
             convertedFile = new File(file.getOriginalFilename());

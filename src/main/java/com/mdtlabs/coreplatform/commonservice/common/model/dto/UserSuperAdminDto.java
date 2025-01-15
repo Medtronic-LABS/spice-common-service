@@ -11,7 +11,7 @@ import lombok.Data;
 @Data
 public class UserSuperAdminDto {
 
-    private long id;
+    private Long id;
 
     private String firstName;
 
