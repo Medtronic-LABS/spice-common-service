@@ -605,4 +605,6 @@ public final class Constants {
     public static final String CLASSIFICATION_IDS = "classificationIds";
     public static final String BRAND_IDS = "brandIds";
     public static final String DOSAGE_FORM_IDS = "dosageFormIds";
+    public static final String CHW_ID = "chwId";
+    public static final String PEER_SUPERVISOR_ID = "peerSupervisorId";
 }
