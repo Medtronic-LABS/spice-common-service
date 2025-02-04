@@ -667,5 +667,8 @@ public final class Constants {
     public static final String REPORT_USER_ORGANIZATION_FORM_DATA_ID = "reportUserOrganizationFormDataId";
     public static final String REPORT_USER_ORGANIZATION_FORM_NAME = "reportUserOrganizationFormName";
     public static final String REPORT_USER_ORGANIZATION_PARENT_ORGANIZATION_ID = "reportUserOrganizationParentOrganizationId";
+    public static final String REPORT_USER_ORGANIZATION_IDS = "reportUserOrganizationIds";
+    public static final String REPORT_ORGANIZATIONS = "reportOrganizations";
+
 
 }
