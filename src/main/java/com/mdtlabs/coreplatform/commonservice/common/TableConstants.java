@@ -34,6 +34,7 @@ public final class TableConstants {
     public static final String TABLE_AUDIT = "audit";
     public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";
     public static final String TABLE_RED_RISK_NOTIFICATION = "red_risk_notification";
+    public static final String TABLE_REPORT_PRIVILEGES = "report_privileges";
 
     // OutBoundsms
     public static final String TABLE_OUTBOUND_SMS = "outbound_sms";

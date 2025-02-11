@@ -35,5 +35,13 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
      * @return Organization
      */
     Organization findByFormDataIdAndFormName(Long id, String string);
+
+    /**
+     * Finds organization by id.
+     *
+     * @param id
+     * @return Organization
+     */
+    Organization findByIdAndIsDeletedFalse(Long id);
     
 }

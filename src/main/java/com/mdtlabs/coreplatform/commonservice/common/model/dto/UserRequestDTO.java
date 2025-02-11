@@ -1,6 +1,8 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
 import lombok.Data;
@@ -61,5 +63,9 @@ public class UserRequestDTO {
     private Designation designation;
 
     private List<String> appTypes;
+
+    private List<Map<String,Long>> reassignUserList = new ArrayList<>();
+
+    private Long deactivateUserId;
 
 }

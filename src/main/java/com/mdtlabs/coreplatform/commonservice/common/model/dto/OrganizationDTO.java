@@ -19,4 +19,6 @@ public class OrganizationDTO {
 	private Long parentOrganizationId;
 
 	private String formName;
+
+	private boolean isActive;
 }
