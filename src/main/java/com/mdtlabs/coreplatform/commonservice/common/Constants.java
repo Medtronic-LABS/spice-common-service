@@ -676,4 +676,6 @@ public final class Constants {
     public static final String DOSAGE_FORM_IDS = "dosageFormIds";
     public static final String CHW_ID = "chwId";
     public static final String PEER_SUPERVISOR_ID = "peerSupervisorId";
+    public static final String UPPER_CASE_WEEK = "WEEK";
+    public static final String UPPER_CASE_MONTH = "MONTH";
 }

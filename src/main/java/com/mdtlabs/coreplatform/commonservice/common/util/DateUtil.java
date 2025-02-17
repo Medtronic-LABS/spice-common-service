@@ -22,8 +22,6 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import org.springframework.boot.autoconfigure.web.format.DateTimeFormatters;
-
 
 /**
  * <p>
@@ -888,6 +886,33 @@ public class DateUtil {
         if (date != null) {
             ZonedDateTime zonedDateTime = ZonedDateTime.parse(date, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
             return zonedDateTime.toInstant().toEpochMilli();
+        }
+        return null;
+    }
+
+    /**
+     * <p>
+     *     Calculates the scheduled date for a vaccine based on a specified period and
+     *     duration from an assessment date.
+     * </p>
+     *
+     * @param period    - Time period to calculate scheduled date
+     * @param duration  - Time duration to calculate scheduled date.
+     * @param birthDate - Birth date of Patient
+     * @return          - Returns the vaccine scheduled date.
+     */
+    public static Date getVaccineScheduledDate(String period, Integer duration, Date birthDate) {
+        Calendar calendar = Calendar.getInstance();
+        if (Objects.nonNull(birthDate)) {
+            calendar.setTime(birthDate);
+        }
+
+        if (Constants.UPPER_CASE_WEEK.equalsIgnoreCase(period)) {
+            calendar.add(Calendar.WEEK_OF_YEAR, duration);
+            return calendar.getTime();
+        } else if (Constants.UPPER_CASE_MONTH.equalsIgnoreCase(period)) {
+            calendar.add(Calendar.MONTH, duration);
+            return calendar.getTime();
         }
         return null;
     }
