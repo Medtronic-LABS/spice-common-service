@@ -36,6 +36,8 @@ public class VillageDTO {
 
     private String code;
 
+    private Long healthFacilityId;
+
     public VillageDTO(Long id, String name, Long userId) {
         this.name = name;
         this.id = id;
