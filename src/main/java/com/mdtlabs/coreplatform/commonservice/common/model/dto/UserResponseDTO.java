@@ -81,6 +81,8 @@ public class UserResponseDTO {
 
     private boolean isActive;
 
+    private String dhisStatus;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {

@@ -121,4 +121,11 @@ public class SearchRequestDTO extends PaginateDTO {
 	private List<Long> districtIds;
 
 	private List<Long> chiefdomIds;
+	
+	private Boolean isDHISStatusNeeded;
+
+	private String month;
+
+	private String year;
+
 }
