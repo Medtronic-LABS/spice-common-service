@@ -481,6 +481,8 @@ public final class Constants {
     public static final String COUNTRY_CODE = "countryCode";
     public static final String ACCOUNT_EXPIRED = "accountExpired";
     public static final String PARAM_PHONE_NUMBER = "phoneNumber";
+    public static final String SUMMARY = "summary";
+    public static final String HEALTH_FACILITY = "healthFacility";
     public static final String MIDDLE_NAME = "middleName";
     public static final String GENDER = "gender";
     public static final String OTHER = "other";
