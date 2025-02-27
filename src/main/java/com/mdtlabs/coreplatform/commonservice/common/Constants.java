@@ -382,7 +382,7 @@ public final class Constants {
 
     public static final String SPICE = "spice";
     public static final String GROUP_NAME_SPICE = "SPICE";
-    public static final String GROUP_NAME_SPICE_INSIGHTS = "SPICE INSIGHTS";
+    public static final String GROUP_NAME_SPICE_INSIGHTS = "INSIGHTS";
     public static final String GROUP_NAME_REPORTS = "REPORTS";
     public static final String LOGIN = "login";
 
@@ -671,6 +671,7 @@ public final class Constants {
     public static final String REPORT_USER_ORGANIZATION_PARENT_ORGANIZATION_ID = "reportUserOrganizationParentOrganizationId";
     public static final String REPORT_USER_ORGANIZATION_IDS = "reportUserOrganizationIds";
     public static final String REPORT_ORGANIZATIONS = "reportOrganizations";
+    public static final String INSIGHT_USER_ORGANIZATIONS = "insightUserOrganizations";
 
 
 }
