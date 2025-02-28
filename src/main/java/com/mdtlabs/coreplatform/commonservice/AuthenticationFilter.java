@@ -1,24 +1,24 @@
 package com.mdtlabs.coreplatform.commonservice;
 
-import com.mdtlabs.coreplatform.commonservice.apiinterface.AuthServiceApiInterface;
-import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import com.mdtlabs.coreplatform.commonservice.common.CustomDateSerializer;
-import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
-import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder;
-import com.mdtlabs.coreplatform.commonservice.common.contexts.UserTenantsContextHolder;
-import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
-import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
-import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Stream;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
@@ -40,18 +40,20 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
 
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Stream;
+import com.mdtlabs.coreplatform.commonservice.apiinterface.AuthServiceApiInterface;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.CustomDateSerializer;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserTenantsContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
+import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
+import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
 
 /**
  * <p>

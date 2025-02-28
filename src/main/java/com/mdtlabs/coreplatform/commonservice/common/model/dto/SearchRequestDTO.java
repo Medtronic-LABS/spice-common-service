@@ -84,7 +84,12 @@ public class SearchRequestDTO extends PaginateDTO {
 		this.countryId = countryId;
 	}
 
-
+	public SearchRequestDTO(Long tenantIdId, String month, String year, Boolean isDHISStatusNeeded) {
+		this.tenantId = tenantIdId;
+		this.month = month;
+		this.year = year;
+		this.isDHISStatusNeeded = isDHISStatusNeeded;
+	}
 
 	private String roleType;
 
