@@ -7,10 +7,10 @@ import java.util.Objects;
 import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import lombok.Data;
 import org.modelmapper.ModelMapper;
 
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Designation;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Organization;
@@ -81,7 +81,7 @@ public class UserResponseDTO {
 
     private boolean isActive;
 
-    private String dhisStatus;
+    private boolean isDhisPushed;
 
     private String userUnitId;
 
