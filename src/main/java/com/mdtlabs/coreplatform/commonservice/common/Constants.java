@@ -244,7 +244,7 @@ public final class Constants {
     public static final String END = "End";
     public static final String BEGIN = "Begin";
     public static final String MMM_YY_FORMAT = "MMM-yy";
-    public static final String DD_MM_YYYY = "dd-mm-yyyy";
+    public static final String DD_MM_YYYY = "dd-MM-yyyy";
     public static final String TIMEZONE_UTC = "UTC";
     public static final String ACTIVE = "active";
 
