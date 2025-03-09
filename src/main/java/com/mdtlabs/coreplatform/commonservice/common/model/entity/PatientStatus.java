@@ -1,0 +1,39 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.entity;
+
+import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+/**
+ * <p>
+ * This class is an Entity for patient status which contains necessary fields.
+ * </p>
+ *
+ * @author Denisha J created on Mar 06, 2025
+ */
+@Data
+@Entity
+@Table(name = TableConstants.TABLE_PATIENT_STATUS)
+public class PatientStatus extends BaseEntity {
+
+    private static final long serialVersionUID = 1L;
+
+    @Column(name = FieldConstants.PATIENT_ID)
+    private String patientId;
+
+    @Column(name = FieldConstants.MEMBER_ID)
+    private String memberId;
+
+    @Column(name = FieldConstants.PATIENT_STATUS)
+    private String patientStatus;
+
+    @Column(name = FieldConstants.ENCOUNTER_TYPE)
+    private String encounterType;
+
+    @Column(name = FieldConstants.CATEGORY)
+    private String category;
+
+}

@@ -104,6 +104,8 @@ public final class FieldConstants {
     public static final String IS_DELETED = "is_deleted";
     public static final String ENCOUNTER_ID = "encounter_id";
     public static final String PATIENT_ID = "patient_id";
+    public static final String PATIENT_STATUS = "patient_status";
+    public static final String ENCOUNTER_TYPE = "encounter_type";
 
     //health facility params
     public static final String PHU_FOCAL_PERSON_NAME = "phu_focal_person_name";
