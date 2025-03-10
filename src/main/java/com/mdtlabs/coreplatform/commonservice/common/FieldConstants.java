@@ -54,6 +54,13 @@ public final class FieldConstants {
     public static final String RESPONSE_DATA = "response_data";
     public static final String METHOD_NAME = "method_name";
     public static final String SYNC_MODE = "sync_mode";
+    public static final String NOTIFIABLE_CONDITIONS = "notifiable_conditions";
+    public static final String CHW_ID = "chw_id";
+    public static final String PEER_SUPERVISOR_ID = "peer_supervisor_id";
+    public static final String OTHER_NOTIFIABLE_CONDITIONS = "other_notifiable_conditions";
+    public static final String MEMBER_ID = "member_id";
+    public static final String MEMBER_PHONE_NUMBER = "member_phone_number";
+    public static final String IS_VIEWED = "is_viewed";
 
     public static final String COUNTRY_ID = "country_id";
     public static final String DISTRICT_ID = "district_id";
