@@ -103,7 +103,6 @@ public final class FieldConstants {
     public static final String DISPLAY_NAME = "display_name";
     public static final String IS_DELETED = "is_deleted";
     public static final String ENCOUNTER_ID = "encounter_id";
-    public static final String MEMBER_ID = "member_id";
     public static final String PATIENT_ID = "patient_id";
 
     //health facility params
