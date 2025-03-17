@@ -5,6 +5,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
+import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
@@ -392,4 +393,29 @@ public class CommonUtil {
         return appTypes != null && appTypes.size() == Constants.ONE && Constants.APP_TYPE_COMMUNITY.equals(appTypes.get(Constants.ZERO));
     }
 
+    /**
+     * Subtracts one minute from the given date.
+     *
+     * @param date     The original date from which one minute should be subtracted.
+     * @param calendar The Calendar instance used for date manipulation.
+     * @return A new Date object representing the time one minute before the given date.
+     */
+    public static Date subtractOneMinute(Date date, Calendar calendar) {
+        calendar.setTime(date);
+        calendar.add(Calendar.MINUTE, -1);
+        return calendar.getTime();
+    }
+
+    /**
+     * Add one minute from the given date.
+     *
+     * @param date     The original date from which one minute should be added.
+     * @param calendar The Calendar instance used for date manipulation.
+     * @return A new Date object representing the time one minute before the given date.
+     */
+    public static Date addOneMinute(Date date, Calendar calendar) {
+        calendar.setTime(date);
+        calendar.add(Calendar.MINUTE, 1);
+        return calendar.getTime();
+    }
 }

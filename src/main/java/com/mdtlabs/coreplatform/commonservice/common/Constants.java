@@ -244,7 +244,7 @@ public final class Constants {
     public static final String END = "End";
     public static final String BEGIN = "Begin";
     public static final String MMM_YY_FORMAT = "MMM-yy";
-    public static final String DD_MM_YYYY = "dd-mm-yyyy";
+    public static final String DD_MM_YYYY = "dd-MM-yyyy";
     public static final String TIMEZONE_UTC = "UTC";
     public static final String ACTIVE = "active";
 
@@ -382,7 +382,7 @@ public final class Constants {
 
     public static final String SPICE = "spice";
     public static final String GROUP_NAME_SPICE = "SPICE";
-    public static final String GROUP_NAME_SPICE_INSIGHTS = "SPICE INSIGHTS";
+    public static final String GROUP_NAME_SPICE_INSIGHTS = "INSIGHTS";
     public static final String GROUP_NAME_REPORTS = "REPORTS";
     public static final String LOGIN = "login";
 
@@ -481,6 +481,8 @@ public final class Constants {
     public static final String COUNTRY_CODE = "countryCode";
     public static final String ACCOUNT_EXPIRED = "accountExpired";
     public static final String PARAM_PHONE_NUMBER = "phoneNumber";
+    public static final String SUMMARY = "summary";
+    public static final String HEALTH_FACILITY = "healthFacility";
     public static final String MIDDLE_NAME = "middleName";
     public static final String GENDER = "gender";
     public static final String OTHER = "other";
@@ -669,6 +671,7 @@ public final class Constants {
     public static final String REPORT_USER_ORGANIZATION_PARENT_ORGANIZATION_ID = "reportUserOrganizationParentOrganizationId";
     public static final String REPORT_USER_ORGANIZATION_IDS = "reportUserOrganizationIds";
     public static final String REPORT_ORGANIZATIONS = "reportOrganizations";
+    public static final String INSIGHT_USER_ORGANIZATIONS = "insightUserOrganizations";
 
     public static final String HEALTH_FACILITY_TYPES = "healthFacilityTypes";
     public static final String CLASSIFICATION_IDS = "classificationIds";
