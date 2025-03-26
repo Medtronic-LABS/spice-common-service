@@ -36,4 +36,10 @@ public class PatientStatus extends BaseEntity {
     @Column(name = FieldConstants.CATEGORY)
     private String category;
 
+    @Column(name = FieldConstants.TYPE)
+    private String type;
+
+    @Column(name = FieldConstants.REASON)
+    private String reason;
+
 }
