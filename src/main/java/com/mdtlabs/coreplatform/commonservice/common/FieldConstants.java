@@ -61,6 +61,7 @@ public final class FieldConstants {
     public static final String MEMBER_ID = "member_id";
     public static final String MEMBER_PHONE_NUMBER = "member_phone_number";
     public static final String IS_VIEWED = "is_viewed";
+    public static final String FORM_TYPE = "form_type";
 
     public static final String COUNTRY_ID = "country_id";
     public static final String DISTRICT_ID = "district_id";
@@ -90,6 +91,7 @@ public final class FieldConstants {
  
     public static final String TEMPLATE_ID = "template_id";
     public static final String FORM_DATA_ID = "form_data_id";
+    public static final String FORM_DATA = "form_data";
     public static final String IS_PROCESSED = "is_processed";
     public static final String RETRY_ATTEMPTS = "retry_attempts";
     public static final String FORM_NAME = "form_name";

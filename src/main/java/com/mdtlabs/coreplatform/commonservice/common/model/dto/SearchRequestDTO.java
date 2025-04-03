@@ -24,6 +24,8 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private boolean isUserBased;
 
+	private boolean isViewed;
+
 	private boolean isAdmin;
 
 	private String email;
