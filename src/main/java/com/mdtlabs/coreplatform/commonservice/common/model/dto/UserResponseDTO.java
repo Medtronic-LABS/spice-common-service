@@ -85,6 +85,10 @@ public class UserResponseDTO {
 
     private String userUnitId;
 
+    private boolean isReviewed;
+
+    private boolean isEnabled;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {

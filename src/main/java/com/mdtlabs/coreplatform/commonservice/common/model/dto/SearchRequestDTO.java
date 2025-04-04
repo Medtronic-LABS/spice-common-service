@@ -136,4 +136,6 @@ public class SearchRequestDTO extends PaginateDTO {
 	private String year;
 
 	private String groupName;
+
+	private boolean isHf4User;
 }
