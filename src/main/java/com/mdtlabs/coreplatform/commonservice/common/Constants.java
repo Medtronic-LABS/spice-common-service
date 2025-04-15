@@ -537,6 +537,7 @@ public final class Constants {
     public static final String FORM_NAME_DISTRICT  = "district";
     public static final String CHIEFDOM_IDS = "chiefdomIds";
     public static final String HEALTH_FACILITY_IDS = "healthFacilityIds";
+    public static final String HEALTH_FACILITY_ID = "healthFacilityId";
     public static final String CHIEFDOM_ID = "chiefdomId";
     public static final int NUMBER_TEN = 10;
     public static final String FORM_NAME_CHIEFDOM  = "chiefdom";

@@ -62,6 +62,7 @@ public final class TableConstants {
     public static final String TABLE_OFFLINE_SYNC_LOG = "offline_sync_log";
     public static final String TABLE_USER_PREFERENCES = "user_preferences";
     public static final String TABLE_WGS_DATA = "wgs_data";
+    public static final String DEACTIVATED_HEALTHFACILITY_USERS = "deactivated_healthfacility_users";
 
     public static final String TABLE_COMMUNITY_UNIT_VILLAGE = "community_unit_village";
     public static final String TABLE_CULTURE = "culture";
