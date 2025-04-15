@@ -89,6 +89,10 @@ public class UserResponseDTO {
 
     private boolean isEnabled;
 
+    private String integrationStatus;
+
+    private boolean isPending;
+
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
         if (Objects.isNull(roles)) {
