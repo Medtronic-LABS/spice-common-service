@@ -108,6 +108,7 @@ public final class FieldConstants {
     public static final String PATIENT_ID = "patient_id";
     public static final String PATIENT_STATUS = "patient_status";
     public static final String ENCOUNTER_TYPE = "encounter_type";
+    public static final String ENCOUNTER_NAME = "encounter_name";
 
     //health facility params
     public static final String PHU_FOCAL_PERSON_NAME = "phu_focal_person_name";
@@ -174,6 +175,7 @@ public final class FieldConstants {
     public static final String M = "m";
     public static final String S = "s";
     public static final String REASON = "reason";
+    public static final String REASONS = "reasons";
     public static final String COMMUNITY_UNIT_ID = "community_unit_id";
     public static final String PARENT_REGION_ID = "parent_region_id";
     public static final String CULTURE_ID = "culture_id";

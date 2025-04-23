@@ -7,6 +7,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * <p>
  * This class is an Entity for patient status which contains necessary fields.
@@ -33,13 +36,13 @@ public class PatientStatus extends BaseEntity {
     @Column(name = FieldConstants.ENCOUNTER_TYPE)
     private String encounterType;
 
-    @Column(name = FieldConstants.CATEGORY)
-    private String category;
+    @Column(name = FieldConstants.ENCOUNTER_NAME)
+    private String encounterName;
 
     @Column(name = FieldConstants.TYPE)
     private String type;
 
-    @Column(name = FieldConstants.REASON)
-    private String reason;
+    @Column(name = FieldConstants.REASONS, columnDefinition = "varchar[]")
+    private List<String> reasons = new ArrayList<>();
 
 }
