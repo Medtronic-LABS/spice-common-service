@@ -169,8 +169,8 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @JoinColumn(name = FieldConstants.DESIGNATION_ID)
     private Designation designation;
 
-    @Column(name = FieldConstants.USER_UNIT_ID)
-    private String userUnitId;
+//    @Column(name = FieldConstants.USER_UNIT_ID)
+//    private String userUnitId;
 
     @Override
     @Transient

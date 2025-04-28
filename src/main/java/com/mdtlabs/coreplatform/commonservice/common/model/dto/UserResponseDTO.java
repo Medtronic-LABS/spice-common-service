@@ -81,17 +81,17 @@ public class UserResponseDTO {
 
     private boolean isActive;
 
-    private boolean isDhisPushed;
-
-    private String userUnitId;
-
-    private boolean isReviewed;
-
-    private boolean isEnabled;
-
-    private String integrationStatus;
-
-    private boolean isPending;
+//    private boolean isDhisPushed;
+//
+//    private String userUnitId;
+//
+//    private boolean isReviewed;
+//
+//    private boolean isEnabled;
+//
+//    private String integrationStatus;
+//
+//    private boolean isPending;
 
     public List<RoleResponseDTO> getRoles() {
         ModelMapper mapper = new ModelMapper();
