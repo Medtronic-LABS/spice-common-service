@@ -68,6 +68,6 @@ public class UserRequestDTO {
 
     private Long deactivateUserId;
 
-    private String userUnitId;
+//    private String userUnitId;
 
 }

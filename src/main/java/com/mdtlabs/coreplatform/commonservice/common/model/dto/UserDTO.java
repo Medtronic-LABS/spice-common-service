@@ -76,7 +76,7 @@ public class UserDTO {
 	
 	private Designation designation;
 
-	private String userUnitId;
+//	private String userUnitId;
 
 	public TimezoneDTO getTimezone() {
 		ModelMapper modelMapper = new ModelMapper();
