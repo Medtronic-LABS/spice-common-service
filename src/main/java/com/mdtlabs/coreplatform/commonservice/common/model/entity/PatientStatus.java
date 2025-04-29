@@ -43,6 +43,6 @@ public class PatientStatus extends BaseEntity {
     private String type;
 
     @Column(name = FieldConstants.REASONS, columnDefinition = "varchar[]")
-    private List<String> reasons = new ArrayList<>();
+    private List<String> referredReasons = new ArrayList<>();
 
 }
