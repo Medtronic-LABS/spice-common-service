@@ -214,4 +214,7 @@ public final class FieldConstants {
     public static final String RSA_PUBLIC_KEY = "rsa_public_key";
     public static final String REF_ID = "ref_id";
     public static final String ORG_UNIT_ID = "org_unit_id";
+    public static final String USERS = "users";
+    public static final String REPORT_USERS = "report_users";
+    public static final String INSIGHT_USERS = "insight_users";
 }

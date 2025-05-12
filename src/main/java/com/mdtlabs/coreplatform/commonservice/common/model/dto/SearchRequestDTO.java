@@ -140,4 +140,6 @@ public class SearchRequestDTO extends PaginateDTO {
 	private String groupName;
 
 	private boolean isHf4User;
+
+	private boolean isIncludesDisabled;
 }
