@@ -201,14 +201,14 @@ class StringUtilTest {
 
     @Test
     void getCommaSeparatedValuesTest() {
-        String response = StringUtil.getCommaSepratedValues(List.of("one", "two"));
+        String response = StringUtil.getCommaSeparatedValues(List.of("one", "two"));
         assertNotNull(response);
         assertEquals("one,two", response);
     }
 
     @Test
     void getCommaSeparatedValuesNullTest() {
-        String response = StringUtil.getCommaSepratedValues(null);
+        String response = StringUtil.getCommaSeparatedValues(null);
         assertNotNull(response);
         assertEquals(Constants.EMPTY, response);
     }

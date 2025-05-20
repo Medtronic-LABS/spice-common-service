@@ -107,9 +107,9 @@ public class StringUtil {
 	 *         If the provided list is null, returns an empty string.
 	 */
 	@SuppressWarnings({ "unchecked", "rawtypes" })
-	public static String getCommaSepratedValues(List listOfValues) {
+	public static String getCommaSeparatedValues(List listOfValues) {
 		return !CommonUtil.isNull(listOfValues)
-				? (String) listOfValues.stream().map(Object::toString).collect(Collectors.joining(Constants.COMMA))
+				? (String) listOfValues.stream().map(Object::toString).collect(Collectors.joining(Constants.COMMA.concat(Constants.SPACE)))
 				: Constants.EMPTY;
 	}
 
