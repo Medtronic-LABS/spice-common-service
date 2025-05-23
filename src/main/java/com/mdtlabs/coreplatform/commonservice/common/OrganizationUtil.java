@@ -52,7 +52,7 @@ public class OrganizationUtil {
      */
     public Map<Long, List<Long>> initiateMap() {
         Map<Long, List<Long>> childTenantMap = new HashMap<>();
-        organizationList = organizationRepository.findByIsDeletedFalseAndIsActiveTrue();
+        organizationList = organizationRepository.findByIsDeletedFalse();
         for (Organization organization : organizationList) {
             List<Long> childids = getTenantIds(organization.getId());
             childids.add(organization.getId());

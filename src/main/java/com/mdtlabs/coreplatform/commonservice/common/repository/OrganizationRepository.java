@@ -43,5 +43,11 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
      * @return Organization
      */
     Organization findByIdAndIsDeletedFalse(Long id);
-    
+
+    /**
+     * Finds a organization where isDeleted to be false.
+     * @return
+     */
+    List<Organization> findByIsDeletedFalse();
+
 }
