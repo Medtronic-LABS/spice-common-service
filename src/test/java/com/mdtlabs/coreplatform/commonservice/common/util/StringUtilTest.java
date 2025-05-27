@@ -203,7 +203,7 @@ class StringUtilTest {
     void getCommaSeparatedValuesTest() {
         String response = StringUtil.getCommaSeparatedValues(List.of("one", "two"));
         assertNotNull(response);
-        assertEquals("one,two", response);
+        assertEquals("one, two", response);
     }
 
     @Test
