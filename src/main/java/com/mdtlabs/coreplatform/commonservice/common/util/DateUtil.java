@@ -916,4 +916,43 @@ public class DateUtil {
         }
         return null;
     }
+
+    /**
+     * <p>
+     *     This method checks if a target date is between a start and end date.
+     * </p>
+     *
+     * @param target - The target date to check
+     * @param start - The start date of the range
+     * @param end - The end date of the range
+     * @return true if the target date is between the start and end dates, false otherwise
+     */
+    public static boolean isBetween(Date target, Date start, Date end) {
+        return target.compareTo(start) >= 0 && target.compareTo(end) <= 0;
+    }
+
+    /**
+     * <p>
+     *     This method calculates the difference in months between two dates.
+     * </p>
+     *
+     * @param startDate - The start date
+     * @param endDate - The end date
+     * @return The number of months between the two dates
+     */
+    public static int getMonthDifference(Date startDate, Date endDate) {
+        Calendar start = Calendar.getInstance();
+        start.setTime(startDate);
+        Calendar end = Calendar.getInstance();
+        end.setTime(endDate);
+
+        int yearDiff = end.get(Calendar.YEAR) - start.get(Calendar.YEAR);
+        int monthDiff = end.get(Calendar.MONTH) - start.get(Calendar.MONTH);
+        int totalMonths = yearDiff * 12 + monthDiff;
+
+        if (end.get(Calendar.DAY_OF_MONTH) >= start.get(Calendar.DAY_OF_MONTH)) {
+            totalMonths += 1;
+        }
+        return totalMonths;
+    }
 }
