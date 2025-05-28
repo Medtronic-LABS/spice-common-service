@@ -183,6 +183,8 @@ public final class FieldConstants {
     public static final String CATEGORY = "category";
     public static final String FORM_INPUT = "form_input";
     public static final String IS_DEFAULT = "is_default";
+    public static final String IS_READ_ONLY = "is_read_only";
+    public static final String HAS_INITIAL_VALUE = "has_initial_value";
     public static final String VIEW_SCREENS = "view_screens";
     public static final String CUSTOMIZED_WORFKLOW_ID = "customized_workflow_id";
     public static final String IS_NCD_WORKFLOW = "is_ncd_workflow";

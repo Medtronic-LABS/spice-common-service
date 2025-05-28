@@ -51,8 +51,11 @@ public class ClinicalWorkflow extends BaseEntity {
     @Column(name = FieldConstants.VIEW_SCREENS, columnDefinition = "varchar[]")
     private List<String> viewScreens;
 
-    @Column(name = FieldConstants.IS_DEFAULT)
-    private boolean isDefault;
+    @Column(name = FieldConstants.IS_READ_ONLY)
+    private boolean isReadOnly;
+
+    @Column(name = FieldConstants.HAS_INITIAL_VALUE)
+    private boolean hasInitialValue;
 
     @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
     private List<String> appTypes;
