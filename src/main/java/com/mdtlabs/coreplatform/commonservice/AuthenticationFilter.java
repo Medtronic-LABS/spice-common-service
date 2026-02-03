@@ -113,12 +113,56 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        String requestUri = request.getRequestURI();
+        log.info("AuthenticationFilter: Processing request - Method: {}, URI: {}, Service: {}", 
+                request.getMethod(), requestUri, this.getServiceName());
+        
+        // Hardcoded bypass logic commented out - now using database-driven OPEN_URI configuration
+        // The /authenticate and /session endpoints should be configured as OPEN_URI in the database
+        // via Flyway migration script V2026_01_28__ADD_SWAGGER_OPEN_URI.sql
+        /*
+        // Bypass token validation for /authenticate and /session endpoints in auth-service
+        // This prevents circular authentication when other services call auth-service
+        if (Constants.AUTH_SERVICE.equals(this.getServiceName()) && 
+            (requestUriLower.contains("/authenticate") || requestUriLower.contains("/session"))) {
+            log.info("AuthenticationFilter: Bypassing authentication for auth-service endpoint: {}", requestUri);
+            UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
+            SecurityContextHolder.getContext().setAuthentication(auth);
+            filterChain.doFilter(request, response);
+            return;
+        }
+        */
+        
+        // Hardcoded bypass logic commented out - now using database-driven OPEN_URI configuration
+        // Swagger/OpenAPI endpoints should be configured as OPEN_URI in the database
+        // via Flyway migration script V2026_01_28__ADD_SWAGGER_OPEN_URI.sql
+        /*
+        // Bypass token validation for OpenAPI/Swagger documentation endpoints
+        // These endpoints should be publicly accessible for API documentation
+        if (requestUriLower.contains("/v3/api-docs") || 
+            requestUriLower.contains("/swagger-ui") || 
+            requestUriLower.contains("/swagger-ui.html") ||
+            requestUriLower.contains("/swagger-resources") ||
+            requestUriLower.contains("/webjars")) {
+            log.info("AuthenticationFilter: Bypassing authentication for Swagger/OpenAPI endpoint: {}", requestUri);
+            UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
+            SecurityContextHolder.getContext().setAuthentication(auth);
+            filterChain.doFilter(request, response);
+            return;
+        }
+        */
+        
+        log.info("AuthenticationFilter: Checking if URI is open URI: {}", requestUri);
         if (isOpenUri(request)) {
+            log.info("AuthenticationFilter: URI is open URI, bypassing authentication: {}", requestUri);
             UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
             UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
             SecurityContextHolder.getContext().setAuthentication(auth);
             filterChain.doFilter(request, response);
         } else {
+            log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
             String token;
             String client = request.getHeader(Constants.HEADER_CLIENT);
             ResponseCookie cookie = null;
@@ -390,9 +434,16 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @return boolean
      */
     private boolean isOpenUri(HttpServletRequest request) {
+        log.info("isOpenUri() called for request: {} {}, serviceName: {}", request.getMethod(), request.getRequestURI(), this.getServiceName());
         Map<String, List<String>> openUriMap = getOpenUri();
-        return Objects.isNull(openUriMap.get(request.getMethod())) ? Boolean.FALSE :
+        log.info("isOpenUri() - Retrieved openUriMap: {}", openUriMap != null ? "not null, size=" + openUriMap.size() : "null");
+        if (openUriMap != null && openUriMap.get(request.getMethod()) != null) {
+            log.info("isOpenUri() - Checking {} URIs for method {}", openUriMap.get(request.getMethod()).size(), request.getMethod());
+        }
+        boolean isOpen = Objects.isNull(openUriMap.get(request.getMethod())) ? Boolean.FALSE :
                 openUriMap.get(request.getMethod()).stream().anyMatch(uri -> request.getRequestURI().contains(uri));
+        log.info("isOpenUri() result: {} for {} {}", isOpen, request.getMethod(), request.getRequestURI());
+        return isOpen;
     }
 
     /**
@@ -462,21 +513,50 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @return A map containing Open URI. The key is the HTTP method and the value is a list of URIs that can be accessed directly without authorization.
      */
     private Map<String, List<String>> getOpenUri() {
+        log.info("getOpenUri() called for serviceName: {}", this.getServiceName());
         HashOperations<String, String, Map<String, List<String>>> hashOps = redisOpenUriTemplate.opsForHash();
         Map<String, Map<String, List<String>>> openUri = hashOps.entries(Constants.OPEN_URI_KEY);
-        if (Objects.isNull(openUri) || Objects.isNull(openUri.get(this.getServiceName()))) {
+        log.info("getOpenUri() - Redis cache check - openUri map is null: {}, empty: {}, contains serviceName '{}': {}", 
+                Objects.isNull(openUri), 
+                Objects.nonNull(openUri) && openUri.isEmpty(),
+                this.getServiceName(), 
+                Objects.nonNull(openUri) && Objects.nonNull(openUri.get(this.getServiceName())));
+        
+        Map<String, List<String>> cachedMap = Objects.nonNull(openUri) ? openUri.get(this.getServiceName()) : null;
+        boolean shouldQueryDatabase = Objects.isNull(openUri) || openUri.isEmpty() || Objects.isNull(cachedMap) || cachedMap.isEmpty();
+        
+        if (shouldQueryDatabase) {
+            log.info("Open URI not found in Redis cache or cache is empty for serviceName: {}. Querying database...", this.getServiceName());
             Map<String, List<String>> openUriMap = new HashMap<>();
-            List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.OPEN_URI);
-            apiRolePermissions.stream().forEach(api -> {
-                List<String> uriMap = openUriMap.get(api.getMethod()) == null ? new ArrayList<>()
-                        : openUriMap.get(api.getMethod());
-                uriMap.add(api.getApi());
-                openUriMap.put(api.getMethod(), uriMap);
-            });
-            hashOps.putAll(Constants.OPEN_URI_KEY, Map.of(this.getServiceName(), openUriMap));
+            try {
+                List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.OPEN_URI);
+                log.info("Database query returned {} open URI records for serviceName: {}, type: {}", 
+                        apiRolePermissions != null ? apiRolePermissions.size() : 0, serviceName, Constants.OPEN_URI);
+                
+                if (apiRolePermissions != null && !apiRolePermissions.isEmpty()) {
+                    apiRolePermissions.stream().forEach(api -> {
+                        List<String> uriMap = openUriMap.get(api.getMethod()) == null ? new ArrayList<>()
+                                : openUriMap.get(api.getMethod());
+                        uriMap.add(api.getApi());
+                        openUriMap.put(api.getMethod(), uriMap);
+                        log.info("Added open URI: {} {} for serviceName: {}", api.getMethod(), api.getApi(), this.getServiceName());
+                    });
+                    log.info("Built openUriMap with {} method(s) for serviceName: {}", openUriMap.size(), this.getServiceName());
+                    openUriMap.forEach((method, uris) -> log.info("Method: {}, URIs: {}", method, uris));
+                } else {
+                    log.warn("No open URI records found in database for serviceName: {}, type: {}", serviceName, Constants.OPEN_URI);
+                }
+                
+                hashOps.putAll(Constants.OPEN_URI_KEY, Map.of(this.getServiceName(), openUriMap));
+                log.info("Cached open URI map in Redis for serviceName: {} with {} method(s)", this.getServiceName(), openUriMap.size());
+            } catch (Exception e) {
+                log.error("Error querying database for open URI for serviceName: {}, type: {}", serviceName, Constants.OPEN_URI, e);
+            }
             return openUriMap;
         } else {
-            return openUri.get(this.getServiceName());
+            log.info("Retrieved open URI from Redis cache for serviceName: {} with {} method(s)", 
+                    this.getServiceName(), cachedMap != null ? cachedMap.size() : 0);
+            return cachedMap;
         }
     }
 
