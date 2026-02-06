@@ -22,6 +22,8 @@ public class UserVillageResponseDTO {
 
     private String username;
 
+    private String email;
+
     private String name;
 
     private List<VillageDTO> villages;
@@ -32,13 +34,14 @@ public class UserVillageResponseDTO {
 
     private String lastName;
 
-    public UserVillageResponseDTO(Long id, String username, String firstName,
+    public UserVillageResponseDTO(Long id, String username, String email, String firstName,
                                                             String lastName, String fhirId) {
         this.id = id;
         this.username = username;
         this.name = StringUtil.concatString(firstName, Constants.SPACE, lastName);
         this.fhirId = fhirId;
         this.firstName = firstName;
+        this.email = email;
         this.lastName = lastName;
         this.villages = new ArrayList<>();
     }

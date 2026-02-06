@@ -19,6 +19,7 @@ public class TestConstants {
     public static final Long FIVE = 5L;
 
     public static final String USER_NAME = "ghana_physicianprescriber@spice.mdt";
+    public static final String EMAIL = "testEmail@gmail.com";
     public static final String PHONE_NUMBER = "987654321";
     public static final String STATUS_CODE = "20002";
     public static final String ARGUMENT = "argument";
