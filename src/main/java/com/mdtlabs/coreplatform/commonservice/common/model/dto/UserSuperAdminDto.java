@@ -41,8 +41,7 @@ public class UserSuperAdminDto {
     }
 
     public String getEmail() {
-        this.email = this.username;
-        return this.email;
+        return email != null ? email : username;
     }
 
     public void setEmail(String email) {

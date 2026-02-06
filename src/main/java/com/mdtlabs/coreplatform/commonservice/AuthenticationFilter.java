@@ -113,6 +113,18 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        // Bypass token validation for /authenticate and /session endpoints in auth-service
+        // This prevents circular authentication when other services call auth-service
+        String requestUri = request.getRequestURI().toLowerCase();
+        if (Constants.AUTH_SERVICE.equals(this.getServiceName()) && 
+            (requestUri.contains("/authenticate") || requestUri.contains("/session"))) {
+            UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
+            SecurityContextHolder.getContext().setAuthentication(auth);
+            filterChain.doFilter(request, response);
+            return;
+        }
+        
         if (isOpenUri(request)) {
             UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
             UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);

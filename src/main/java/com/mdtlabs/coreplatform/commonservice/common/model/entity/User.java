@@ -59,6 +59,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @Column(name = FieldConstants.USERNAME)
     private String username;
 
+    @Column(name = FieldConstants.EMAIL)
+    private String email;
+
     @Column(name = FieldConstants.FHIR_ID)
     private String fhirId;
 

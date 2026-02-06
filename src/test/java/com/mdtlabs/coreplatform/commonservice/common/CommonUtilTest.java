@@ -222,6 +222,7 @@ class CommonUtilTest {
         userDTO.setId(TestConstants.ONE);
         userDTO.setClient(TestConstants.CLIENT);
         userDTO.setUsername(TestConstants.TEST_MAIL_ID);
+        userDTO.setEmail(TestConstants.EMAIL);
         userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
 
         //then

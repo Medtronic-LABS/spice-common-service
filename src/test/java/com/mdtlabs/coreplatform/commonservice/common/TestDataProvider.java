@@ -105,6 +105,7 @@ public class TestDataProvider {
         user.setId(TestConstants.ONE);
         user.setPhoneNumber(TestConstants.PHONE_NUMBER);
         user.setUsername(TestConstants.USER_NAME);
+        user.setEmail(TestConstants.EMAIL);
         user.setForgetPasswordCount(Constants.ONE);
         user.setForgetPasswordTime(new Date());
         user.setInvalidLoginAttempts(Constants.ONE);
