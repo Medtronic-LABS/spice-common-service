@@ -81,4 +81,9 @@ public class ErrorConstants {
     public static final String FORM_INPUT_NOT_NULL = "Form input should not be empty ";
     public static final String PATIENT_VALIDATION_ALERT_MESSAGE = "Entered National ID already exists in %s. Are you sure you want to override?";
     public static final String PATIENT_ALREADY_EXIST = "Patient already exist. ";
+    
+    // Shasthya Shebika validation messages
+    public static final String SS_NAME_NOT_BLANK = "SS name is required";
+    public static final String SS_ID_NOT_BLANK = "SS ID is required";
+    public static final String SHASTIYA_KORMI_ID_NOT_NULL = "Shastiya Kormi ID is required";
 }

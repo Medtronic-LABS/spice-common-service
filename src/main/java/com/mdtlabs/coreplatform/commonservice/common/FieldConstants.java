@@ -220,4 +220,11 @@ public final class FieldConstants {
     public static final String USERS = "users";
     public static final String REPORT_USERS = "report_users";
     public static final String INSIGHT_USERS = "insight_users";
+    
+    // Shasthya Shebika fields
+    public static final String SS_ID = "ss_id";
+    public static final String SHASTHYA_KORMI_ID = "shasthya_kormi_id";
+    public static final String SHASTHYA_SHEBIKA_ID = "shasthya_shebika_id";
+    public static final String SUB_VILLAGE_ID = "sub_village_id";
+    public static final String SS_SUB_VILLAGE_ID = "ss_sub_village_id";
 }

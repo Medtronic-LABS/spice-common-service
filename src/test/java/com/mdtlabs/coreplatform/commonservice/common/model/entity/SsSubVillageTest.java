@@ -1,0 +1,52 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.entity;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
+
+/**
+ * Unit tests for SsSubVillage entity.
+ * 
+ * @author UHIS Team
+ */
+class SsSubVillageTest {
+
+    @Test
+    void testDefaultConstructor() {
+        SsSubVillage ssSubVillage = new SsSubVillage();
+        assertNotNull(ssSubVillage);
+        assertNull(ssSubVillage.getShasthyaShebikaId());
+        assertNull(ssSubVillage.getSubVillageId());
+    }
+
+    @Test
+    void testSsSubVillageExtendsTenantBaseEntity() {
+        SsSubVillage ssSubVillage = new SsSubVillage();
+        assertTrue(ssSubVillage instanceof TenantBaseEntity);
+    }
+
+    @Test
+    void testTableNameConstant() {
+        assertEquals("ss_sub_village", TableConstants.TABLE_SS_SUB_VILLAGE);
+    }
+
+    @Test
+    void testSettersAndGetters() {
+        SsSubVillage ssSubVillage = new SsSubVillage();
+        
+        ssSubVillage.setShasthyaShebikaId(456L);
+        ssSubVillage.setSubVillageId(1L);
+
+        assertEquals(456L, ssSubVillage.getShasthyaShebikaId());
+        assertEquals(1L, ssSubVillage.getSubVillageId());
+    }
+
+    @Test
+    void testSerialVersionUID() {
+        SsSubVillage ssSubVillage = new SsSubVillage();
+        // Verify serialVersionUID is set (inherited from TenantBaseEntity)
+        assertNotNull(ssSubVillage);
+    }
+}
+

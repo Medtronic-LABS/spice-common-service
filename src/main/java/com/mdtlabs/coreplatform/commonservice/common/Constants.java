@@ -686,4 +686,8 @@ public final class Constants {
     public static final String UPPER_CASE_MONTH = "MONTH";
     public static final String MEMBER_ID = "memberId";
     public static final String INCLUDES_DISABLED = "includesDisabled";
+    
+    // Shasthya Shebika constants
+    public static final String ROLE_SHASTIYA_KORMI = "SHASTIYA_KORMI";
+    public static final String SHASTHYA_SHEBIKA_PREFIX = "Shasthya Shebika Prefix";
 }
