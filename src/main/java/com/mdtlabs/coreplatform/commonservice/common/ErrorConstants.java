@@ -25,6 +25,8 @@ public class ErrorConstants {
     public static final String LOGIN_ERROR = "Login Error ";
     public static final String ERROR_JWE_TOKEN = "Error while creating jwe token ";
     public static final String TOKEN_EXPIRED = "Token expired";
+    public static final String COUNTRY_ID_CANNOT_BE_NULL = "Country ID cannot be null";
+    public static final String DISPLAY_VALUES_CANNOT_BE_NULL = "Display values cannot be null";
     public static final String EXCEPTION_DURING_TOKEN_UTIL = "Exception occurred while loading token utils";
     public static final String RESOLVER_ERROR = "Error message construction using resolver Error Message";
     public static final String LINK_EXPIRED = "Link has expired.";
@@ -35,7 +37,6 @@ public class ErrorConstants {
     public static final String LABTEST_NAME_NOT_EMPTY = "Labtest name should not be empty.";
     public static final String INVALID_CLINT = "You don't have permission to perform this operation";
     public static final String TOKEN_EMPTY = "Token not provided";
-
 
     public static final String PHONE_NUMBER_INVALID = "Phone number is Invalid.";
     public static final String EMAIL_INVALID = "Invalid Email ID";
@@ -67,10 +68,10 @@ public class ErrorConstants {
     public static final String LABTEST_NOT_FOUND = "No LabTest found for this ID - ";
     public static final String INVALID_REQUEST = "Invalid request.Unable to process.";
 
-    //File
+    // File
     public static final String INVALID_DATA = "The data is invalid";
     public static final String INVALID_FILE = "The provided file is invalid";
-    
+
     public static final String PASSWORD_RESET_ERROR_MESSAGE = "Password reset attempt exceeded. Please try after sometime";
     public static final String INVALID_OFFLINE_SYNC_MESSAGE = "Error while construct the offline message : ";
     public static final String EXECUTION_EXCEPTION_MESSAGE = "Error while fetching concurrent data : ";
