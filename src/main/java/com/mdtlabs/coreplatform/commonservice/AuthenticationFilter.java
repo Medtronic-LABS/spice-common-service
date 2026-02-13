@@ -417,7 +417,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 }
             }
             for (RoleDTO role : userDto.getRoles()) {
-                if (apiPermissionMap.get(request.getMethod()).get(apiRequest).contains(role.getName())) {
+                if (apiPermissionMap.get(request.getMethod()).get(request.getRequestURI()).contains(role.getName())) {
                     return true;
                 }
             }
