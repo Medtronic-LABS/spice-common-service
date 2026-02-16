@@ -61,6 +61,8 @@ public class UserResponseDTO {
 
     private Set<Long> healthFacilityIds;
 
+    private List<ShasthyaShebikaDTO> shasthyaShebikas;
+
 	private CultureDTO culture;
 
     private Timezone timezone;

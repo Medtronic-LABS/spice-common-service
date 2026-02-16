@@ -4,9 +4,24 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
+ * <p>
  * This is a DTO class for sub village entity.
+ * </p>
+ * <p>
+ * <b>SS Assignment Information:</b>
+ * When a sub-village is assigned to a Shasthya Shebika (SS), the following fields
+ * are automatically populated by the service layer:
+ * <ul>
+ *   <li>{@code assignedShasthyaShebikaId} - The internal ID of the assigned SS</li>
+ *   <li>{@code assignedShasthyaShebikaName} - The name of the assigned SS (for display)</li>
+ *   <li>{@code assignedShasthyaShebikaSsId} - The SS identifier (SS01, SS02, etc.)</li>
+ * </ul>
+ * These fields are populated via batch queries for performance optimization.
+ * If a sub-village is not assigned to any SS, these fields will be {@code null}.
+ * </p>
  * 
  * @author Created for UHIS-41
+ * @since Feb 05, 2026
  */
 @Data
 @NoArgsConstructor
@@ -31,6 +46,39 @@ public class SubVillageDTO {
     private String chiefdomCode;
 
     private String districtCode;
+
+    /**
+     * <p>
+     * The internal ID of the Shasthya Shebika (SS) assigned to this sub-village.
+     * </p>
+     * <p>
+     * This field is automatically populated when the sub-village has an SS assignment.
+     * If the sub-village is not assigned to any SS, this field will be {@code null}.
+     * </p>
+     */
+    private Long assignedShasthyaShebikaId;
+
+    /**
+     * <p>
+     * The name of the Shasthya Shebika (SS) assigned to this sub-village.
+     * </p>
+     * <p>
+     * This field is automatically populated for display purposes when the sub-village
+     * has an SS assignment. If the sub-village is not assigned to any SS, this field will be {@code null}.
+     * </p>
+     */
+    private String assignedShasthyaShebikaName;
+
+    /**
+     * <p>
+     * The SS identifier (SS01, SS02, etc.) of the Shasthya Shebika assigned to this sub-village.
+     * </p>
+     * <p>
+     * This field contains the formatted SS ID from metadata (SS01 to SS50).
+     * If the sub-village is not assigned to any SS, this field will be {@code null}.
+     * </p>
+     */
+    private String assignedShasthyaShebikaSsId;
 
     public SubVillageDTO(Long id, String name, Long villageId) {
         this.id = id;
