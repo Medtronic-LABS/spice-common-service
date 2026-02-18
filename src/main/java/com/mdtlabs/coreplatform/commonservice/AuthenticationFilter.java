@@ -65,6 +65,8 @@ import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissio
 @Component
 public class AuthenticationFilter extends OncePerRequestFilter {
 
+    private static final String BASE_PATH = "/";
+
     private final AuthServiceApiInterface authServiceApiInterface;
 
     private final RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate;
@@ -417,7 +419,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 }
             }
             for (RoleDTO role : userDto.getRoles()) {
-                if (apiPermissionMap.get(request.getMethod()).get(request.getRequestURI()).contains(role.getName())) {
+                if (apiPermissionMap.get(request.getMethod()).get(BASE_PATH).contains(role.getName())) {
                     return true;
                 }
             }
