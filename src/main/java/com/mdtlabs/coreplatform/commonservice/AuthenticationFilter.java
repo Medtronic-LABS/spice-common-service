@@ -162,6 +162,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
             UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
             SecurityContextHolder.getContext().setAuthentication(auth);
+            log.info("Before filterchain ");
             filterChain.doFilter(request, response);
         } else {
             log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
@@ -191,6 +192,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 if (Objects.nonNull(cookie)){
                     setCookie(token, response);
                 }
+                log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(), requestUri, userContexts.getUserDetail().getUsername());
                 doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
             } catch (Exception e) {
                 Logger.logError(e);
@@ -408,6 +410,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     private boolean isValidRoleExist(UserContextDTO userDto, HttpServletRequest request) {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
         String apiRequest = Constants.EMPTY;
+        logger.info("Checking API permissions for user: "+userDto.getUsername()+", method: "+request.getMethod()+" URI: {}"+ request.getRequestURI());
         if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) {
             return true;
         } else if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
@@ -418,12 +421,15 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                     break;
                 }
             }
+            apiPermissionMap.get(request.getMethod()).get(BASE_PATH).forEach(perm -> System.out.println("Roles available -> "+perm));
             for (RoleDTO role : userDto.getRoles()) {
                 if (apiPermissionMap.get(request.getMethod()).get(BASE_PATH).contains(role.getName())) {
+                    logger.info("Permission granted for role : "+role.getName());
                     return true;
                 }
             }
         }
+        logger.info("No matching roles found for user: "+userDto.getUsername()+" to access API: "+request.getMethod()+" "+request.getRequestURI());
         return false;
     }
 
