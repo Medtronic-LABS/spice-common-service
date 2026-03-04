@@ -60,6 +60,10 @@ public class ClinicalWorkflow extends BaseEntity {
     @Column(name = FieldConstants.APP_TYPES, columnDefinition = "text[]")
     private List<String> appTypes;
 
+    @Column(name = FieldConstants.DISPLAY_VALUES) 
+    @Type(value = JsonBinaryType.class)
+    private Map<String, String> displayValues;
+
     public List<Map<String, Object>> getConditions() {
         List<Map<String, Object>> conditions = this.conditions;
         if (CommonUtil.isCultureCodeNull()) {
