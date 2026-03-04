@@ -81,4 +81,10 @@ public final class TableConstants {
     public static final String TABLE_DEVICE_DETAILS = "device_details";
     public static final String TABLE_INAPPNOTIFICATION = "inapp_notification";
     public static final String TABLE_PATIENT_STATUS = "patient_status";
+
+    // Branch, AM/DM (Phase 1)
+    public static final String TABLE_BRANCH = "branch";
+    public static final String TABLE_USER_BRANCH = "user_branch";
+    public static final String TABLE_USER_DISTRICT = "user_district";
+    public static final String TABLE_USER_CHIEFDOM = "user_chiefdom";
 }

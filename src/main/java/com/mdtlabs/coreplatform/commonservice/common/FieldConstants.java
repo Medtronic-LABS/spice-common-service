@@ -227,4 +227,12 @@ public final class FieldConstants {
     public static final String SHASTHYA_SHEBIKA_ID = "shasthya_shebika_id";
     public static final String SUB_VILLAGE_ID = "sub_village_id";
     public static final String SS_SUB_VILLAGE_ID = "ss_sub_village_id";
+
+    // Branch, user_branch, user_district (Phase 1: Branch/AM/DM)
+    public static final String BRANCH_ID = "branch_id";
+    public static final String CURRENT_ACCOUNT_CODE = "current_account_code";
+    public static final String SK_POSITION_COUNT = "sk_position_count";
+    public static final String SS_POSITION_COUNT = "ss_position_count";
+    public static final String PO_POSITION_COUNT = "po_position_count";
+    public static final String FO_POSITION_COUNT = "fo_position_count";
 }
