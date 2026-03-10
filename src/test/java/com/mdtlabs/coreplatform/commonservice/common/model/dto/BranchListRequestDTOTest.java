@@ -3,10 +3,11 @@ package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
 import java.util.Map;
 
 /**
- * Unit tests for BranchListRequestDTO (Phase 1: Branch/AM/DM implementation).
+ * Unit tests for BranchListRequestDTO (Phase 1: Branch/AM/DM implementation; Phase 3: list filters).
  */
 class BranchListRequestDTOTest {
 
@@ -36,5 +37,21 @@ class BranchListRequestDTOTest {
 
         assertNotNull(dto.getSort());
         assertEquals("asc", dto.getSort().get("name"));
+    }
+
+    @Test
+    void testPhase3FilterFields() {
+        BranchListRequestDTO dto = new BranchListRequestDTO();
+        assertNull(dto.getCountryId());
+        assertNull(dto.getDistrictIds());
+        assertNull(dto.getChiefdomIds());
+
+        dto.setCountryId(1L);
+        dto.setDistrictIds(List.of(10L, 20L));
+        dto.setChiefdomIds(List.of(100L));
+
+        assertEquals(1L, dto.getCountryId());
+        assertEquals(List.of(10L, 20L), dto.getDistrictIds());
+        assertEquals(List.of(100L), dto.getChiefdomIds());
     }
 }
