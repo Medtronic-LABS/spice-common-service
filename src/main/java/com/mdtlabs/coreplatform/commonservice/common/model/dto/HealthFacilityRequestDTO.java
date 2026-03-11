@@ -65,4 +65,7 @@ public class HealthFacilityRequestDTO {
 
     private List<String> appTypes;
 
+    // @JsonAlias not required for snake_case; API contract uses camelCase for this field
+    private List<ShasthyaShebikaDTO> shasthyaShebikas;
+
 }
