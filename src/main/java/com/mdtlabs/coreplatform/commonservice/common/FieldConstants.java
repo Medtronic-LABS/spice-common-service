@@ -65,6 +65,7 @@ public final class FieldConstants {
     public static final String FORM_TYPE = "form_type";
 
     public static final String COUNTRY_ID = "country_id";
+    public static final String DIVISION_ID = "division_id";
     public static final String DISTRICT_ID = "district_id";
     public static final String MIDDLE_NAME = "middle_name";
     public static final String FORGET_PASSWORD_TOKEN = "forget_password_token";

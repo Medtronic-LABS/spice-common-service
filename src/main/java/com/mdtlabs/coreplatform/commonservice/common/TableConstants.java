@@ -25,6 +25,7 @@ public final class TableConstants {
     public static final String TABLE_NOTIFICATION = "notification";
     public static final String TABLE_EMAIL_TEMPLATE = "email_template";
     public static final String TABLE_COUNTRY = "country";
+    public static final String TABLE_DIVISION = "division";
     public static final String TABLE_UNIT = "unit";
     public static final String TABLE_TENANT = "tenant";
     public static final String TABLE_STATE = "state";

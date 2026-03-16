@@ -31,6 +31,9 @@ public class District extends TenantBaseEntity {
     @Column(name = FieldConstants.COUNTRY_ID)
     private Long countryId;
 
+    @Column(name = FieldConstants.DIVISION_ID)
+    private Long divisionId;
+
     @Column(name = FieldConstants.STATUS)
     private String status;
 
@@ -47,9 +50,24 @@ public class District extends TenantBaseEntity {
         this.tenantId = tenantId;
     }
 
+    public District(String name, String code, Long countryId, Long divisionId, Long tenantId) {
+        this.name = name;
+        this.code = code;
+        this.countryId = countryId;
+        this.divisionId = divisionId;
+        this.tenantId = tenantId;
+    }
+
     public District(String name, Long countryId, Long tenantId) {
         this.name = name;
         this.countryId = countryId;
+        this.tenantId = tenantId;
+    }
+
+    public District(String name, Long countryId, Long divisionId, Long tenantId) {
+        this.name = name;
+        this.countryId = countryId;
+        this.divisionId = divisionId;
         this.tenantId = tenantId;
     }
 }
