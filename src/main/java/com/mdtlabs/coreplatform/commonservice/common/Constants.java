@@ -413,7 +413,7 @@ public final class Constants {
     public static final String SCREEN_TYPES = "screenTypes";
     public static final String CLINICAL_WORKFLOW_ID = "clinicalWorkflowId";
     public static final String REGEX_SEARCH_PATTERN = "[^a-zA-Z0-9]*";
-    public static final String VALID_CODE_AND_NAME_PATTERN = "^(?!\\s*$)[a-zA-Z0-9 ]+$";
+    public static final String VALID_CODE_AND_NAME_PATTERN = "^(?!\\s*$)[a-zA-Z0-9 .,'()/-]+$";
     public static final String START_DATE = "startDate";
     public static final String END_DATE = "endDate";
 
