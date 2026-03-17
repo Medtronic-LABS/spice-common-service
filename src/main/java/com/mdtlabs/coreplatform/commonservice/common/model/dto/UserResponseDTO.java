@@ -85,6 +85,8 @@ public class UserResponseDTO {
 
     private boolean isActive;
 
+    private List<BranchDTO> branches;
+
 //    private boolean isDhisPushed;
 //
 //    private String userUnitId;

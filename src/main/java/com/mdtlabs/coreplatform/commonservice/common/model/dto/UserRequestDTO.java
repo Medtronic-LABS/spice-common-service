@@ -100,4 +100,7 @@ public class UserRequestDTO {
     @JsonAlias("health_facility_id")
     private Long healthFacilityId;
 
+    @JsonAlias("branch_ids")
+    private List<Long> branchIds;
+
 }
