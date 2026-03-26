@@ -30,5 +30,8 @@ public class ShasthyaShebikaAssignmentDTO {
     private Long shasthyaKormiId;
 
     private List<Long> subVillageIds;  // List of sub-village IDs to assign
+
+    /** When non-null, sets SS active flag (used on update). */
+    private Boolean isActive;
 }
 

@@ -29,6 +29,10 @@ public class ShasthyaShebikaDTO {
 
     private Long shasthyaKormiId;
 
+    /** true = active assignment, false = deactivated assignment */
+
+    private Boolean isActive;
+
     private String shasthyaKormiName;  // For display purposes
 
     private List<SubVillageDTO> subVillages;  // Assigned sub-villages
