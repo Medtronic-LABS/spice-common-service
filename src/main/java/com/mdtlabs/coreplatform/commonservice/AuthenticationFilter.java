@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.stream.Stream;
 
 import jakarta.servlet.FilterChain;
@@ -168,39 +167,45 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             log.info("AuthenticationFilter: URI is open URI, bypassing authentication: {}", requestUri);
             proceedWithoutToken(filterChain, request, response);
         } else {
-            log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
-            String token;
-            String client = request.getHeader(Constants.HEADER_CLIENT);
-            ResponseCookie cookie = null;
-            String cookieString = null;
+            authenticateAndProceed(request, response, filterChain, requestUri);
+        }
+    }
 
-            if (Constants.CLIENT_WEB.equals(client) && !Objects.isNull(request.getCookies()) && Constants.ZERO != request.getCookies().length) {
-                cookie = getValidCookie(request);
-                cookieString = cookie.toString();
-                token = new String(Base64.getDecoder().decode(cookie.getValue()));
-            } else {
-                token = request.getHeader(HttpHeaders.AUTHORIZATION);
-            }
-            if (StringUtils.isBlank(token) || !token.startsWith(Constants.BEARER)) {
+    private void authenticateAndProceed(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain,
+            String requestUri) throws ServletException, IOException {
+        log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
+        String token;
+        String client = request.getHeader(Constants.HEADER_CLIENT);
+        ResponseCookie cookie = null;
+        String cookieString = null;
+
+        if (Constants.CLIENT_WEB.equals(client) && !Objects.isNull(request.getCookies()) && Constants.ZERO != request.getCookies().length) {
+            cookie = getValidCookie(request);
+            cookieString = cookie.toString();
+            token = new String(Base64.getDecoder().decode(cookie.getValue()));
+        } else {
+            token = request.getHeader(HttpHeaders.AUTHORIZATION);
+        }
+        if (StringUtils.isBlank(token) || !token.startsWith(Constants.BEARER)) {
+            throw new Validation(20001);
+        }
+        String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
+        try {
+            ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
+            setAuthenticationInSecurityContext(userContexts, tenantId);
+            boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
+            if (!isExist) {
                 throw new Validation(20001);
             }
-            String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
-            try {
-                ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
-                setAuthenticationInSecurityContext(userContexts, tenantId);
-                boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
-                if (!isExist) {
-                    throw new Validation(20001);
-                }
-                if (Objects.nonNull(cookie)){
-                    setCookie(token, response);
-                }
-                log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(), requestUri, userContexts.getUserDetail().getUsername());
-                doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
-            } catch (Exception e) {
-                Logger.logError(e);
-                throw new Validation(20001);
+            if (Objects.nonNull(cookie)) {
+                setCookie(token, response);
             }
+            log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(),
+                    requestUri, userContexts.getUserDetail().getUsername());
+            doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
+        } catch (Exception e) {
+            Logger.logError(e);
+            throw new Validation(20001);
         }
     }
 
@@ -412,27 +417,25 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     private boolean isValidRoleExist(UserContextDTO userDto, HttpServletRequest request) {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
-        String apiRequest = Constants.EMPTY;
-        logger.info("Checking API permissions for user: "+userDto.getUsername()+", method: "+request.getMethod()+" URI: {}"+ request.getRequestURI());
+        log.info("Checking API permissions for user: {}, method: {}, URI: {}", userDto.getUsername(), request.getMethod(),
+                request.getRequestURI());
         if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) {
             return true;
-        } else if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
-            Set<String> requestTypeSet = apiPermissionMap.get(request.getMethod()).keySet();
-            for (String requestType : requestTypeSet) {
-                if (request.getRequestURI().contains(requestType)) {
-                    apiRequest = requestType;
-                    break;
-                }
+        }
+        if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
+            List<String> rolesForBasePath = apiPermissionMap.get(request.getMethod()).get(BASE_PATH);
+            if (rolesForBasePath != null) {
+                rolesForBasePath.forEach(perm -> log.debug("Roles available -> {}", perm));
             }
-            apiPermissionMap.get(request.getMethod()).get(BASE_PATH).forEach(perm -> System.out.println("Roles available -> "+perm));
             for (RoleDTO role : userDto.getRoles()) {
-                if (apiPermissionMap.get(request.getMethod()).get(BASE_PATH).contains(role.getName())) {
-                    logger.info("Permission granted for role : "+role.getName());
+                if (rolesForBasePath != null && rolesForBasePath.contains(role.getName())) {
+                    log.info("Permission granted for role : {}", role.getName());
                     return true;
                 }
             }
         }
-        logger.info("No matching roles found for user: "+userDto.getUsername()+" to access API: "+request.getMethod()+" "+request.getRequestURI());
+        log.info("No matching roles found for user: {} to access API: {} {}", userDto.getUsername(), request.getMethod(),
+                request.getRequestURI());
         return false;
     }
 
