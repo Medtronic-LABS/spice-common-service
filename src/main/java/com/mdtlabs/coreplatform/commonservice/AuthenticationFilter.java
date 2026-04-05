@@ -30,6 +30,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseCookie;
@@ -118,6 +119,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         String requestUri = request.getRequestURI();
         log.info("AuthenticationFilter: Processing request - Method: {}, URI: {}, Service: {}", 
                 request.getMethod(), requestUri, this.getServiceName());
+
+        if (isUnauthenticatedHealthCheckRequest(request)) {
+            log.info("AuthenticationFilter: Bypassing authentication for health-check: {}", requestUri);
+            proceedWithoutToken(filterChain, request, response);
+            return;
+        }
         
         // Hardcoded bypass logic commented out - now using database-driven OPEN_URI configuration
         // The /authenticate and /session endpoints should be configured as OPEN_URI in the database
@@ -159,11 +166,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         log.info("AuthenticationFilter: Checking if URI is open URI: {}", requestUri);
         if (isOpenUri(request)) {
             log.info("AuthenticationFilter: URI is open URI, bypassing authentication: {}", requestUri);
-            UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
-            SecurityContextHolder.getContext().setAuthentication(auth);
-            log.info("Before filterchain ");
-            filterChain.doFilter(request, response);
+            proceedWithoutToken(filterChain, request, response);
         } else {
             log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
             String token;
@@ -431,6 +434,36 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         }
         logger.info("No matching roles found for user: "+userDto.getUsername()+" to access API: "+request.getMethod()+" "+request.getRequestURI());
         return false;
+    }
+
+    /**
+     * True for GET requests whose last path segment is exactly "health-check".
+     * Supports gateway-prefixed paths (for example /user-service/health-check) without matching
+     * paths such as /foo-health-check.
+     */
+    private static boolean isUnauthenticatedHealthCheckRequest(HttpServletRequest request) {
+        if (!HttpMethod.GET.matches(request.getMethod())) {
+            return false;
+        }
+        String uri = request.getRequestURI();
+        int q = uri.indexOf('?');
+        if (q >= 0) {
+            uri = uri.substring(0, q);
+        }
+        while (uri.endsWith("/") && uri.length() > 1) {
+            uri = uri.substring(0, uri.length() - 1);
+        }
+        int lastSlash = uri.lastIndexOf('/');
+        String lastSegment = lastSlash < 0 ? uri : uri.substring(lastSlash + 1);
+        return "health-check".equals(lastSegment);
+    }
+
+    private static void proceedWithoutToken(FilterChain filterChain, HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
+        UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
+        SecurityContextHolder.getContext().setAuthentication(auth);
+        filterChain.doFilter(request, response);
     }
 
     /**
