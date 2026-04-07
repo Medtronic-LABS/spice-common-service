@@ -55,6 +55,12 @@ public class UserRequestDTO {
     @JsonAlias("village_ids")
     private List<Long> villageIds;
 
+    @JsonAlias("district_ids")
+    private List<Long> districtIds;
+
+    @JsonAlias("chiefdom_ids")
+    private List<Long> chiefdomIds;
+
     @JsonAlias("villages")
     private List<Village> villages;
 

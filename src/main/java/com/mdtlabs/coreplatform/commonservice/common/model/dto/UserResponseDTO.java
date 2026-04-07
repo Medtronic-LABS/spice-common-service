@@ -59,6 +59,10 @@ public class UserResponseDTO {
 
     private List<VillageDTO> villages;
 
+    private List<ChiefdomSummaryDTO> chiefdoms;
+
+    private List<DistrictSummaryDTO> districts;
+
     private Set<Long> healthFacilityIds;
 
     private List<ShasthyaShebikaDTO> shasthyaShebikas;

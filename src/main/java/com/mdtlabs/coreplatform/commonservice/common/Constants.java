@@ -312,6 +312,7 @@ public final class Constants {
     public static final String ROLE_CHP = "COMMUNITY_HEALTH_PROMOTER";
     public static final String ROLE_CHA = "COMMUNITY_HEALTH_ASSISTANT";
     public static final String ROLE_CHW = "CHW";
+    public static final String ROLE_PROGRAM_ORGANIZER = "PO";
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
             entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),
