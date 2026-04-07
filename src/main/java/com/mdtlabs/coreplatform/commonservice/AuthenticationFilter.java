@@ -420,14 +420,19 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         log.info("Checking API permissions for user: {}, method: {}, URI: {}", userDto.getUsername(), request.getMethod(),
                 request.getRequestURI());
         if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) {
+            log.info("Permission granted for super user: {}", userDto.getUsername());
             return true;
         }
         if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
+            log.info("API permissions found for method: {}", request.getMethod());
+            log.info("API permissions map: {}", apiPermissionMap.get(request.getMethod()));
             List<String> rolesForBasePath = apiPermissionMap.get(request.getMethod()).get(BASE_PATH);
             if (rolesForBasePath != null) {
-                rolesForBasePath.forEach(perm -> log.debug("Roles available -> {}", perm));
+                log.info("Roles found for base path: {}", rolesForBasePath);
+                rolesForBasePath.forEach(perm -> log.info("Roles available -> {}", perm));
             }
             for (RoleDTO role : userDto.getRoles()) {
+                log.info("Checking role: {}", role.getName());
                 if (rolesForBasePath != null && rolesForBasePath.contains(role.getName())) {
                     log.info("Permission granted for role : {}", role.getName());
                     return true;
@@ -529,11 +534,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      *         In the inner map, the key is the API endpoint and the value is a list of roles that have permission to access that endpoint.
      */
     private Map<String, Map<String, List<String>>> getApiPermission() {
+        log.info("getApiPermission() called for serviceName: {}", this.getServiceName());
         HashOperations<String, String, Map<String, Map<String, List<String>>>> hashOps = redisApiPermissionTemplate.opsForHash();
         Map<String, Map<String, Map<String, List<String>>>> apiPermission = hashOps.entries(Constants.API_PERMISSION_KEY);
         if (Objects.isNull(apiPermission) || Objects.isNull(apiPermission.get(this.getServiceName()))) {
+            log.info("API permissions not found in Redis cache for serviceName: {}", this.getServiceName());
             Map<String, Map<String, List<String>>> apiPermissionMap = new HashMap<>();
             List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.API_PERMISSION);
+            log.info("API role permissions found in database: {}", apiRolePermissions.size());
             apiRolePermissions.stream().forEach(api -> {
                 Map<String, List<String>> apiRoleMap = apiPermissionMap.get(api.getMethod()) == null ? new HashMap<>()
                         : apiPermissionMap.get(api.getMethod());
@@ -543,6 +551,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             hashOps.putAll(Constants.API_PERMISSION_KEY, Map.of(this.getServiceName(), apiPermissionMap));
             return apiPermissionMap;
         } else {
+            log.info("API permissions found in Redis cache for serviceName: {}", this.getServiceName());
             return apiPermission.get(this.getServiceName());
         }
     }
