@@ -36,6 +36,7 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
@@ -64,8 +65,6 @@ import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissio
  */
 @Component
 public class AuthenticationFilter extends OncePerRequestFilter {
-
-    private static final String BASE_PATH = "/";
 
     private final AuthServiceApiInterface authServiceApiInterface;
 
@@ -424,24 +423,72 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             return true;
         }
         if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
+            String requestUri = request.getRequestURI();
+            String normalizedRequestUri = normalizeUriForPermissionMatch(requestUri);
+            AntPathMatcher antPathMatcher = new AntPathMatcher();
             log.info("API permissions found for method: {}", request.getMethod());
             log.info("API permissions map: {}", apiPermissionMap.get(request.getMethod()));
-            List<String> rolesForBasePath = apiPermissionMap.get(request.getMethod()).get(BASE_PATH);
-            if (rolesForBasePath != null) {
-                log.info("Roles found for base path: {}", rolesForBasePath);
-                rolesForBasePath.forEach(perm -> log.info("Roles available -> {}", perm));
-            }
-            for (RoleDTO role : userDto.getRoles()) {
-                log.info("Checking role: {}", role.getName());
-                if (rolesForBasePath != null && rolesForBasePath.contains(role.getName())) {
-                    log.info("Permission granted for role : {}", role.getName());
-                    return true;
+            for (Map.Entry<String, List<String>> permissionEntry : apiPermissionMap.get(request.getMethod()).entrySet()) {
+                String apiPattern = permissionEntry.getKey();
+                boolean isDirectMatch = antPathMatcher.match(apiPattern, requestUri);
+                boolean isNormalizedMatch = antPathMatcher.match(apiPattern, normalizedRequestUri);
+                boolean isLiteralSubPathMatch = matchesLiteralBasePath(apiPattern, requestUri, normalizedRequestUri);
+                if (!isDirectMatch && !isNormalizedMatch && !isLiteralSubPathMatch) {
+                    continue;
+                }
+                List<String> rolesForApi = permissionEntry.getValue();
+                log.info("Roles found for matched API pattern {}: {}", apiPattern, rolesForApi);
+                if (rolesForApi != null) {
+                    rolesForApi.forEach(perm -> log.info("Roles available -> {}", perm));
+                }
+                for (RoleDTO role : userDto.getRoles()) {
+                    log.info("Checking role: {}", role.getName());
+                    if (rolesForApi != null && rolesForApi.contains(role.getName())) {
+                        log.info("Permission granted for role : {} on API pattern : {}", role.getName(), apiPattern);
+                        return true;
+                    }
                 }
             }
         }
-        log.info("No matching roles found for user: {} to access API: {} {}", userDto.getUsername(), request.getMethod(),
+        log.warn("No matching roles found for user: {} to access API: {} {}", userDto.getUsername(), request.getMethod(),
                 request.getRequestURI());
         return false;
+    }
+
+    /**
+     * Normalizes gateway-prefixed paths (for example /admin-service/district/list -> /district/list)
+     * so API permission patterns stored without service prefix still match.
+     */
+    private String normalizeUriForPermissionMatch(String requestUri) {
+        if (StringUtils.isBlank(requestUri) || Constants.FORWARD_SLASH.equals(requestUri)) {
+            return requestUri;
+        }
+        String normalized = requestUri.startsWith(Constants.FORWARD_SLASH) ? requestUri : Constants.FORWARD_SLASH + requestUri;
+        String servicePrefix = Constants.FORWARD_SLASH + serviceName.toLowerCase().replace(Constants.UNDER_SCORE, Constants.HYPHEN);
+        if (normalized.startsWith(servicePrefix + Constants.FORWARD_SLASH)) {
+            return normalized.substring(servicePrefix.length());
+        }
+        return normalized;
+    }
+
+    /**
+     * When DB patterns omit path variables (e.g. {@code /organization/details}) but the real request is
+     * {@code /organization/details/2}, AntPathMatcher does not match. For patterns without Ant wildcards,
+     * treat the pattern as a base path: exact match or one or more extra segments (REST path variables).
+     */
+    private static boolean matchesLiteralBasePath(String apiPattern, String requestUri, String normalizedRequestUri) {
+        if (StringUtils.isBlank(apiPattern) || apiPattern.contains(Constants.ASTERISK_SYMBOL) || apiPattern.contains("?")
+                || apiPattern.contains("{")) {
+            return false;
+        }
+        return isPathUnderBase(apiPattern, requestUri) || isPathUnderBase(apiPattern, normalizedRequestUri);
+    }
+
+    private static boolean isPathUnderBase(String basePattern, String uri) {
+        if (StringUtils.isBlank(uri)) {
+            return false;
+        }
+        return uri.equals(basePattern) || uri.startsWith(basePattern + Constants.FORWARD_SLASH);
     }
 
     /**
