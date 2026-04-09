@@ -78,6 +78,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     @Getter
     private String serviceName = Constants.AUTH_SERVICE;
 
+    private final String SHASTIYA_KORMI_ROLE = "SHASTIYA_KORMI";
+
     @Value("${app.domain-name:}")
     private String domainName;
 
@@ -418,8 +420,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
         log.info("Checking API permissions for user: {}, method: {}, URI: {}", userDto.getUsername(), request.getMethod(),
                 request.getRequestURI());
-        if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) {
-            log.info("Permission granted for super user: {}", userDto.getUsername());
+        if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser()) || userDto.getRoles().stream().anyMatch(role -> role.getName().equals(SHASTIYA_KORMI_ROLE))) {
+            if(Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())) log.info("Permission granted for super user: {}", userDto.getUsername());
+            else log.warn("Temporarily Permission granted for shastiya kormi: {}", userDto.getUsername());
             return true;
         }
         if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
