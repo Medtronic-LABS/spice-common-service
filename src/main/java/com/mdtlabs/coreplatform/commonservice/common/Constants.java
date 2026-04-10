@@ -312,7 +312,11 @@ public final class Constants {
     public static final String ROLE_CHP = "COMMUNITY_HEALTH_PROMOTER";
     public static final String ROLE_CHA = "COMMUNITY_HEALTH_ASSISTANT";
     public static final String ROLE_CHW = "CHW";
+    public static final String ROLE_SHASTIYA_KORMI = "SHASTIYA_KORMI";
     public static final String ROLE_PROGRAM_ORGANIZER = "PO";
+    public static final String ROLE_FIELD_ORGANIZER = "FO";
+    public static final List<String> MOBILE_APP_ROLES = List.of(
+            ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER);
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
             entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),
@@ -689,6 +693,5 @@ public final class Constants {
     public static final String INCLUDES_DISABLED = "includesDisabled";
     
     // Shasthya Shebika constants
-    public static final String ROLE_SHASTIYA_KORMI = "SHASTIYA_KORMI";
     public static final String SHASTHYA_SHEBIKA_PREFIX = "Shasthya Shebika Prefix";
 }
