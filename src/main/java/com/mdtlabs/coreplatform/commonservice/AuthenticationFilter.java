@@ -416,25 +416,35 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     private boolean isValidRoleExist(UserContextDTO userDto, HttpServletRequest request) {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
+        String requestMethod = request.getMethod();
+        String requestUri = request.getRequestURI();
         log.info("Checking API permissions for user: {}, method: {}, URI: {}", userDto.getUsername(), request.getMethod(),
                 request.getRequestURI());
+
+        List<String> bearerTokenRoleNames = Objects.nonNull(userDto.getRoles()) ? userDto.getRoles().stream()
+                .map(RoleDTO::getName)
+                .filter(Objects::nonNull)
+                .toList() : List.of();
+        log.info("Roles extracted from bearer token for user {}: {}", userDto.getUsername(), bearerTokenRoleNames);
         boolean hasBypassRole = Objects.nonNull(userDto.getRoles()) && userDto.getRoles().stream()
                 .map(RoleDTO::getName)
                 .filter(Objects::nonNull)
                 .anyMatch(roleName -> Constants.MOBILE_APP_ROLES.stream()
                         .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName)));
+        log.info("Bypass checks -> isSuperUser: {}, isJobUser: {}, hasBypassRole: {}",
+                userDto.getIsSuperUser(), userDto.getIsJobUser(), hasBypassRole);
         if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())
                 || hasBypassRole) {
-            log.info("Permission granted for super user: {}", userDto.getUsername());
+            log.info("Permission granted via bypass flags for user: {}", userDto.getUsername());
             return true;
         }
-        if (Objects.nonNull(apiPermissionMap.get(request.getMethod()))) {
-            String requestUri = request.getRequestURI();
+        if (Objects.nonNull(apiPermissionMap.get(requestMethod))) {
             String normalizedRequestUri = normalizeUriForPermissionMatch(requestUri);
             AntPathMatcher antPathMatcher = new AntPathMatcher();
-            log.info("API permissions found for method: {}", request.getMethod());
-            log.info("API permissions map: {}", apiPermissionMap.get(request.getMethod()));
-            for (Map.Entry<String, List<String>> permissionEntry : apiPermissionMap.get(request.getMethod()).entrySet()) {
+            log.info("API permissions found for method: {}", requestMethod);
+            log.info("Request URI match context -> original: {}, normalized: {}", requestUri, normalizedRequestUri);
+            log.info("API permissions map: {}", apiPermissionMap.get(requestMethod));
+            for (Map.Entry<String, List<String>> permissionEntry : apiPermissionMap.get(requestMethod).entrySet()) {
                 String apiPattern = permissionEntry.getKey();
                 boolean isDirectMatch = antPathMatcher.match(apiPattern, requestUri);
                 boolean isNormalizedMatch = antPathMatcher.match(apiPattern, normalizedRequestUri);
@@ -442,19 +452,28 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 if (!isDirectMatch && !isNormalizedMatch && !isLiteralSubPathMatch) {
                     continue;
                 }
+                log.info("Matched API pattern: {} (directMatch={}, normalizedMatch={}, literalSubPathMatch={})",
+                        apiPattern, isDirectMatch, isNormalizedMatch, isLiteralSubPathMatch);
                 List<String> rolesForApi = permissionEntry.getValue();
                 log.info("Roles found for matched API pattern {}: {}", apiPattern, rolesForApi);
                 if (rolesForApi != null) {
                     rolesForApi.forEach(perm -> log.info("Roles available -> {}", perm));
                 }
+                boolean roleMatched = false;
                 for (RoleDTO role : userDto.getRoles()) {
                     log.info("Checking role: {}", role.getName());
                     if (rolesForApi != null && rolesForApi.contains(role.getName())) {
                         log.info("Permission granted for role : {} on API pattern : {}", role.getName(), apiPattern);
+                        roleMatched = true;
                         return true;
                     }
                 }
+                if (!roleMatched) {
+                    log.warn("Pattern matched but user roles did not match for API pattern: {}", apiPattern);
+                }
             }
+        } else {
+            log.warn("No API permission entries configured for method: {}", requestMethod);
         }
         log.warn("No matching roles found for user: {} to access API: {} {}", userDto.getUsername(), request.getMethod(),
                 request.getRequestURI());
