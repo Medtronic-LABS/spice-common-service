@@ -77,7 +77,11 @@ public class UserContextDTO {
         if (Objects.isNull(roles)) {
             return new ArrayList<>();
         }
-        return roles.stream().map(role -> new ModelMapper().map(role, RoleDTO.class)).toList();
+        return roles.stream().map(role -> {
+            RoleDTO dto = new ModelMapper().map(role, RoleDTO.class);
+            dto.setName(role.getName());
+            return dto;
+        }).toList();
     }
 
     public CountryDTO getCountry() {
