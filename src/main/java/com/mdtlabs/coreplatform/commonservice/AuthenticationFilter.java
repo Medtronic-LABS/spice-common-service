@@ -429,8 +429,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         boolean hasBypassRole = Objects.nonNull(userDto.getRoles()) && userDto.getRoles().stream()
                 .map(RoleDTO::getName)
                 .filter(Objects::nonNull)
-                .anyMatch(roleName -> Constants.MOBILE_APP_ROLES.stream()
-                        .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName)));
+                .anyMatch(roleName ->
+                        Constants.MOBILE_APP_ROLES.stream()
+                                .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName))
+                        ||
+                        Constants.WEB_BYPASS_ROLES.stream()
+                                .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName)));
         log.info("Bypass checks -> isSuperUser: {}, isJobUser: {}, hasBypassRole: {}",
                 userDto.getIsSuperUser(), userDto.getIsJobUser(), hasBypassRole);
         if (Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())

@@ -295,7 +295,7 @@ public final class Constants {
     public static final String CLIENT_SPICE_MOBILE = "mob";
     public static final String CLIENT_SPICE_WEB = "spice web";
     public static final String CLIENT_CFR_WEB = "cfr web";
-    public static final List<String> WEB_CLIENTS = List.of(CLIENT_ADMIN, CLIENT_CFR, CLIENT_INSIGHTS, CLIENT_CFR_USER, CLIENT_CFR_ADMIN, CLIENT_CFR_QUICKSIGHT_ADMIN);
+    public static final List<String> WEB_CLIENTS = List.of(CLIENT_ADMIN, CLIENT_CFR, CLIENT_INSIGHTS, CLIENT_CFR_USER, CLIENT_CFR_ADMIN, CLIENT_CFR_QUICKSIGHT_ADMIN,CLIENT_WEB);
     public static final List<String> MOB_CLIENTS = List.of(Constants.CLIENT_SPICE_MOBILE);
     public static final List<String> JOB_CLIENTS = List.of(Constants.CLIENT_JOB);
     public static final String ROLE_HEALTH_COACH = "HEALTH_COACH";
@@ -315,8 +315,14 @@ public final class Constants {
     public static final String ROLE_SHASTIYA_KORMI = "SHASTIYA_KORMI";
     public static final String ROLE_PROGRAM_ORGANIZER = "PO";
     public static final String ROLE_FIELD_ORGANIZER = "FO";
+    public static final String ROLE_AREA_MANAGER = "AREA_MANAGER";
+    public static final String ROLE_DIVISIONAL_MANAGER = "DIVISIONAL_MANAGER";
     public static final List<String> MOBILE_APP_ROLES = List.of(
             ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER);
+    public static final List<String> WEB_BYPASS_ROLES = List.of(
+            ROLE_AREA_MANAGER,
+            ROLE_DIVISIONAL_MANAGER
+    );
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
             entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),
