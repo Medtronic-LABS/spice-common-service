@@ -46,6 +46,9 @@ public class UserRequestDTO {
     @JsonAlias("role_ids")
     private List<Long> roleIds;
 
+    @JsonAlias("role_names")
+    private List<String> roleNames;
+
     @JsonAlias("fhir_id")
     private String fhirId;
 

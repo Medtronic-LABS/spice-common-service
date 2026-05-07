@@ -19,12 +19,16 @@ public class CommonRequestDTO {
     private Long countryId;
 
     private List<String> roleNames;
-	
+
+    private List<Long> roleIds;
+
     private String searchTerm;
 
     private Long patientVisitId;
 
     private Long tenantId;
+
+    private Long chiefdomId;
 
     private String menuName;
 

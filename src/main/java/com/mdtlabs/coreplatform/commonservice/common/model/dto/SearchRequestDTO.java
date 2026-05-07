@@ -54,6 +54,8 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private Long districtId;
 
+	private Long divisionId;
+
 	private Long userId;
 
 	private String newPassword;
