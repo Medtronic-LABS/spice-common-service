@@ -36,6 +36,8 @@ class RedisConfigTest {
         JedisConnectionFactory response = redisConfig.connectionFactory();
         Assertions.assertNotNull(response);
         Assertions.assertEquals(6782, response.getPort());
+        Assertions.assertTrue(response.getClientConfiguration().isUsePooling(),
+                "Jedis must use connection pooling so Redis accepts a bounded number of TCP connections");
     }
 
     @Test

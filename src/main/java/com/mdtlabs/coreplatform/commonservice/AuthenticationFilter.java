@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 import jakarta.servlet.FilterChain;
@@ -625,6 +626,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 apiPermissionMap.put(api.getMethod(), apiRoleMap);
             });
             hashOps.putAll(Constants.API_PERMISSION_KEY, Map.of(this.getServiceName(), apiPermissionMap));
+            redisApiPermissionTemplate.expire(Constants.API_PERMISSION_KEY, Constants.ONE, TimeUnit.HOURS);
             return apiPermissionMap;
         } else {
             log.info("API permissions found in Redis cache for serviceName: {}", this.getServiceName());
@@ -677,6 +679,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 }
                 
                 hashOps.putAll(Constants.OPEN_URI_KEY, Map.of(this.getServiceName(), openUriMap));
+                redisOpenUriTemplate.expire(Constants.OPEN_URI_KEY, Constants.ONE, TimeUnit.HOURS);
                 log.info("Cached open URI map in Redis for serviceName: {} with {} method(s)", this.getServiceName(), openUriMap.size());
             } catch (Exception e) {
                 log.error("Error querying database for open URI for serviceName: {}, type: {}", serviceName, Constants.OPEN_URI, e);

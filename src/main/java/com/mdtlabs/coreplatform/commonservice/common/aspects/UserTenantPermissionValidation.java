@@ -47,14 +47,14 @@ public class UserTenantPermissionValidation {
      */
     private final ObjectMapper mapper = new ObjectMapper();
 
-    private final RedisTemplate<String, Map<String, List<String>>> redisTemplate;
+    private final RedisTemplate<String, Map<Long, List<Long>>> redisTemplate;
 
     public final OrganizationRepository organizationRepository;
 
     public final OrganizationUtil organizationUtil;
 
     @Autowired
-    public UserTenantPermissionValidation(RedisTemplate<String, Map<String, List<String>>> redisTemplate,
+    public UserTenantPermissionValidation(RedisTemplate<String, Map<Long, List<Long>>> redisTemplate,
                                           OrganizationRepository organizationRepository, OrganizationUtil organizationUtil) {
         this.redisTemplate = redisTemplate;
         this.organizationRepository = organizationRepository;
@@ -115,8 +115,8 @@ public class UserTenantPermissionValidation {
         if (Objects.isNull(requestBody.get(Constants.TENANT_PARAMETER_NAME))) {
             throw new Validation(20006);
         }
-        List<String> childIds = new ArrayList<>();
-        List<Map<String, List<String>>> organizationListRedis = new ArrayList<>();
+        List<Long> childIds = new ArrayList<>();
+        List<Map<Long, List<Long>>> organizationListRedis = new ArrayList<>();
         try {
             organizationListRedis = redisTemplate.opsForList()
                     .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
@@ -129,12 +129,13 @@ public class UserTenantPermissionValidation {
                     .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, organizationList.size());
         }
         if (!CollectionUtils.isEmpty(organizationListRedis) && nonNull(organizationListRedis.getFirst())) {
-            childIds = organizationListRedis.getFirst().get(String.valueOf(UserContextHolder.getUserDto().getTenantId()));
+            childIds = organizationListRedis.getFirst().get(UserContextHolder.getUserDto().getTenantId());
             Logger.logInfo("Organization child ids: "+ childIds);
         }
 
         if (Objects.nonNull(childIds)) {
-            if (!childIds.contains(String.valueOf(requestBody.get(Constants.TENANT_PARAMETER_NAME)))) {
+            Long tenantId = Long.valueOf(String.valueOf(requestBody.get(Constants.TENANT_PARAMETER_NAME)));
+            if (!childIds.contains(tenantId)) {
                 throw new Validation(20005);
             }
             childIds.clear();

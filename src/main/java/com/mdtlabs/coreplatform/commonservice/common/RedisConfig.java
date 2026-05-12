@@ -38,6 +38,15 @@ public class RedisConfig {
     @Value("${spring.redis.port}")
     private int redisPort;
 
+    @Value("${spring.redis.pool.max-total:50}")
+    private int redisPoolMaxTotal;
+
+    @Value("${spring.redis.pool.max-idle:10}")
+    private int redisPoolMaxIdle;
+
+    @Value("${spring.redis.pool.min-idle:5}")
+    private int redisPoolMinIdle;
+
     /**
      * <p>
      * Connection factory bean to register jedis connection factory.
@@ -51,12 +60,14 @@ public class RedisConfig {
         redisStandaloneconfiguration.setHostName(redisHost);
         redisStandaloneconfiguration.setPort(redisPort);
         JedisPoolConfig poolConfig = new JedisPoolConfig();
-        poolConfig.setMaxIdle(Constants.ONE);
+        poolConfig.setMaxTotal(redisPoolMaxTotal);
+        poolConfig.setMaxIdle(redisPoolMaxIdle);
+        poolConfig.setMinIdle(redisPoolMinIdle);
         poolConfig.setBlockWhenExhausted(Constants.BOOLEAN_TRUE);
-        JedisClientConfiguration.JedisPoolingClientConfigurationBuilder jedisConfig =
-                (JedisClientConfiguration.JedisPoolingClientConfigurationBuilder) JedisClientConfiguration.builder();
-        jedisConfig.poolConfig(poolConfig);
-        JedisClientConfiguration jedisClientConfig = jedisConfig.build();
+        JedisClientConfiguration jedisClientConfig = JedisClientConfiguration.builder()
+                .usePooling()
+                .poolConfig(poolConfig)
+                .build();
         return new JedisConnectionFactory(redisStandaloneconfiguration, jedisClientConfig);
     }
     

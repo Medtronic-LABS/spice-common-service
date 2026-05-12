@@ -39,7 +39,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class UserTenantPermissionValidationTest {
 
-    RedisTemplate<String, Map<String, List<String>>> redisTemplate = mock(RedisTemplate.class);
+    RedisTemplate<String, Map<Long, List<Long>>> redisTemplate = mock(RedisTemplate.class);
     OrganizationRepository organizationRepository = mock(OrganizationRepository.class);
     OrganizationUtil organizationUtil = mock(OrganizationUtil.class);
     UserTenantPermissionValidation userTenantPermissionValidation = new UserTenantPermissionValidation(redisTemplate, organizationRepository, organizationUtil);
@@ -76,11 +76,11 @@ class UserTenantPermissionValidationTest {
 
     @Test
     void testValidateAspect() {
-        ListOperations<String, Map<String, List<String>>> listOperations = mock(ListOperations.class);
+        ListOperations<String, Map<Long, List<Long>>> listOperations = mock(ListOperations.class);
         when(request.getMethod()).thenReturn(Constants.METHOD_PATCH);
         UserDTO userDTO = new UserDTO();
-        Map<String, List<String>> ids = new HashMap<>();
-        ids.put("123", new ArrayList<>(Arrays.asList("123", "1", "2", "3")));
+        Map<Long, List<Long>> ids = new HashMap<>();
+        ids.put(123L, new ArrayList<>(Arrays.asList(123L, 1L, 2L, 3L)));
         userDTO.setTenantId(123L);
         when(redisTemplate.opsForList()).thenReturn(listOperations);
         when(listOperations.range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, 0)).thenReturn(List.of(ids));
@@ -90,12 +90,12 @@ class UserTenantPermissionValidationTest {
 
     @Test
     void testValidateAspectWhenBodyInArrayList() {
-        ListOperations<String, Map<String, List<String>>> listOperations = mock(ListOperations.class);
+        ListOperations<String, Map<Long, List<Long>>> listOperations = mock(ListOperations.class);
         when(request.getMethod()).thenReturn(Constants.METHOD_PATCH);
         UserDTO userDTO = new UserDTO();
         ArrayList<Object> user = new ArrayList<>();
-        Map<String, List<String>> ids = new HashMap<>();
-        ids.put("123", new ArrayList<>(Arrays.asList("123", "1", "2", "3")));
+        Map<Long, List<Long>> ids = new HashMap<>();
+        ids.put(123L, new ArrayList<>(Arrays.asList(123L, 1L, 2L, 3L)));
         userDTO.setTenantId(123L);
         user.add(userDTO);
         when(redisTemplate.opsForList()).thenReturn(listOperations);
@@ -109,8 +109,8 @@ class UserTenantPermissionValidationTest {
         when(request.getMethod()).thenReturn(Constants.METHOD_PATCH);
         UserDTO userDTO = new UserDTO();
         ArrayList<Object> user = new ArrayList<>();
-        Map<String, List<String>> ids = new HashMap<>();
-        ids.put("123", new ArrayList<>(Arrays.asList("123", "1", "2", "3")));
+        Map<Long, List<Long>> ids = new HashMap<>();
+        ids.put(123L, new ArrayList<>(Arrays.asList(123L, 1L, 2L, 3L)));
         userDTO.setTenantId(123L);
         user.add(userDTO);
         doThrow(new RedisConnectionFailureException("")).when(redisTemplate).opsForList();
@@ -120,7 +120,7 @@ class UserTenantPermissionValidationTest {
     @Test
     void testValidateAspectWhenTenantIdIsNullInObject() {
         //given
-        ListOperations<String, Map<String, List<String>>> listOperations = mock(ListOperations.class);
+        ListOperations<String, Map<Long, List<Long>>> listOperations = mock(ListOperations.class);
         UserDTO userDTO = new UserDTO();
 
         //when
@@ -134,7 +134,7 @@ class UserTenantPermissionValidationTest {
 //    @Test
     void testValidateAspectWhenTenantIdIsNullInArrayList() {
         //given
-        ListOperations<String, Map<String, List<String>>> listOperations = mock(ListOperations.class);
+        ListOperations<String, Map<Long, List<Long>>> listOperations = mock(ListOperations.class);
         UserDTO userDTO = new UserDTO();
 
         ArrayList<Object> user = new ArrayList<>();

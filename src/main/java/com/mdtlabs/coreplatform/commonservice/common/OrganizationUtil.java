@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -173,6 +174,7 @@ public class OrganizationUtil {
             roleListRedis.clear();
             Map<Long, List<Long>> applicationRoles = initiateMap();
             redisTemplate.opsForList().leftPush("organization", applicationRoles);
+            redisTemplate.expire(Constants.ORGANIZATION_REDIS_KEY, Constants.ONE, TimeUnit.HOURS);
             roleListRedis = redisTemplate.opsForList()
                     .range(Constants.ORGANIZATION_REDIS_KEY, Constants.ZERO, Constants.ONE);
         } catch (Exception exception) {
