@@ -241,6 +241,15 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         return resolver.resolveError(HttpStatus.FORBIDDEN, exception.getMessage());
     }
 
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    @ExceptionHandler(value = UnauthorizedException.class)
+    @ResponseBody
+    protected final ErrorMessage handleUnauthorizedException(UnauthorizedException exception) {
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                getErrorStackString(exception)));
+        return resolver.resolveError(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+
 
     /**
      * <p>
