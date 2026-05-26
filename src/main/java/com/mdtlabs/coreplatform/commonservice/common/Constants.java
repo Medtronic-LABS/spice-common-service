@@ -318,7 +318,7 @@ public final class Constants {
     public static final String ROLE_AREA_MANAGER = "AREA_MANAGER";
     public static final String ROLE_DIVISIONAL_MANAGER = "DIVISIONAL_MANAGER";
     public static final List<String> MOBILE_APP_ROLES = List.of(
-            ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER);
+            ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER,ROLE_NURSE);
     public static final List<String> WEB_BYPASS_ROLES = List.of(
             ROLE_AREA_MANAGER,
             ROLE_DIVISIONAL_MANAGER
