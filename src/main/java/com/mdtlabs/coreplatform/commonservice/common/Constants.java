@@ -319,11 +319,13 @@ public final class Constants {
     public static final String ROLE_FIELD_ORGANIZER = "FO";
     public static final String ROLE_AREA_MANAGER = "AREA_MANAGER";
     public static final String ROLE_DIVISIONAL_MANAGER = "DIVISIONAL_MANAGER";
+    public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final List<String> MOBILE_APP_ROLES = List.of(
             ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER,ROLE_NURSE,ROLE_HE,ROLE_CHCP);
     public static final List<String> WEB_BYPASS_ROLES = List.of(
             ROLE_AREA_MANAGER,
-            ROLE_DIVISIONAL_MANAGER
+            ROLE_DIVISIONAL_MANAGER,
+            ROLE_SUPER_ADMIN
     );
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
@@ -350,7 +352,6 @@ public final class Constants {
     public static final String ROLE_REGION_ADMIN = "REGION_ADMIN";
     public static final String ROLE_REPORT_ADMIN = "REPORT_ADMIN";
     public static final String ROLE_FACILITY_REPORT_ADMIN = "FACILITY_REPORT_ADMIN";
-    public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
     public static final String ROLE_SUPER_USER = "SUPER_USER";
     public static final String ROLE_JOB_USER = "JOB_USER";
