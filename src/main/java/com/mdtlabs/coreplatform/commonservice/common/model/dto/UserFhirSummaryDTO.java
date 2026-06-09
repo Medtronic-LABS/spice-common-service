@@ -1,0 +1,23 @@
+package com.mdtlabs.coreplatform.commonservice.common.model.dto;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * Slim user profile keyed by FHIR Practitioner id for assessment-history enrichment.
+ */
+@Data
+@NoArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class UserFhirSummaryDTO {
+
+    private String fhirId;
+
+    private String firstName;
+
+    private String lastName;
+
+    private String roleName;
+}
