@@ -38,6 +38,8 @@ public class VillageDTO {
 
     private Long healthFacilityId;
 
+    private Boolean isDistrictVillage;
+
     public VillageDTO(Long id, String name, Long userId) {
         this.name = name;
         this.id = id;

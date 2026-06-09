@@ -47,6 +47,8 @@ public class SubVillageDTO {
 
     private String districtCode;
 
+    private Boolean isDistrictSubVillage;
+
     /**
      * <p>
      * The internal ID of the Shasthya Shebika (SS) assigned to this sub-village.
