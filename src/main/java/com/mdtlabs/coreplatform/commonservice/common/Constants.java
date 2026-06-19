@@ -708,4 +708,9 @@ public final class Constants {
     
     // Shasthya Shebika constants
     public static final String SHASTHYA_SHEBIKA_PREFIX = "Shasthya Shebika Prefix";
+
+    // Health Facility Types
+    public static final String UPAZILA_HEALTH_COMPLEX = "Upazila Health Complex";
+    public static final String COMMUNITY_CLINIC = "Community Clinic";
+    public static final String GENERAL_HOSPITAL = "General Hospital";
 }
