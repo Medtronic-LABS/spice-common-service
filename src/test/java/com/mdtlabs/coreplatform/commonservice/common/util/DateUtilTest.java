@@ -5,6 +5,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.TimeZone;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -118,6 +119,46 @@ class DateUtilTest {
     void getStartOfDayTest() {
         Date response = DateUtil.getStartOfDay();
         assertNotNull(response);
+    }
+
+    @Test
+    void getStartOfDayForDateTest() {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.set(2022, Calendar.MARCH, 10, 14, 30, 45);
+        calendar.set(Calendar.MILLISECOND, 123);
+        Date visitDate = calendar.getTime();
+
+        Date startOfDay = DateUtil.getStartOfDay(visitDate);
+        Calendar result = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        result.setTime(startOfDay);
+
+        assertEquals(2022, result.get(Calendar.YEAR));
+        assertEquals(Calendar.MARCH, result.get(Calendar.MONTH));
+        assertEquals(10, result.get(Calendar.DAY_OF_MONTH));
+        assertEquals(0, result.get(Calendar.HOUR_OF_DAY));
+        assertEquals(0, result.get(Calendar.MINUTE));
+        assertEquals(0, result.get(Calendar.SECOND));
+        assertEquals(0, result.get(Calendar.MILLISECOND));
+    }
+
+    @Test
+    void getEndOfDayForDateTest() {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.set(2022, Calendar.MARCH, 10, 14, 30, 45);
+        calendar.set(Calendar.MILLISECOND, 123);
+        Date visitDate = calendar.getTime();
+
+        Date endOfDay = DateUtil.getEndOfDay(visitDate);
+        Calendar result = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        result.setTime(endOfDay);
+
+        assertEquals(2022, result.get(Calendar.YEAR));
+        assertEquals(Calendar.MARCH, result.get(Calendar.MONTH));
+        assertEquals(10, result.get(Calendar.DAY_OF_MONTH));
+        assertEquals(23, result.get(Calendar.HOUR_OF_DAY));
+        assertEquals(59, result.get(Calendar.MINUTE));
+        assertEquals(59, result.get(Calendar.SECOND));
+        assertEquals(999, result.get(Calendar.MILLISECOND));
     }
 
     @Test

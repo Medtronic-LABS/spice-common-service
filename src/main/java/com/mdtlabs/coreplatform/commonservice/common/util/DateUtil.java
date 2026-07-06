@@ -734,6 +734,35 @@ public class DateUtil {
     }
 
     /**
+     * Returns the start of the given day in UTC timezone.
+     *
+     * @param date The date whose start-of-day is required.
+     * @return A {@link Date} representing the start of the given day in UTC.
+     */
+    public static Date getStartOfDay(Date date) {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.setTime(date);
+        setStartOfTheDay(calendar);
+        return calendar.getTime();
+    }
+
+    /**
+     * Returns the end of the given day in UTC timezone.
+     *
+     * @param date The date whose end-of-day is required.
+     * @return A {@link Date} representing the end of the given day in UTC.
+     */
+    public static Date getEndOfDay(Date date) {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.setTime(date);
+        calendar.set(Calendar.HOUR_OF_DAY, 23);
+        calendar.set(Calendar.MINUTE, 59);
+        calendar.set(Calendar.SECOND, 59);
+        calendar.set(Calendar.MILLISECOND, 999);
+        return calendar.getTime();
+    }
+
+    /**
      * Calculates the difference in years between the current date and the provided date.
      *
      * @param date The date from which to calculate the difference in years until now.
