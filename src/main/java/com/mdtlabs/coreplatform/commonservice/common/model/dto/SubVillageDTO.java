@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
  *   <li>{@code assignedShasthyaShebikaId} - The internal ID of the assigned SS</li>
  *   <li>{@code assignedShasthyaShebikaName} - The name of the assigned SS (for display)</li>
  *   <li>{@code assignedShasthyaShebikaSsId} - The SS identifier (SS01, SS02, etc.)</li>
+ *   <li>{@code assignedShasthyaShebikaIsActive} - Whether the sub-village has at least one active SS assignment</li>
  * </ul>
  * These fields are populated via batch queries for performance optimization.
  * If a sub-village is not assigned to any SS, these fields will be {@code null}.
@@ -81,6 +82,18 @@ public class SubVillageDTO {
      * </p>
      */
     private String assignedShasthyaShebikaSsId;
+
+    /**
+     * <p>
+     * Indicates whether this sub-village has at least one active SS user assignment.
+     * </p>
+     * <ul>
+     *   <li>{@code true} - assigned to at least one active SS user (even if also assigned to inactive SS users)</li>
+     *   <li>{@code false} - assigned to one or more SS users, but all assignments are inactive</li>
+     *   <li>{@code null} - not assigned to any SS user</li>
+     * </ul>
+     */
+    private Boolean assignedShasthyaShebikaIsActive;
 
     public SubVillageDTO(Long id, String name, Long villageId) {
         this.id = id;

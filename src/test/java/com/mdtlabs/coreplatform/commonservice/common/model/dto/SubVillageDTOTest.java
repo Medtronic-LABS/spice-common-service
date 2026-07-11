@@ -53,6 +53,7 @@ class SubVillageDTOTest {
         dto.setChiefdomId(1L);
         dto.setChiefdomCode("CH001");
         dto.setDistrictCode("DT001");
+        dto.setAssignedShasthyaShebikaIsActive(true);
 
         assertEquals(1L, dto.getId());
         assertEquals("Test Sub Village", dto.getName());
@@ -64,6 +65,7 @@ class SubVillageDTOTest {
         assertEquals(1L, dto.getChiefdomId());
         assertEquals("CH001", dto.getChiefdomCode());
         assertEquals("DT001", dto.getDistrictCode());
+        assertTrue(dto.getAssignedShasthyaShebikaIsActive());
     }
 
     @Test
