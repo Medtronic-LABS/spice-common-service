@@ -1,5 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -23,4 +25,16 @@ public interface HealthFacilityRepository extends JpaRepository<HealthFacility, 
      * exists.
      */
     HealthFacility findByTenantIdAndIsDeletedFalseAndIsActiveTrue(Long tenantId);
+
+    /**
+     * Finds active {@link HealthFacility} entities of a given type linked to any of the given chiefdom
+     * (upazila) ids — used to resolve the Upazila Health Complex for chiefdom-scoped roles (e.g. HE) that
+     * have no direct tenant/facility link.
+     *
+     * @param chiefdomIds The chiefdom ids to match.
+     * @param type The facility type to match, e.g. {@code Constants.UPAZILA_HEALTH_COMPLEX}.
+     * @return Matching, non-deleted, active {@link HealthFacility} entities.
+     */
+    List<HealthFacility> findByChiefdomIdInAndTypeAndIsDeletedFalseAndIsActiveTrue(List<Long> chiefdomIds,
+            String type);
 }

@@ -323,6 +323,9 @@ public final class Constants {
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final List<String> MOBILE_APP_ROLES = List.of(
             ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER,ROLE_NURSE,ROLE_HE,ROLE_CHCP);
+    // Roles allocated to a chiefdom (upazila) rather than linked to a tenant health facility
+    // directly. Add new roles here (not by duplicating the fallback logic) as they're introduced.
+    public static final List<String> CHIEFDOM_SCOPED_ROLES = List.of(ROLE_HE);
     // Facility (non-community) mobile roles. Used to pick the QR search target since the
     // app type sent from mobile is unreliable for misconfigured users.
     public static final List<String> NON_COMMUNITY_ROLES = List.of(ROLE_NURSE);
