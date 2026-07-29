@@ -9,7 +9,6 @@ import java.util.Set;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
@@ -37,11 +36,15 @@ import com.mdtlabs.coreplatform.commonservice.common.repository.UserChiefdomRepo
 @Component
 public class AppTypeConfiguration {
 
-    @Autowired
-    private HealthFacilityRepository healthFacilityRepository;
+    private final HealthFacilityRepository healthFacilityRepository;
 
-    @Autowired
-    private UserChiefdomRepository userChiefdomRepository;
+    private final UserChiefdomRepository userChiefdomRepository;
+
+    public AppTypeConfiguration(HealthFacilityRepository healthFacilityRepository,
+                                 UserChiefdomRepository userChiefdomRepository) {
+        this.healthFacilityRepository = healthFacilityRepository;
+        this.userChiefdomRepository = userChiefdomRepository;
+    }
 
     /**
      * <p>
