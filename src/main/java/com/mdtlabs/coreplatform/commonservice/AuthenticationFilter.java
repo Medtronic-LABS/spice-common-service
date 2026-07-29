@@ -124,6 +124,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             proceedWithoutToken(filterChain, request, response);
             return;
         }
+
         
         // Hardcoded bypass logic commented out - now using database-driven OPEN_URI configuration
         // The /authenticate and /session endpoints should be configured as OPEN_URI in the database
