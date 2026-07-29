@@ -86,7 +86,8 @@ public class AppTypeConfiguration {
                 .noneMatch(Constants.CHIEFDOM_SCOPED_ROLES::contains)) {
             return List.of();
         }
-        List<Long> chiefdomIds = userChiefdomRepository.findChiefdomIdsByUserId(userDto.getId());
+        List<Long> chiefdomIds =
+                userChiefdomRepository.findChiefdomIdByUserIdAndIsDeletedFalseAndIsActiveTrue(userDto.getId());
         if (chiefdomIds.isEmpty()) {
             return List.of();
         }

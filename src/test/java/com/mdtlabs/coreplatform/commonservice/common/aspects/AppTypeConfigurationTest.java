@@ -112,7 +112,8 @@ class AppTypeConfigurationTest {
         userDto.setId(2L);
         userDto.setRoles(List.of(new Role(2L, Constants.ROLE_HE)));
         UserContextHolder.setUserDto(userDto);
-        when(userChiefdomRepository.findChiefdomIdsByUserId(2L)).thenReturn(List.of());
+        when(userChiefdomRepository.findChiefdomIdByUserIdAndIsDeletedFalseAndIsActiveTrue(2L))
+                .thenReturn(List.of());
 
         appTypeConfiguration.validateAspect(joinPoint);
 
@@ -128,7 +129,8 @@ class AppTypeConfigurationTest {
         userDto.setRoles(List.of(new Role(3L, Constants.ROLE_HE)));
         UserContextHolder.setUserDto(userDto);
         List<Long> chiefdomIds = List.of(100L, 200L);
-        when(userChiefdomRepository.findChiefdomIdsByUserId(3L)).thenReturn(chiefdomIds);
+        when(userChiefdomRepository.findChiefdomIdByUserIdAndIsDeletedFalseAndIsActiveTrue(3L))
+                .thenReturn(chiefdomIds);
         when(healthFacilityRepository.findByChiefdomIdInAndTypeAndIsDeletedFalseAndIsActiveTrue(
                 chiefdomIds, Constants.UPAZILA_HEALTH_COMPLEX))
                 .thenReturn(List.of(facilityWithAppTypes(APP_TYPE_COMMUNITY)));
