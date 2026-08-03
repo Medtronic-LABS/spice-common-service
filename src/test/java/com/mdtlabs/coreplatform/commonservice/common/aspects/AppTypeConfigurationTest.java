@@ -146,4 +146,34 @@ class AppTypeConfigurationTest {
 
         assertEquals(APP_TYPE_COMMUNITY, SelectedAppTypeContextHolder.get());
     }
+
+    @Test
+    void validateAspect_technicalTelecounselorRole_resolvesCommunityAppType() {
+        UserSelectedTenantContextHolder.set(TENANT_ID);
+        when(healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(TENANT_ID)).thenReturn(null);
+        UserContextDTO userDto = new UserContextDTO();
+        userDto.setId(4L);
+        userDto.setRoles(List.of(new Role(4L, Constants.ROLE_TECHNICAL_TELECOUNSELOR)));
+        UserContextHolder.setUserDto(userDto);
+
+        appTypeConfiguration.validateAspect(joinPoint);
+
+        assertEquals(Constants.APP_TYPE_COMMUNITY, SelectedAppTypeContextHolder.get());
+        assertEquals(List.of(Constants.APP_TYPE_COMMUNITY), AppTypesContextHolder.get());
+    }
+
+    @Test
+    void validateAspect_nonTechnicalTelecounselorRole_resolvesCommunityAppType() {
+        UserSelectedTenantContextHolder.set(TENANT_ID);
+        when(healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(TENANT_ID)).thenReturn(null);
+        UserContextDTO userDto = new UserContextDTO();
+        userDto.setId(5L);
+        userDto.setRoles(List.of(new Role(5L, Constants.ROLE_NON_TECHNICAL_TELECOUNSELOR)));
+        UserContextHolder.setUserDto(userDto);
+
+        appTypeConfiguration.validateAspect(joinPoint);
+
+        assertEquals(Constants.APP_TYPE_COMMUNITY, SelectedAppTypeContextHolder.get());
+        assertEquals(List.of(Constants.APP_TYPE_COMMUNITY), AppTypesContextHolder.get());
+    }
 }

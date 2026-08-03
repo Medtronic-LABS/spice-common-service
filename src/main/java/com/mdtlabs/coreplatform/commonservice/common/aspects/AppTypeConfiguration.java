@@ -65,6 +65,9 @@ public class AppTypeConfiguration {
         Set<String> appTypes = new HashSet<>();
         resolvedFacilities.forEach(facility -> facility.getClinicalWorkflows()
                 .forEach(clinicalWorkflow -> appTypes.addAll(clinicalWorkflow.getAppTypes())));
+        if (appTypes.isEmpty() && isTelecounselor(UserContextHolder.getUserDto())) {
+            appTypes.add(Constants.APP_TYPE_COMMUNITY);
+        }
         if (Constants.ONE == appTypes.size()) {
             SelectedAppTypeContextHolder.set(appTypes.iterator().next());
         } else if (Constants.ONE < appTypes.size()) {
@@ -97,5 +100,17 @@ public class AppTypeConfiguration {
         }
         return healthFacilityRepository.findByChiefdomIdInAndTypeAndIsDeletedFalseAndIsActiveTrue(
                 chiefdomIds, Constants.UPAZILA_HEALTH_COMPLEX);
+    }
+
+    /**
+     * Telecounselor roles (see {@link Constants#TELECOUNSELOR_ROLES}) have no health facility or
+     * chiefdom to derive clinical-workflow app types from — they're treated as COMMUNITY so
+     * app-type resolution doesn't silently go empty.
+     */
+    private boolean isTelecounselor(UserContextDTO userDto) {
+        return Objects.nonNull(userDto) && userDto.getRoles().stream()
+                .map(RoleDTO::getName)
+                .filter(Objects::nonNull)
+                .anyMatch(Constants.TELECOUNSELOR_ROLES::contains);
     }
 }

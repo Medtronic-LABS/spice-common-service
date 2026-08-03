@@ -338,6 +338,10 @@ public final class Constants {
             ROLE_HO,
             ROLE_SUPER_ADMIN
     );
+    // Telecounselor roles — scoped to assigned districts/divisions rather than a health
+    // facility or village; static-data returns geo scope only, no HF/village data.
+    public static final List<String> TELECOUNSELOR_ROLES = List.of(
+            ROLE_TECHNICAL_TELECOUNSELOR, ROLE_NON_TECHNICAL_TELECOUNSELOR);
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
             entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),
