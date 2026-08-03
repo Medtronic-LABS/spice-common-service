@@ -63,6 +63,8 @@ public class UserResponseDTO {
 
     private List<DistrictSummaryDTO> districts;
 
+    private List<DivisionSummaryDTO> divisions;
+
     private Set<Long> healthFacilityIds;
 
     private List<ShasthyaShebikaDTO> shasthyaShebikas;

@@ -321,8 +321,11 @@ public final class Constants {
     public static final String ROLE_DIVISIONAL_MANAGER = "DIVISIONAL_MANAGER";
     public static final String ROLE_HO = "HO";
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
+    public static final String ROLE_TECHNICAL_TELECOUNSELOR = "TECHNICAL_TELECOUNSELOR";
+    public static final String ROLE_NON_TECHNICAL_TELECOUNSELOR = "NON_TECHNICAL_TELECOUNSELOR";
     public static final List<String> MOBILE_APP_ROLES = List.of(
-            ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER,ROLE_NURSE,ROLE_HE,ROLE_CHCP);
+            ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER, ROLE_NURSE, ROLE_HE, ROLE_CHCP,
+            ROLE_TECHNICAL_TELECOUNSELOR, ROLE_NON_TECHNICAL_TELECOUNSELOR);
     // Roles allocated to a chiefdom (upazila) rather than linked to a tenant health facility
     // directly. Add new roles here (not by duplicating the fallback logic) as they're introduced.
     public static final List<String> CHIEFDOM_SCOPED_ROLES = List.of(ROLE_HE);

@@ -88,4 +88,5 @@ public final class TableConstants {
     public static final String TABLE_USER_BRANCH = "user_branch";
     public static final String TABLE_USER_DISTRICT = "user_district";
     public static final String TABLE_USER_CHIEFDOM = "user_chiefdom";
+    public static final String TABLE_USER_DIVISION = "user_division";
 }
