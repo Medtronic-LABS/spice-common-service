@@ -20,6 +20,7 @@ import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenant
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.HealthFacility;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.UserChiefdom;
 import com.mdtlabs.coreplatform.commonservice.common.repository.HealthFacilityRepository;
 import com.mdtlabs.coreplatform.commonservice.common.repository.UserChiefdomRepository;
 
@@ -86,8 +87,11 @@ public class AppTypeConfiguration {
                 .noneMatch(Constants.CHIEFDOM_SCOPED_ROLES::contains)) {
             return List.of();
         }
-        List<Long> chiefdomIds =
-                userChiefdomRepository.findChiefdomIdByUserIdAndIsDeletedFalseAndIsActiveTrue(userDto.getId());
+        List<Long> chiefdomIds = userChiefdomRepository
+                .findByUserIdAndIsDeletedFalseAndIsActiveTrue(userDto.getId())
+                .stream()
+                .map(UserChiefdom::getChiefdomId)
+                .toList();
         if (chiefdomIds.isEmpty()) {
             return List.of();
         }

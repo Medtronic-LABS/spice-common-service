@@ -9,6 +9,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ClinicalWorkflow;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.HealthFacility;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.UserChiefdom;
 import com.mdtlabs.coreplatform.commonservice.common.repository.HealthFacilityRepository;
 import com.mdtlabs.coreplatform.commonservice.common.repository.UserChiefdomRepository;
 import org.aspectj.lang.JoinPoint;
@@ -54,6 +55,12 @@ class AppTypeConfigurationTest {
         HealthFacility facility = new HealthFacility();
         facility.setClinicalWorkflows(List.of(clinicalWorkflow));
         return facility;
+    }
+
+    private UserChiefdom userChiefdom(Long chiefdomId) {
+        UserChiefdom userChiefdom = new UserChiefdom();
+        userChiefdom.setChiefdomId(chiefdomId);
+        return userChiefdom;
     }
 
     @Test
@@ -112,7 +119,7 @@ class AppTypeConfigurationTest {
         userDto.setId(2L);
         userDto.setRoles(List.of(new Role(2L, Constants.ROLE_HE)));
         UserContextHolder.setUserDto(userDto);
-        when(userChiefdomRepository.findChiefdomIdByUserIdAndIsDeletedFalseAndIsActiveTrue(2L))
+        when(userChiefdomRepository.findByUserIdAndIsDeletedFalseAndIsActiveTrue(2L))
                 .thenReturn(List.of());
 
         appTypeConfiguration.validateAspect(joinPoint);
@@ -129,8 +136,8 @@ class AppTypeConfigurationTest {
         userDto.setRoles(List.of(new Role(3L, Constants.ROLE_HE)));
         UserContextHolder.setUserDto(userDto);
         List<Long> chiefdomIds = List.of(100L, 200L);
-        when(userChiefdomRepository.findChiefdomIdByUserIdAndIsDeletedFalseAndIsActiveTrue(3L))
-                .thenReturn(chiefdomIds);
+        when(userChiefdomRepository.findByUserIdAndIsDeletedFalseAndIsActiveTrue(3L))
+                .thenReturn(List.of(userChiefdom(100L), userChiefdom(200L)));
         when(healthFacilityRepository.findByChiefdomIdInAndTypeAndIsDeletedFalseAndIsActiveTrue(
                 chiefdomIds, Constants.UPAZILA_HEALTH_COMPLEX))
                 .thenReturn(List.of(facilityWithAppTypes(APP_TYPE_COMMUNITY)));
