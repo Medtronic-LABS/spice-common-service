@@ -20,4 +20,7 @@ public class UserFhirSummaryDTO {
     private String lastName;
 
     private String roleName;
+
+    /** Role code (e.g. SHASTIYA_KORMI), distinct from {@link #roleName} display label. */
+    private String roleCode;
 }
