@@ -1,19 +1,32 @@
 package com.mdtlabs.coreplatform.commonservice;
 
+import org.apache.hc.client5.http.config.ConnectionConfig;
+import org.apache.hc.client5.http.config.RequestConfig;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.core5.util.TimeValue;
+import org.apache.hc.core5.util.Timeout;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
-
-import java.time.Duration;
 
 /**
  * Configuration class for customizing {@link RestTemplate} instances.
  * <p>
- * This class utilizes Spring's {@link RestTemplateBuilder} to create a {@link RestTemplate} bean
- * with custom connection and read timeouts. These timeouts are configurable via application properties.
- * Additionally, it sets a custom error handler for the {@link RestTemplate}.
+ * Builds a shared {@link RestTemplate} with an explicit Apache HttpClient 5
+ * {@link PoolingHttpClientConnectionManager}. Without this, Spring Boot 3 cannot
+ * auto-detect a pooled factory (httpclient5 is not otherwise on the classpath) and
+ * whichever client wins defaults to a small pool — a latent throttle behind application
+ * concurrency limiters such as fhir-mapper's {@code FHIR_CLIENT_MAX_CONCURRENT_REQUESTS}.
+ * </p>
+ * <p>
+ * Pool size defaults to 80 to match that limiter; override via {@code app.http.pool.*}
+ * (fhir-mapper wires these to the same env vars as the semaphore).
  * </p>
  *
  * @author Nandhakumar
@@ -28,20 +41,58 @@ public class RestTemplateConfig {
     @Value("${app.readTimeOut:30000}")
     private Long readTimeOut;
 
+    /** Total connections across all routes; size to match expected concurrent outbound calls. */
+    @Value("${app.http.pool.max-total:80}")
+    private int poolMaxTotal;
+
+    /** Max connections to a single host (e.g. fhirserver); same as max-total when traffic is one route. */
+    @Value("${app.http.pool.max-per-route:80}")
+    private int poolMaxPerRoute;
+
+    /** Idle connections older than this are evicted by the HttpClient reaper thread. */
+    @Value("${app.http.pool.idle-evict-seconds:30}")
+    private int poolIdleEvictSeconds;
+
     /**
-     * Creates and configures a {@link RestTemplate} bean.
-     * <p>
-     * The method configures the {@link RestTemplate} with custom connection and read timeouts.
-     * It also sets a custom error handler provided by {@link RestTemplateResponseErrorHandler}.
-     * </p>
+     * Pooled Apache HttpClient 5 request factory. Registered as a bean so Spring invokes
+     * {@link HttpComponentsClientHttpRequestFactory#destroy()} and closes the connection manager.
+     */
+    @Bean
+    public ClientHttpRequestFactory clientHttpRequestFactory() {
+        PoolingHttpClientConnectionManager connectionManager = PoolingHttpClientConnectionManagerBuilder.create()
+                .setMaxConnTotal(poolMaxTotal)
+                .setMaxConnPerRoute(poolMaxPerRoute)
+                .setDefaultConnectionConfig(ConnectionConfig.custom()
+                        .setConnectTimeout(Timeout.ofMilliseconds(connectionTimeOut))
+                        .setSocketTimeout(Timeout.ofMilliseconds(readTimeOut))
+                        .build())
+                .build();
+
+        CloseableHttpClient httpClient = HttpClients.custom()
+                .setConnectionManager(connectionManager)
+                .setDefaultRequestConfig(RequestConfig.custom()
+                        .setConnectionRequestTimeout(Timeout.ofMilliseconds(connectionTimeOut))
+                        .setResponseTimeout(Timeout.ofMilliseconds(readTimeOut))
+                        .build())
+                .evictExpiredConnections()
+                .evictIdleConnections(TimeValue.ofSeconds(poolIdleEvictSeconds))
+                .build();
+
+        return new HttpComponentsClientHttpRequestFactory(httpClient);
+    }
+
+    /**
+     * Creates and configures a {@link RestTemplate} bean backed by the pooled request factory.
      *
-     * @param restTemplateResponseErrorHandler Custom error handler for handling REST client errors.
+     * @param clientHttpRequestFactory     Pooled HttpClient 5 request factory.
+     * @param restTemplateResponseErrorHandler Custom error handler for REST client errors.
      * @return Configured {@link RestTemplate} instance.
      */
     @Bean
-    public RestTemplate getRestTemplate(RestTemplateResponseErrorHandler restTemplateResponseErrorHandler) {
-        RestTemplateBuilder restTemplateBuilder = new RestTemplateBuilder().setConnectTimeout(Duration.ofMillis(connectionTimeOut)).setReadTimeout(Duration.ofMillis(readTimeOut))
-                .errorHandler(restTemplateResponseErrorHandler);
-        return restTemplateBuilder.build();
+    public RestTemplate getRestTemplate(ClientHttpRequestFactory clientHttpRequestFactory,
+                                        RestTemplateResponseErrorHandler restTemplateResponseErrorHandler) {
+        RestTemplate restTemplate = new RestTemplate(clientHttpRequestFactory);
+        restTemplate.setErrorHandler(restTemplateResponseErrorHandler);
+        return restTemplate;
     }
 }
