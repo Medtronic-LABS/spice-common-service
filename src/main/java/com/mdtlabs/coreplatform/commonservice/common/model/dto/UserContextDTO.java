@@ -57,6 +57,8 @@ public class UserContextDTO {
 
     private String fhirId;
 
+    private String districtCode;
+
     private Timezone timezone;
 
     private Long cultureId;
