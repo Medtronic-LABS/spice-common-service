@@ -17,6 +17,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
 import lombok.Data;
+import org.hibernate.Hibernate;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.springframework.security.core.GrantedAuthority;
@@ -45,7 +46,7 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 	@Column(name = FieldConstants.ROLE_GROUP_NAME)
 	private String groupName;
 
-	@OneToMany(fetch = FetchType.EAGER)
+	@OneToMany(fetch = FetchType.LAZY)
     @Fetch(FetchMode.SELECT)
     @JoinColumn(name = FieldConstants.ROLE_ID)
 	private List<CountryRole> countryRoles;
@@ -112,7 +113,13 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
     }
 
 	public String getDisplayName() {
-		if (!Objects.isNull(UserContextHolder.getUserDto()) && !Objects.isNull(this.countryRoles) && !this.countryRoles.isEmpty() && Objects.nonNull(UserContextHolder.getUserDto().getCountry())) {
+		// Guard against LazyInitializationException when Role is loaded via User.roles
+		// without an explicit fetch of countryRoles (OSIV may still initialize in-request).
+		if (!Objects.isNull(UserContextHolder.getUserDto())
+				&& Objects.nonNull(UserContextHolder.getUserDto().getCountry())
+				&& Hibernate.isInitialized(this.countryRoles)
+				&& !Objects.isNull(this.countryRoles)
+				&& !this.countryRoles.isEmpty()) {
 			return this.countryRoles.stream().filter(countryRole -> countryRole.getCountryId().equals(UserContextHolder.getUserDto().getCountry().getId())).findFirst().get().getDisplayName();
 		}
 		return this.displayName;

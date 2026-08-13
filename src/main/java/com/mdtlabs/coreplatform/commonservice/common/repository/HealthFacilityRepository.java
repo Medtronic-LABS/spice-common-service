@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.repository;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -19,11 +20,14 @@ public interface HealthFacilityRepository extends JpaRepository<HealthFacility, 
 
     /**
      * Finds a single {@link HealthFacility} entity by tenantId, ensuring it is not deleted and is active.
+     * EntityGraph loads clinicalWorkflows because AppTypeConfiguration reads them after this lookup
+     * and clinicalWorkflows is LAZY.
      *
      * @param tenantId The unique identifier of the tenant.
      * @return The {@link HealthFacility} entity that matches the given criteria, or {@code null} if no such entity
      * exists.
      */
+    @EntityGraph(attributePaths = {"clinicalWorkflows"})
     HealthFacility findByTenantIdAndIsDeletedFalseAndIsActiveTrue(Long tenantId);
 
     /**
@@ -35,6 +39,7 @@ public interface HealthFacilityRepository extends JpaRepository<HealthFacility, 
      * @param type The facility type to match, e.g. {@code Constants.UPAZILA_HEALTH_COMPLEX}.
      * @return Matching, non-deleted, active {@link HealthFacility} entities.
      */
+    @EntityGraph(attributePaths = {"clinicalWorkflows"})
     List<HealthFacility> findByChiefdomIdInAndTypeAndIsDeletedFalseAndIsActiveTrue(List<Long> chiefdomIds,
             String type);
 }
