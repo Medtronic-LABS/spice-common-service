@@ -209,6 +209,16 @@ public final class Constants {
     public static final String ROLE_ID_CLAIM = "roleId";
     public static final String ROLE_NAME_CLAIM = "roleName";
     public static final String HEADER_TENANT_ID = "TenantId";
+    /**
+     * Carries the real target user's own DB user id on JOB_USER-authenticated calls made from
+     * offline-service's async offline-sync consumer (which has no security context of its own to
+     * forward - see offline-service's {@code OfflineSyncServiceImpl.getAccessToken} javadoc),
+     * through spice-service, to fhir-mapper - so fhir-mapper can resolve and use that user's own
+     * FHIR read-partition district instead of falling back to an unscoped cross-partition search
+     * under JOB_USER's own (irrelevant) ambient district. Absent on every other call path; a
+     * strict no-op when missing.
+     */
+    public static final String HEADER_SPICE_USER_ID = "X-Spice-User-Id";
 
     public static final String TENANT_FILTER_NAME = "tenantFilter";
     public static final String TENANT_PARAMETER_NAME = "tenantId";
