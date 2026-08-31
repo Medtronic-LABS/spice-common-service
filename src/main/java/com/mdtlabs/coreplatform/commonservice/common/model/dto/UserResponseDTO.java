@@ -57,6 +57,8 @@ public class UserResponseDTO {
 
     private UserResponseDTO supervisor;
 
+    private UserResponseDTO programOrganizer;
+
     private List<VillageDTO> villages;
 
     private List<ChiefdomSummaryDTO> chiefdoms;

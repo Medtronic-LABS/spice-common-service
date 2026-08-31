@@ -141,6 +141,8 @@ public final class FieldConstants {
     // public static final String WORKFLOW_ID = "workfl"
     public static final String CLINICAL_WORFKLOW_ID = "clinical_workflow_id";
     public static final String SUPERVISOR_ID = "supervisor_id";
+    public static final String SK_ID = "sk_id";
+    public static final String PO_ID = "po_id";
     public static final String SERVICE_NAME = "service_name";
     public static final String REQUEST_DATA = "request_data";
     public static final String REQUEST_TIME = "request_time";

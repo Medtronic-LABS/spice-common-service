@@ -79,6 +79,9 @@ public class UserRequestDTO {
     @JsonAlias("supervisor_id")
     private Long supervisorId;
 
+    @JsonAlias("program_organizer_id")
+    private Long programOrganizerId;
+
     @JsonAlias("insight_user_organization_ids")
     private List<Long> insightUserOrganizationIds;
 
