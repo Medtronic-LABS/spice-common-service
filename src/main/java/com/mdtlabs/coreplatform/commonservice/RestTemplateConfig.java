@@ -1,5 +1,8 @@
 package com.mdtlabs.coreplatform.commonservice;
 
+import java.util.List;
+
+import org.apache.commons.lang3.StringUtils;
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -12,8 +15,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
+
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
 
 /**
  * Configuration class for customizing {@link RestTemplate} instances.
@@ -82,17 +89,40 @@ public class RestTemplateConfig {
     }
 
     /**
+     * Attaches {@link Constants#HEADER_INTERNAL_ASSERTION} - when {@link InternalAssertionContextHolder}
+     * has been set for the current thread - onto every outbound call made through the shared
+     * {@link RestTemplate}, so a downstream service (e.g. fhirserver, reached from fhir-mapper's
+     * {@code RestApiUtil}) can authenticate the request via {@code AuthenticationFilter}'s
+     * internal-assertion fast path instead of round-tripping to auth-service for a full token
+     * validation on every call. Mirrors the Feign-side {@code internalAssertionHeaderInterceptor}
+     * beans; absent on every call path that never set the holder, a strict no-op then.
+     */
+    @Bean
+    public ClientHttpRequestInterceptor internalAssertionHeaderInterceptor() {
+        return (request, body, execution) -> {
+            String internalAssertion = InternalAssertionContextHolder.get();
+            if (StringUtils.isNotBlank(internalAssertion)) {
+                request.getHeaders().add(Constants.HEADER_INTERNAL_ASSERTION, internalAssertion);
+            }
+            return execution.execute(request, body);
+        };
+    }
+
+    /**
      * Creates and configures a {@link RestTemplate} bean backed by the pooled request factory.
      *
      * @param clientHttpRequestFactory     Pooled HttpClient 5 request factory.
      * @param restTemplateResponseErrorHandler Custom error handler for REST client errors.
+     * @param internalAssertionHeaderInterceptor Forwards the internal-assertion header (see above).
      * @return Configured {@link RestTemplate} instance.
      */
     @Bean
     public RestTemplate getRestTemplate(ClientHttpRequestFactory clientHttpRequestFactory,
-                                        RestTemplateResponseErrorHandler restTemplateResponseErrorHandler) {
+                                        RestTemplateResponseErrorHandler restTemplateResponseErrorHandler,
+                                        ClientHttpRequestInterceptor internalAssertionHeaderInterceptor) {
         RestTemplate restTemplate = new RestTemplate(clientHttpRequestFactory);
         restTemplate.setErrorHandler(restTemplateResponseErrorHandler);
+        restTemplate.setInterceptors(List.of(internalAssertionHeaderInterceptor));
         return restTemplate;
     }
 }

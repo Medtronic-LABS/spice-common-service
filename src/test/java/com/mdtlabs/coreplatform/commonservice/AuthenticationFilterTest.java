@@ -1,33 +1,212 @@
 package com.mdtlabs.coreplatform.commonservice;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
+import org.springframework.data.redis.core.HashOperations;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
 
-@ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+import com.mdtlabs.coreplatform.commonservice.apiinterface.AuthServiceApiInterface;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
+import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
+import com.mdtlabs.coreplatform.commonservice.common.security.InternalAssertionService;
+
 class AuthenticationFilterTest {
 
-    @InjectMocks
+    private AuthServiceApiInterface authServiceApiInterface;
+    private RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate;
+    private RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate;
+    private ApiRolePermissionRepository apiRolePermissionRepository;
+    private InternalAssertionService internalAssertionService;
     private AuthenticationFilter authenticationFilter;
+
+    @SuppressWarnings("unchecked")
+    @BeforeEach
+    void setUp() {
+        authServiceApiInterface = mock(AuthServiceApiInterface.class);
+        redisApiPermissionTemplate = mock(RedisTemplate.class);
+        redisOpenUriTemplate = mock(RedisTemplate.class);
+        apiRolePermissionRepository = mock(ApiRolePermissionRepository.class);
+        internalAssertionService = mock(InternalAssertionService.class);
+        authenticationFilter = new AuthenticationFilter(authServiceApiInterface, redisApiPermissionTemplate,
+                redisOpenUriTemplate, apiRolePermissionRepository, internalAssertionService);
+
+        // Empty API-permission cache -> falls through to the DB, stubbed empty too; every request
+        // that isn't otherwise a bypass will fail isValidRoleExist unless the user itself bypasses.
+        HashOperations<String, String, Map<String, Map<String, List<String>>>> apiPermissionHashOps = mock(HashOperations.class);
+        doReturn(apiPermissionHashOps).when(redisApiPermissionTemplate).opsForHash();
+        when(apiPermissionHashOps.entries(Constants.API_PERMISSION_KEY)).thenReturn(new HashMap<>());
+        when(apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(anyString(), anyString()))
+                .thenReturn(List.<ApiRolePermission>of());
+
+        // Empty open-URI cache by default; individual tests override for the OPEN_URI-bypass case.
+        HashOperations<String, String, Map<String, List<String>>> openUriHashOps = mock(HashOperations.class);
+        doReturn(openUriHashOps).when(redisOpenUriTemplate).opsForHash();
+        when(openUriHashOps.entries(Constants.OPEN_URI_KEY)).thenReturn(new HashMap<>());
+
+        // Simulate a reused Tomcat thread carrying over stale context from a previous request -
+        // the exact leak scenario the mandatory clear() fix guards against.
+        InternalAssertionContextHolder.set("stale-assertion-from-a-previous-request");
+        UserContextDTO staleUserFromPreviousRequest = new UserContextDTO();
+        staleUserFromPreviousRequest.setUsername("stale.user.from.a.previous.request");
+        UserContextHolder.setUserDto(staleUserFromPreviousRequest);
+    }
+
+    @org.junit.jupiter.api.AfterEach
+    void tearDown() {
+        InternalAssertionContextHolder.clear();
+        UserContextHolder.clear();
+    }
+
+    @Test
+    void internalAssertionHolder_isClearedOnOpenUriBypass() throws ServletException, IOException {
+        HashOperations<String, String, Map<String, List<String>>> openUriHashOps = redisOpenUriTemplate.opsForHash();
+        Map<String, List<String>> methodMap = Map.of("GET", List.of("/public-endpoint"));
+        when(openUriHashOps.entries(Constants.OPEN_URI_KEY)).thenReturn(Map.of(authenticationFilter.getServiceName(), methodMap));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/public-endpoint");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    @Test
+    void internalAssertionHolder_isClearedAfterSuccessfulInternalAssertionAuth() throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    @Test
+    void internalAssertionHolder_isClearedWhenRoleCheckFailsAfterInternalAssertionAuth() {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("plain.user");
+        userContextDTO.setIsJobUser(false);
+        userContextDTO.setIsSuperUser(false);
+        userContextDTO.setRoles(List.of());
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        assertThrows(Exception.class, () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    @Test
+    void fallsBackToFullValidation_whenInternalAssertionHeaderMissing() throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenReturn(new ContextsDTO(userContextDTO, null));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader("Authorization", "Bearer some-external-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        verify(internalAssertionService, never()).verify(anyString());
+        verify(authServiceApiInterface).validateToken("Bearer some-external-token", null, null);
+        assertNull(InternalAssertionContextHolder.get());
+        assertNotNull(UserContextHolder.getUserDto());
+        assertEquals("job.user", UserContextHolder.getUserDto().getUsername());
+    }
+
+    @Test
+    void fallsBackToFullValidation_whenInternalAssertionHeaderInvalidOrExpired() throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("expired-or-invalid-assertion")).thenReturn(Optional.empty());
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenReturn(new ContextsDTO(userContextDTO, null));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "expired-or-invalid-assertion");
+        request.addHeader("Authorization", "Bearer some-external-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        verify(internalAssertionService).verify("expired-or-invalid-assertion");
+        verify(authServiceApiInterface).validateToken("Bearer some-external-token", null, null);
+        assertNull(InternalAssertionContextHolder.get());
+        assertNotNull(UserContextHolder.getUserDto());
+        assertEquals("job.user", UserContextHolder.getUserDto().getUsername());
+    }
+
+    @Test
+    void userContextHolder_isPopulatedAfterSuccessfulInternalAssertionAuth() throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        assertNotNull(UserContextHolder.getUserDto());
+        assertEquals("job.user", UserContextHolder.getUserDto().getUsername());
+    }
 
     @Test
     void doLogApi() throws ServletException, IOException {

@@ -220,6 +220,17 @@ public final class Constants {
      */
     public static final String HEADER_SPICE_USER_ID = "X-Spice-User-Id";
 
+    /**
+     * Carries a short-lived, auth-service-signed assertion standing in for the caller's already-
+     * validated {@code UserContextDTO}, letting a receiving service skip re-validating with
+     * auth-service on the next hop. Nothing sends this header yet - see
+     * {@code InternalAssertionService} - so its presence is currently always absent in production
+     * traffic and every service falls back to the existing full-validate path.
+     */
+    public static final String HEADER_INTERNAL_ASSERTION = "X-Internal-Assertion";
+
+    public static final String INTERNAL_ASSERTION_SUBJECT = "Internal_Assertion";
+
     public static final String TENANT_FILTER_NAME = "tenantFilter";
     public static final String TENANT_PARAMETER_NAME = "tenantId";
     public static final String TENANT_PARAMETER_TYPE = "int";

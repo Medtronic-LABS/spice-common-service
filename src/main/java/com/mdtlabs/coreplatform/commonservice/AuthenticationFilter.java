@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
@@ -45,6 +46,7 @@ import org.springframework.web.util.ContentCachingResponseWrapper;
 import com.mdtlabs.coreplatform.commonservice.apiinterface.AuthServiceApiInterface;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.CustomDateSerializer;
+import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserTenantsContextHolder;
@@ -56,6 +58,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
 import com.mdtlabs.coreplatform.commonservice.common.repository.ApiRolePermissionRepository;
+import com.mdtlabs.coreplatform.commonservice.common.security.InternalAssertionService;
 
 /**
  * <p>
@@ -74,6 +77,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     private final RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate;
 
     private final ApiRolePermissionRepository apiRolePermissionRepository;
+
+    private final InternalAssertionService internalAssertionService;
 
     @Setter
     @Getter
@@ -94,11 +99,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     org.apache.logging.log4j.Logger log = LogManager.getLogger(AuthenticationFilter.class);
 
-    public AuthenticationFilter(AuthServiceApiInterface authServiceApiInterface, RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate, RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate, ApiRolePermissionRepository apiRolePermissionRepository) {
+    public AuthenticationFilter(AuthServiceApiInterface authServiceApiInterface, RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate, RedisTemplate<String, Map<String, List<String>>> redisOpenUriTemplate, ApiRolePermissionRepository apiRolePermissionRepository, InternalAssertionService internalAssertionService) {
         this.authServiceApiInterface = authServiceApiInterface;
         this.redisApiPermissionTemplate = redisApiPermissionTemplate;
         this.redisOpenUriTemplate = redisOpenUriTemplate;
         this.apiRolePermissionRepository = apiRolePermissionRepository;
+        this.internalAssertionService = internalAssertionService;
     }
 
     /**
@@ -175,6 +181,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     private void authenticateAndProceed(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain,
             String requestUri) throws ServletException, IOException {
         log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
+        String internalAssertion = request.getHeader(Constants.HEADER_INTERNAL_ASSERTION);
+        Optional<UserContextDTO> assertedUser = StringUtils.isNotBlank(internalAssertion)
+                ? internalAssertionService.verify(internalAssertion) : Optional.empty();
+        if (assertedUser.isPresent()) {
+            authenticateViaInternalAssertion(assertedUser.get(), internalAssertion, request, response, filterChain, requestUri);
+            return;
+        }
+
         String token;
         String client = request.getHeader(Constants.HEADER_CLIENT);
         ResponseCookie cookie = null;
@@ -194,6 +208,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         try {
             ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
             setAuthenticationInSecurityContext(userContexts, tenantId);
+            InternalAssertionContextHolder.set(userContexts.getInternalAssertion());
             boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
             if (!isExist) {
                 throw new Validation(20001);
@@ -207,6 +222,37 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         } catch (Exception e) {
             Logger.logError(e);
             throw new Validation(20001);
+        } finally {
+            InternalAssertionContextHolder.clear();
+        }
+    }
+
+    /**
+     * <p>
+     * Fast path taken when the inbound request already carries a valid {@code X-Internal-Assertion}:
+     * skips the {@code authServiceApiInterface.validateToken()} round-trip to auth-service entirely,
+     * but still runs the existing local {@link #isValidRoleExist} check. Reached whenever an
+     * upstream hop's {@code FeignConfig} (or {@code RestTemplateConfig}) forwards the header.
+     * </p>
+     */
+    private void authenticateViaInternalAssertion(UserContextDTO userDto, String internalAssertion, HttpServletRequest request,
+            HttpServletResponse response, FilterChain filterChain, String requestUri) throws ServletException, IOException {
+        String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
+        try {
+            setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
+            InternalAssertionContextHolder.set(internalAssertion);
+            boolean isExist = isValidRoleExist(userDto, request);
+            if (!isExist) {
+                throw new Validation(20001);
+            }
+            log.info("AuthenticationFilter: Authentication successful via internal assertion for request: {} {}, User: {}",
+                    request.getMethod(), requestUri, userDto.getUsername());
+            doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
+        } catch (Exception e) {
+            Logger.logError(e);
+            throw new Validation(20001);
+        } finally {
+            InternalAssertionContextHolder.clear();
         }
     }
 
@@ -577,7 +623,11 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
         SecurityContextHolder.getContext().setAuthentication(auth);
-        filterChain.doFilter(request, response);
+        try {
+            filterChain.doFilter(request, response);
+        } finally {
+            InternalAssertionContextHolder.clear();
+        }
     }
 
     /**
