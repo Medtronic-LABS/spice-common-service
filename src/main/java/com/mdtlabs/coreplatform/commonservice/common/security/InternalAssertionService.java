@@ -113,7 +113,7 @@ public class InternalAssertionService {
 
     /**
      * <p>
-     * Verifies the ES256 signature, expiry (~60s TTL) and clock-skew allowance (~5s) of
+     * Verifies the ES256 signature, expiry (~300s TTL) and clock-skew allowance (~5s) of
      * {@code assertion}, then reconstructs the full {@link UserContextDTO} it carries.
      * </p>
      *

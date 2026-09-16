@@ -239,6 +239,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             HttpServletResponse response, FilterChain filterChain, String requestUri) throws ServletException, IOException {
         String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
         try {
+            adoptInboundBearerTokenIfPresent(userDto, request);
             setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
             InternalAssertionContextHolder.set(internalAssertion);
             boolean isExist = isValidRoleExist(userDto, request);
@@ -253,6 +254,33 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             throw new Validation(20001);
         } finally {
             InternalAssertionContextHolder.clear();
+        }
+    }
+
+    /**
+     * <p>
+     * The internal assertion's own signed claims never carry a real bearer token - only a
+     * non-sensitive placeholder ({@code InternalAssertionService}'s minters swap it in before
+     * signing, since the assertion is signed but not encrypted and a live token embedded there
+     * would leak to every downstream hop for the assertion's TTL). But the caller that forwarded
+     * this assertion may have independently also forwarded its own still-valid bearer token as a
+     * genuine {@code Authorization} header on this very request - synchronous callers such as
+     * offline-service's {@code resolveDownstreamAuthToken} already do this so the real user's own
+     * FHIR-partition scoping is preserved downstream. Adopting that real token here - instead of
+     * leaving {@code userDto}'s placeholder in place - means that if this service's own outbound
+     * calls later carry an assertion that has since expired, the receiving hop's bearer-validation
+     * fallback gets a real, still-valid token instead of a placeholder that can never parse as a
+     * JWE.
+     * </p>
+     */
+    private static void adoptInboundBearerTokenIfPresent(UserContextDTO userDto, HttpServletRequest request) {
+        String inboundAuthorization = request.getHeader(HttpHeaders.AUTHORIZATION);
+        if (StringUtils.isBlank(inboundAuthorization) || !inboundAuthorization.startsWith(Constants.BEARER)) {
+            return;
+        }
+        String rawToken = inboundAuthorization.substring(Constants.BEARER.length());
+        if (StringUtils.isNotBlank(rawToken)) {
+            userDto.setAuthorization(rawToken);
         }
     }
 

@@ -209,6 +209,45 @@ class AuthenticationFilterTest {
     }
 
     @Test
+    void internalAssertionAuth_adoptsGenuineInboundBearerToken_whenPresent() throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("plain.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setAuthorization("internal-assertion-placeholder");
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        request.addHeader("Authorization", "Bearer real-live-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        assertEquals("real-live-token", UserContextHolder.getUserDto().getAuthorization());
+    }
+
+    @Test
+    void internalAssertionAuth_keepsPlaceholderAuthorization_whenNoBearerHeaderPresent() throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("plain.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setAuthorization("internal-assertion-placeholder");
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        assertEquals("internal-assertion-placeholder", UserContextHolder.getUserDto().getAuthorization());
+    }
+
+    @Test
     void doLogApi() throws ServletException, IOException {
         //given
         ContentCachingRequestWrapper requestWrapper = getContentCachingRequestWrapper();
