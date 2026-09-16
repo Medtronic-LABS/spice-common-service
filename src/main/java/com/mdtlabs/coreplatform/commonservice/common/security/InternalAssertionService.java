@@ -45,7 +45,7 @@ import jakarta.annotation.PostConstruct;
 @Component
 public class InternalAssertionService {
 
-    private static final long TTL_SECONDS = 60;
+    private static final long TTL_SECONDS = 300;
     private static final long CLOCK_SKEW_SECONDS = 5;
 
     @Value("${app.internal-assertion-private-key:}")
