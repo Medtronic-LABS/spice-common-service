@@ -45,7 +45,7 @@ import jakarta.annotation.PostConstruct;
 @Component
 public class InternalAssertionService {
 
-    private static final long TTL_SECONDS = 300;
+    private static final long TTL_SECONDS = 60;
     private static final long CLOCK_SKEW_SECONDS = 5;
 
     @Value("${app.internal-assertion-private-key:}")
@@ -113,7 +113,7 @@ public class InternalAssertionService {
 
     /**
      * <p>
-     * Verifies the ES256 signature, expiry (~300s TTL) and clock-skew allowance (~5s) of
+     * Verifies the ES256 signature, expiry (~60s TTL) and clock-skew allowance (~5s) of
      * {@code assertion}, then reconstructs the full {@link UserContextDTO} it carries.
      * </p>
      *

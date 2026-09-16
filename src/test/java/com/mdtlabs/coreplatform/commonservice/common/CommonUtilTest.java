@@ -187,6 +187,49 @@ class CommonUtilTest {
     }
 
     @Test
+    void getAuthTokenReturnsNullForInternalAssertionPlaceholder() {
+        //given - context established via the X-Internal-Assertion fast path, so authorization
+        //holds only the placeholder and there is no real bearer token to forward
+        userContextHolder = mockStatic(UserContextHolder.class);
+        UserContextDTO userDTO = new UserContextDTO();
+        userDTO.setAuthorization(Constants.INTERNAL_ASSERTION_AUTH_PLACEHOLDER);
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+
+        //then - must not produce "Bearer internal-assertion", which auth-service cannot parse
+        String response = commonUtil.getAuthToken();
+        Assertions.assertNull(response);
+        userContextHolder.close();
+    }
+
+    @Test
+    void getAuthTokenReturnsNullForBlankAuthorization() {
+        //given
+        userContextHolder = mockStatic(UserContextHolder.class);
+        UserContextDTO userDTO = new UserContextDTO();
+        userDTO.setAuthorization(null);
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+
+        //then - previously produced the literal string "Bearer null"
+        String response = commonUtil.getAuthToken();
+        Assertions.assertNull(response);
+        userContextHolder.close();
+    }
+
+    @Test
+    void getAuthTokenReturnsBearerPrefixedRealToken() {
+        //given
+        userContextHolder = mockStatic(UserContextHolder.class);
+        UserContextDTO userDTO = new UserContextDTO();
+        userDTO.setAuthorization("eyJhbGciOiJSU0EtT0FFUCJ9.abc.def.ghi.jkl");
+        userContextHolder.when(UserContextHolder::getUserDto).thenReturn(userDTO);
+
+        //then
+        String response = commonUtil.getAuthToken();
+        Assertions.assertEquals(Constants.BEARER + "eyJhbGciOiJSU0EtT0FFUCJ9.abc.def.ghi.jkl", response);
+        userContextHolder.close();
+    }
+
+    @Test
     void getAuthCookie() {
         //given
         userContextHolder = mockStatic(UserContextHolder.class);

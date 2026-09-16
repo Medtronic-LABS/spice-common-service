@@ -253,6 +253,53 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * <p>
+     * Unwraps {@link java.util.concurrent.CompletionException} (and
+     * {@link java.util.concurrent.ExecutionException}) so a failure raised inside a
+     * {@link java.util.concurrent.CompletableFuture} is classified by its <em>cause</em> rather
+     * than by the wrapper.
+     * </p>
+     *
+     * <p>
+     * Without this, an authentication failure on a parallel path was reported as a 500: the cause
+     * was a 400/401 from auth-service, but {@code CompletionException} matched only the catch-all
+     * {@code Exception} handler below. The same failure on a synchronous path correctly produced a
+     * 401, so identical faults surfaced with different statuses purely according to whether the
+     * call happened to be fanned out - which made the underlying defect much harder to read from
+     * the logs. Re-dispatching on the cause makes the two paths agree.
+     * </p>
+     *
+     * @param exception the completion/execution wrapper thrown out of a future
+     * @return the ErrorMessage the cause itself would have produced
+     */
+    @ExceptionHandler(value = {java.util.concurrent.CompletionException.class,
+            java.util.concurrent.ExecutionException.class})
+    @ResponseBody
+    public ResponseEntity<ErrorMessage> completionExceptionHandler(Exception exception) {
+        Throwable cause = exception.getCause();
+        if (cause instanceof UnauthorizedException unauthorizedException) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(handleUnauthorizedException(unauthorizedException));
+        }
+        if (cause instanceof Unauthorized || cause instanceof FeignException.Unauthorized) {
+            Logger.logError(StringUtil.constructString(cause.getClass().getName(),
+                    ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(resolver.resolveError(HttpStatus.UNAUTHORIZED, cause.getMessage()));
+        }
+        if (cause instanceof BadRequestException badRequestException) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(handleBadRequest(badRequestException));
+        }
+        if (cause instanceof Exception causeException) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(exceptionHandler(causeException));
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(exceptionHandler(exception));
+    }
+
+    /**
+     * <p>
      * The above function is a Java exception handler that logs and returns an error message for any
      * exception that occurs.
      * </p>

@@ -265,10 +265,33 @@ public class CommonUtil {
      * To get the user auth token
      * </p>
      *
-     * @return String
+     * <p>
+     * Returns {@code null} when the context holds no real bearer token to forward -
+     * {@code UserContextDTO.authorization} being blank, or holding only
+     * {@link Constants#INTERNAL_ASSERTION_AUTH_PLACEHOLDER}. On the
+     * {@code X-Internal-Assertion} fast path the filter normally swaps the placeholder for the
+     * caller's real inbound bearer token
+     * ({@code AuthenticationFilter.adoptInboundBearerTokenIfPresent}), so this guard is the
+     * backstop for the case where the caller forwarded an assertion and no bearer.
+     * Forwarding the placeholder produced
+     * {@code Authorization: Bearer internal-assertion}, which is non-blank and correctly prefixed,
+     * so it slipped past every caller-side guard and reached auth-service, where
+     * {@code EncryptedJWT.parse("internal-assertion")} failed with "Missing part delimiters" - a
+     * 400 that surfaced as a 401 at a filter or a 500 inside async code. Callers on this path do
+     * not need a bearer: the assertion itself is forwarded by each service's
+     * {@code FeignConfig}/{@code RestTemplateConfig} interceptor and authenticates the next hop.
+     * </p>
+     *
+     * @return the {@code Bearer }-prefixed token, or {@code null} when the context holds only the
+     *         internal-assertion placeholder (or no authorization at all)
      */
     public static String getAuthToken() {
-        return Constants.BEARER + UserContextHolder.getUserDto().getAuthorization();
+        String authorization = UserContextHolder.getUserDto().getAuthorization();
+        if (StringUtils.isBlank(authorization)
+                || Constants.INTERNAL_ASSERTION_AUTH_PLACEHOLDER.equals(authorization)) {
+            return null;
+        }
+        return Constants.BEARER + authorization;
     }
 
     /**
