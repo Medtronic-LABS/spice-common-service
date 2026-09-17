@@ -231,6 +231,24 @@ public final class Constants {
 
     public static final String INTERNAL_ASSERTION_SUBJECT = "Internal_Assertion";
 
+    /**
+     * Stand-in value auth-service writes into {@code UserContextDTO.authorization} when minting an
+     * {@code X-Internal-Assertion}, so the caller's live bearer token is never embedded in the
+     * assertion's signed (but unencrypted) claims.
+     *
+     * <p>
+     * It is deliberately NOT a token, so it must never be forwarded in an {@code Authorization}
+     * header - it cannot parse as a JWE and auth-service rejects it with 400. A hop authenticated
+     * via the assertion fast path normally replaces it with the caller's real bearer token (see
+     * {@code AuthenticationFilter.adoptInboundBearerTokenIfPresent}), so in practice the
+     * placeholder only survives when the caller forwarded an assertion and no bearer at all. The
+     * guards in {@code CommonUtil.getAuthToken()} and {@code RestApiUtil.buildHeaders} cover that
+     * remaining case. Lives here (not in auth-service) because every service has to be able to
+     * recognise it.
+     * </p>
+     */
+    public static final String INTERNAL_ASSERTION_AUTH_PLACEHOLDER = "internal-assertion";
+
     public static final String TENANT_FILTER_NAME = "tenantFilter";
     public static final String TENANT_PARAMETER_NAME = "tenantId";
     public static final String TENANT_PARAMETER_TYPE = "int";
