@@ -11,6 +11,8 @@ import jakarta.persistence.Table;
 import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 import lombok.Data;
 import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -40,7 +42,7 @@ public class ClinicalWorkflow extends BaseEntity {
     @Column(name = FieldConstants.DISPLAY_ORDER)
     private Long displayOrder;
 
-    @Type(value = JsonBinaryType.class)
+	@JdbcTypeCode(SqlTypes.JSON)
 	@Column(name = FieldConstants.CONDITIONS, columnDefinition = "jsonb")
 	private List<Map<String, Object>> conditions;
 

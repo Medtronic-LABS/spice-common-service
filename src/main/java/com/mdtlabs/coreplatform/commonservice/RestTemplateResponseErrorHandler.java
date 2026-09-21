@@ -4,9 +4,11 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.net.URI;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.ResponseErrorHandler;
@@ -59,11 +61,12 @@ public class RestTemplateResponseErrorHandler implements ResponseErrorHandler {
      * @throws IOException If an input or output exception occurs.
      */
     @Override
-    public void handleError(ClientHttpResponse clientHttpResponse) throws IOException {
+    public void handleError(URI url, HttpMethod method, ClientHttpResponse clientHttpResponse) throws IOException {
         HttpStatus statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
         String errorMessage = extractErrorMessage(clientHttpResponse);
-        if (clientHttpResponse != null)
-            statusCode = (HttpStatus) clientHttpResponse.getStatusCode();
+        if (clientHttpResponse != null) {
+            statusCode = HttpStatus.valueOf(clientHttpResponse.getStatusCode().value());
+        }
 
         switch (statusCode) {
             case CONFLICT:
@@ -79,7 +82,7 @@ public class RestTemplateResponseErrorHandler implements ResponseErrorHandler {
      * Extracts the error message from the client HTTP response.
      * <p>
      * This method reads the response body and concatenates it into a single string to be used
-     * as the error message in the exceptions thrown by {@link #handleError(ClientHttpResponse)}.
+     * as the error message in the exceptions thrown by the error handler.
      * </p>
      *
      * @param clientHttpResponse The client HTTP response from which to extract the error message.

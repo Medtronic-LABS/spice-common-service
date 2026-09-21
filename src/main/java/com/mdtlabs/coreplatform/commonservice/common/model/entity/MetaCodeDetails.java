@@ -11,9 +11,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 import lombok.Data;
-import org.hibernate.annotations.Type;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -39,7 +39,7 @@ public class MetaCodeDetails extends BaseEntity implements Serializable {
     @Column(name = FieldConstants.NAME)
     private String name;
 
-    @Type(value = JsonBinaryType.class)
+	@JdbcTypeCode(SqlTypes.JSON)
 	@Column(name = FieldConstants.CODES, columnDefinition = "jsonb")
     private List<Code> codes; 
 
@@ -64,4 +64,3 @@ public class MetaCodeDetails extends BaseEntity implements Serializable {
     } 
 
 }
-
