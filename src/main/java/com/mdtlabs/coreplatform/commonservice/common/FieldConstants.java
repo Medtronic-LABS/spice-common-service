@@ -55,6 +55,16 @@ public final class FieldConstants {
     public static final String RESPONSE_DATA = "response_data";
     public static final String METHOD_NAME = "method_name";
     public static final String SYNC_MODE = "sync_mode";
+    /**
+     * Object-storage key for a blob (S3 or GCS). Column name remains {@code s3_key} for existing
+     * rows; the constant is cloud-provider-neutral.
+     */
+    public static final String CLOUD_BUCKET_KEY = "s3_key";
+    public static final String GENERATED_AT = "generated_at";
+    public static final String LAST_FULL_REBUILD_AT = "last_full_rebuild_at";
+    public static final String VILLAGE_IDS_HASH = "village_ids_hash";
+    public static final String ROLE_NAME = "role_name";
+    public static final String COLLECTION = "collection";
     public static final String NOTIFIABLE_CONDITIONS = "notifiable_conditions";
     public static final String CHW_ID = "chw_id";
     public static final String PEER_SUPERVISOR_ID = "peer_supervisor_id";

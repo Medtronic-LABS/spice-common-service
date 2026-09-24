@@ -65,6 +65,7 @@ public final class TableConstants {
     public static final String DOSAGE_FREQUENCY = "dosage_frequency";
     public static final String TABLE_COUNTRY_ROLE = "country_role";
     public static final String TABLE_OFFLINE_SYNC_LOG = "offline_sync_log";
+    public static final String TABLE_PRE_SYNC_FILE = "pre_sync_file";
     public static final String TABLE_USER_PREFERENCES = "user_preferences";
     public static final String TABLE_WGS_DATA = "wgs_data";
     public static final String DEACTIVATED_HEALTHFACILITY_USERS = "deactivated_healthfacility_users";
