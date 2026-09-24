@@ -231,6 +231,9 @@ public final class FieldConstants {
     public static final String SHASTHYA_SHEBIKA_ID = "shasthya_shebika_id";
     public static final String SUB_VILLAGE_ID = "sub_village_id";
     public static final String SS_SUB_VILLAGE_ID = "ss_sub_village_id";
+    public static final String EFFECTIVE_FROM = "effective_from";
+    public static final String EFFECTIVE_TO = "effective_to";
+    public static final String DELETED_AT = "deleted_at";
 
     // Branch, user_branch, user_district (Phase 1: Branch/AM/DM)
     public static final String BRANCH_ID = "branch_id";

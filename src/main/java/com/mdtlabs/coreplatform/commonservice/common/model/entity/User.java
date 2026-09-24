@@ -25,6 +25,7 @@ import lombok.Data;
 import org.hibernate.annotations.ColumnTransformer;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
+import org.hibernate.annotations.SQLJoinTableRestriction;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -135,12 +136,41 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
             @JoinColumn(name = FieldConstants.ROLE_ID) })
     private Set<Role> roles = new HashSet<>();
 
+    /**
+     * <p>
+     * A plain bag with no {@code @OrderColumn}: any change to this collection - including
+     * re-setting it to the same village ids, e.g. {@code activateAdmin} - makes Hibernate delete
+     * and re-insert the whole {@code user_village} join-table row set rather than diff it.
+     * {@code user_village}'s {@code BEFORE DELETE} trigger closes each deleted row with an
+     * {@code effective_to} timestamp before it goes, so history is preserved as closed rows - but
+     * every re-inserted row (including villages that didn't actually change) gets a fresh
+     * {@code effective_from = CURRENT_TIMESTAMP}, losing its original start date. This is a known
+     * limitation (UHIS-2538): a full fix means mapping {@code user_village} as its own entity
+     * (like {@link UserBranch}) so changes can be diffed and only the villages that actually
+     * changed get a new row.
+     * </p>
+     */
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Fetch(FetchMode.SELECT)
+    @SQLJoinTableRestriction("is_active = true AND is_deleted = false")
     @JoinTable(name = TableConstants.TABLE_USER_VILLAGE, joinColumns = {
         @JoinColumn(name = FieldConstants.USER_ID) }, inverseJoinColumns = {
             @JoinColumn(name = FieldConstants.VILLAGE_ID) })
     private List<Village> villages = new ArrayList<>();
+
+    /**
+     * <p>
+     * Write-only, request-scoped, and never persisted (see {@code @Transient}): a way to pass an
+     * explicitly-requested village effective-from date into {@code UserServiceImpl}'s create/
+     * activate paths without changing their method signatures. Not populated when a {@link User}
+     * is loaded from the database, not visible to any consumer other than whichever request set
+     * it, and only honoured on user creation or {@code activateAdmin} - not on the general update
+     * path. New code that needs this value should prefer passing it as an explicit method
+     * argument instead of relying on it being set here.
+     * </p>
+     */
+    @Transient
+    private Date villageEffectiveFrom;
 
     @Column(name = FieldConstants.COMMUNITY_UNIT_ID)
     private Long communityUnitId;

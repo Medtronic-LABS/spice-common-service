@@ -409,6 +409,13 @@ public final class Constants {
     public static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
     public static final String ROLE_SUPER_USER = "SUPER_USER";
     public static final String ROLE_JOB_USER = "JOB_USER";
+    /**
+     * Grants a {@link #ROLE_JOB_USER} caller access to the migration-only assertion-minting
+     * endpoint ({@code POST /migration-assertion/{targetUserId}}), which can mint a session for
+     * any user id - including an inactive one - without that user going through {@code /session}.
+     * See UHIS-2542.
+     */
+    public static final String ROLE_MIGRATION_IMPERSONATOR = "MIGRATION_IMPERSONATOR";
     public static final String ROLE_REPORT_SUPER_ADMIN = "REPORT_SUPER_ADMIN";
     public static final String CFR_DISTRICT_ADMIN = "CFR_DISTRICT_ADMIN";
     public static final String CFR_HEALTH_FACILITY_ADMIN = "CFR_HEALTH_FACILITY_ADMIN";

@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -117,5 +118,30 @@ public class UserRequestDTO {
 
     @JsonAlias("branch_ids")
     private List<Long> branchIds;
+
+    /**
+     * <p>
+     * Defaults to {@code TRUE}, not {@code null}: {@code User.isActive} is a primitive
+     * {@code boolean}, and ModelMapper writes a null {@code Boolean} source straight through as
+     * {@code false} rather than leaving the destination at its own default - confirmed against
+     * modelmapper 3.2.0. A request that omits this field must still create/update an active user,
+     * so the DTO's own default has to be non-null. Callers that go through
+     * {@code OrganizationServiceImpl.mapUser} are unaffected either way (it already reads this
+     * field with an explicit null-safe check), but {@code createSuperAdmin}/{@code
+     * updateSuperAdmin} map straight through ModelMapper and would otherwise silently deactivate
+     * the user on any request that doesn't set {@code isActive} explicitly.
+     * </p>
+     */
+    @JsonAlias("is_active")
+    private Boolean isActive = Boolean.TRUE;
+
+    /**
+     * <p>
+     * Expected as ISO-8601 with an explicit offset (or epoch millis) - a date-only value like
+     * {@code "2026-01-01"} is parsed as UTC midnight by Jackson, which is 06:00 in Bangladesh.
+     * </p>
+     */
+    @JsonAlias("effective_from")
+    private Date effectiveFrom;
 
 }

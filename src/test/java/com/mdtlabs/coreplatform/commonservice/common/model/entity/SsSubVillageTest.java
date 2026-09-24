@@ -48,5 +48,22 @@ class SsSubVillageTest {
         // Verify serialVersionUID is set (inherited from TenantBaseEntity)
         assertNotNull(ssSubVillage);
     }
+
+    @Test
+    void testEffectiveFromDefaultsToNonNull() {
+        // effective_from is NOT NULL at the DB level; a caller that constructs a new
+        // SsSubVillage() without explicitly setting it (as some admin-service call sites once
+        // did) must still not violate that constraint.
+        SsSubVillage ssSubVillage = new SsSubVillage();
+        assertNotNull(ssSubVillage.getEffectiveFrom());
+    }
+
+    @Test
+    void testExplicitEffectiveFromOverridesDefault() {
+        java.util.Date historical = new java.util.Date(0L);
+        SsSubVillage ssSubVillage = new SsSubVillage();
+        ssSubVillage.setEffectiveFrom(historical);
+        assertEquals(historical, ssSubVillage.getEffectiveFrom());
+    }
 }
 

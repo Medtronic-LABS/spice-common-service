@@ -1,11 +1,16 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
-import com.mdtlabs.coreplatform.commonservice.common.ErrorConstants;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import java.util.Date;
 import java.util.List;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
+import com.fasterxml.jackson.annotation.JsonAlias;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import com.mdtlabs.coreplatform.commonservice.common.ErrorConstants;
 
 /**
  * <p>
@@ -33,5 +38,14 @@ public class ShasthyaShebikaAssignmentDTO {
 
     /** When non-null, sets SS active flag (used on update). */
     private Boolean isActive;
-}
 
+    /**
+     * Expected as ISO-8601 with an explicit offset (or epoch millis) - a date-only value like
+     * {@code "2026-01-01"} is parsed as UTC midnight by Jackson, which is 06:00 in Bangladesh.
+     */
+    @JsonAlias("effective_from")
+    private Date effectiveFrom;
+
+    @JsonAlias("effective_to")
+    private Date effectiveTo;
+}
