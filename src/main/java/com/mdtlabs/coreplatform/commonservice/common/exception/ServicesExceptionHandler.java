@@ -10,11 +10,11 @@ import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletResponse;
 
 import feign.FeignException;
+import org.apache.catalina.connector.ClientAbortException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.json.JSONObject;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpHeaders;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -25,16 +25,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.client.HttpClientErrorException.Unauthorized;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 import com.mdtlabs.coreplatform.commonservice.common.util.StringUtil;
 
-
-import feign.FeignException;
-import jakarta.annotation.PostConstruct;
-import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * <p>
@@ -280,7 +275,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(handleUnauthorizedException(unauthorizedException));
         }
-        if (cause instanceof Unauthorized || cause instanceof FeignException.Unauthorized) {
+        if (cause instanceof FeignException.Unauthorized) {
             Logger.logError(StringUtil.constructString(cause.getClass().getName(),
                     ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
@@ -318,6 +313,25 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
                 getErrorStackString(exception)));
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
+    }
+
+    /**
+     * <p>
+     * The caller (a Feign client on another service, e.g. offline-service's bounded-retry fan-out)
+     * gave up and closed its connection before this request finished writing its response - normal
+     * behavior under a short client-side timeout, not an application error. Logged at INFO with just
+     * the message, and no response body is attempted: the socket is already gone, so falling through
+     * to {@link #exceptionHandler(Exception)} would both mislabel this as ERROR-with-stack-trace and
+     * trigger a second, uncatchable write failure on the same dead connection (surfacing as Tomcat's
+     * own "Servlet.service() ... threw exception" log line).
+     * </p>
+     *
+     * @param exception The client-abort exception thrown while writing the response.
+     */
+    @ExceptionHandler(value = ClientAbortException.class)
+    public void handleClientAbortException(ClientAbortException exception) {
+        Logger.logInfo(StringUtil.constructString("Client closed the connection before the response could be sent: ",
+                exception.getMessage()));
     }
 
     /**
