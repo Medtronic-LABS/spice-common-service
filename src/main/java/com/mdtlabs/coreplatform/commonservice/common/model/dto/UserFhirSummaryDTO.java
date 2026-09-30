@@ -13,6 +13,9 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserFhirSummaryDTO {
 
+    /** Internal (admin/user-service) numeric user id, distinct from {@link #fhirId}. */
+    private Long id;
+
     private String fhirId;
 
     private String firstName;
