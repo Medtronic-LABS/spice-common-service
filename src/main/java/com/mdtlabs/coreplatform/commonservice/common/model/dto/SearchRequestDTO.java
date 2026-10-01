@@ -129,6 +129,8 @@ public class SearchRequestDTO extends PaginateDTO {
 
 	private List<String> healthFacilityTypes;
 
+	private List<Long> divisionIds;
+
 	private List<Long> districtIds;
 
 	private List<Long> chiefdomIds;
