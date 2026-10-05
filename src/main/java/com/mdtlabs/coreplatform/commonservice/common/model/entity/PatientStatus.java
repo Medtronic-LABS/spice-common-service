@@ -6,6 +6,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.List;
  * @author Denisha J created on Mar 06, 2025
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_PATIENT_STATUS)
 public class PatientStatus extends BaseEntity {

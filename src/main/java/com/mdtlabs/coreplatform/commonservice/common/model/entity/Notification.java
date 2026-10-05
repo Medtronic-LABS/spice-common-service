@@ -4,6 +4,7 @@ import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,6 +20,7 @@ import java.io.Serializable;
  */
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Table(name = TableConstants.TABLE_NOTIFICATION)
 public class Notification extends BaseEntity implements Serializable {
 

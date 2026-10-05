@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
@@ -29,6 +30,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * @author Divya created on Jul 15, 2024
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_COMMUNITY_UNIT)
 @NoArgsConstructor

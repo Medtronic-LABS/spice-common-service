@@ -90,9 +90,8 @@ class SubVillageDTOTest {
         try {
             obj.getClass().getDeclaredField(fieldName);
             return true;
-        } catch (NoSuchFieldException e) {
+        } catch (NoSuchFieldException _) {
             return false;
         }
     }
 }
-

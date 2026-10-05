@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -19,6 +20,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * @author Tamilarasi Shanmugasundaram created on Nov 2026
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_DEVICE_DETAILS)
 public class DeviceDetails extends BaseEntity {

@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.Date;
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.Set;
  * @author Nandhakumar Karthikeyan created on July 09, 2024
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 public class FilterRequestDTO extends PaginateDTO{
 
     private Set<Long> userIds;

@@ -8,12 +8,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * Session bookkeeping that holds live auth tokens; deliberately excluded from audit (UHIS-1526).
  */
 @RestrictAudit
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = "user_token")
 public class UserToken extends BaseEntity implements Serializable {

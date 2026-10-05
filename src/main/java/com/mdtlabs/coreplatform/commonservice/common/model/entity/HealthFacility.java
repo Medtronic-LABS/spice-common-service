@@ -14,6 +14,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -25,6 +26,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * </p>
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_HEALTH_FACILITY)
 public class HealthFacility extends TenantBaseEntity {

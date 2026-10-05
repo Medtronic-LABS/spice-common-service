@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 
@@ -25,6 +26,7 @@ import java.util.Set;
  * @author Karthick M Created on Jul 13, 2024.
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_PROGRAM)
 public class Program extends TenantBaseEntity {

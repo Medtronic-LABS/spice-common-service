@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -18,6 +19,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  */
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Table(name = TableConstants.TABLE_VILLAGE)
 @NoArgsConstructor
 public class Village extends BaseEntity {

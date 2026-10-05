@@ -12,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * <p>
@@ -21,6 +22,7 @@ import lombok.Data;
  * @author Prabu created on Oct 10 2022
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_API_ROLE_PERMISSION)
 public class ApiRolePermission extends BaseEntity {

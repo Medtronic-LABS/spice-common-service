@@ -267,7 +267,7 @@ public class DateUtil {
                 date = df.parse(dateStr);
                 date = new Date(date.getTime() - Calendar.getInstance().getTimeZone().getOffset(date.getTime()));
             }
-        } catch (ParseException ex) {
+        } catch (ParseException _) {
             return null;
         }
         return date;

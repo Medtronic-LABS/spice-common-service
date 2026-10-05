@@ -124,7 +124,7 @@ public class CommonUtil {
         try {
             int scale = (int) Math.pow(10, precision);
             return (double) Math.round(value * scale) / scale;
-        } catch (Exception ex) {
+        } catch (Exception _) {
             return value;
         }
     }

@@ -7,6 +7,7 @@ import jakarta.persistence.Table;
 
 import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -25,6 +26,7 @@ import java.util.Map;
  * @author Karthick
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_COUNTRY)
 @NoArgsConstructor

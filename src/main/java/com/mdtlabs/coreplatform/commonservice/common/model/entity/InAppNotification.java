@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.Type;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -18,6 +19,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * @author Dhanalakshmi M Created on April 02, 2025.
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_INAPPNOTIFICATION)
 public class InAppNotification extends BaseEntity {

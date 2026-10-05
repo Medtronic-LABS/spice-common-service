@@ -10,6 +10,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -23,6 +24,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.enumeration.PatientTr
  * @author Tamilarasi Shanmugasundaram A created on Oct 07, 2024
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_PATIENT_TRANSFER)
 public class PatientTransfer extends TenantBaseEntity {

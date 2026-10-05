@@ -173,7 +173,8 @@ public class TestDataProvider {
     public static MockMultipartFile getMockedSignatureFile() {
         return new MockMultipartFile(
                 "signatureFiles",
-                "signature.jpeg",
+                // convertMultipartFileToFile writes to the original filename, so keep it under target/
+                "target/signature.jpeg",
                 "text/plain",
                 "Sample Signature Data".getBytes()
         );

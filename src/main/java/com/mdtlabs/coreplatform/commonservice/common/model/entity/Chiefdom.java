@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -19,6 +20,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 @Entity
 @Table(name = TableConstants.TABLE_CHIEFDOM)
 @Data
+@EqualsAndHashCode(callSuper = false)
 @NoArgsConstructor
 public class Chiefdom extends TenantBaseEntity {
 

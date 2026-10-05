@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -24,6 +25,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * @author Karthick M created On 05 Mar 2024
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_META_CODE_DETAILS)
 public class MetaCodeDetails extends BaseEntity implements Serializable {

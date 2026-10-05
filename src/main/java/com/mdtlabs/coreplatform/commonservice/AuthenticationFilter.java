@@ -453,7 +453,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 if (logInfo) {
                     Stream.of(contentString.split(Constants.SPLIT_CONTENT)).forEach(line -> log.info("{}", line));
                 }
-            } catch (UnsupportedEncodingException e) {
+            } catch (UnsupportedEncodingException _) {
                 log.info("{} [{} bytes content]", prefix, content.length);
             }
         } else {

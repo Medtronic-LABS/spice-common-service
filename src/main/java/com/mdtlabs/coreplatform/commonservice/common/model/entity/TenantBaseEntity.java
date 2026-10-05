@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.Filter;
 import org.hibernate.annotations.FilterDef;
 import org.hibernate.annotations.ParamDef;
@@ -23,6 +24,7 @@ import jakarta.persistence.MappedSuperclass;
  * @author Vignesh created on July 30 2022
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @MappedSuperclass
 @FilterDef(name = Constants.TENANT_FILTER_NAME,
         parameters = @ParamDef(name = Constants.TENANT_PARAMETER_NAME, type = Long.class),

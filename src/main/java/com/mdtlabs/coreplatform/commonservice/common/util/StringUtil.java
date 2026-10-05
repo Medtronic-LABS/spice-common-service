@@ -61,7 +61,7 @@ public class StringUtil {
 				df = new SimpleDateFormat(formatStr);
 				dateStr = df.format(date);
 			}
-		} catch (Exception ex) {
+		} catch (Exception _) {
 			return null;
 		}
 		return dateStr;
@@ -83,7 +83,7 @@ public class StringUtil {
 				df = new SimpleDateFormat(formatStr);
 				formattedDate = df.parse(date);
 			}
-		} catch (Exception ex) {
+		} catch (Exception _) {
 			return null;
 		}
 		return getDateString(formattedDate, formatStr);

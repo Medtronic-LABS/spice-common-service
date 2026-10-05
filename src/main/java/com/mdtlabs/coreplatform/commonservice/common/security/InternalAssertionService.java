@@ -137,7 +137,7 @@ public class InternalAssertionService {
             Object rawUserData = claims.getClaim(Constants.USER_DATA);
             UserContextDTO userContextDTO = new ObjectMapper().convertValue(rawUserData, UserContextDTO.class);
             return Optional.of(userContextDTO);
-        } catch (ParseException | JOSEException | IllegalArgumentException exception) {
+        } catch (ParseException | JOSEException | IllegalArgumentException _) {
             return Optional.empty();
         }
     }

@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -19,6 +20,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_OUTBOUND_SMS)
 public class OutBoundSMS extends BaseEntity implements Serializable {

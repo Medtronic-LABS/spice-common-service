@@ -10,6 +10,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import com.mdtlabs.coreplatform.commonservice.common.ErrorConstants;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -23,6 +24,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * @author Divya S created on Oct 18, 2024
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_DESIGNATION)
 public class Designation extends BaseEntity implements Serializable {

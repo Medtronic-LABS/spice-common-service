@@ -46,7 +46,7 @@ public class GenericController<T extends BaseEntity> {
 	public ResponseEntity<Object> save(@RequestBody T entity) {
 		try {
 			return new ResponseEntity<>(genericService.save(entity), HttpStatus.OK);
-		} catch (Exception e) {
+		} catch (Exception _) {
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
@@ -63,7 +63,7 @@ public class GenericController<T extends BaseEntity> {
 	public ResponseEntity<List<T>> findAll() {
 		try {
 			return new ResponseEntity<>(genericService.findAll(), HttpStatus.OK);
-		} catch (Exception e) {
+		} catch (Exception _) {
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
@@ -86,7 +86,7 @@ public class GenericController<T extends BaseEntity> {
 			} else {
 				return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 			}
-		} catch (Exception e) {
+		} catch (Exception _) {
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}

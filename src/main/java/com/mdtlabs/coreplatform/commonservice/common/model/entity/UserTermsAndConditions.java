@@ -6,6 +6,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import com.mdtlabs.coreplatform.commonservice.common.ErrorConstants;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -20,6 +21,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
  * @author Divya S created on Oct 22, 2024
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_USER_TERMS_AND_CONDITION)
 public class UserTermsAndConditions extends BaseEntity {

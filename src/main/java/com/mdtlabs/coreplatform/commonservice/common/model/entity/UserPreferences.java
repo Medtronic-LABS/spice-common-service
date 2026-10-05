@@ -10,6 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.Type;
 
 /**
@@ -19,6 +20,7 @@ import org.hibernate.annotations.Type;
  */
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Table(name = TableConstants.TABLE_USER_PREFERENCES)
 public class UserPreferences extends BaseEntity {
 

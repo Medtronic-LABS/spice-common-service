@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * This is entity class for country role.
@@ -14,6 +15,7 @@ import lombok.Data;
  * @author Karthick M created on May 29 2024.
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_COUNTRY_ROLE)
 public class CountryRole extends BaseEntity {

@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * This is entity class for country customization.
@@ -14,6 +15,7 @@ import lombok.Data;
  * @author Karthick M Created on Jul 13, 2024.
  */
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Entity
 @Table(name = TableConstants.TABLE_COUNTRY_CUSTOMIZATION)
 public class CountryCustomization extends TenantBaseEntity {

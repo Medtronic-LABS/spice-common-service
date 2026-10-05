@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -22,6 +23,7 @@ import java.util.Date;
 import java.util.List;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Table(name = TableConstants.TABLE_SMS_TEMPLATE)
 @Entity
 public class SMSTemplate extends BaseEntity {

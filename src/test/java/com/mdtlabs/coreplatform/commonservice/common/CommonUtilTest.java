@@ -38,7 +38,7 @@ class CommonUtilTest {
     @Test
     void isNotNull() {
         //then
-        Boolean response = commonUtil.isNotNull(null);
+        Boolean response = commonUtil.isNotNull((Object[]) null);
         assertNotNull(response);
         Assertions.assertFalse(response);
 
