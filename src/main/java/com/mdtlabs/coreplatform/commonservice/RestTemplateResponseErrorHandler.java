@@ -62,11 +62,8 @@ public class RestTemplateResponseErrorHandler implements ResponseErrorHandler {
      */
     @Override
     public void handleError(URI url, HttpMethod method, ClientHttpResponse clientHttpResponse) throws IOException {
-        HttpStatus statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
         String errorMessage = extractErrorMessage(clientHttpResponse);
-        if (clientHttpResponse != null) {
-            statusCode = HttpStatus.valueOf(clientHttpResponse.getStatusCode().value());
-        }
+        HttpStatus statusCode = HttpStatus.valueOf(clientHttpResponse.getStatusCode().value());
 
         switch (statusCode) {
             case CONFLICT:

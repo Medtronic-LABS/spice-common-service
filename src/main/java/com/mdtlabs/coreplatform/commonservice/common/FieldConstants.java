@@ -114,6 +114,10 @@ public final class FieldConstants {
     public static final String SUITE_ACCESS = "suite_access";
     public static final String GENDER = "gender";
     public static final String ENTITY_ID = "entity_id";
+    public static final String CHANGED_BY = "changed_by";
+    public static final String CHANGED_AT = "changed_at";
+    public static final String CHANGES = "changes";
+    public static final String CHANGESET_ID = "changeset_id";
     public static final String DISPLAY_NAME = "display_name";
     public static final String IS_DELETED = "is_deleted";
     public static final String ENCOUNTER_ID = "encounter_id";

@@ -3,7 +3,7 @@ package com.mdtlabs.coreplatform.commonservice.common.audit;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Audit;
-import com.mdtlabs.coreplatform.commonservice.common.repository.AuditLogRepository;
+import com.mdtlabs.coreplatform.commonservice.common.repository.AuditRepository;
 import org.hibernate.event.spi.PostDeleteEvent;
 import org.hibernate.event.spi.PostDeleteEventListener;
 import org.hibernate.event.spi.PostInsertEvent;
@@ -29,11 +29,11 @@ import java.util.Objects;
 @Configuration
 public class AuditListener implements PostInsertEventListener, PostUpdateEventListener, PostDeleteEventListener {
 
-    private final AuditLogRepository auditLogRepository;
+    private final AuditRepository auditRepository;
 
     @Autowired
-    public AuditListener(AuditLogRepository auditLogRepository) {
-        this.auditLogRepository = auditLogRepository;
+    public AuditListener(AuditRepository auditRepository) {
+        this.auditRepository = auditRepository;
     }
 
     @Override
@@ -55,7 +55,7 @@ public class AuditListener implements PostInsertEventListener, PostUpdateEventLi
 
                     }
                 }
-                auditLogRepository.saveAll(auditListToBeSaved);
+                auditRepository.saveAll(auditListToBeSaved);
                 auditListToBeSaved.clear();
             }
         } catch (Exception e) {
@@ -86,7 +86,7 @@ public class AuditListener implements PostInsertEventListener, PostUpdateEventLi
                     }
                 }
                 if (!auditListToBeSaved.isEmpty()) {
-                    auditLogRepository.saveAll(auditListToBeSaved);
+                    auditRepository.saveAll(auditListToBeSaved);
                     auditListToBeSaved.clear();
                 }
             }

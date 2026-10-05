@@ -262,7 +262,7 @@ class AuthenticationFilterTest {
     }
 
     private ContentCachingRequestWrapper getContentCachingRequestWrapper() {
-        return new ContentCachingRequestWrapper(new MockHttpServletRequest());
+        return new ContentCachingRequestWrapper(new MockHttpServletRequest(), 1024);
     }
 
     private ContentCachingResponseWrapper getContentCachingResponseWrapper() {

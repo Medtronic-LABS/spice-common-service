@@ -3,11 +3,16 @@ package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 import java.io.Serializable;
 import java.util.Date;
 
+import com.mdtlabs.coreplatform.commonservice.common.audit.RestrictAudit;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+/**
+ * Session bookkeeping that holds live auth tokens; deliberately excluded from audit (UHIS-1526).
+ */
+@RestrictAudit
 @Data
 @Entity
 @Table(name = "user_token")

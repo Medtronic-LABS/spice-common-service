@@ -192,6 +192,7 @@ public final class Constants {
     public static final String API_ROLES_MAP_CLEARED = "api permission map cleared";
     public static final String CREATE = "create";
     public static final String UPDATE = "update";
+    public static final String DELETE = "delete";
     public static final String UPDATED_AT = "updatedAt";
     public static final String TOKENS = "tokens";
     public static final String IS_ACTIVE = "isActive";

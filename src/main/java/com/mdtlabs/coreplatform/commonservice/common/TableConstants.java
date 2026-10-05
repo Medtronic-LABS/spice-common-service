@@ -33,6 +33,7 @@ public final class TableConstants {
     public static final String TABLE_CHIEFDOM = "chiefdom";
     public static final String TABLE_EMAIL_TEMPLATE_VALUE = "email_template_value";
     public static final String TABLE_AUDIT = "audit";
+    public static final String TABLE_AUDIT_LOG = "audit_log";
     public static final String TABLE_CLINICAL_WORKFLOW = "clinical_workflow";
     public static final String TABLE_RED_RISK_NOTIFICATION = "red_risk_notification";
     public static final String TABLE_REPORT_PRIVILEGES = "report_privileges";

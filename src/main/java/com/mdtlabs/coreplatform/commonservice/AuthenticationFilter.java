@@ -70,6 +70,9 @@ import com.mdtlabs.coreplatform.commonservice.common.security.InternalAssertionS
 @Component
 public class AuthenticationFilter extends OncePerRequestFilter {
 
+    /** Upper bound on the request body cached for logging; larger bodies are still passed through, just not fully cached. */
+    private static final int REQUEST_CACHE_LIMIT_BYTES = 1024 * 1024;
+
     private final AuthServiceApiInterface authServiceApiInterface;
 
     private final RedisTemplate<String, Map<String, Map<String, List<String>>>> redisApiPermissionTemplate;
@@ -812,7 +815,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         if (request instanceof ContentCachingRequestWrapper contentCachingRequestWrapper) {
             return contentCachingRequestWrapper;
         }
-        return new ContentCachingRequestWrapper(request);
+        return new ContentCachingRequestWrapper(request, REQUEST_CACHE_LIMIT_BYTES);
     }
 
     /**
