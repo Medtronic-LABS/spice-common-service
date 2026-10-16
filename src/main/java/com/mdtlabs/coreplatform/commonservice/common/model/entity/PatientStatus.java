@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
+import com.mdtlabs.coreplatform.commonservice.common.audit.RestrictAudit;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,8 +17,14 @@ import java.util.List;
  * This class is an Entity for patient status which contains necessary fields.
  * </p>
  *
+ * <p>
+ * Workflow-state projection of FHIR encounters that churns on every visit; deliberately excluded
+ * from audit as clinical history lives in FHIR (UHIS-2977).
+ * </p>
+ *
  * @author Denisha J created on Mar 06, 2025
  */
+@RestrictAudit
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Entity
