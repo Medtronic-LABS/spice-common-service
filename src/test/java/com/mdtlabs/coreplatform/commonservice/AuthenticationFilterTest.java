@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -21,6 +23,7 @@ import static org.mockito.Mockito.when;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import org.apache.catalina.connector.ClientAbortException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.redis.core.HashOperations;
@@ -35,6 +38,7 @@ import com.mdtlabs.coreplatform.commonservice.apiinterface.AuthServiceApiInterfa
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
@@ -259,6 +263,107 @@ class AuthenticationFilterTest {
         assertNotNull(getContentCachingRequestWrapper().getRequest());
         assertNotNull(getContentCachingResponseWrapper().getResponse());
         assertNotNull(filterChain);
+    }
+
+    @Test
+    void doLogApi_endsTheRequestNormally_whenTheClientDisconnectsDuringTheChain() {
+        ContentCachingRequestWrapper requestWrapper = getContentCachingRequestWrapper();
+        ContentCachingResponseWrapper responseWrapper = getContentCachingResponseWrapper();
+        FilterChain filterChain = (req, res) -> {
+            throw new ClientAbortException(new IOException("Connection reset by peer"));
+        };
+
+        assertDoesNotThrow(() -> authenticationFilter.doLogApi(requestWrapper, responseWrapper, filterChain));
+    }
+
+    @Test
+    void doLogApi_endsTheRequestNormally_whenTheClientDisconnectsWhileTheBodyIsCopied() {
+        ContentCachingRequestWrapper requestWrapper = getContentCachingRequestWrapper();
+        ContentCachingResponseWrapper responseWrapper = new ContentCachingResponseWrapper(new MockHttpServletResponse()) {
+            @Override
+            public void copyBodyToResponse() throws IOException {
+                throw new ClientAbortException(new IOException("Connection reset by peer"));
+            }
+        };
+
+        FilterChain filterChain = new MockFilterChain();
+
+        assertDoesNotThrow(() -> authenticationFilter.doLogApi(requestWrapper, responseWrapper, filterChain));
+    }
+
+    @Test
+    void doLogApi_propagatesADownstreamFailureUnchanged() {
+        ContentCachingRequestWrapper requestWrapper = getContentCachingRequestWrapper();
+        ContentCachingResponseWrapper responseWrapper = getContentCachingResponseWrapper();
+        ServletException downstream = new ServletException("the controller failed");
+        FilterChain filterChain = (req, res) -> {
+            throw downstream;
+        };
+
+        assertSame(downstream, assertThrows(ServletException.class,
+                () -> authenticationFilter.doLogApi(requestWrapper, responseWrapper, filterChain)));
+    }
+
+    /**
+     * UHIS-2990: while the admin-service Shasthya Shebika lookup hung for 133-300 s, the web app gave up first, so
+     * writing the finished response threw {@link ClientAbortException}. The filter used to catch that together with
+     * the authentication work and rethrow {@code Validation(20001)} "Dont have a permission", which APM recorded as
+     * a 5xx even though the request itself had succeeded.
+     */
+    @Test
+    void clientDisconnect_isNotReportedAsAnAuthenticationFailure() {
+        stubSuccessfulJobUserValidation();
+        MockHttpServletRequest request = authenticatedRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = (req, res) -> {
+            throw new ClientAbortException(new IOException("Connection reset by peer"));
+        };
+
+        assertDoesNotThrow(() -> authenticationFilter.doFilterInternal(request, response, filterChain));
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    @Test
+    void downstreamFailure_isNotRelabelledAsAnAuthenticationFailure() {
+        stubSuccessfulJobUserValidation();
+        MockHttpServletRequest request = authenticatedRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        IllegalStateException downstream = new IllegalStateException("the controller failed");
+        FilterChain filterChain = (req, res) -> {
+            throw downstream;
+        };
+
+        assertSame(downstream, assertThrows(IllegalStateException.class,
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain)));
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    @Test
+    void aGenuineAuthenticationFailureIsStillReportedAsOne() {
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenThrow(new IllegalStateException("auth-service rejected the token"));
+        MockHttpServletRequest request = authenticatedRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        assertThrows(Validation.class,
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    private void stubSuccessfulJobUserValidation() {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenReturn(new ContextsDTO(userContextDTO, null));
+    }
+
+    private MockHttpServletRequest authenticatedRequest() {
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/user/details/79");
+        request.addHeader("Authorization", "Bearer some-external-token");
+        return request;
     }
 
     private ContentCachingRequestWrapper getContentCachingRequestWrapper() {

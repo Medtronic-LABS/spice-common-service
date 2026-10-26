@@ -22,6 +22,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.catalina.connector.ClientAbortException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.json.JSONArray;
@@ -209,22 +210,24 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         }
         String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
         try {
-            ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
-            setAuthenticationInSecurityContext(userContexts, tenantId);
-            InternalAssertionContextHolder.set(userContexts.getInternalAssertion());
-            boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
-            if (!isExist) {
+            try {
+                ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
+                setAuthenticationInSecurityContext(userContexts, tenantId);
+                InternalAssertionContextHolder.set(userContexts.getInternalAssertion());
+                boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
+                if (!isExist) {
+                    throw new Validation(20001);
+                }
+                if (Objects.nonNull(cookie)) {
+                    setCookie(token, response);
+                }
+                log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(),
+                        requestUri, userContexts.getUserDetail().getUsername());
+            } catch (Exception e) {
+                Logger.logError(e);
                 throw new Validation(20001);
             }
-            if (Objects.nonNull(cookie)) {
-                setCookie(token, response);
-            }
-            log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(),
-                    requestUri, userContexts.getUserDetail().getUsername());
             doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
-        } catch (Exception e) {
-            Logger.logError(e);
-            throw new Validation(20001);
         } finally {
             InternalAssertionContextHolder.clear();
         }
@@ -242,19 +245,21 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             HttpServletResponse response, FilterChain filterChain, String requestUri) throws ServletException, IOException {
         String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
         try {
-            adoptInboundBearerTokenIfPresent(userDto, request);
-            setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
-            InternalAssertionContextHolder.set(internalAssertion);
-            boolean isExist = isValidRoleExist(userDto, request);
-            if (!isExist) {
+            try {
+                adoptInboundBearerTokenIfPresent(userDto, request);
+                setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
+                InternalAssertionContextHolder.set(internalAssertion);
+                boolean isExist = isValidRoleExist(userDto, request);
+                if (!isExist) {
+                    throw new Validation(20001);
+                }
+                log.info("AuthenticationFilter: Authentication successful via internal assertion for request: {} {}, User: {}",
+                        request.getMethod(), requestUri, userDto.getUsername());
+            } catch (Exception e) {
+                Logger.logError(e);
                 throw new Validation(20001);
             }
-            log.info("AuthenticationFilter: Authentication successful via internal assertion for request: {} {}, User: {}",
-                    request.getMethod(), requestUri, userDto.getUsername());
             doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
-        } catch (Exception e) {
-            Logger.logError(e);
-            throw new Validation(20001);
         } finally {
             InternalAssertionContextHolder.clear();
         }
@@ -351,10 +356,35 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         try {
 //            beforeRequest(request, response);
             filterChain.doFilter(request, response);
+        } catch (ClientAbortException _) {
+            logClientDisconnect(request);
         } finally {
 //            afterRequest(request, response);
-            response.copyBodyToResponse();
+            try {
+                response.copyBodyToResponse();
+            } catch (ClientAbortException _) {
+                logClientDisconnect(request);
+            }
         }
+    }
+
+    /**
+     * <p>
+     * Records that the caller closed the connection before its response could be written, and lets the request end
+     * normally instead of failing it.
+     * </p>
+     * <p>
+     * A slow upstream makes this happen: while {@code /shasthya-shebika/by-shasthya-kormi-id} hung for 133-300 s
+     * against a dead admin-service backend, the web app gave up first, so {@code copyBodyToResponse()} wrote to a
+     * socket that was already closed (UHIS-2990). The server had done its work and the status was already settled,
+     * there is simply nobody left to send it to, so this must not be reported as a server error.
+     * </p>
+     *
+     * @param request {@link ContentCachingRequestWrapper} the request whose caller disconnected
+     */
+    private void logClientDisconnect(ContentCachingRequestWrapper request) {
+        log.info("AuthenticationFilter: client disconnected before the response for {} {} could be written",
+                request.getMethod(), request.getRequestURI());
     }
 
     /**
