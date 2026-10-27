@@ -16,7 +16,7 @@ class AuditColumnDenylistTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"createdAt", "updatedAt", "createdBy", "updatedBy", "lastLoggedIn",
-            "password", "authToken", "forgetPasswordToken", "forgetPasswordShortToken"})
+            "password", "passwordHash", "authToken", "forgetPasswordToken", "forgetPasswordShortToken"})
     void deniesNoiseAndCredentialFields(String property) {
         assertTrue(AuditColumnDenylist.isDenied(property));
     }

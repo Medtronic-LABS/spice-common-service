@@ -8,6 +8,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -23,7 +25,9 @@ import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import org.hibernate.annotations.ColumnTransformer;
+import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.hibernate.annotations.SQLJoinTableRestriction;
@@ -39,6 +43,7 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Entity
+@DynamicUpdate
 @Table(name = TableConstants.TABLE_USER)
 public class User extends TenantBaseEntity implements Serializable, UserDetails {
 
@@ -72,7 +77,15 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
         + Constants.CORE_PLATFORM + "'"
         + ")", write = "public.pgp_sym_encrypt(?, " + "'" + Constants.CORE_PLATFORM + "'" + ")")
     @Column(name = FieldConstants.PASSWORD, columnDefinition  = "bytea")
+    @ToString.Exclude
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+
+    @Column(name = "password_hash", columnDefinition = "text")
+    @JsonIgnore
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private String passwordHash;
 
     @Column(name = FieldConstants.COUNTRY_CODE)
     private String countryCode;

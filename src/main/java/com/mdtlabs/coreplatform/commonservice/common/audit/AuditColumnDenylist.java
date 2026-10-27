@@ -24,6 +24,7 @@ public final class AuditColumnDenylist {
             "lastLoggedIn",
             // Credentials and tokens must never be copied into the audit trail.
             "password",
+            "passwordHash",
             "authToken",
             "forgetPasswordToken",
             "forgetPasswordShortToken"
