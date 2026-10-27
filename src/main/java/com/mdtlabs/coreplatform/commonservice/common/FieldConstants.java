@@ -106,6 +106,7 @@ public final class FieldConstants {
     public static final String FORM_DATA = "form_data";
     public static final String IS_PROCESSED = "is_processed";
     public static final String RETRY_ATTEMPTS = "retry_attempts";
+    public static final String MANUAL_RETRY_COUNT = "manual_retry_count";
     public static final String FORM_NAME = "form_name";
     public static final String TO = "\"to\"";
     public static final String CC = "cc";
