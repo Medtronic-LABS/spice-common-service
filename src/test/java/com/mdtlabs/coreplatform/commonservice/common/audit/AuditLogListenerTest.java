@@ -8,7 +8,10 @@ import org.hibernate.event.spi.EventSource;
 import org.hibernate.event.spi.PostDeleteEvent;
 import org.hibernate.event.spi.PostInsertEvent;
 import org.hibernate.event.spi.PostUpdateEvent;
+import org.hibernate.engine.spi.SessionFactoryImplementor;
 import org.hibernate.persister.entity.EntityPersister;
+import org.hibernate.proxy.HibernateProxy;
+import org.hibernate.proxy.LazyInitializer;
 import org.hibernate.type.Type;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -16,7 +19,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import jakarta.persistence.PersistenceUnitUtil;
+
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
 import java.util.Date;
+import java.util.IdentityHashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -332,6 +340,157 @@ class AuditLogListenerTest {
         AuditLog saved = captureSaved();
         assertTrue(saved.getChanges().containsKey("name"));
         assertFalse(saved.getChanges().containsKey("roles"));
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Association identifiers (UHIS-1526 follow-up, finding 1): related records must be stored
+    // as their id, never as a class-name placeholder such as "Country" or "Culture".
+    // ---------------------------------------------------------------------------------------
+
+    /** A JDK proxy, so the handler also intercepts the interface's default methods. */
+    private static <T> T jdkProxy(Class<T> type, InvocationHandler handler) {
+        return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler));
+    }
+
+    /** An uninitialized lazy proxy: it carries its identifier and nothing else. */
+    private static Object lazyProxyWithId(Object identifier) {
+        LazyInitializer initializer = jdkProxy(LazyInitializer.class, (proxy, method, args) ->
+                method.getName().endsWith("Identifier") ? identifier : null);
+        return new HibernateProxy() {
+            @Override
+            public Object writeReplace() {
+                return this;
+            }
+
+            @Override
+            public LazyInitializer getHibernateLazyInitializer() {
+                return initializer;
+            }
+        };
+    }
+
+    /**
+     * A stand-in session. A JDK proxy, not a Mockito mock: ByteBuddy cannot subclass EventSource
+     * under Hibernate 6.6. {@code getContextEntityIdentifier} answers from {@code contextIds},
+     * and the factory's {@code PersistenceUnitUtil} answers from {@code detachedIds} - mirroring
+     * Hibernate, which throws when asked for the id of something it cannot map.
+     */
+    private static EventSource sessionResolving(Map<Object, Object> contextIds, Map<Object, Object> detachedIds) {
+        PersistenceUnitUtil persistenceUnitUtil = jdkProxy(PersistenceUnitUtil.class, (proxy, method, args) -> {
+            if (!"getIdentifier".equals(method.getName())) {
+                return null;
+            }
+            Object identifier = detachedIds.get(args[0]);
+            if (identifier == null) {
+                throw new IllegalArgumentException("not a mapped entity");
+            }
+            return identifier;
+        });
+        SessionFactoryImplementor factory = jdkProxy(SessionFactoryImplementor.class, (proxy, method, args) ->
+                "getPersistenceUnitUtil".equals(method.getName()) ? persistenceUnitUtil : null);
+        return jdkProxy(EventSource.class, (proxy, method, args) -> switch (method.getName()) {
+            case "getContextEntityIdentifier" -> contextIds.get(args[0]);
+            case "getFactory" -> factory;
+            default -> null;
+        });
+    }
+
+    private static Map<Object, Object> identityMap(Object key, Object value) {
+        Map<Object, Object> map = new IdentityHashMap<>();
+        map.put(key, value);
+        return map;
+    }
+
+    private static EntityPersister persisterWithAssociation(String propertyName) {
+        Type entityType = mock(Type.class);
+        when(entityType.isEntityType()).thenReturn(true);
+        EntityPersister persister = mock(EntityPersister.class);
+        when(persister.getPropertyNames()).thenReturn(new String[]{propertyName});
+        when(persister.getPropertyTypes()).thenReturn(new Type[]{entityType});
+        return persister;
+    }
+
+    @Test
+    void detachedAssociationStubIsResolvedToItsIdentifier() {
+        // HealthFacility-style: the service sets the relation from a stub that was never loaded,
+        // so the persistence context knows nothing about it.
+        Object districtStub = new SampleEntity();
+        EventSource session = sessionResolving(new IdentityHashMap<>(), identityMap(districtStub, 13L));
+        PostInsertEvent event = new PostInsertEvent(new SampleEntity(), "1", new Object[]{districtStub},
+                persisterWithAssociation("district"), session);
+
+        auditLogListener.onPostInsert(event);
+
+        AuditLog saved = captureSaved();
+        assertEquals(13L, saved.getChanges().get("district").get("new"));
+    }
+
+    @Test
+    void lazyProxyAssociationIsResolvedWithoutTouchingTheSession() {
+        // The proxy answers from its own identifier: no session round-trip, no initialization.
+        PostInsertEvent event = new PostInsertEvent(new SampleEntity(), "1",
+                new Object[]{lazyProxyWithId(94L)}, persisterWithAssociation("chiefdom"), null);
+
+        auditLogListener.onPostInsert(event);
+
+        assertEquals(94L, captureSaved().getChanges().get("chiefdom").get("new"));
+    }
+
+    @Test
+    void unresolvableAssociationIsStoredAsNullNotAClassName() {
+        Object unknown = new SampleEntity();
+        EventSource session = sessionResolving(new IdentityHashMap<>(), new IdentityHashMap<>());
+        PostInsertEvent event = new PostInsertEvent(new SampleEntity(), "1", new Object[]{unknown},
+                persisterWithAssociation("country"), session);
+
+        auditLogListener.onPostInsert(event);
+
+        AuditLog saved = captureSaved();
+        assertTrue(saved.getChanges().containsKey("country"));
+        assertNull(saved.getChanges().get("country").get("new"));
+    }
+
+    @Test
+    void unchangedAssociationWrittenFromADetachedStubProducesNoRow() {
+        // The regression this fixes: the old state holds a loaded proxy, the new state the
+        // detached stub the service built from the same id. Both resolve to 1, so nothing changed.
+        Object previousCountry = lazyProxyWithId(1L);
+        Object currentCountry = new SampleEntity();
+        EventSource session = sessionResolving(new IdentityHashMap<>(), identityMap(currentCountry, 1L));
+        PostUpdateEvent event = new PostUpdateEvent(new SampleEntity(), "7", new Object[]{currentCountry},
+                new Object[]{previousCountry}, null, persisterWithAssociation("country"), session);
+
+        auditLogListener.onPostUpdate(event);
+
+        verify(auditLogWriter, never()).submit(any(AuditLog.class));
+    }
+
+    @Test
+    void genuineAssociationChangeIsRecordedAsBothIdentifiers() {
+        Object previousCulture = lazyProxyWithId(1L);
+        Object currentCulture = new SampleEntity();
+        EventSource session = sessionResolving(new IdentityHashMap<>(), identityMap(currentCulture, 2L));
+        PostUpdateEvent event = new PostUpdateEvent(new SampleEntity(), "7", new Object[]{currentCulture},
+                new Object[]{previousCulture}, null, persisterWithAssociation("culture"), session);
+
+        auditLogListener.onPostUpdate(event);
+
+        AuditLog saved = captureSaved();
+        assertEquals(1L, saved.getChanges().get("culture").get("old"));
+        assertEquals(2L, saved.getChanges().get("culture").get("new"));
+    }
+
+    @Test
+    void passwordResetTimestampAloneProducesNoRow() {
+        // UHIS-1526 follow-up, finding 4: the set/clear pair from the reset flow is a mechanism,
+        // not a business change, so a save that touches nothing else must write no row.
+        EntityPersister persister = persisterWith("forgetPasswordTime");
+        PostUpdateEvent event = new PostUpdateEvent(new SampleEntity(), "7", new Object[]{null},
+                new Object[]{new Date(0)}, null, persister, null);
+
+        auditLogListener.onPostUpdate(event);
+
+        verify(auditLogWriter, never()).submit(any(AuditLog.class));
     }
 
     @Test

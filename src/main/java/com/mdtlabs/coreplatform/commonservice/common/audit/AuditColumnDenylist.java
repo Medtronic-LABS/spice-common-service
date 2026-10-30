@@ -22,6 +22,10 @@ public final class AuditColumnDenylist {
             "createdBy",
             "updatedBy",
             "lastLoggedIn",
+            // Set when a password reset starts and cleared when it finishes: a mechanism of the
+            // reset flow, not a business change. The login-counter and account-block fields are
+            // security-relevant and stay audited (UHIS-1526 follow-up, finding 4).
+            "forgetPasswordTime",
             // Credentials and tokens must never be copied into the audit trail.
             "password",
             "passwordHash",

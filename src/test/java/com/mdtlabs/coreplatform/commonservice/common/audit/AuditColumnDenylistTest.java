@@ -16,9 +16,21 @@ class AuditColumnDenylistTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"createdAt", "updatedAt", "createdBy", "updatedBy", "lastLoggedIn",
-            "password", "passwordHash", "authToken", "forgetPasswordToken", "forgetPasswordShortToken"})
+            "forgetPasswordTime", "password", "authToken", "forgetPasswordToken",
+            "forgetPasswordShortToken"})
     void deniesNoiseAndCredentialFields(String property) {
         assertTrue(AuditColumnDenylist.isDenied(property));
+    }
+
+    /**
+     * forgetPasswordTime is denied as reset-flow mechanism, but the fields that record failed
+     * logins and account blocks are security-relevant and must stay in the trail.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"isBlocked", "blockedDate", "invalidLoginTime", "invalidLoginAttempts",
+            "forgetPasswordCount", "passwordResetAttempts", "isPasswordResetEnabled"})
+    void allowsSecurityRelevantFields(String property) {
+        assertFalse(AuditColumnDenylist.isDenied(property));
     }
 
     @Test

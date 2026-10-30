@@ -36,7 +36,7 @@ public final class PasswordCredentials {
         if (user.getPasswordHash() != null) {
             try {
                 return ENCODER.matches(canonicalize(submitted), user.getPasswordHash());
-            } catch (IllegalArgumentException exception) {
+            } catch (IllegalArgumentException _) {
                 return false; // Corrupt/unknown hashes never fall back to legacy credentials.
             }
         }

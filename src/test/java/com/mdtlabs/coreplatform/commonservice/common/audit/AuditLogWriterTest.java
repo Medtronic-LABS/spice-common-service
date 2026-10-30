@@ -189,7 +189,7 @@ class AuditLogWriterTest {
                 holder[0] = status;
                 writer.submit(row(1L));
             });
-        } catch (UnexpectedRollbackException exception) {
+        } catch (UnexpectedRollbackException _) {
             org.junit.jupiter.api.Assertions.fail("audit failure must not mark the business transaction rollback-only");
         }
     }

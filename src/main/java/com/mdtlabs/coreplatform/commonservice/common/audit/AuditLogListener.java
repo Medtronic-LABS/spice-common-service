@@ -20,6 +20,8 @@ import org.hibernate.event.spi.PostInsertEventListener;
 import org.hibernate.event.spi.PostUpdateEvent;
 import org.hibernate.event.spi.PostUpdateEventListener;
 import org.hibernate.persister.entity.EntityPersister;
+import org.hibernate.proxy.HibernateProxy;
+import org.hibernate.proxy.LazyInitializer;
 import org.hibernate.type.Type;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
@@ -193,7 +195,7 @@ public class AuditLogListener
         }
         try {
             return Long.parseLong(String.valueOf(id));
-        } catch (NumberFormatException exception) {
+        } catch (NumberFormatException _) {
             return null;
         }
     }
@@ -255,15 +257,58 @@ public class AuditLogListener
             return null;
         }
         if (type != null && type.isEntityType()) {
-            try {
-                Object identifier = session.getContextEntityIdentifier(value);
-                // Fall back to a compact reference rather than the object graph.
-                return identifier != null ? identifier : value.getClass().getSimpleName();
-            } catch (Exception exception) {
-                return value.getClass().getSimpleName();
-            }
+            return associationId(value, session);
         }
         return value;
+    }
+
+    /**
+     * <p>
+     * Resolves an associated entity to its identifier, without depending on it being present
+     * in the persistence context. Services routinely set relations from a detached stub
+     * ({@code country.setId(id)}), which the persistence context knows nothing about; the
+     * sources are therefore tried in order:
+     * </p>
+     * <ol>
+     *   <li>a lazy proxy's own identifier, read without forcing initialization;</li>
+     *   <li>the persistence context, for managed instances;</li>
+     *   <li>the mapping metamodel via {@code PersistenceUnitUtil}, which reads the id straight
+     *       off a detached instance.</li>
+     * </ol>
+     *
+     * @return the identifier, or {@code null} when none of the three can supply one. A class
+     * name is deliberately never stored: a placeholder is not a value, it loses the real id and
+     * it makes every save of the owning entity read as a change (UHIS-1526 follow-up, finding 1).
+     */
+    private Object associationId(Object value, SharedSessionContractImplementor session) {
+        LazyInitializer initializer = HibernateProxy.extractLazyInitializer(value);
+        if (initializer != null) {
+            // getInternalIdentifier, not getIdentifier: the latter may initialize the proxy.
+            Object identifier = initializer.getInternalIdentifier();
+            if (identifier != null) {
+                return identifier;
+            }
+        }
+        if (session == null) {
+            return null;
+        }
+        try {
+            Object identifier = session.getContextEntityIdentifier(value);
+            if (identifier != null) {
+                return identifier;
+            }
+        } catch (Exception _) {
+            // Not in the persistence context; fall through to the metamodel.
+        }
+        try {
+            Object identifier = session.getFactory().getPersistenceUnitUtil().getIdentifier(value);
+            if (identifier != null) {
+                return identifier;
+            }
+        } catch (Exception _) {
+            // Not a mapped entity, or no id set.
+        }
+        return null;
     }
 
     private boolean isRestricted(Object entity) {
