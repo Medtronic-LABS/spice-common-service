@@ -219,7 +219,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                     throw new Validation(20001);
                 }
                 if (Objects.nonNull(cookie)) {
-                    setCookie(token, response);
+                    setCookie(token, response, isSessionOnlyLogin(request));
                 }
                 log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(),
                         requestUri, userContexts.getUserDetail().getUsername());
@@ -300,26 +300,29 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @param authToken The authentication token to set in the cookie.
      * @param response The HTTP response object to which the cookie will be added.
      */
-    private void setCookie(String authToken, HttpServletResponse response) {
-        ResponseCookie cookie;
-        if (Constants.DEV_ENVIRONMENT.equals(environment)) {
-            cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
-                            Base64.getEncoder().encodeToString(authToken.getBytes()))
-                    .sameSite(org.springframework.boot.web.server.Cookie.SameSite.NONE.attributeValue())
-                    .domain(domainName)
-                    .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
-                    .maxAge(Duration.ofMinutes(authTokenLimit)).path(Constants.FORWARD_SLASH)
-                    .build();
-        } else {
-            cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
-                            Base64.getEncoder().encodeToString(authToken.getBytes()))
-                    .sameSite(org.springframework.boot.web.server.Cookie.SameSite.STRICT.attributeValue())
-                    .domain(domainName)
-                    .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
-                    .maxAge(Duration.ofMinutes(authTokenLimit)).path(Constants.FORWARD_SLASH)
-                    .build();
+    private void setCookie(String authToken, HttpServletResponse response, boolean sessionOnly) {
+        String sameSite = Constants.DEV_ENVIRONMENT.equals(environment)
+                ? org.springframework.boot.web.server.Cookie.SameSite.NONE.attributeValue()
+                : org.springframework.boot.web.server.Cookie.SameSite.STRICT.attributeValue();
+        ResponseCookie.ResponseCookieBuilder cookie = ResponseCookie.from(Constants.AUTH_COOKIE_NAME,
+                        Base64.getEncoder().encodeToString(authToken.getBytes()))
+                .sameSite(sameSite)
+                .domain(domainName)
+                .httpOnly(Boolean.TRUE).secure(Boolean.TRUE)
+                .path(Constants.FORWARD_SLASH);
+        if (!sessionOnly) {
+            cookie.maxAge(Duration.ofMinutes(authTokenLimit));
         }
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.build().toString());
+    }
+
+    /**
+     * Whether the user logged in without Remember me (UHIS-2851): auth-service marks such logins with a
+     * session-lifetime {@code AuthSession} cookie, and the AuthCookie must then stay a session cookie.
+     */
+    private boolean isSessionOnlyLogin(HttpServletRequest request) {
+        return Objects.nonNull(request.getCookies()) && Arrays.stream(request.getCookies())
+                .anyMatch(c -> Constants.AUTH_SESSION_MARKER_COOKIE_NAME.equals(c.getName()));
     }
 
     /**

@@ -115,6 +115,12 @@ public final class Constants {
     public static final long AUTH_TOKEN_EXPIRY_MINUTES = 120;
     public static final long REFRESH_TOKEN_EXPIRY_HOURS = 8;
     public static final String AUTH_COOKIE_NAME = "AuthCookie";
+    /**
+     * Session-lifetime marker set by auth-service when a web user logs in WITHOUT Remember me (UHIS-2851).
+     * While it is present the filter re-issues the AuthCookie without a Max-Age, so the cookie keeps dying
+     * with the browser session instead of turning persistent on the first API call.
+     */
+    public static final String AUTH_SESSION_MARKER_COOKIE_NAME = "AuthSession";
     public static final String CONTENT_TYPE = "application/json;charset=UTF-8";
     public static final String MESSAGE = "message";
     public static final String INFO_USER_EXIST = "Login employee isEnabled : ";

@@ -409,4 +409,47 @@ class AuthenticationFilterTest {
         authenticationFilter.afterRequest(requestWrapper, responseWrapper);
         verify(requestWrapper, atLeastOnce()).getContentAsByteArray();
     }
+
+    private MockHttpServletResponse webRequestWithAuthCookie(boolean withSessionMarker) throws ServletException, IOException {
+        UserContextDTO user = new UserContextDTO();
+        user.setUsername("job.user");
+        user.setIsJobUser(true);
+        user.setOrganizationIds(java.util.Set.of());
+        when(authServiceApiInterface.validateToken(anyString(), any(), any())).thenReturn(new ContextsDTO(user, null));
+        org.springframework.test.util.ReflectionTestUtils.setField(authenticationFilter, "authTokenLimit", 240L);
+        org.springframework.test.util.ReflectionTestUtils.setField(authenticationFilter, "domainName", "localhost");
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_CLIENT, Constants.CLIENT_WEB);
+        String token = java.util.Base64.getEncoder().encodeToString("Bearer some-token".getBytes());
+        if (withSessionMarker) {
+            request.setCookies(new jakarta.servlet.http.Cookie(Constants.AUTH_COOKIE_NAME, token),
+                    new jakarta.servlet.http.Cookie(Constants.AUTH_SESSION_MARKER_COOKIE_NAME, "1"));
+        } else {
+            request.setCookies(new jakarta.servlet.http.Cookie(Constants.AUTH_COOKIE_NAME, token));
+        }
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        authenticationFilter.doFilterInternal(request, response, new MockFilterChain());
+        return response;
+    }
+
+    @Test
+    void authCookieReissue_staysSessionOnly_whenLoginWasWithoutRememberMe() throws ServletException, IOException {
+        MockHttpServletResponse response = webRequestWithAuthCookie(true);
+
+        String header = response.getHeaders("Set-Cookie").stream()
+                .filter(h -> h.startsWith(Constants.AUTH_COOKIE_NAME + "=")).findFirst().orElseThrow();
+        org.junit.jupiter.api.Assertions.assertFalse(header.contains("Max-Age"), header);
+        org.junit.jupiter.api.Assertions.assertTrue(header.contains("HttpOnly") && header.contains("Secure"));
+    }
+
+    @Test
+    void authCookieReissue_keepsSlidingLifetime_forRememberMeAndLegacyLogins() throws ServletException, IOException {
+        MockHttpServletResponse response = webRequestWithAuthCookie(false);
+
+        String header = response.getHeaders("Set-Cookie").stream()
+                .filter(h -> h.startsWith(Constants.AUTH_COOKIE_NAME + "=")).findFirst().orElseThrow();
+        org.junit.jupiter.api.Assertions.assertTrue(header.contains("Max-Age=14400"), header);
+    }
+
 }
