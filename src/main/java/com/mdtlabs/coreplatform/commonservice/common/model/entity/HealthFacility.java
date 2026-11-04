@@ -88,6 +88,7 @@ public class HealthFacility extends TenantBaseEntity {
         @JoinColumn(name= FieldConstants.HEALTH_FACILITY_ID)}, inverseJoinColumns = {
             @JoinColumn(name = FieldConstants.VILLAGE_ID)
         })
+    @org.hibernate.annotations.BatchSize(size = 25)
     private List<Village> linkedVillages;
 
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
