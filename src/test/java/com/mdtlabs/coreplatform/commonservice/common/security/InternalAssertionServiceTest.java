@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.commonservice.common.security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -23,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.ResyncDetailsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Role;
@@ -156,6 +158,29 @@ class InternalAssertionServiceTest {
         assertEquals(original.getTimezone().getOffset(), reconstructed.getTimezone().getOffset());
         assertEquals(original.getCultureId(), reconstructed.getCultureId());
         assertEquals(original.getIsTermsAndConditionsAccepted(), reconstructed.getIsTermsAndConditionsAccepted());
+    }
+
+    @Test
+    void verifyRoundTripsNestedResyncDetails() {
+        UserContextDTO original = buildFullUserContext();
+        ResyncDetailsDTO resyncDetails = new ResyncDetailsDTO();
+        resyncDetails.setToken("1f0c8a2e-0000-4000-8000-000000000001");
+        resyncDetails.setScope("MEMBERS");
+        resyncDetails.setFrozen(true);
+        original.setResyncDetails(resyncDetails);
+
+        Optional<UserContextDTO> result = verifyOnlyService.verify(internalAssertionService.mint(original));
+
+        assertTrue(result.isPresent());
+        assertEquals(resyncDetails, result.get().getResyncDetails());
+    }
+
+    @Test
+    void verifyKeepsResyncDetailsNullWhenAbsent() {
+        Optional<UserContextDTO> result = verifyOnlyService.verify(internalAssertionService.mint(buildFullUserContext()));
+
+        assertTrue(result.isPresent());
+        assertNull(result.get().getResyncDetails());
     }
 
     @Test

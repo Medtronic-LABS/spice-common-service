@@ -257,4 +257,7 @@ public final class FieldConstants {
     public static final String SS_POSITION_COUNT = "ss_position_count";
     public static final String PO_POSITION_COUNT = "po_position_count";
     public static final String FO_POSITION_COUNT = "fo_position_count";
+    public static final String RESYNC_TOKEN = "resync_token";
+    public static final String RESYNC_SCOPE = "resync_scope";
+    public static final String IS_FROZEN = "is_frozen";
 }

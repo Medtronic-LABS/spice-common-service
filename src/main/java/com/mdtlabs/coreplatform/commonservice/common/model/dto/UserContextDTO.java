@@ -67,6 +67,12 @@ public class UserContextDTO {
 
     private Boolean isTermsAndConditionsAccepted;
 
+    /**
+     * The user's current remote resync request (token, scope, frozen), set at login from the active
+     * user_resync_request row; null when the user has never had one.
+     */
+    private ResyncDetailsDTO resyncDetails;
+
     public TimezoneDTO getTimezone() {
         ModelMapper modelMapper = new ModelMapper();
         if (Objects.isNull(timezone)) {
