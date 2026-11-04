@@ -230,6 +230,7 @@ public final class FieldConstants {
     // DEVICE DETAILS
     public static final String MODEL = "model";
     public static final String VERSION = "version";
+    public static final String VERSION_CODE = "version_code";
     public static final String AES_KEY = "aes_key";
     public static final String RSA_PRIVATE_KEY = "rsa_private_key";
     public static final String AUTH_TAG = "auth_tag";

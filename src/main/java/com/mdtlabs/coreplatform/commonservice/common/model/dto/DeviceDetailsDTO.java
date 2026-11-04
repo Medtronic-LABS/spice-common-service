@@ -45,4 +45,6 @@ public class DeviceDetailsDTO {
     private Date lastLoggedIn;
 
     private String refId;
+
+    private String versionCode;
 }

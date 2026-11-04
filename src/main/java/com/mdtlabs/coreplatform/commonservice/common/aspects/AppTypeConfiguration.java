@@ -12,7 +12,6 @@ import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import com.mdtlabs.coreplatform.commonservice.common.annotations.TenantValidation;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.AppTypesContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.SelectedAppTypeContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;

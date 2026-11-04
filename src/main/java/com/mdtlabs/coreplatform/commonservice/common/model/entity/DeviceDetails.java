@@ -63,4 +63,12 @@ public class DeviceDetails extends BaseEntity {
 
     @Column(name = FieldConstants.REF_ID)
     private String refId;
+
+    /** Value of the {@code App-Version} request header when the device was registered (login time). */
+    @Column(name = FieldConstants.APP_VERSION)
+    private String appVersion;
+
+    /** {@code version_code} sent by the app in the request payload. */
+    @Column(name = FieldConstants.VERSION_CODE)
+    private String versionCode;
 }

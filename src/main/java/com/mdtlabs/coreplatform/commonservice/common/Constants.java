@@ -79,6 +79,9 @@ public final class Constants {
 
     public static final String SAVING_EMAIL_NOTIFICATION_ERROR = "Error while saving notification for email";
     public static final String HEADER_CLIENT = "client";
+    public static final String HEADER_DEVICE_ID = "X-Device-Id";
+    /** Header name the mobile app currently sends; accepted when {@link #HEADER_DEVICE_ID} is absent. */
+    public static final String HEADER_DEVICE_ID_LEGACY = "deviceId";
 
     // AESKEY
     public static final String CORE_PLATFORM = "REMOVED";
@@ -123,6 +126,7 @@ public final class Constants {
     public static final String AUTH_SESSION_MARKER_COOKIE_NAME = "AuthSession";
     public static final String CONTENT_TYPE = "application/json;charset=UTF-8";
     public static final String MESSAGE = "message";
+    public static final String CODE = "code";
     public static final String INFO_USER_EXIST = "Login employee isEnabled : ";
     public static final String CONTENT_TEXT_TYPE = "text/x-json;charset=UTF-8";
     public static final String CACHE_HEADER_NAME = "Cache-Control";
