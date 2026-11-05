@@ -9,14 +9,14 @@ import org.springframework.security.core.AuthenticationException;
  */
 public class DeviceBindingException extends AuthenticationException {
 
-    public static final String CODE = "DEVICE_BINDING_FAILED";
+    public static final int CODE = 3020;
     public static final String MESSAGE = "Unable to login from this device. Please contact support.";
 
     public DeviceBindingException() {
         super(MESSAGE);
     }
 
-    public String getCode() {
+    public int getCode() {
         return CODE;
     }
 }
