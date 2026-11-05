@@ -23,9 +23,10 @@ public interface DeviceWhitelistRepository extends JpaRepository<DeviceWhitelist
      * Lists whitelist rows, optionally filtered by active flag and a case-insensitive match on the
      * device id or description. Null filters are ignored.
      */
-    @Query("SELECT w FROM DeviceWhitelist w WHERE (:active IS NULL OR w.active = :active) "
-            + "AND (:search IS NULL OR LOWER(w.deviceId) LIKE LOWER(CONCAT('%', :search, '%')) "
-            + "OR LOWER(w.description) LIKE LOWER(CONCAT('%', :search, '%')))")
+    @Query("SELECT w FROM DeviceWhitelist w WHERE (CAST(:active AS boolean) IS NULL OR w.active = :active) "
+            + "AND (CAST(:search AS text) IS NULL "
+            + "OR LOWER(w.deviceId) LIKE LOWER(CONCAT('%', CAST(:search AS text), '%')) "
+            + "OR LOWER(w.description) LIKE LOWER(CONCAT('%', CAST(:search AS text), '%')))")
     Page<DeviceWhitelist> search(@Param("active") Boolean active, @Param("search") String search,
                                  Pageable pageable);
 }
