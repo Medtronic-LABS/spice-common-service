@@ -141,3 +141,8 @@ Coverage reports will be generated in the target directory.
 
 ## Support
 For support and questions, please contact the MDT Labs team. 
+## Releases and building
+
+- **Build and install locally** (what the other services need):
+  `mvn clean install`. This installs `com.mdtlabs.coreplatform:common-service:0.0.2-SNAPSHOT` into your local Maven repository, which is the version the services depend on today.
+- **Versioned releases:** pushing a tag such as `v0.1.0` runs the Release workflow. It builds and tests with that version, publishes the jar to this repository's GitHub Packages, and attaches the jar and pom to a GitHub release. GitHub Packages needs a token even for public repositories, so building from source is the route for outside contributors.
