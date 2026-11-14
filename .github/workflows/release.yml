@@ -34,6 +34,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Create GitHub release
-        run: gh release create "$GITHUB_REF_NAME" "target/common-service-${VERSION}.jar" pom.xml --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          # a tag with a suffix such as -rc.1 is a pre-release
+          flag=""
+          case "$VERSION" in *-*) flag="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" "target/common-service-${VERSION}.jar" pom.xml --title "$GITHUB_REF_NAME" --generate-notes $flag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
