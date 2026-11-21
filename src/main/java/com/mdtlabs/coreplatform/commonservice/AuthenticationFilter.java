@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import jakarta.servlet.FilterChain;
@@ -52,7 +53,6 @@ import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserTenantsContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
-import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
@@ -73,6 +73,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     /** Upper bound on the request body cached for logging; larger bodies are still passed through, just not fully cached. */
     private static final int REQUEST_CACHE_LIMIT_BYTES = 1024 * 1024;
+
+    private static final Pattern UUID_SEGMENT = Pattern.compile(
+            "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}");
 
     private final AuthServiceApiInterface authServiceApiInterface;
 
@@ -126,70 +129,116 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String requestUri = request.getRequestURI();
-        log.info("AuthenticationFilter: Processing request - Method: {}, URI: {}, Service: {}", 
-                request.getMethod(), requestUri, this.getServiceName());
+        String method = request.getMethod();
 
         if (isUnauthenticatedHealthCheckRequest(request)) {
-            log.info("AuthenticationFilter: Bypassing authentication for health-check: {}", requestUri);
             proceedWithoutToken(filterChain, request, response);
             return;
         }
 
-        
-        // Hardcoded bypass logic commented out - now using database-driven OPEN_URI configuration
-        // The /authenticate and /session endpoints should be configured as OPEN_URI in the database
-        // via Flyway migration script V2026_01_28__ADD_SWAGGER_OPEN_URI.sql
-        /*
-        // Bypass token validation for /authenticate and /session endpoints in auth-service
-        // This prevents circular authentication when other services call auth-service
-        if (Constants.AUTH_SERVICE.equals(this.getServiceName()) && 
-            (requestUriLower.contains("/authenticate") || requestUriLower.contains("/session"))) {
-            log.info("AuthenticationFilter: Bypassing authentication for auth-service endpoint: {}", requestUri);
-            UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
-            SecurityContextHolder.getContext().setAuthentication(auth);
-            filterChain.doFilter(request, response);
-            return;
-        }
-        */
-        
-        // Hardcoded bypass logic commented out - now using database-driven OPEN_URI configuration
-        // Swagger/OpenAPI endpoints should be configured as OPEN_URI in the database
-        // via Flyway migration script V2026_01_28__ADD_SWAGGER_OPEN_URI.sql
-        /*
-        // Bypass token validation for OpenAPI/Swagger documentation endpoints
-        // These endpoints should be publicly accessible for API documentation
-        if (requestUriLower.contains("/v3/api-docs") || 
-            requestUriLower.contains("/swagger-ui") || 
-            requestUriLower.contains("/swagger-ui.html") ||
-            requestUriLower.contains("/swagger-resources") ||
-            requestUriLower.contains("/webjars")) {
-            log.info("AuthenticationFilter: Bypassing authentication for Swagger/OpenAPI endpoint: {}", requestUri);
-            UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
-            SecurityContextHolder.getContext().setAuthentication(auth);
-            filterChain.doFilter(request, response);
-            return;
-        }
-        */
-        
-        log.info("AuthenticationFilter: Checking if URI is open URI: {}", requestUri);
-        if (isOpenUri(request)) {
-            log.info("AuthenticationFilter: URI is open URI, bypassing authentication: {}", requestUri);
-            proceedWithoutToken(filterChain, request, response);
-        } else {
-            authenticateAndProceed(request, response, filterChain, requestUri);
+        long startTime = System.currentTimeMillis();
+        try {
+            if (isOpenUri(request)) {
+                proceedWithoutToken(filterChain, request, response);
+                logAccess(method, requestUri, response.getStatus(), startTime, null);
+            } else {
+                authenticateAndProceed(request, response, filterChain, requestUri, startTime);
+            }
+        } catch (Exception e) {
+            logAccess(method, requestUri, resolveStatusForLog(), startTime, null, e.getClass().getSimpleName());
+            throw e;
         }
     }
 
+    /**
+     * Logs the single consolidated INFO access line for the request. Called exactly once per
+     * non-health-check request: on the success path from {@link #doFilterInternal}, {@link
+     * #authenticateAndProceed} or {@link #authenticateViaInternalAssertion}, or on the failure path
+     * from {@link #doFilterInternal}'s catch block. Actuator probes still go through the normal
+     * authentication/authorization checks (some, like prometheus, are not an open URI), but are
+     * never worth an access line given how often they're polled.
+     */
+    private void logAccess(String method, String requestUri, int status, long startTime, String userId) {
+        logAccess(method, requestUri, status, startTime, userId, null);
+    }
+
+    /**
+     * {@code error} is the thrown exception's simple class name, only ever set from the {@link
+     * #doFilterInternal} catch block. {@code status} on that path is {@link #resolveStatusForLog}'s
+     * best guess (see its own doc), so the exception class is what actually lets a 500-labelled line
+     * be told apart from another; omitted on the success path, where it would always be null anyway.
+     */
+    private void logAccess(String method, String requestUri, int status, long startTime, String userId, String error) {
+        if (isActuatorProbe(requestUri) || !log.isInfoEnabled()) {
+            return;
+        }
+        String template = toUriTemplate(requestUri);
+        long durationMs = System.currentTimeMillis() - startTime;
+        if (StringUtils.isNotBlank(error)) {
+            log.info("{} {} status={} durationMs={} userId={} error={}", method, template, status, durationMs, userId, error);
+        } else {
+            log.info("{} {} status={} durationMs={} userId={}", method, template, status, durationMs, userId);
+        }
+    }
+
+    private static boolean isActuatorProbe(String requestUri) {
+        String uri = requestUri;
+        int q = uri.indexOf('?');
+        if (q >= 0) {
+            uri = uri.substring(0, q);
+        }
+        return uri.contains("/actuator/");
+    }
+
+    /**
+     * Collapses numeric and UUID path segments to {@code {id}} so the access line carries a low-cardinality
+     * route shape (e.g. {@code /user/details/{id}}) instead of one distinct string per request - the same
+     * problem the removed per-request permission/role logging had, just one line lower.
+     */
+    private static String toUriTemplate(String requestUri) {
+        if (StringUtils.isBlank(requestUri)) {
+            return requestUri;
+        }
+        String uri = requestUri;
+        int q = uri.indexOf('?');
+        if (q >= 0) {
+            uri = uri.substring(0, q);
+        }
+        StringBuilder template = new StringBuilder();
+        for (String segment : uri.split(Constants.FORWARD_SLASH)) {
+            if (segment.isEmpty()) {
+                continue;
+            }
+            template.append(Constants.FORWARD_SLASH).append(isIdLikeSegment(segment) ? "{id}" : segment);
+        }
+        return template.isEmpty() ? Constants.FORWARD_SLASH : template.toString();
+    }
+
+    private static boolean isIdLikeSegment(String segment) {
+        return segment.chars().allMatch(Character::isDigit) || UUID_SEGMENT.matcher(segment).matches();
+    }
+
+    /**
+     * HTTP status for the access line when an exception is thrown out of this filter. {@code
+     * ServicesExceptionHandler}'s {@code @ControllerAdvice} - the thing that maps {@link Validation}
+     * to 400 - only sees exceptions raised inside a controller method; this filter runs ahead of the
+     * {@code DispatcherServlet}, and Spring Security's {@code ExceptionTranslationFilter} only
+     * translates {@code AuthenticationException}/{@code AccessDeniedException}, not a plain {@link
+     * Validation}. So whatever is thrown here reaches the servlet container uncaught and is reported
+     * as 500 regardless of its type; there is deliberately no per-exception-type mapping to invent a
+     * 400 that the client never actually receives.
+     */
+    private static int resolveStatusForLog() {
+        return HttpStatus.INTERNAL_SERVER_ERROR.value();
+    }
+
     private void authenticateAndProceed(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain,
-            String requestUri) throws ServletException, IOException {
-        log.info("AuthenticationFilter: URI requires authentication: {}", requestUri);
+            String requestUri, long startTime) throws ServletException, IOException {
         String internalAssertion = request.getHeader(Constants.HEADER_INTERNAL_ASSERTION);
         Optional<UserContextDTO> assertedUser = StringUtils.isNotBlank(internalAssertion)
                 ? internalAssertionService.verify(internalAssertion) : Optional.empty();
         if (assertedUser.isPresent()) {
-            authenticateViaInternalAssertion(assertedUser.get(), internalAssertion, request, response, filterChain, requestUri);
+            authenticateViaInternalAssertion(assertedUser.get(), internalAssertion, request, response, filterChain, requestUri, startTime);
             return;
         }
 
@@ -210,24 +259,31 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         }
         String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
         try {
+            ContextsDTO userContexts;
             try {
-                ContextsDTO userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
-                setAuthenticationInSecurityContext(userContexts, tenantId);
-                InternalAssertionContextHolder.set(userContexts.getInternalAssertion());
-                boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
-                if (!isExist) {
-                    throw new Validation(20001);
-                }
-                if (Objects.nonNull(cookie)) {
-                    setCookie(token, response, isSessionOnlyLogin(request));
-                }
-                log.info("AuthenticationFilter: Authentication successful for request: {} {}, User: {}", request.getMethod(),
-                        requestUri, userContexts.getUserDetail().getUsername());
+                userContexts = authServiceApiInterface.validateToken(token, client, cookieString);
             } catch (Exception e) {
-                Logger.logError(e);
+                // Any failure of the auth-service round-trip itself (rejection, timeout, network error)
+                // means this request cannot be authenticated. Scoped to this call only: failures in the
+                // work that follows (role lookup, cookie issuance) are this service's own bugs/outages,
+                // not authentication failures, and must not be relabelled as one.
+                // Logged once here because Validation(20001) swallows its cause: without this, a token
+                // rejection and an auth-service outage/timeout are both reported downstream as the same
+                // "doesn't have a permission" with nothing left to tell them apart (UHIS-2990).
+                log.warn("Token validation failed: {}", e.toString());
                 throw new Validation(20001);
             }
+            setAuthenticationInSecurityContext(userContexts, tenantId);
+            InternalAssertionContextHolder.set(userContexts.getInternalAssertion());
+            boolean isExist = isValidRoleExist(userContexts.getUserDetail(), request);
+            if (!isExist) {
+                throw new Validation(20001);
+            }
+            if (Objects.nonNull(cookie)) {
+                setCookie(token, response, isSessionOnlyLogin(request));
+            }
             doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
+            logAccess(request.getMethod(), requestUri, response.getStatus(), startTime, userContexts.getUserDetail().getUsername());
         } finally {
             InternalAssertionContextHolder.clear();
         }
@@ -242,24 +298,18 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * </p>
      */
     private void authenticateViaInternalAssertion(UserContextDTO userDto, String internalAssertion, HttpServletRequest request,
-            HttpServletResponse response, FilterChain filterChain, String requestUri) throws ServletException, IOException {
+            HttpServletResponse response, FilterChain filterChain, String requestUri, long startTime) throws ServletException, IOException {
         String tenantId = request.getHeader(Constants.HEADER_TENANT_ID);
         try {
-            try {
-                adoptInboundBearerTokenIfPresent(userDto, request);
-                setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
-                InternalAssertionContextHolder.set(internalAssertion);
-                boolean isExist = isValidRoleExist(userDto, request);
-                if (!isExist) {
-                    throw new Validation(20001);
-                }
-                log.info("AuthenticationFilter: Authentication successful via internal assertion for request: {} {}, User: {}",
-                        request.getMethod(), requestUri, userDto.getUsername());
-            } catch (Exception e) {
-                Logger.logError(e);
+            adoptInboundBearerTokenIfPresent(userDto, request);
+            setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
+            InternalAssertionContextHolder.set(internalAssertion);
+            boolean isExist = isValidRoleExist(userDto, request);
+            if (!isExist) {
                 throw new Validation(20001);
             }
             doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
+            logAccess(request.getMethod(), requestUri, response.getStatus(), startTime, userDto.getUsername());
         } finally {
             InternalAssertionContextHolder.clear();
         }
@@ -530,17 +580,17 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         Map<String, Map<String, List<String>>> apiPermissionMap = getApiPermission();
         String requestMethod = request.getMethod();
         String requestUri = request.getRequestURI();
-        log.info("Checking API permissions for user: {}, method: {}, URI: {}", userDto.getUsername(), requestMethod,
-                requestUri);
-
-        List<String> bearerTokenRoleNames = Objects.nonNull(userDto.getRoles()) ? userDto.getRoles().stream()
-                .map(RoleDTO::getName)
-                .filter(Objects::nonNull)
-                .toList() : List.of();
-        log.info("Roles extracted from bearer token for user {}: {}", userDto.getUsername(), bearerTokenRoleNames);
+        if (log.isDebugEnabled()) {
+            List<String> bearerTokenRoleNames = Objects.nonNull(userDto.getRoles()) ? userDto.getRoles().stream()
+                    .map(RoleDTO::getName)
+                    .filter(Objects::nonNull)
+                    .toList() : List.of();
+            log.debug("Checking API permissions for user: {}, method: {}, URI: {}, roles: {}", userDto.getUsername(),
+                    requestMethod, requestUri, bearerTokenRoleNames);
+        }
 
         if (hasBypassAccess(userDto)) {
-            log.info("Permission granted via bypass flags for user: {}", userDto.getUsername());
+            log.debug("Permission granted via bypass flags for user: {}", userDto.getUsername());
             return true;
         }
 
@@ -569,7 +619,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                         ||
                         Constants.WEB_BYPASS_ROLES.stream()
                                 .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName)));
-        log.info("Bypass checks -> isSuperUser: {}, isJobUser: {}, hasBypassRole: {}",
+        log.debug("Bypass checks -> isSuperUser: {}, isJobUser: {}, hasBypassRole: {}",
                 userDto.getIsSuperUser(), userDto.getIsJobUser(), hasBypassRole);
         return Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())
                 || hasBypassRole;
@@ -583,9 +633,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             String requestUri, UserContextDTO userDto) {
         String normalizedRequestUri = normalizeUriForPermissionMatch(requestUri);
         AntPathMatcher antPathMatcher = new AntPathMatcher();
-        log.info("API permissions found for method: {}", requestMethod);
-        log.info("Request URI match context -> original: {}, normalized: {}", requestUri, normalizedRequestUri);
-        log.info("API permissions map: {}", methodPermissions);
+        log.debug("Matching API permissions for method: {}, URI: {} (normalized: {})", requestMethod, requestUri,
+                normalizedRequestUri);
         for (Map.Entry<String, List<String>> permissionEntry : methodPermissions.entrySet()) {
             String apiPattern = permissionEntry.getKey();
             boolean isDirectMatch = antPathMatcher.match(apiPattern, requestUri);
@@ -594,13 +643,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             if (!isDirectMatch && !isNormalizedMatch && !isLiteralSubPathMatch) {
                 continue;
             }
-            log.info("Matched API pattern: {} (directMatch={}, normalizedMatch={}, literalSubPathMatch={})",
-                    apiPattern, isDirectMatch, isNormalizedMatch, isLiteralSubPathMatch);
             List<String> rolesForApi = permissionEntry.getValue();
-            log.info("Roles found for matched API pattern {}: {}", apiPattern, rolesForApi);
-            if (rolesForApi != null) {
-                rolesForApi.forEach(perm -> log.info("Roles available -> {}", perm));
-            }
+            log.debug("Matched API pattern: {} (directMatch={}, normalizedMatch={}, literalSubPathMatch={}), roles: {}",
+                    apiPattern, isDirectMatch, isNormalizedMatch, isLiteralSubPathMatch, rolesForApi);
             if (anyRoleMatchesApiPattern(rolesForApi, userDto.getRoles(), apiPattern)) {
                 return true;
             }
@@ -610,17 +655,16 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * Returns true and logs the grant as soon as one of {@code roles} is present in
-     * {@code rolesForApi}; otherwise logs a warning for the unmatched pattern and returns false.
+     * {@code rolesForApi}; otherwise logs a debug line for the unmatched pattern and returns false.
      */
     private boolean anyRoleMatchesApiPattern(List<String> rolesForApi, List<RoleDTO> roles, String apiPattern) {
         for (RoleDTO role : roles) {
-            log.info("Checking role: {}", role.getName());
             if (rolesForApi != null && rolesForApi.contains(role.getName())) {
-                log.info("Permission granted for role : {} on API pattern : {}", role.getName(), apiPattern);
+                log.debug("Permission granted for role : {} on API pattern : {}", role.getName(), apiPattern);
                 return true;
             }
         }
-        log.warn("Pattern matched but user roles did not match for API pattern: {}", apiPattern);
+        log.debug("Pattern matched but user roles did not match for API pattern: {}", apiPattern);
         return false;
     }
 
@@ -703,16 +747,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @return boolean
      */
     private boolean isOpenUri(HttpServletRequest request) {
-        log.info("isOpenUri() called for request: {} {}, serviceName: {}", request.getMethod(), request.getRequestURI(), this.getServiceName());
         Map<String, List<String>> openUriMap = getOpenUri();
-        log.info("isOpenUri() - Retrieved openUriMap: {}", openUriMap != null ? "not null, size=" + openUriMap.size() : "null");
-        if (openUriMap != null && openUriMap.get(request.getMethod()) != null) {
-            log.info("isOpenUri() - Checking {} URIs for method {}", openUriMap.get(request.getMethod()).size(), request.getMethod());
-        }
-        boolean isOpen = Objects.isNull(openUriMap.get(request.getMethod())) ? Boolean.FALSE :
+        return Objects.isNull(openUriMap.get(request.getMethod())) ? Boolean.FALSE :
                 openUriMap.get(request.getMethod()).stream().anyMatch(uri -> request.getRequestURI().contains(uri));
-        log.info("isOpenUri() result: {} for {} {}", isOpen, request.getMethod(), request.getRequestURI());
-        return isOpen;
     }
 
     /**
@@ -754,14 +791,13 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      *         In the inner map, the key is the API endpoint and the value is a list of roles that have permission to access that endpoint.
      */
     private Map<String, Map<String, List<String>>> getApiPermission() {
-        log.info("getApiPermission() called for serviceName: {}", this.getServiceName());
         HashOperations<String, String, Map<String, Map<String, List<String>>>> hashOps = redisApiPermissionTemplate.opsForHash();
         Map<String, Map<String, Map<String, List<String>>>> apiPermission = hashOps.entries(Constants.API_PERMISSION_KEY);
         if (Objects.isNull(apiPermission) || Objects.isNull(apiPermission.get(this.getServiceName()))) {
-            log.info("API permissions not found in Redis cache for serviceName: {}", this.getServiceName());
             Map<String, Map<String, List<String>>> apiPermissionMap = new HashMap<>();
             List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.API_PERMISSION);
-            log.info("API role permissions found in database: {}", apiRolePermissions.size());
+            log.debug("API permission cache miss for serviceName: {}, loaded {} entries from database", this.getServiceName(),
+                    apiRolePermissions.size());
             apiRolePermissions.stream().forEach(api -> {
                 Map<String, List<String>> apiRoleMap = apiPermissionMap.get(api.getMethod()) == null ? new HashMap<>()
                         : apiPermissionMap.get(api.getMethod());
@@ -772,7 +808,6 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             redisApiPermissionTemplate.expire(Constants.API_PERMISSION_KEY, Constants.ONE, TimeUnit.HOURS);
             return apiPermissionMap;
         } else {
-            log.info("API permissions found in Redis cache for serviceName: {}", this.getServiceName());
             return apiPermission.get(this.getServiceName());
         }
     }
@@ -787,50 +822,35 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * @return A map containing Open URI. The key is the HTTP method and the value is a list of URIs that can be accessed directly without authorization.
      */
     private Map<String, List<String>> getOpenUri() {
-        log.info("getOpenUri() called for serviceName: {}", this.getServiceName());
         HashOperations<String, String, Map<String, List<String>>> hashOps = redisOpenUriTemplate.opsForHash();
         Map<String, Map<String, List<String>>> openUri = hashOps.entries(Constants.OPEN_URI_KEY);
-        log.info("getOpenUri() - Redis cache check - openUri map is null: {}, empty: {}, contains serviceName '{}': {}", 
-                Objects.isNull(openUri), 
-                Objects.nonNull(openUri) && openUri.isEmpty(),
-                this.getServiceName(), 
-                Objects.nonNull(openUri) && Objects.nonNull(openUri.get(this.getServiceName())));
-        
         Map<String, List<String>> cachedMap = Objects.nonNull(openUri) ? openUri.get(this.getServiceName()) : null;
         boolean shouldQueryDatabase = Objects.isNull(openUri) || openUri.isEmpty() || Objects.isNull(cachedMap) || cachedMap.isEmpty();
-        
+
         if (shouldQueryDatabase) {
-            log.info("Open URI not found in Redis cache or cache is empty for serviceName: {}. Querying database...", this.getServiceName());
             Map<String, List<String>> openUriMap = new HashMap<>();
             try {
                 List<ApiRolePermission> apiRolePermissions = apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(serviceName, Constants.OPEN_URI);
-                log.info("Database query returned {} open URI records for serviceName: {}, type: {}", 
-                        apiRolePermissions != null ? apiRolePermissions.size() : 0, serviceName, Constants.OPEN_URI);
-                
                 if (apiRolePermissions != null && !apiRolePermissions.isEmpty()) {
                     apiRolePermissions.stream().forEach(api -> {
                         List<String> uriMap = openUriMap.get(api.getMethod()) == null ? new ArrayList<>()
                                 : openUriMap.get(api.getMethod());
                         uriMap.add(api.getApi());
                         openUriMap.put(api.getMethod(), uriMap);
-                        log.info("Added open URI: {} {} for serviceName: {}", api.getMethod(), api.getApi(), this.getServiceName());
                     });
-                    log.info("Built openUriMap with {} method(s) for serviceName: {}", openUriMap.size(), this.getServiceName());
-                    openUriMap.forEach((method, uris) -> log.info("Method: {}, URIs: {}", method, uris));
+                    log.debug("Open URI cache miss for serviceName: {}, loaded {} method(s) from database",
+                            this.getServiceName(), openUriMap.size());
                 } else {
                     log.warn("No open URI records found in database for serviceName: {}, type: {}", serviceName, Constants.OPEN_URI);
                 }
-                
+
                 hashOps.putAll(Constants.OPEN_URI_KEY, Map.of(this.getServiceName(), openUriMap));
                 redisOpenUriTemplate.expire(Constants.OPEN_URI_KEY, Constants.ONE, TimeUnit.HOURS);
-                log.info("Cached open URI map in Redis for serviceName: {} with {} method(s)", this.getServiceName(), openUriMap.size());
             } catch (Exception e) {
                 log.error("Error querying database for open URI for serviceName: {}, type: {}", serviceName, Constants.OPEN_URI, e);
             }
             return openUriMap;
         } else {
-            log.info("Retrieved open URI from Redis cache for serviceName: {} with {} method(s)", 
-                    this.getServiceName(), cachedMap != null ? cachedMap.size() : 0);
             return cachedMap;
         }
     }

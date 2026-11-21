@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -23,6 +25,8 @@ import static org.mockito.Mockito.when;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.AppenderBase;
 import org.apache.catalina.connector.ClientAbortException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -351,6 +355,28 @@ class AuthenticationFilterTest {
         assertNull(InternalAssertionContextHolder.get());
     }
 
+    /**
+     * UHIS-3147: the role-check's own API-permission lookup (Redis cache miss -> DB) used to be caught by
+     * the same outer try/catch as the auth-service call and relabelled as {@code Validation(20001)}, so a
+     * real outage here was reported (and logged) as "doesn't have permission" instead of the 500 it is.
+     * {@link #aGenuineAuthenticationFailureIsStillReportedAsOne} covers the call that must still be wrapped;
+     * this covers the calls after it that must not be.
+     */
+    @Test
+    void permissionLookupFailure_isNotRelabelledAsAnAuthenticationFailure() {
+        stubSuccessfulJobUserValidation();
+        IllegalStateException dbOutage = new IllegalStateException("permission DB unreachable");
+        when(apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(anyString(), anyString()))
+                .thenThrow(dbOutage);
+        MockHttpServletRequest request = authenticatedRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        assertSame(dbOutage, assertThrows(IllegalStateException.class,
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain)));
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
     private void stubSuccessfulJobUserValidation() {
         UserContextDTO userContextDTO = new UserContextDTO();
         userContextDTO.setUsername("job.user");
@@ -450,6 +476,148 @@ class AuthenticationFilterTest {
         String header = response.getHeaders("Set-Cookie").stream()
                 .filter(h -> h.startsWith(Constants.AUTH_COOKIE_NAME + "=")).findFirst().orElseThrow();
         org.junit.jupiter.api.Assertions.assertTrue(header.contains("Max-Age=14400"), header);
+    }
+
+    /**
+     * UHIS-3147: exactly one INFO access line per authenticated request, carrying a templated,
+     * low-cardinality route (numeric/UUID segments collapsed to {@code {id}}) rather than the raw URI.
+     */
+    @Test
+    void accessLine_isLoggedExactlyOnce_withUriTemplatedAndNumericSegmentsCollapsed() {
+        stubSuccessfulJobUserValidation();
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/user/details/79/"
+                + UUID.randomUUID());
+        request.addHeader("Authorization", "Bearer some-external-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        List<String> infoLines = captureInfoLogs(
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+
+        assertEquals(1, infoLines.size(), infoLines.toString());
+        String line = infoLines.get(0);
+        org.junit.jupiter.api.Assertions.assertTrue(line.contains("/user/details/{id}/{id}"), line);
+        org.junit.jupiter.api.Assertions.assertFalse(line.contains("/79/"), line);
+        org.junit.jupiter.api.Assertions.assertTrue(line.contains("status=200"), line);
+        org.junit.jupiter.api.Assertions.assertTrue(line.contains("userId=job.user"), line);
+    }
+
+    /** UHIS-3147: /health-check never produces an access line - it returns before authentication even starts. */
+    @Test
+    void accessLine_isNotLogged_forHealthCheck() {
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/health-check");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        List<String> infoLines = captureInfoLogs(
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+
+        assertEquals(List.of(), infoLines);
+    }
+
+    /** UHIS-3147: actuator probes are authenticated as usual but never worth an access line, given polling frequency. */
+    @Test
+    void accessLine_isNotLogged_forActuatorProbe() {
+        stubSuccessfulJobUserValidation();
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/actuator/health");
+        request.addHeader("Authorization", "Bearer some-external-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        List<String> infoLines = captureInfoLogs(
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+
+        assertEquals(List.of(), infoLines);
+    }
+
+    /**
+     * UHIS-3147: a thrown exception still produces exactly one access line (from {@code
+     * doFilterInternal}'s catch block), carrying the exception's class name since the logged status is
+     * always 500 (this filter runs ahead of the {@code DispatcherServlet}, so {@code
+     * ServicesExceptionHandler} never actually sees - or reclassifies - what is thrown here).
+     */
+    @Test
+    void accessLine_onException_logsStatus500AndTheExceptionClass() {
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenThrow(new IllegalStateException("auth-service rejected the token"));
+        MockHttpServletRequest request = authenticatedRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        List<String> infoLines = captureInfoLogs(() -> assertThrows(Validation.class,
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain)));
+
+        assertEquals(1, infoLines.size(), infoLines.toString());
+        String line = infoLines.get(0);
+        org.junit.jupiter.api.Assertions.assertTrue(line.contains("status=500"), line);
+        org.junit.jupiter.api.Assertions.assertTrue(line.contains("error=Validation"), line);
+    }
+
+    /**
+     * UHIS-3147: a failed token validation must leave a diagnostic trace of *why* - Validation(20001)
+     * itself swallows the cause, so without this the access line's status=500 is the only trace left,
+     * indistinguishable from an auth-service outage.
+     */
+    @Test
+    void failedTokenValidation_logsTheCauseAtWarnLevel() {
+        IllegalStateException authServiceOutage = new IllegalStateException("auth-service unreachable");
+        when(authServiceApiInterface.validateToken(anyString(), any(), any())).thenThrow(authServiceOutage);
+        MockHttpServletRequest request = authenticatedRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        List<String> warnLines = captureWarnLogs(() -> assertThrows(Validation.class,
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain)));
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                warnLines.stream().anyMatch(l -> l.contains("auth-service unreachable")), warnLines.toString());
+    }
+
+    private interface ThrowingAction {
+        void run() throws ServletException, IOException;
+    }
+
+    private List<String> captureInfoLogs(ThrowingAction action) {
+        return captureLogs(action, ch.qos.logback.classic.Level.INFO);
+    }
+
+    private List<String> captureWarnLogs(ThrowingAction action) {
+        return captureLogs(action, ch.qos.logback.classic.Level.WARN);
+    }
+
+    /**
+     * Attaches a throwaway appender to {@link AuthenticationFilter}'s own logger for the duration of
+     * {@code action}, capturing every formatted message logged at exactly {@code level} (e.g. the
+     * access line itself is INFO, but the same request can also emit a WARN for its cause - keeping
+     * the two apart is the point of {@link #captureInfoLogs} vs. {@link #captureWarnLogs}). The
+     * production code logs through {@code org.apache.logging.log4j.LogManager}, which this module
+     * routes to SLF4J/Logback (see {@code log4j-to-slf4j} on the classpath), so attaching directly to
+     * the Logback logger of the same name observes exactly what the filter emits.
+     */
+    private List<String> captureLogs(ThrowingAction action, ch.qos.logback.classic.Level level) {
+        ch.qos.logback.classic.Logger logbackLogger =
+                (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(AuthenticationFilter.class);
+        List<String> messages = new CopyOnWriteArrayList<>();
+        AppenderBase<ILoggingEvent> appender = new AppenderBase<>() {
+            @Override
+            protected void append(ILoggingEvent event) {
+                if (level.equals(event.getLevel())) {
+                    messages.add(event.getFormattedMessage());
+                }
+            }
+        };
+        appender.setName("capturing-" + UUID.randomUUID());
+        appender.start();
+        logbackLogger.addAppender(appender);
+        try {
+            action.run();
+        } catch (ServletException | IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            logbackLogger.detachAppender(appender);
+            appender.stop();
+        }
+        return messages;
     }
 
 }
