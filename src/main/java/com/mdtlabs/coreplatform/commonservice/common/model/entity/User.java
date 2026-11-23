@@ -34,6 +34,7 @@ import org.hibernate.annotations.SQLJoinTableRestriction;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.CustomAuthorityDeserializer;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -72,25 +73,9 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @Column(name = FieldConstants.FHIR_ID)
     private String fhirId;
 
-    /**
-     * The decrypt/encrypt key comes from {@code current_setting('app.pwd_key')} - a Postgres
-     * session-level setting supplied via pgjdbc's {@code data-source-properties.options} (a libpq
-     * startup-packet option, not a SQL statement), sourced from the {@code PASSWORD_COLUMN_KEY}
-     * env var - rather than a literal baked into this annotation. JPA annotation attributes must
-     * be compile-time constants, so unlike a {@code @Value} field this SQL text itself can never
-     * embed the actual key (UHIS-3487).
-     * <p>
-     * The setting is named {@code pwd_key}, not {@code password_key}: Hibernate's
-     * {@code @ColumnTransformer} rewrites every textual occurrence of the physical column name
-     * ({@code password}) in the read/write expression to its table-aliased form for joined
-     * queries. A setting name containing the substring {@code password} gets mangled the same
-     * way (e.g. {@code app.password_key} -> {@code app.u1_0.password_key}), which Postgres then
-     * rejects as an unrecognized configuration parameter - this only surfaces on a real
-     * Hibernate-managed entity load (e.g. login), never on raw JDBC.
-     * </p>
-     */
-    @ColumnTransformer(forColumn = "", read = "public.pgp_sym_decrypt(password::bytea, current_setting('app.pwd_key'))",
-        write = "public.pgp_sym_encrypt(?, current_setting('app.pwd_key'))")
+    @ColumnTransformer(forColumn = "", read = "public.pgp_sym_decrypt(password::bytea, " + "'"
+        + Constants.CORE_PLATFORM + "'"
+        + ")", write = "public.pgp_sym_encrypt(?, " + "'" + Constants.CORE_PLATFORM + "'" + ")")
     @Column(name = FieldConstants.PASSWORD, columnDefinition  = "bytea")
     @ToString.Exclude
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
