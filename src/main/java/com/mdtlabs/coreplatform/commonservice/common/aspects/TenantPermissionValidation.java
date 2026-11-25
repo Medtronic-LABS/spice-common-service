@@ -46,7 +46,7 @@ public class TenantPermissionValidation {
         UserContextDTO user = UserContextHolder.getUserDto();
         if (isPrivilegedUser(user)) {
             String username = Objects.nonNull(user) ? user.getUsername() : Constants.EMPTY;
-            log.info("TenantValidation bypassed for privileged/mobile user: {}", username);
+            log.debug("TenantValidation bypassed for privileged/mobile user: {}", username);
             return;
         }
         Long selectedTenantId = UserSelectedTenantContextHolder.get();
@@ -56,11 +56,11 @@ public class TenantPermissionValidation {
         if (Objects.isNull(effectiveTenantId)) {
             throw new Validation(20006);
         }
-        String username = Objects.nonNull(user) ? user.getUsername() : Constants.EMPTY;
-        log.info("User: {} | Selected Tenant ID: {} | Body Tenant ID: {} | Effective Tenant ID: {} | Allowed Tenants: {}",
-                username, selectedTenantId, bodyTenantId, effectiveTenantId, tenantList);
         if (Objects.isNull(tenantList) || !tenantList.contains(effectiveTenantId)) {
-            throw new Validation(20005); 
+            String username = Objects.nonNull(user) ? user.getUsername() : Constants.EMPTY;
+            log.warn("Tenant validation failed for user: {} | Selected Tenant ID: {} | Body Tenant ID: {} | Effective Tenant ID: {} | Allowed Tenants: {}",
+                    username, selectedTenantId, bodyTenantId, effectiveTenantId, truncatedForLog(tenantList));
+            throw new Validation(20005);
         }
     }
 
@@ -93,6 +93,17 @@ public class TenantPermissionValidation {
             return selectedTenantId;
         }
         return bodyTenantId;
+    }
+
+    /**
+     * Caps the allowed-tenant list shown in the denial WARN at 20 entries so a user with hundreds of
+     * tenants doesn't turn every denial into a single very long log line.
+     */
+    private static Object truncatedForLog(List<Long> tenantList) {
+        if (Objects.isNull(tenantList) || tenantList.size() <= 20) {
+            return tenantList;
+        }
+        return tenantList.subList(0, 20) + "...(" + tenantList.size() + " total)";
     }
 
     private Long getTenantIdFromBody(Object body) {
