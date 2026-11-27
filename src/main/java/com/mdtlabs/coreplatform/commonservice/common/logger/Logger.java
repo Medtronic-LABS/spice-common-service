@@ -17,7 +17,7 @@ public class Logger extends BaseLogger {
 
     private static final String LOGGER_01 = "{0} - {1}";
     private static final String LOGGER_012 = "{0} - {1} - {2}";
-    private static final String LOGGER_ERROR_01 = "{0} - Error Code : {1}";
+    private static final String LOGGER_ERROR_012 = "{0} - Error Code : {1} - {2}";
 
     /**
      * <p>
@@ -27,7 +27,7 @@ public class Logger extends BaseLogger {
      * @return String - prefix log
      */
     private static String getPrefix() {
-         return MessageFormat.format(LOGGER_01, CommonUtil.getLoggedInEmployeeLog());
+         return CommonUtil.getLoggedInEmployeeLog();
     }
 
     /**
@@ -66,7 +66,7 @@ public class Logger extends BaseLogger {
      */
     public static void logError(String message) {
         if (logger.isErrorEnabled()) {
-             logger.error(MessageFormat.format(LOGGER_012, getPrefix(), CommonUtil.getLoggedInEmployeeLog(), message));
+             logger.error(MessageFormat.format(LOGGER_01, getPrefix(), message));
         }
     }
 
@@ -80,8 +80,7 @@ public class Logger extends BaseLogger {
      */
     public static void logError(String statusCode, String message) {
         if (logger.isErrorEnabled()) {
-            logger.error(MessageFormat.format(LOGGER_ERROR_01, getPrefix(), statusCode));
-            logger.error(message);
+            logger.error(MessageFormat.format(LOGGER_ERROR_012, getPrefix(), statusCode, message));
         }
     }
 
