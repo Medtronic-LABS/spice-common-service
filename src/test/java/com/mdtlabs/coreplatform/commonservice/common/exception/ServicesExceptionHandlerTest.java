@@ -6,11 +6,20 @@ import org.apache.catalina.connector.ClientAbortException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotWritableException;
+import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.orm.jpa.JpaSystemException;
 import org.springframework.transaction.TransactionSystemException;
+import org.springframework.web.context.request.ServletWebRequest;
 
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
@@ -41,6 +50,33 @@ class ServicesExceptionHandlerTest {
             servicesExceptionHandler.handleClientAbortException(clientAbortException);
 
             mockedLogger.verify(() -> Logger.logInfo(contains("Broken pipe")));
+        }
+    }
+
+    /**
+     * UHIS-3620: proves the override surfaces the real serialization-failure cause
+     * ({@code ex.getMessage()}) instead of letting {@link org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler}'s
+     * default {@code handleHttpMessageNotWritable} hardcode the literal "Failed to write request"
+     * placeholder in the body, and that the failure is logged through this class's own
+     * {@link Logger} (with the real throwable, per UHIS-3148's ERROR+throwable convention for a
+     * server-side-fault handler) instead of bypassing it.
+     */
+    @Test
+    void handleHttpMessageNotWritable_logsAndReturnsRealCauseInsteadOfGenericPlaceholder() {
+        servicesExceptionHandler.initiateErrorCodeToResolver();
+        HttpMessageNotWritableException exception =
+                new HttpMessageNotWritableException("Could not write JSON: failed to lazily initialize a collection");
+        ServletWebRequest request = new ServletWebRequest(new MockHttpServletRequest());
+
+        try (MockedStatic<Logger> mockedLogger = mockStatic(Logger.class)) {
+            ResponseEntity<Object> response = servicesExceptionHandler.handleHttpMessageNotWritable(exception,
+                    new HttpHeaders(), HttpStatus.INTERNAL_SERVER_ERROR, request);
+
+            mockedLogger.verify(() -> Logger.logError(contains(HttpMessageNotWritableException.class.getName()),
+                    eq(exception)));
+            ErrorMessage body = assertInstanceOf(ErrorMessage.class, response.getBody());
+            assertEquals("Could not write JSON: failed to lazily initialize a collection", body.getMessage());
+            assertFalse(body.getMessage().contains("Failed to write request"));
         }
     }
 

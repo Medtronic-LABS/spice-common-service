@@ -16,6 +16,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotWritableException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -93,6 +94,33 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
         List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream()
                 .map(DefaultMessageSourceResolvable::getDefaultMessage).toList();
         return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.BAD_REQUEST, rejectedValues.toString()),
+                headers, status, request);
+    }
+
+    /**
+     * <p>
+     * UHIS-3620: without this override, a response-serialization failure (for example, a field
+     * that cannot be written as JSON) falls through to {@link ResponseEntityExceptionHandler}'s
+     * own default {@code handleHttpMessageNotWritable}, which discards {@code ex.getMessage()}
+     * (the real underlying cause) and hardcodes the literal text "Failed to write request" in
+     * both the response body and - since it bypasses this class's handlers entirely - the
+     * service's own logs. Overriding it routes the failure through the same shared
+     * {@link Logger}/{@link ExceptionResolver} path, and body shape, as every other exception
+     * handled here, with the actual cause instead of that fixed placeholder.
+     * </p>
+     *
+     * @param ex      the exception thrown while writing the response body
+     * @param headers the headers to be written to the response
+     * @param status  the selected response status
+     * @param request the current request
+     * @return Error message
+     */
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotWritable(HttpMessageNotWritableException ex,
+                                                                   HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        Logger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC),
+                ex);
+        return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage()),
                 headers, status, request);
     }
 
