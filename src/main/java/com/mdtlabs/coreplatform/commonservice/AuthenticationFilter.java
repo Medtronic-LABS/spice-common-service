@@ -100,6 +100,11 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     @Value("${app.auth-token-time-limit-in-minutes}")
     private Long authTokenLimit;
 
+    // UHIS-3562: off = a valid internal assertion still goes through the API role check (previous behaviour).
+    // Turn on per environment only once the gateway strips client-sent X-Internal-Assertion.
+    @Value("${app.internal-assertion.skip-role-check:false}")
+    private boolean skipRoleCheckForInternalAssertion;
+
     private static final List<MediaType> VISIBLE_TYPES = Arrays.asList(MediaType.valueOf(Constants.TEXT),
             MediaType.APPLICATION_FORM_URLENCODED, MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML,
             MediaType.valueOf(Constants.APPLICATIONJSON), MediaType.valueOf(Constants.APPLICATION_XML), MediaType.MULTIPART_FORM_DATA);
@@ -293,8 +298,11 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      * <p>
      * Fast path taken when the inbound request already carries a valid {@code X-Internal-Assertion}:
      * skips the {@code authServiceApiInterface.validateToken()} round-trip to auth-service entirely,
-     * but still runs the existing local {@link #isValidRoleExist} check. Reached whenever an
-     * upstream hop's {@code FeignConfig} (or {@code RestTemplateConfig}) forwards the header.
+     * and, when {@code app.internal-assertion.skip-role-check} is true, also skips {@link #isValidRoleExist}:
+     * a valid signed assertion means the entry service already authorized the caller (UHIS-3562). With the
+     * flag off (default) the local role check still runs. Reached whenever an upstream hop's
+     * {@code FeignConfig} (or {@code RestTemplateConfig}) forwards the header. Bearer-token requests
+     * always keep the role check.
      * </p>
      */
     private void authenticateViaInternalAssertion(UserContextDTO userDto, String internalAssertion, HttpServletRequest request,
@@ -304,8 +312,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             adoptInboundBearerTokenIfPresent(userDto, request);
             setAuthenticationInSecurityContext(new ContextsDTO(userDto, null), tenantId);
             InternalAssertionContextHolder.set(internalAssertion);
-            boolean isExist = isValidRoleExist(userDto, request);
-            if (!isExist) {
+            if (!skipRoleCheckForInternalAssertion && !isValidRoleExist(userDto, request)) {
                 throw new Validation(20001);
             }
             doLogApi(wrapRequest(request), wrapResponse(response), filterChain);
@@ -407,12 +414,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
      */
     protected void doLogApi(ContentCachingRequestWrapper request, ContentCachingResponseWrapper response, FilterChain filterChain) throws ServletException, IOException {
         try {
-//            beforeRequest(request, response);
             filterChain.doFilter(request, response);
         } catch (ClientAbortException _) {
             logClientDisconnect(request);
         } finally {
-//            afterRequest(request, response);
             try {
                 response.copyBodyToResponse();
             } catch (ClientAbortException _) {
