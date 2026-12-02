@@ -80,8 +80,19 @@ public class UserRequestDTO {
     @JsonAlias("supervisor_id")
     private Long supervisorId;
 
-    @JsonAlias("program_organizer_id")
-    private Long programOrganizerId;
+    /**
+     * The Shasthya Kormi users tagged to this Program Organizer. PO-centric: SK-to-PO mapping is
+     * managed from the PO form only, which is why the former {@code programOrganizerId} field on
+     * the SK side no longer exists.
+     *
+     * <p>
+     * Always sent by the frontend - an empty list when no SKs are tagged, never omitted. On update
+     * an empty list explicitly clears the PO's team; an absent (null) list is rejected rather than
+     * coerced, so a client that does not know about this field cannot silently wipe a mapping.
+     * </p>
+     */
+    @JsonAlias("sk_ids")
+    private List<Long> skIds;
 
     @JsonAlias("insight_user_organization_ids")
     private List<Long> insightUserOrganizationIds;
