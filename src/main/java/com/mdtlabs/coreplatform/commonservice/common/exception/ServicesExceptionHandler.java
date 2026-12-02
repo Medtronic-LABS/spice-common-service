@@ -1,7 +1,5 @@
 package com.mdtlabs.coreplatform.commonservice.common.exception;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.util.List;
 
 import java.util.Map;
@@ -18,6 +16,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotWritableException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -71,7 +70,7 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ResponseBody
     public ErrorMessage runtimeExceptionHandler(RuntimeException runtimeException) {
         Logger.logError(StringUtil.constructString(runtimeException.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(runtimeException)));
+                ExceptionConstants.MESSAGE_GENERIC), runtimeException);
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, runtimeException.getMessage());
     }
@@ -90,11 +89,38 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                   HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        Logger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(ex)));
+        Logger.logWarn(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                ex.getMessage()));
         List<String> rejectedValues = ex.getBindingResult().getAllErrors().stream()
                 .map(DefaultMessageSourceResolvable::getDefaultMessage).toList();
         return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.BAD_REQUEST, rejectedValues.toString()),
+                headers, status, request);
+    }
+
+    /**
+     * <p>
+     * UHIS-3620: without this override, a response-serialization failure (for example, a field
+     * that cannot be written as JSON) falls through to {@link ResponseEntityExceptionHandler}'s
+     * own default {@code handleHttpMessageNotWritable}, which discards {@code ex.getMessage()}
+     * (the real underlying cause) and hardcodes the literal text "Failed to write request" in
+     * both the response body and - since it bypasses this class's handlers entirely - the
+     * service's own logs. Overriding it routes the failure through the same shared
+     * {@link Logger}/{@link ExceptionResolver} path, and body shape, as every other exception
+     * handled here, with the actual cause instead of that fixed placeholder.
+     * </p>
+     *
+     * @param ex      the exception thrown while writing the response body
+     * @param headers the headers to be written to the response
+     * @param status  the selected response status
+     * @param request the current request
+     * @return Error message
+     */
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotWritable(HttpMessageNotWritableException ex,
+                                                                   HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        Logger.logError(StringUtil.constructString(ex.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC),
+                ex);
+        return handleExceptionInternal(ex, resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage()),
                 headers, status, request);
     }
 
@@ -113,8 +139,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataConflictException.class)
     @ResponseBody
     protected final ErrorMessage handleDataConflict(DataConflictException exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
         return resolver.resolveError(HttpStatus.CONFLICT, exception.getMessage());
     }
 
@@ -133,8 +159,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataNotAcceptableException.class)
     @ResponseBody
     protected final ErrorMessage handleDataNotAcceptable(DataNotAcceptableException exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, exception.getMessage()));
         return resolver.resolveError(HttpStatus.NOT_ACCEPTABLE, exception.getMessage());
     }
 
@@ -154,8 +180,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ResponseBody
     protected final ErrorMessage handleBadRequest(BadRequestException exception) {
 
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
@@ -173,8 +199,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = DataNotFoundException.class)
     @ResponseBody
     protected final ErrorMessage handleDataNotFoundException(DataNotFoundException exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
         return resolver.resolveError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
@@ -192,8 +218,17 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = TransactionSystemException.class)
     @ResponseBody
     public ErrorMessage handleTransactionSystemException(TransactionSystemException validationException) {
-        Logger.logError(StringUtil.constructString(validationException.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(validationException)));
+        if (validationException.getRootCause() instanceof jakarta.validation.ConstraintViolationException) {
+            // Bean validation failing at flush time is a disguised 400: the client's input was
+            // invalid, nothing on the server misbehaved, so a message-only WARN is enough.
+            Logger.logWarn(StringUtil.constructString(validationException.getClass().getName(),
+                    ExceptionConstants.MESSAGE_GENERIC, validationException.getMessage()));
+        } else {
+            // Any other root cause (deadlock, connection loss, a DB constraint hit at flush) is a
+            // genuine server-side fault masquerading as a 400 and needs the throwable to diagnose.
+            Logger.logError(StringUtil.constructString(validationException.getClass().getName(),
+                    ExceptionConstants.MESSAGE_GENERIC), validationException);
+        }
         return resolver.resolveError(HttpStatus.BAD_REQUEST, validationException.getMessage());
     }
 
@@ -212,8 +247,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = ConstraintViolationException.class)
     @ResponseBody
     protected final ErrorMessage handleConstraintViolation(ConstraintViolationException exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
         return resolver.resolveError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
@@ -231,8 +266,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = ForbiddenException.class)
     @ResponseBody
     protected final ErrorMessage handleForbiddenException(ForbiddenException exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
         return resolver.resolveError(HttpStatus.FORBIDDEN, exception.getMessage());
     }
 
@@ -240,8 +275,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = UnauthorizedException.class)
     @ResponseBody
     protected final ErrorMessage handleUnauthorizedException(UnauthorizedException exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
         return resolver.resolveError(HttpStatus.UNAUTHORIZED, exception.getMessage());
     }
 
@@ -276,8 +311,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
                     .body(handleUnauthorizedException(unauthorizedException));
         }
         if (cause instanceof FeignException.Unauthorized) {
-            Logger.logError(StringUtil.constructString(cause.getClass().getName(),
-                    ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(exception)));
+            Logger.logWarn(StringUtil.constructString(cause.getClass().getName(),
+                    ExceptionConstants.MESSAGE_GENERIC, cause.getMessage()));
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(resolver.resolveError(HttpStatus.UNAUTHORIZED, cause.getMessage()));
         }
@@ -309,8 +344,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
     public ErrorMessage exceptionHandler(Exception exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC),
+                exception);
 
         return resolver.resolveError(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
     }
@@ -336,23 +371,6 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * <p>
-     * The function "getErrorStackString" takes an Exception object as input and returns a string
-     * representation of the error stack trace.
-     * </p>
-     *
-     * @param error The error parameter is an Exception object that represents an error or exception that
-     *              occurred in the code.
-     * @return The method is returning a string representation of the stack trace of the given exception.
-     */
-    private String getErrorStackString(Exception error) {
-        StringWriter writer = new StringWriter();
-        error.printStackTrace(new PrintWriter(writer));
-        return writer.toString();
-    }
-
-
-    /**
-     * <p>
      * The above function handles exceptions of type ServicesException and SpiceValidation by logging the
      * error and returning an ErrorMessage object with a status code and error message.
      * </p>
@@ -366,8 +384,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
             SpiceValidation.class})
     @ResponseBody
     protected final ErrorMessage handleException(ServicesException servicesException) {
-        Logger.logError(StringUtil.constructString(servicesException.getClass().getName(),
-                ExceptionConstants.MESSAGE_GENERIC, getErrorStackString(servicesException)));
+        Logger.logWarn(StringUtil.constructString(servicesException.getClass().getName(),
+                ExceptionConstants.MESSAGE_GENERIC, servicesException.getMessage()));
 
         return resolver.resolveError(HttpStatus.BAD_REQUEST, servicesException.getMessage());
     }
@@ -387,8 +405,8 @@ public class ServicesExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(value = FeignException.Unauthorized.class)
     @ResponseBody
     public ErrorMessage authExceptionHandler(Exception exception) {
-        Logger.logError(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
-                getErrorStackString(exception)));
+        Logger.logWarn(StringUtil.constructString(exception.getClass().getName(), ExceptionConstants.MESSAGE_GENERIC,
+                exception.getMessage()));
 
         return resolver.resolveError(HttpStatus.UNAUTHORIZED, exception.getMessage());
     }

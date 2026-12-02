@@ -130,7 +130,28 @@ class AuthenticationFilterTest {
     }
 
     @Test
-    void internalAssertionHolder_isClearedWhenRoleCheckFailsAfterInternalAssertionAuth() {
+    void internalAssertion_flagOff_stillRunsApiRoleCheck() {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setUsername("plain.user");
+        userContextDTO.setIsJobUser(false);
+        userContextDTO.setIsSuperUser(false);
+        userContextDTO.setRoles(List.of());
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+
+        assertThrows(Exception.class, () -> authenticationFilter.doFilterInternal(
+                request, new MockHttpServletResponse(), new MockFilterChain()));
+
+        assertNull(InternalAssertionContextHolder.get());
+    }
+
+    @Test
+    void internalAssertion_flagOn_skipsApiRoleCheck_forRoleWithNoPermissionRows() {
+        org.springframework.test.util.ReflectionTestUtils.setField(
+                authenticationFilter, "skipRoleCheckForInternalAssertion", true);
         UserContextDTO userContextDTO = new UserContextDTO();
         userContextDTO.setUsername("plain.user");
         userContextDTO.setIsJobUser(false);
@@ -144,7 +165,9 @@ class AuthenticationFilterTest {
         MockHttpServletResponse response = new MockHttpServletResponse();
         FilterChain filterChain = new MockFilterChain();
 
-        assertThrows(Exception.class, () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+        // Empty api_role_permission would reject this user on the bearer path; a valid assertion means
+        // the entry service already authorized the caller (UHIS-3562).
+        assertDoesNotThrow(() -> authenticationFilter.doFilterInternal(request, response, filterChain));
 
         assertNull(InternalAssertionContextHolder.get());
     }
