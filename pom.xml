@@ -9,6 +9,13 @@
 		
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
 	<groupId>com.mdtlabs.coreplatform</groupId>
 	<artifactId>common-service</artifactId>
 	<version>0.0.2-SNAPSHOT</version>

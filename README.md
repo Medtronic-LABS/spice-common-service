@@ -137,7 +137,8 @@ Coverage reports will be generated in the target directory.
 4. Submit pull requests with clear descriptions
 
 ## License
-[Specify the license information here]
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Support
 For support and questions, please contact the MDT Labs team. 
