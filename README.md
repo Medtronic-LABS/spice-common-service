@@ -131,6 +131,8 @@ Coverage reports will be generated in the target directory.
 - Standardized error responses
 
 ## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; commits are signed off under the DCO.
 1. Follow the existing code style and patterns
 2. Write unit tests for new features
 3. Update documentation as needed
