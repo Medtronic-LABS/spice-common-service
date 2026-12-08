@@ -1,7 +1,5 @@
 package com.mdtlabs.coreplatform.commonservice.common.util;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.regex.Pattern;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -33,29 +31,29 @@ public final class PasswordCredentials {
         if (!isAcceptable(submitted)) {
             return false;
         }
-        if (user.getPasswordHash() != null) {
-            try {
-                return ENCODER.matches(canonicalize(submitted), user.getPasswordHash());
-            } catch (IllegalArgumentException _) {
-                return false; // Corrupt/unknown hashes never fall back to legacy credentials.
-            }
+        // Only the Argon2id hash is checked. The legacy encrypted column is no longer loaded
+        // (UHIS-3487); accounts without a hash must be migrated or reset.
+        if (user.getPasswordHash() == null) {
+            return false;
         }
-        return user.getPassword() != null && MessageDigest.isEqual(
-                canonicalize(submitted).getBytes(StandardCharsets.UTF_8),
-                canonicalize(user.getPassword()).getBytes(StandardCharsets.UTF_8));
+        try {
+            return ENCODER.matches(canonicalize(submitted), user.getPasswordHash());
+        } catch (IllegalArgumentException _) {
+            return false; // Corrupt/unknown hashes are rejected.
+        }
     }
 
+    /**
+     * Always stores the credential as an Argon2id hash. {@code hashingEnabled} is no longer
+     * consulted (the legacy encrypted column is not persisted any more, UHIS-3487); the parameter
+     * is kept only so existing callers compile unchanged.
+     */
     public static void replace(User user, String submitted, boolean hashingEnabled) {
         if (!isAcceptable(submitted)) {
             throw new IllegalArgumentException("Invalid credential");
         }
-        // Turning off migration must never downgrade an already migrated account.
-        if (hashingEnabled || user.getPasswordHash() != null) {
-            user.setPasswordHash(ENCODER.encode(canonicalize(submitted)));
-            user.setPassword(null);
-        } else {
-            user.setPassword(submitted);
-        }
+        user.setPasswordHash(ENCODER.encode(canonicalize(submitted)));
+        user.setPassword(null);
     }
 
     /** Android BigInteger formatting drops leading zero digits (nibbles); web retains them. */

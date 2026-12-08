@@ -84,7 +84,6 @@ public final class Constants {
     public static final String HEADER_DEVICE_ID_LEGACY = "deviceId";
 
     // AESKEY
-    public static final String CORE_PLATFORM = "REMOVED";
     public static final String AES_KEY = "REMOVED";
     public static final String AES_KEY_TOKEN = "REMOVED";
 
