@@ -4,12 +4,12 @@
 The Common Service is a core module that provides shared functionality, utilities, and components used across the MDT Labs platform. It serves as a foundation for other microservices by providing common DTOs, entities, utilities, and reusable components.
 
 ## Technologies Used
-- Java 21
-- Spring Boot 3.2.0
+- Java 25
+- Spring Boot 3.5
 - Spring Security
 - Spring Data JPA
 - Redis
-- JWT for Authentication
+- Nimbus JOSE + JWT for token handling
 - Maven
 - JUnit 5 for Testing
 - JaCoCo for Code Coverage
@@ -20,36 +20,25 @@ The Common Service is a core module that provides shared functionality, utilitie
 
 ## Project Structure
 ```
-common-service/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/mdtlabs/coreplatform/commonservice/
-│   │   │       ├── common/
-│   │   │       │   ├── annotations/    # Custom annotations
-│   │   │       │   ├── aspects/        # AOP aspects
-│   │   │       │   ├── audit/         # Audit related components
-│   │   │       │   ├── contexts/      # Context holders
-│   │   │       │   ├── controller/    # REST controllers
-│   │   │       │   ├── domain/        # Domain models
-│   │   │       │   ├── exception/     # Custom exceptions
-│   │   │       │   ├── listeners/     # Event listeners
-│   │   │       │   ├── logger/        # Logging utilities
-│   │   │       │   ├── message/       # Message handling
-│   │   │       │   ├── model/         # Data models
-│   │   │       │   ├── repository/    # Data repositories
-│   │   │       │   ├── service/       # Service implementations
-│   │   │       │   └── util/          # Utility classes
-│   │   │       ├── apiinterface/      # API interfaces
-│   │   │       └── CommonServiceApplication.java
-│   │   └── resources/
-│   └── test/                          # Test classes
-└── pom.xml
+src/main/java/com/mdtlabs/coreplatform/commonservice/
+├── AuthenticationFilter.java          # token validation filter
+├── apiinterface/                      # Feign client for auth-service
+└── common/
+    ├── annotations/  aspects/  audit/ # custom annotations, AOP, audit logging
+    ├── contexts/  devicebinding/      # user context, device binding
+    ├── controller/  domain/           # health check and generic controllers, domain classes
+    ├── exception/  listeners/  logger/ message/
+    ├── model/                         # dto, entity, enumeration
+    ├── repository/  service/          # shared data access and services
+    ├── security/                      # security helpers
+    └── util/                          # common utilities, PasswordCredentials (Argon2id)
+src/main/resources/application.properties
+src/test/                              # unit tests
 ```
 
 ## Prerequisites
-- Java 21 or higher
-- Maven 3.6 or higher
+- Java 25
+- Maven 3.9 or higher
 - Redis server
 - Access to required databases
 
@@ -122,7 +111,7 @@ Coverage reports will be generated in the target directory.
 ## Security
 - JWT-based authentication
 - Role-based access control
-- Secure password handling
+- Passwords stored as Argon2id hashes
 - Input validation and sanitization
 
 ## Error Handling
