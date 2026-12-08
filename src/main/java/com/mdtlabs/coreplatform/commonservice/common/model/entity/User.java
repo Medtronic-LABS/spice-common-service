@@ -104,6 +104,10 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     @Column(name = FieldConstants.FORGET_PASSWORD_SHORT_TOKEN)
     private String forgetPasswordShortToken;
 
+    @Column(name = FieldConstants.FORGET_PASSWORD_TOKEN_EXPIRES_AT, columnDefinition = "TIMESTAMP")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date forgetPasswordTokenExpiresAt;
+
     @Column(name = FieldConstants.FORGET_PASSWORD_TIME, columnDefinition = "TIMESTAMP")
     @Temporal(TemporalType.TIMESTAMP)
     private Date forgetPasswordTime;

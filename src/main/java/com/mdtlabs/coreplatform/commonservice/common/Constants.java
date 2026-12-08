@@ -83,10 +83,6 @@ public final class Constants {
     /** Header name the mobile app currently sends; accepted when {@link #HEADER_DEVICE_ID} is absent. */
     public static final String HEADER_DEVICE_ID_LEGACY = "deviceId";
 
-    // AESKEY
-    public static final String AES_KEY = "REMOVED";
-    public static final String AES_KEY_TOKEN = "REMOVED";
-
     // Application
     public static final String ISSUER = "SpiceApplication";
     public static final String ROLE_ID_PARAM = "roleId";
