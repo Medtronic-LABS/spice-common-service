@@ -22,18 +22,21 @@ class PasswordCredentialsTest {
         assertFalse(PasswordCredentials.matches(first, first.getPasswordHash()));
     }
 
-    @Test void supportsWebAndMobileLeadingZeroFormattingBeforeAndAfterMigration() {
+    @Test void supportsWebAndMobileLeadingZeroFormatting() {
         User user = new User();
-        user.setPassword(MOBILE);
-        assertTrue(PasswordCredentials.matches(user, WEB));
         PasswordCredentials.replace(user, WEB, true);
         assertTrue(PasswordCredentials.matches(user, MOBILE));
         assertTrue(PasswordCredentials.matches(user, WEB));
-        User webCreated = new User();
-        webCreated.setPassword(WEB);
-        assertTrue(PasswordCredentials.matches(webCreated, MOBILE));
-        PasswordCredentials.replace(webCreated, MOBILE, true);
-        assertTrue(PasswordCredentials.matches(webCreated, WEB));
+        User mobileCreated = new User();
+        PasswordCredentials.replace(mobileCreated, MOBILE, true);
+        assertTrue(PasswordCredentials.matches(mobileCreated, WEB));
+    }
+
+    @Test void legacyCredentialWithoutHashNeverMatches() {
+        User user = new User();
+        user.setPassword(WEB);
+        assertFalse(PasswordCredentials.matches(user, WEB));
+        assertFalse(PasswordCredentials.matches(user, MOBILE));
     }
 
     @Test void neverFallsBackToLegacyWhenHashExists() {
@@ -45,20 +48,18 @@ class PasswordCredentialsTest {
         assertFalse(PasswordCredentials.matches(user, "wrong-password"));
     }
 
-    @Test void supportsCompatibilityStageButNeverDowngradesMigratedAccounts() {
+    @Test void alwaysHashesEvenWhenHashingFlagIsOff() {
         User user = new User();
         assertFalse(PasswordCredentials.hasPassword(user));
         PasswordCredentials.replace(user, WEB, false);
-        assertEquals(WEB, user.getPassword());
-        assertNull(user.getPasswordHash());
-        PasswordCredentials.replace(user, WEB, true);
-        PasswordCredentials.replace(user, MOBILE, false);
         assertNull(user.getPassword());
+        assertTrue(user.getPasswordHash().startsWith("$argon2id$"));
         assertTrue(PasswordCredentials.hasPassword(user));
         assertTrue(PasswordCredentials.matches(user, WEB));
         assertFalse(PasswordCredentials.matches(user, null));
         assertFalse(PasswordCredentials.matches(user, ""));
         assertFalse(PasswordCredentials.matches(user, "a".repeat(129)));
+        assertThrows(IllegalArgumentException.class, () -> PasswordCredentials.replace(user, "", false));
     }
 
     @Test void padsOddLengthHexFromMobile() {
