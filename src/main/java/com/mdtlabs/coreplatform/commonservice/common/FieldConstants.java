@@ -113,6 +113,7 @@ public final class FieldConstants {
     public static final String CC = "cc";
     public static final String BCC = "bcc";
     public static final String SUITE_ACCESS_NAME = "suite_access_name";
+    public static final String GEO_SCOPE_LEVEL = "geo_scope_level";
     public static final String SUITE_ACCESS = "suite_access";
     public static final String GENDER = "gender";
     public static final String ENTITY_ID = "entity_id";
