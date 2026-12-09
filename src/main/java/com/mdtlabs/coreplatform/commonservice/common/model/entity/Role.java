@@ -40,6 +40,17 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 	@Column(name = FieldConstants.SUITE_ACCESS_NAME)
 	private String suiteAccessName;
 
+	/**
+	 * UHIS-3593: replaces hardcoded AREA_MANAGER/DIVISIONAL_MANAGER/HO role-name checks in geo-scope
+	 * resolution. One of {@code NONE}, {@code DIVISION}, {@code DISTRICT}, {@code CHIEFDOM} - how
+	 * broad an area this role's assignments (user_division/user_district/user_chiefdom) cover.
+	 * Defaults to {@code "NONE"} (matching the column's own DB default) so a plain {@code new
+	 * Role()} built in Java - not going through the migration's SQL default - never inserts an
+	 * explicit NULL into this NOT NULL column.
+	 */
+	@Column(name = FieldConstants.GEO_SCOPE_LEVEL)
+	private String geoScopeLevel = "NONE";
+
 	@Column(name = FieldConstants.DISPLAY_NAME)
 	private String displayName;
 
