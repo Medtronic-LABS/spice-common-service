@@ -611,23 +611,14 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     }
 
     /**
-     * Checks whether {@code userDto} bypasses per-API role checks entirely (super user, job user,
-     * or a role in {@link Constants#MOBILE_APP_ROLES}/{@link Constants#WEB_BYPASS_ROLES}).
+     * Checks whether {@code userDto} bypasses per-API role checks entirely (super user or job user
+     * only - UHIS-3586 retired the {@link Constants#MOBILE_APP_ROLES}/{@link Constants#WEB_BYPASS_ROLES}
+     * role-name bypass; those roles now go through {@link #hasMatchingApiPermission} like any other role).
      */
     private boolean hasBypassAccess(UserContextDTO userDto) {
-        boolean hasBypassRole = Objects.nonNull(userDto.getRoles()) && userDto.getRoles().stream()
-                .map(RoleDTO::getName)
-                .filter(Objects::nonNull)
-                .anyMatch(roleName ->
-                        Constants.MOBILE_APP_ROLES.stream()
-                                .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName))
-                        ||
-                        Constants.WEB_BYPASS_ROLES.stream()
-                                .anyMatch(allowedRole -> allowedRole.equalsIgnoreCase(roleName)));
-        log.debug("Bypass checks -> isSuperUser: {}, isJobUser: {}, hasBypassRole: {}",
-                userDto.getIsSuperUser(), userDto.getIsJobUser(), hasBypassRole);
-        return Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser())
-                || hasBypassRole;
+        log.debug("Bypass checks -> isSuperUser: {}, isJobUser: {}",
+                userDto.getIsSuperUser(), userDto.getIsJobUser());
+        return Constants.BOOLEAN_TRUE.equals(userDto.getIsSuperUser()) || Constants.BOOLEAN_TRUE.equals(userDto.getIsJobUser());
     }
 
     /**
