@@ -1,12 +1,19 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.dto;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AccessLevel;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Setter;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Country;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.Culture;
@@ -81,9 +88,35 @@ public class UserRequestDTO {
     private Long supervisorId;
 
     /**
-     * The Shasthya Kormi users tagged to this Program Organizer. PO-centric: SK-to-PO mapping is
-     * managed from the PO form only, which is why the former {@code programOrganizerId} field on
-     * the SK side no longer exists.
+     * The Program Organizer this Shasthya Kormi is tagged to, sent by the SK form. Ignored for users
+     * without the Shasthya Kormi role. The PO form manages the same {@code sk_po} rows from the other
+     * side through {@link #skIds}.
+     *
+     * <p>
+     * Absent and {@code null} mean different things, tracked by {@link #programOrganizerIdProvided}:
+     * an explicit {@code null} clears the SK's current mapping; an absent field leaves it as it is, so a
+     * caller that does not know about this field (an older admin-service build, a script, another
+     * client) cannot silently untag an SK. Write-only for Jackson: {@link #programOrganizerIdIfProvided()}
+     * serializes it only when it was provided, so the distinction survives the admin-service to
+     * user-service Feign hop.
+     * </p>
+     */
+    @JsonAlias("program_organizer_id")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Long programOrganizerId;
+
+    /**
+     * True once {@link #setProgramOrganizerId(Long)} has been called, by Jackson for a request that
+     * carries the field (value or {@code null}) or by code.
+     */
+    @JsonIgnore
+    @Setter(AccessLevel.NONE)
+    @EqualsAndHashCode.Exclude
+    private boolean programOrganizerIdProvided;
+
+    /**
+     * The Shasthya Kormi users tagged to this Program Organizer, sent by the PO form. The SK form
+     * manages the same {@code sk_po} rows from the other side through {@link #programOrganizerId}.
      *
      * <p>
      * Always sent by the frontend - an empty list when no SKs are tagged, never omitted. On update
@@ -154,5 +187,28 @@ public class UserRequestDTO {
      */
     @JsonAlias("effective_from")
     private Date effectiveFrom;
+
+    /**
+     * Sets the SK form's Program Organizer and records that it was provided, even when {@code null}.
+     *
+     * @param programOrganizerId The PO to tag the SK to, or {@code null} to clear its tag.
+     */
+    public void setProgramOrganizerId(Long programOrganizerId) {
+        this.programOrganizerId = programOrganizerId;
+        this.programOrganizerIdProvided = true;
+    }
+
+    /**
+     * Serializes {@code programOrganizerId} only when it was provided, {@code null} included, and
+     * omits it otherwise, so an absent field stays absent when this DTO is forwarded.
+     *
+     * @return A single-entry map when provided, otherwise an empty map.
+     */
+    @JsonAnyGetter
+    public Map<String, Object> programOrganizerIdIfProvided() {
+        return programOrganizerIdProvided
+                ? Collections.singletonMap("programOrganizerId", programOrganizerId)
+                : Collections.emptyMap();
+    }
 
 }
