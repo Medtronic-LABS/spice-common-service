@@ -57,6 +57,18 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 	@Column(name = FieldConstants.ROLE_GROUP_NAME)
 	private String groupName;
 
+	@Column(name = FieldConstants.IS_CHIEFDOM_SCOPED)
+	private boolean chiefdomScoped;
+
+	@Column(name = FieldConstants.IS_NON_COMMUNITY)
+	private boolean nonCommunity;
+
+	@Column(name = FieldConstants.IS_TELECOUNSELOR)
+	private boolean telecounselor;
+
+	@Column(name = FieldConstants.IS_HIERARCHY_VISIBILITY_SCOPED)
+	private boolean hierarchyVisibilityScoped;
+
 	@OneToMany(fetch = FetchType.LAZY)
     @Fetch(FetchMode.SELECT)
     @JoinColumn(name = FieldConstants.ROLE_ID)

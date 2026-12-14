@@ -18,6 +18,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
@@ -135,7 +136,12 @@ public class InternalAssertionService {
                 return Optional.empty();
             }
             Object rawUserData = claims.getClaim(Constants.USER_DATA);
-            UserContextDTO userContextDTO = new ObjectMapper().convertValue(rawUserData, UserContextDTO.class);
+            // UHIS-3588 (review P2-2): ignore fields this build doesn't know, so a token or assertion
+            // issued by a newer build (e.g. one that added a role flag) still parses after a rollback
+            // or while two versions run side by side.
+            UserContextDTO userContextDTO = new ObjectMapper()
+                    .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+                    .convertValue(rawUserData, UserContextDTO.class);
             return Optional.of(userContextDTO);
         } catch (ParseException | JOSEException | IllegalArgumentException _) {
             return Optional.empty();

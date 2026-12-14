@@ -20,6 +20,14 @@ public class RoleDTO {
     /** UHIS-3593: see {@link com.mdtlabs.coreplatform.commonservice.common.model.entity.Role#getGeoScopeLevel()}. */
     private String geoScopeLevel;
 
+    private boolean chiefdomScoped;
+
+    private boolean nonCommunity;
+
+    private boolean telecounselor;
+
+    private boolean hierarchyVisibilityScoped;
+
     private List<String> appTypes;
 
     private Set<String> reportPrivileges;
