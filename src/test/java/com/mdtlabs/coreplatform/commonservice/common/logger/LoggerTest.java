@@ -9,8 +9,6 @@ import ch.qos.logback.core.AppenderBase;
 
 import org.junit.jupiter.api.Test;
 
-import com.mdtlabs.coreplatform.commonservice.common.Constants;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -45,12 +43,13 @@ class LoggerTest {
     }
 
     /**
-     * Attaches a throwaway appender to {@link BaseLogger}'s shared {@code "Logger"}-named Logback
-     * logger for the duration of {@code action}, capturing every ERROR-level event it emits.
+     * Attaches a throwaway appender to this test class's Logback logger (events are logged under the
+     * calling class, see {@link BaseLogger#logger()}) for the duration of {@code action}, capturing
+     * every ERROR-level event it emits.
      */
     private List<ILoggingEvent> captureErrorLogs(Runnable action) {
         ch.qos.logback.classic.Logger logbackLogger =
-                (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(Constants.LOGGER);
+                (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(LoggerTest.class);
         List<ILoggingEvent> events = new CopyOnWriteArrayList<>();
         AppenderBase<ILoggingEvent> appender = new AppenderBase<>() {
             @Override

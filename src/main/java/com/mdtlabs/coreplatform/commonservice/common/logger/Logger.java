@@ -1,13 +1,11 @@
 package com.mdtlabs.coreplatform.commonservice.common.logger;
 
-import java.text.MessageFormat;
-
-import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
-
-
 /**
  * <p>
- * Logger level with custom message.
+ * Static logging wrapper. Each call is logged under the calling class's logger (see
+ * {@link BaseLogger#logger()}), so package-level LOGGING_LEVEL_* overrides apply. User and trace
+ * identity come from the MDC ({@code traceId}, {@code userId}, {@code tenantId}; see
+ * {@link MdcFilter}) instead of a username prefix in the message text (UHIS-3151).
  * </p>
  *
  * @author Karthick Murugesan created on Jan 11, 2024
@@ -15,20 +13,8 @@ import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
  */
 public class Logger extends BaseLogger {
 
-    private static final String LOGGER_01 = "{0} - {1}";
-    private static final String LOGGER_012 = "{0} - {1} - {2}";
-    private static final String LOGGER_ERROR_012 = "{0} - Error Code : {1} - {2}";
-
-    /**
-     * <p>
-     * This method is used to get the prefix part of log.
-     * </p>
-     *
-     * @return String - prefix log
-     */
-    private static String getPrefix() {
-         return CommonUtil.getLoggedInEmployeeLog();
-    }
+    private static final String MESSAGE_CLASS = "{} - {}";
+    private static final String ERROR_CODE_MESSAGE = "Error Code : {} - {}";
 
     /**
      * <p>
@@ -39,8 +25,9 @@ public class Logger extends BaseLogger {
      * @param aClass  - entity class
      */
     public static void logDebug(String message, Class<?> aClass) {
-        if (logger.isDebugEnabled()) {
-            logger.debug(MessageFormat.format(LOGGER_012, getPrefix(), message, aClass.getSimpleName()));
+        org.slf4j.Logger log = logger();
+        if (log.isDebugEnabled()) {
+            log.debug(MESSAGE_CLASS, message, aClass.getSimpleName());
         }
     }
 
@@ -52,9 +39,7 @@ public class Logger extends BaseLogger {
      * @param message - content of log
      */
     public static void logDebug(String message) {
-        if (logger.isDebugEnabled()) {
-            logger.debug(MessageFormat.format(LOGGER_01, getPrefix(), message));
-        }
+        logger().debug(message);
     }
 
     /**
@@ -65,9 +50,7 @@ public class Logger extends BaseLogger {
      * @param message - content of log
      */
     public static void logError(String message) {
-        if (logger.isErrorEnabled()) {
-             logger.error(MessageFormat.format(LOGGER_01, getPrefix(), message));
-        }
+        logger().error(message);
     }
 
     /**
@@ -79,8 +62,9 @@ public class Logger extends BaseLogger {
      * @param message    - content of log
      */
     public static void logError(String statusCode, String message) {
-        if (logger.isErrorEnabled()) {
-            logger.error(MessageFormat.format(LOGGER_ERROR_012, getPrefix(), statusCode, message));
+        org.slf4j.Logger log = logger();
+        if (log.isErrorEnabled()) {
+            log.error(ERROR_CODE_MESSAGE, statusCode, message);
         }
     }
 
@@ -92,9 +76,7 @@ public class Logger extends BaseLogger {
      * @param exception - trace of exception
      */
     public static void logError(Exception exception) {
-        if (logger.isErrorEnabled()) {
-            logger.error(MessageFormat.format(LOGGER_01, getPrefix(), exception.getMessage()), exception);
-        }
+        logger().error(exception.getMessage(), exception);
     }
 
     /**
@@ -106,9 +88,7 @@ public class Logger extends BaseLogger {
      * @param exception - trace of exception
      */
     public static void logError(String message, Exception exception) {
-        if (logger.isErrorEnabled()) {
-            logger.error(MessageFormat.format(LOGGER_01, getPrefix(), message), exception);
-        }
+        logger().error(message, exception);
     }
 
     /**
@@ -120,22 +100,21 @@ public class Logger extends BaseLogger {
      * @param aClass  - class entity
      */
     public static void logInfo(String message, Class<?> aClass) {
-        if (logger.isInfoEnabled()) {            
-            logger.info(MessageFormat.format(LOGGER_012, getPrefix(), message, aClass.getSimpleName()));
+        org.slf4j.Logger log = logger();
+        if (log.isInfoEnabled()) {
+            log.info(MESSAGE_CLASS, message, aClass.getSimpleName());
         }
     }
 
     /**
      * <p>
-     * This method is used to log warning part.
+     * This method is used to log info part.
      * </p>
      *
      * @param message - content of log
      */
     public static void logInfo(String message) {
-        if (logger.isInfoEnabled()) {
-            logger.info(MessageFormat.format(LOGGER_01, getPrefix(), message));
-        }
+        logger().info(message);
     }
 
     /**
@@ -146,15 +125,9 @@ public class Logger extends BaseLogger {
      * @param message - content of log
      */
     public static void logWarn(String message) {
-        if (logger.isWarnEnabled()) {
-            logger.warn(MessageFormat.format(LOGGER_01, getPrefix(), message));
-        }
+        logger().warn(message);
     }
-/**
-     * This method is used to log trace part.
-     *
-     * @param message - content of log
-     */
+
     /**
      * <p>
      * This method is used to log trace part.
@@ -163,9 +136,7 @@ public class Logger extends BaseLogger {
      * @param message - content of log
      */
     public static void logTrace(String message) {
-        if (logger.isTraceEnabled()) {
-            logger.trace(MessageFormat.format(LOGGER_01, getPrefix(), message));
-        }
+        logger().trace(message);
     }
 
 }

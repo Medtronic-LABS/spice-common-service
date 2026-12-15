@@ -1,0 +1,3 @@
+<configuration>
+    <include resource="uhis-logback-base.xml"/>
+</configuration>

@@ -11,6 +11,7 @@ import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
 import org.apache.hc.core5.util.TimeValue;
 import org.apache.hc.core5.util.Timeout;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,6 +22,7 @@ import org.springframework.web.client.RestTemplate;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
+import com.mdtlabs.coreplatform.commonservice.common.logger.MdcFilter;
 
 /**
  * Configuration class for customizing {@link RestTemplate} instances.
@@ -103,6 +105,10 @@ public class RestTemplateConfig {
             String internalAssertion = InternalAssertionContextHolder.get();
             if (StringUtils.isNotBlank(internalAssertion)) {
                 request.getHeaders().add(Constants.HEADER_INTERNAL_ASSERTION, internalAssertion);
+            }
+            String traceId = MDC.get(MdcFilter.TRACE_ID);
+            if (traceId != null) {
+                request.getHeaders().set(MdcFilter.HEADER_REQUEST_ID, traceId);
             }
             return execution.execute(request, body);
         };

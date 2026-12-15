@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Shared UHIS logback base (UHIS-3151). A service's logback-spring.xml includes it:
+    <configuration><include resource="uhis-logback-base.xml"/></configuration>
+
+  - Default: one ECS JSON event per line on stdout. A stack trace is one event: root cause
+    first, about 30 frames in total (30 per throwable, 4096 characters overall), message capped at 8 KB. The defaults come from
+    LoggingDefaultsEnvironmentPostProcessor and can be overridden with LOGGING_STRUCTURED_JSON_* env vars.
+  - Profile local or dev: plain text without ANSI colours.
+  - Console only (no ./log file appender), behind a non-blocking AsyncAppender.
+  - Levels: root INFO; override any package with LOGGING_LEVEL_<PACKAGE>=LEVEL.
+-->
+<included>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <springProfile name="local,dev">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] %logger{39} [traceId=%X{traceId:-}] : %msg%n%ex</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <springProfile name="!local &amp; !dev">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+                <format>ecs</format>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>8192</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>true</neverBlock>
+        <appender-ref ref="CONSOLE"/>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="ASYNC"/>
+    </root>
+</included>

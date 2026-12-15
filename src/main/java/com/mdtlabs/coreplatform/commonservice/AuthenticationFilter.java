@@ -29,6 +29,7 @@ import org.apache.logging.log4j.LogManager;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -53,6 +54,7 @@ import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserTenantsContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
+import com.mdtlabs.coreplatform.commonservice.common.logger.MdcFilter;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.RoleDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
@@ -772,7 +774,12 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
         }
-        UserSelectedTenantContextHolder.set(StringUtils.isNotBlank(tenantId) && tenantId.matches("\\d+") ? Long.parseLong(tenantId) : Constants.LONG_ZERO);
+        Long selectedTenantId = StringUtils.isNotBlank(tenantId) && tenantId.matches("\\d+") ? Long.parseLong(tenantId) : Constants.LONG_ZERO;
+        UserSelectedTenantContextHolder.set(selectedTenantId);
+        MDC.put(MdcFilter.USER_ID, String.valueOf(userDto.getId()));
+        // Log field only, never used for authorisation: the tenant the request selected, or - when the request names
+        // none, as with service-to-service calls - the authenticated user's own tenant, not a misleading 0.
+        MDC.put(MdcFilter.TENANT_ID, String.valueOf(selectedTenantId > Constants.LONG_ZERO ? selectedTenantId : userDto.getTenantId()));
     }
 
     /**

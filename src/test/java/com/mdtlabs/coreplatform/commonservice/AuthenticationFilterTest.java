@@ -31,6 +31,7 @@ import ch.qos.logback.core.AppenderBase;
 import org.apache.catalina.connector.ClientAbortException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.MDC;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.mock.web.MockFilterChain;
@@ -44,6 +45,7 @@ import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
+import com.mdtlabs.coreplatform.commonservice.common.logger.MdcFilter;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
@@ -95,6 +97,71 @@ class AuthenticationFilterTest {
     void tearDown() {
         InternalAssertionContextHolder.clear();
         UserContextHolder.clear();
+        MDC.clear();
+    }
+
+    /** Authenticates user 42 via the internal-assertion path and returns the MDC the downstream chain saw. */
+    private Map<String, String> mdcSeenByChain(String tenantHeader) throws ServletException, IOException {
+        return mdcSeenByChain(tenantHeader, 0L);
+    }
+
+    /** Same, for a user whose own tenant is {@code userTenantId}. */
+    private Map<String, String> mdcSeenByChain(String tenantHeader, long userTenantId) throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setTenantId(userTenantId);
+        userContextDTO.setId(42L);
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        request.addHeader(Constants.HEADER_TENANT_ID, tenantHeader);
+        Map<String, String> seen = new HashMap<>();
+        FilterChain filterChain = (req, res) -> seen.putAll(MDC.getCopyOfContextMap());
+
+        authenticationFilter.doFilterInternal(request, new MockHttpServletResponse(), filterChain);
+        return seen;
+    }
+
+    @Test
+    void mdcCarriesUserIdAndTenantId_afterSuccessfulAuthentication() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("7");
+
+        assertEquals("42", mdc.get(MdcFilter.USER_ID));
+        assertEquals("7", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdFallsBackToZero_whenTenantHeaderIsNotNumeric() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("abc");
+
+        assertEquals("42", mdc.get(MdcFilter.USER_ID));
+        assertEquals("0", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdUsesTheUsersOwnTenant_whenTheRequestNamesNoTenant() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("abc", 2L);
+
+        assertEquals("42", mdc.get(MdcFilter.USER_ID));
+        assertEquals("2", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdKeepsTheSelectedTenant_overTheUsersOwnTenant() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("7", 2L);
+
+        assertEquals("7", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdFallbackDoesNotChangeTheTenantTheServiceUses() throws ServletException, IOException {
+        mdcSeenByChain("abc", 2L);
+
+        // the log field falls back to the user's tenant, but the selected-tenant context the service uses stays 0
+        assertEquals(0L, com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder.get());
     }
 
     @Test
