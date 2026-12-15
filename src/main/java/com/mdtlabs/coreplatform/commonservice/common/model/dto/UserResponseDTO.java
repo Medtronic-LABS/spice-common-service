@@ -58,9 +58,14 @@ public class UserResponseDTO {
     private UserResponseDTO supervisor;
 
     /**
+     * The Program Organizer this user is currently tagged to, populated for Shasthya Kormis from
+     * their open {@code sk_po} row. Pre-fills the SK form's Program Organizer field.
+     */
+    private UserResponseDTO programOrganizer;
+
+    /**
      * The Shasthya Kormi users currently mapped to this user, populated for Program Organizers
-     * from the open {@code sk_po} rows. Replaces the former {@code programOrganizer} field, which
-     * pointed the other way (an SK's PO) and no longer matches how the mapping is managed.
+     * from the open {@code sk_po} rows. Pre-fills the PO form's Shasthya Kormi picker.
      */
     private List<UserResponseDTO> shasthyaKormis;
 

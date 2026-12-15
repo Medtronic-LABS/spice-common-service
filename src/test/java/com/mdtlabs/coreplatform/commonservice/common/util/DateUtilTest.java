@@ -88,7 +88,7 @@ class DateUtilTest {
     @Test
     void yearsSincePastNullTest() {
         Integer response = DateUtil.yearsSincePast("12/12/2002");
-        assertEquals(LocalDate.now().getYear() - 1 - 2002, response);
+        assertEquals(java.time.Period.between(LocalDate.of(2002, 12, 12), LocalDate.now()).getYears(), response);
     }
 
     @Test

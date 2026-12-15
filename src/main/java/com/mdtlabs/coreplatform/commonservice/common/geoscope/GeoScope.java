@@ -49,9 +49,10 @@ public class GeoScope {
     }
 
     /**
-     * Not wired up by UHIS-3593 (no role uses it yet) - exists so UHIS-3580/3581 (DSO) can use this
-     * same class once they add their division+district filtering logic, without another resolver
-     * rewrite.
+     * Scope for a {@code DIVISION}-level role: every active district in the user's assigned divisions
+     * ({@code user_division}); {@code user_district} is not read. Used by the telecounselor roles
+     * (V2026_12_04_000) until UHIS-3896 moves them to {@code DISTRICT}, after which no role uses it.
+     * The DSO ({@code MULTI_DISTRICT_ADMIN}) is {@code DISTRICT}-scoped and does not use this.
      */
     public static GeoScope divisionScoped(List<Long> divisionIds, List<Long> districtIds) {
         return new GeoScope(ScopeType.DIVISION, divisionIds, districtIds, Collections.emptyList());

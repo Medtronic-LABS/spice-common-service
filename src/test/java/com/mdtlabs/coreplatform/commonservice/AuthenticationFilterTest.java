@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -30,6 +31,7 @@ import ch.qos.logback.core.AppenderBase;
 import org.apache.catalina.connector.ClientAbortException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.MDC;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.mock.web.MockFilterChain;
@@ -43,6 +45,7 @@ import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.InternalAssertionContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.contexts.UserContextHolder;
 import com.mdtlabs.coreplatform.commonservice.common.exception.Validation;
+import com.mdtlabs.coreplatform.commonservice.common.logger.MdcFilter;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.ContextsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission;
@@ -94,6 +97,71 @@ class AuthenticationFilterTest {
     void tearDown() {
         InternalAssertionContextHolder.clear();
         UserContextHolder.clear();
+        MDC.clear();
+    }
+
+    /** Authenticates user 42 via the internal-assertion path and returns the MDC the downstream chain saw. */
+    private Map<String, String> mdcSeenByChain(String tenantHeader) throws ServletException, IOException {
+        return mdcSeenByChain(tenantHeader, 0L);
+    }
+
+    /** Same, for a user whose own tenant is {@code userTenantId}. */
+    private Map<String, String> mdcSeenByChain(String tenantHeader, long userTenantId) throws ServletException, IOException {
+        UserContextDTO userContextDTO = new UserContextDTO();
+        userContextDTO.setTenantId(userTenantId);
+        userContextDTO.setId(42L);
+        userContextDTO.setUsername("job.user");
+        userContextDTO.setIsJobUser(true);
+        userContextDTO.setOrganizationIds(java.util.Set.of());
+        when(internalAssertionService.verify("valid-assertion")).thenReturn(Optional.of(userContextDTO));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/protected-endpoint");
+        request.addHeader(Constants.HEADER_INTERNAL_ASSERTION, "valid-assertion");
+        request.addHeader(Constants.HEADER_TENANT_ID, tenantHeader);
+        Map<String, String> seen = new HashMap<>();
+        FilterChain filterChain = (req, res) -> seen.putAll(MDC.getCopyOfContextMap());
+
+        authenticationFilter.doFilterInternal(request, new MockHttpServletResponse(), filterChain);
+        return seen;
+    }
+
+    @Test
+    void mdcCarriesUserIdAndTenantId_afterSuccessfulAuthentication() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("7");
+
+        assertEquals("42", mdc.get(MdcFilter.USER_ID));
+        assertEquals("7", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdFallsBackToZero_whenTenantHeaderIsNotNumeric() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("abc");
+
+        assertEquals("42", mdc.get(MdcFilter.USER_ID));
+        assertEquals("0", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdUsesTheUsersOwnTenant_whenTheRequestNamesNoTenant() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("abc", 2L);
+
+        assertEquals("42", mdc.get(MdcFilter.USER_ID));
+        assertEquals("2", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdKeepsTheSelectedTenant_overTheUsersOwnTenant() throws ServletException, IOException {
+        Map<String, String> mdc = mdcSeenByChain("7", 2L);
+
+        assertEquals("7", mdc.get(MdcFilter.TENANT_ID));
+    }
+
+    @Test
+    void mdcTenantIdFallbackDoesNotChangeTheTenantTheServiceUses() throws ServletException, IOException {
+        mdcSeenByChain("abc", 2L);
+
+        // the log field falls back to the user's tenant, but the selected-tenant context the service uses stays 0
+        assertEquals(0L, com.mdtlabs.coreplatform.commonservice.common.contexts.UserSelectedTenantContextHolder.get());
     }
 
     @Test
@@ -170,6 +238,112 @@ class AuthenticationFilterTest {
         assertDoesNotThrow(() -> authenticationFilter.doFilterInternal(request, response, filterChain));
 
         assertNull(InternalAssertionContextHolder.get());
+    }
+
+    /**
+     * UHIS-3586: all 12 roles formerly in {@code MOBILE_APP_ROLES}/{@code WEB_BYPASS_ROLES} used to
+     * skip {@code isValidRoleExist} entirely regardless of {@code api_role_permission}. With the
+     * bypass retired, a bearer-token request from any of them must be rejected exactly like any
+     * other role when no permission row grants it - confirmed here, per role, against an empty
+     * permission table (the default stub from {@link #setUp()}).
+     */
+    @org.junit.jupiter.params.ParameterizedTest(name = "{0}")
+    @org.junit.jupiter.params.provider.MethodSource("formerBypassRoleEndpoints")
+    void bearerTokenAuth_noLongerBypassesRoleCheck_forFormerBypassRole(
+            String roleName, String method, String apiPattern, String concreteUri, String service) {
+        UserContextHolder.getUserDto().setId(1L);
+        com.mdtlabs.coreplatform.commonservice.common.model.entity.Role role =
+                new com.mdtlabs.coreplatform.commonservice.common.model.entity.Role();
+        role.setName(roleName);
+
+        UserContextDTO user = new UserContextDTO();
+        user.setUsername(roleName.toLowerCase() + ".user");
+        user.setIsJobUser(false);
+        user.setIsSuperUser(false);
+        user.setRoles(List.of(role));
+        user.setOrganizationIds(java.util.Set.of());
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenReturn(new ContextsDTO(user, null));
+
+        MockHttpServletRequest request = new MockHttpServletRequest(method, concreteUri);
+        request.addHeader("Authorization", "Bearer some-external-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        assertThrows(Validation.class,
+                () -> authenticationFilter.doFilterInternal(request, response, filterChain));
+    }
+
+    /**
+     * UHIS-3586 counterpart to {@link #bearerTokenAuth_noLongerBypassesRoleCheck_forFormerBypassRole}:
+     * each former bypass role must still succeed once it's an explicitly permitted role on a
+     * matching {@code api_role_permission} row - the retirement rejects unpermitted access, not all
+     * access. Each (role, method, api, service) tuple is the role's own real grant from the
+     * UHIS-3562 inventory migration, not a made-up endpoint.
+     */
+    @org.junit.jupiter.params.ParameterizedTest(name = "{0}")
+    @org.junit.jupiter.params.provider.MethodSource("formerBypassRoleEndpoints")
+    void bearerTokenAuth_succeedsForFormerBypassRole_withMatchingPermissionRow(
+            String roleName, String method, String apiPattern, String concreteUri, String service)
+            throws ServletException, IOException {
+        UserContextHolder.getUserDto().setId(1L);
+        com.mdtlabs.coreplatform.commonservice.common.model.entity.Role role =
+                new com.mdtlabs.coreplatform.commonservice.common.model.entity.Role();
+        role.setName(roleName);
+
+        UserContextDTO user = new UserContextDTO();
+        user.setUsername(roleName.toLowerCase() + ".user");
+        user.setIsJobUser(false);
+        user.setIsSuperUser(false);
+        user.setRoles(List.of(role));
+        user.setOrganizationIds(java.util.Set.of());
+        when(authServiceApiInterface.validateToken(anyString(), any(), any()))
+                .thenReturn(new ContextsDTO(user, null));
+
+        com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission permissionRow =
+                new com.mdtlabs.coreplatform.commonservice.common.model.entity.ApiRolePermission();
+        permissionRow.setMethod(method);
+        permissionRow.setApi(apiPattern);
+        permissionRow.setRoles(List.of(roleName));
+        permissionRow.setServiceName(service);
+        permissionRow.setType(Constants.API_PERMISSION);
+        // Must be type-specific: this repository method is also used to build the OPEN_URI map, and
+        // an anyString() matcher here would make a literal (non-wildcard) api value like
+        // "/category/list" register as an open URI too (substring-matches its own concrete request),
+        // skipping authentication entirely instead of exercising the role check this test is for.
+        when(apiRolePermissionRepository.findByServiceNameAndTypeAndIsActiveTrueAndIsDeletedFalse(anyString(), eq(Constants.API_PERMISSION)))
+                .thenReturn(List.of(permissionRow));
+
+        MockHttpServletRequest request = new MockHttpServletRequest(method, concreteUri);
+        request.addHeader("Authorization", "Bearer some-external-token");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = new MockFilterChain();
+
+        authenticationFilter.doFilterInternal(request, response, filterChain);
+
+        assertEquals(roleName.toLowerCase() + ".user", UserContextHolder.getUserDto().getUsername());
+    }
+
+    /**
+     * One real (role, method, api pattern, concrete request URI, service) tuple per one of the 12
+     * roles UHIS-3586 moved off the AuthenticationFilter bypass, taken from the role's own grant in
+     * the UHIS-3562 inventory (pass2/missing_rows_by_role_v3.csv) and the migration that applied it.
+     */
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> formerBypassRoleEndpoints() {
+        return java.util.stream.Stream.of(
+                org.junit.jupiter.params.provider.Arguments.of("AREA_MANAGER", "GET", "/designation/list/*", "/designation/list/1", "ADMIN_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("DIVISIONAL_MANAGER", "GET", "/designation/list/*", "/designation/list/1", "ADMIN_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("HO", "GET", "/designation/list/*", "/designation/list/1", "ADMIN_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("SUPER_ADMIN", "GET", "/category/list", "/category/list", "ADMIN_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("NURSE", "POST", "/medication/search", "/medication/search", "ADMIN_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("CHCP", "POST", "/offline-sync/create", "/offline-sync/create", "OFFLINE_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("FO", "POST", "/offline-sync/create", "/offline-sync/create", "OFFLINE_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("PO", "POST", "/offline-sync/create", "/offline-sync/create", "OFFLINE_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("SHASTIYA_KORMI", "POST", "/offline-sync/follow-ups", "/offline-sync/follow-ups", "OFFLINE_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("HE", "GET", "/call-register", "/call-register", "SPICE_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("TECHNICAL_TELECOUNSELOR", "GET", "/call-register", "/call-register", "SPICE_SERVICE"),
+                org.junit.jupiter.params.provider.Arguments.of("NON_TECHNICAL_TELECOUNSELOR", "GET", "/call-register", "/call-register", "SPICE_SERVICE")
+        );
     }
 
     @Test

@@ -76,17 +76,14 @@ public class AppTypeConfiguration {
     }
 
     /**
-     * Roles in {@link Constants#CHIEFDOM_SCOPED_ROLES} (e.g. HE) are allocated to a chiefdom
-     * (upazila) rather than linked to a tenant health facility directly. For those users, fall
-     * back to the Upazila Health Complex(es) linked to their allocated chiefdom(s) so app-type
+     * Chiefdom-scoped roles (e.g. HE, flagged via {@code role.is_chiefdom_scoped}) are allocated to
+     * a chiefdom (upazila) rather than linked to a tenant health facility directly. For those users,
+     * fall back to the Upazila Health Complex(es) linked to their allocated chiefdom(s) so app-type
      * resolution doesn't silently go empty.
      */
     private List<HealthFacility> resolveFacilitiesForChiefdomScopedUser() {
         UserContextDTO userDto = UserContextHolder.getUserDto();
-        if (Objects.isNull(userDto) || userDto.getRoles().stream()
-                .map(RoleDTO::getName)
-                .filter(Objects::nonNull)
-                .noneMatch(Constants.CHIEFDOM_SCOPED_ROLES::contains)) {
+        if (Objects.isNull(userDto) || userDto.getRoles().stream().noneMatch(RoleDTO::isChiefdomScoped)) {
             return List.of();
         }
         List<Long> chiefdomIds = userChiefdomRepository
@@ -102,14 +99,11 @@ public class AppTypeConfiguration {
     }
 
     /**
-     * Telecounselor roles (see {@link Constants#TELECOUNSELOR_ROLES}) have no health facility or
+     * Telecounselor roles (flagged via {@code role.is_telecounselor}) have no health facility or
      * chiefdom to derive clinical-workflow app types from — they're treated as COMMUNITY so
      * app-type resolution doesn't silently go empty.
      */
     private boolean isTelecounselor(UserContextDTO userDto) {
-        return Objects.nonNull(userDto) && userDto.getRoles().stream()
-                .map(RoleDTO::getName)
-                .filter(Objects::nonNull)
-                .anyMatch(Constants.TELECOUNSELOR_ROLES::contains);
+        return Objects.nonNull(userDto) && userDto.getRoles().stream().anyMatch(RoleDTO::isTelecounselor);
     }
 }

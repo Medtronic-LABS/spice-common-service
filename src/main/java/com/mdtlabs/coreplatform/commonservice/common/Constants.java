@@ -368,25 +368,23 @@ public final class Constants {
     public static final String ROLE_SUPER_ADMIN = "SUPER_ADMIN";
     public static final String ROLE_TECHNICAL_TELECOUNSELOR = "TECHNICAL_TELECOUNSELOR";
     public static final String ROLE_NON_TECHNICAL_TELECOUNSELOR = "NON_TECHNICAL_TELECOUNSELOR";
+    // UHIS-3586 retired this list's use as an AuthenticationFilter API-permission bypass (those
+    // roles now go through api_role_permission like any other role). It's kept only because
+    // TenantPermissionValidation still uses it for an unrelated, intentionally-unchanged bypass
+    // of @TenantValidation - out of scope for UHIS-3586, tracked separately.
     public static final List<String> MOBILE_APP_ROLES = List.of(
             ROLE_SHASTIYA_KORMI, ROLE_PROGRAM_ORGANIZER, ROLE_FIELD_ORGANIZER, ROLE_NURSE, ROLE_HE, ROLE_CHCP,
             ROLE_TECHNICAL_TELECOUNSELOR, ROLE_NON_TECHNICAL_TELECOUNSELOR);
-    // Roles allocated to a chiefdom (upazila) rather than linked to a tenant health facility
-    // directly. Add new roles here (not by duplicating the fallback logic) as they're introduced.
-    public static final List<String> CHIEFDOM_SCOPED_ROLES = List.of(ROLE_HE);
-    // Facility (non-community) mobile roles. Used to pick the QR search target since the
-    // app type sent from mobile is unreliable for misconfigured users.
-    public static final List<String> NON_COMMUNITY_ROLES = List.of(ROLE_NURSE);
+    // UHIS-3586 retired this list's use as an AuthenticationFilter API-permission bypass (those
+    // roles now go through api_role_permission like any other role). It's kept only because
+    // fhir-mapper's ScreeningServiceImpl still uses it for an unrelated, intentionally-unchanged
+    // dashboard-count ownership exemption - out of scope for UHIS-3586, tracked separately.
     public static final List<String> WEB_BYPASS_ROLES = List.of(
             ROLE_AREA_MANAGER,
             ROLE_DIVISIONAL_MANAGER,
             ROLE_HO,
             ROLE_SUPER_ADMIN
     );
-    // Telecounselor roles — scoped to assigned districts/divisions rather than a health
-    // facility or village; static-data returns geo scope only, no HF/village data.
-    public static final List<String> TELECOUNSELOR_ROLES = List.of(
-            ROLE_TECHNICAL_TELECOUNSELOR, ROLE_NON_TECHNICAL_TELECOUNSELOR);
 
     public static final Map<String, String> SPICE_MOBILE_ROLES = Map.ofEntries(
             entry(ROLE_HEALTH_COACH, ROLE_HEALTH_COACH),

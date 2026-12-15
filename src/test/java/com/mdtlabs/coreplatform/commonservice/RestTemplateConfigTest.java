@@ -8,13 +8,19 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.DisposableBean;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.client.InterceptingClientHttpRequestFactory;
+import org.springframework.mock.http.client.MockClientHttpRequest;
+import org.springframework.mock.http.client.MockClientHttpResponse;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.RestTemplate;
+
+import com.mdtlabs.coreplatform.commonservice.common.logger.MdcFilter;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -53,6 +59,34 @@ class RestTemplateConfigTest {
         Assertions.assertTrue(restTemplate.getInterceptors().contains(internalAssertionHeaderInterceptor));
         Assertions.assertSame(restTemplateResponseErrorHandler, restTemplate.getErrorHandler());
         destroy(factory);
+    }
+
+    @Test
+    void internalAssertionHeaderInterceptorForwardsTraceIdFromMdc() throws Exception {
+        MDC.put(MdcFilter.TRACE_ID, "trace-123");
+        try {
+            MockClientHttpRequest request = interceptOutboundCall();
+
+            Assertions.assertEquals("trace-123", request.getHeaders().getFirst(MdcFilter.HEADER_REQUEST_ID));
+        } finally {
+            MDC.clear();
+        }
+    }
+
+    @Test
+    void internalAssertionHeaderInterceptorOmitsTraceIdWhenMdcEmpty() throws Exception {
+        MDC.clear();
+
+        MockClientHttpRequest request = interceptOutboundCall();
+
+        Assertions.assertFalse(request.getHeaders().containsKey(MdcFilter.HEADER_REQUEST_ID));
+    }
+
+    private MockClientHttpRequest interceptOutboundCall() throws Exception {
+        MockClientHttpRequest request = new MockClientHttpRequest();
+        restTemplateConfig.internalAssertionHeaderInterceptor()
+                .intercept(request, new byte[0], (req, body) -> new MockClientHttpResponse(new byte[0], HttpStatus.OK));
+        return request;
     }
 
     private void setPoolFields() {

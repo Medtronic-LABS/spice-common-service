@@ -115,6 +115,10 @@ public final class FieldConstants {
     public static final String SUITE_ACCESS_NAME = "suite_access_name";
     public static final String GEO_SCOPE_LEVEL = "geo_scope_level";
     public static final String SUITE_ACCESS = "suite_access";
+    public static final String IS_CHIEFDOM_SCOPED = "is_chiefdom_scoped";
+    public static final String IS_NON_COMMUNITY = "is_non_community";
+    public static final String IS_TELECOUNSELOR = "is_telecounselor";
+    public static final String IS_HIERARCHY_VISIBILITY_SCOPED = "is_hierarchy_visibility_scoped";
     public static final String GENDER = "gender";
     public static final String ENTITY_ID = "entity_id";
     public static final String CHANGED_BY = "changed_by";

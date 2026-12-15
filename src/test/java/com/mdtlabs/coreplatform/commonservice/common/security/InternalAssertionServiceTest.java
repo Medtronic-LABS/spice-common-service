@@ -184,6 +184,36 @@ class InternalAssertionServiceTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
+    void verifyIgnoresFieldsAddedByANewerBuild() throws Exception {
+        // UHIS-3588 (review P2-2): an assertion minted by a newer build can carry fields this build
+        // doesn't know (top-level or on a role); it must still verify instead of being dropped.
+        java.util.Map<String, Object> userData = new com.fasterxml.jackson.databind.ObjectMapper()
+                .convertValue(buildFullUserContext(), java.util.Map.class);
+        userData.put("someFutureField", "x");
+        java.util.Map<String, Object> role = new java.util.HashMap<>(
+                ((List<java.util.Map<String, Object>>) userData.get("roles")).get(0));
+        role.put("someFutureRoleFlag", true);
+        userData.put("roles", List.of(role));
+        Instant now = Instant.now();
+        JWTClaimsSet claims = new JWTClaimsSet.Builder()
+                .issuer(Constants.TOKEN_ISSUER)
+                .subject(Constants.INTERNAL_ASSERTION_SUBJECT)
+                .claim(Constants.USER_DATA, userData)
+                .issueTime(Date.from(now))
+                .expirationTime(Date.from(now.plusSeconds(60)))
+                .build();
+        SignedJWT signedJwt = new SignedJWT(new JWSHeader(JWSAlgorithm.ES256), claims);
+        signedJwt.sign(new ECDSASigner(privateKey));
+
+        Optional<UserContextDTO> verified = verifyOnlyService.verify(signedJwt.serialize());
+
+        assertTrue(verified.isPresent());
+        assertEquals("jane.doe", verified.get().getUsername());
+        assertEquals("ROLE_ADMIN", verified.get().getRoles().get(0).getName());
+    }
+
+    @Test
     void verifyRejectsExpiredAssertion() throws Exception {
         Instant issuedInThePast = Instant.now().minusSeconds(120);
         JWTClaimsSet claims = new JWTClaimsSet.Builder()

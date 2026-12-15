@@ -117,7 +117,9 @@ class AppTypeConfigurationTest {
         when(healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(TENANT_ID)).thenReturn(null);
         UserContextDTO userDto = new UserContextDTO();
         userDto.setId(2L);
-        userDto.setRoles(List.of(new Role(2L, Constants.ROLE_HE)));
+        Role heRole = new Role(2L, Constants.ROLE_HE);
+        heRole.setChiefdomScoped(true);
+        userDto.setRoles(List.of(heRole));
         UserContextHolder.setUserDto(userDto);
         when(userChiefdomRepository.findByUserIdAndIsDeletedFalseAndIsActiveTrue(2L))
                 .thenReturn(List.of());
@@ -133,7 +135,9 @@ class AppTypeConfigurationTest {
         when(healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(TENANT_ID)).thenReturn(null);
         UserContextDTO userDto = new UserContextDTO();
         userDto.setId(3L);
-        userDto.setRoles(List.of(new Role(3L, Constants.ROLE_HE)));
+        Role heRole = new Role(3L, Constants.ROLE_HE);
+        heRole.setChiefdomScoped(true);
+        userDto.setRoles(List.of(heRole));
         UserContextHolder.setUserDto(userDto);
         List<Long> chiefdomIds = List.of(100L, 200L);
         when(userChiefdomRepository.findByUserIdAndIsDeletedFalseAndIsActiveTrue(3L))
@@ -153,7 +157,9 @@ class AppTypeConfigurationTest {
         when(healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(TENANT_ID)).thenReturn(null);
         UserContextDTO userDto = new UserContextDTO();
         userDto.setId(4L);
-        userDto.setRoles(List.of(new Role(4L, Constants.ROLE_TECHNICAL_TELECOUNSELOR)));
+        Role telecounselorRole = new Role(4L, Constants.ROLE_TECHNICAL_TELECOUNSELOR);
+        telecounselorRole.setTelecounselor(true);
+        userDto.setRoles(List.of(telecounselorRole));
         UserContextHolder.setUserDto(userDto);
 
         appTypeConfiguration.validateAspect(joinPoint);
@@ -168,7 +174,9 @@ class AppTypeConfigurationTest {
         when(healthFacilityRepository.findByTenantIdAndIsDeletedFalseAndIsActiveTrue(TENANT_ID)).thenReturn(null);
         UserContextDTO userDto = new UserContextDTO();
         userDto.setId(5L);
-        userDto.setRoles(List.of(new Role(5L, Constants.ROLE_NON_TECHNICAL_TELECOUNSELOR)));
+        Role telecounselorRole = new Role(5L, Constants.ROLE_NON_TECHNICAL_TELECOUNSELOR);
+        telecounselorRole.setTelecounselor(true);
+        userDto.setRoles(List.of(telecounselorRole));
         UserContextHolder.setUserDto(userDto);
 
         appTypeConfiguration.validateAspect(joinPoint);
