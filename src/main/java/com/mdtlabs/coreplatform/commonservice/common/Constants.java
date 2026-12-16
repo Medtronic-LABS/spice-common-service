@@ -773,4 +773,27 @@ public final class Constants {
     public static final String UPAZILA_HEALTH_COMPLEX = "Upazila Health Complex";
     public static final String COMMUNITY_CLINIC = "Community Clinic";
     public static final String GENERAL_HOSPITAL = "General Hospital";
+
+    // Object storage uploads (common.storage), shared by in-app analytics and support uploads
+    public static final String STORAGE_PROVIDER_S3 = "s3";
+    public static final String STORAGE_PROVIDER_GCS = "gcs";
+    public static final String STORAGE_PROVIDER_PROPERTY = "application.storage.provider";
+    public static final String STORAGE_DATE_FOLDER_FORMAT = "yyyy/MM/dd";
+    public static final String STORAGE_TEMP_SUFFIX = ".upload";
+    public static final String GCS_PUBLIC_URL_PREFIX = "https://storage.googleapis.com/";
+    public static final String GZIP_EXTENSION = ".gz";
+    public static final String JSON_EXTENSION = ".json";
+    public static final String ZIP_EXTENSION = ".zip";
+    public static final int GZIP_MAGIC_FIRST_BYTE = 0x1f;
+    public static final int GZIP_MAGIC_SECOND_BYTE = 0x8b;
+    public static final int UPLOAD_BUFFER_SIZE = 8192;
+    public static final String UPLOAD_LOG_EVENT_PREFIX = "event=";
+    public static final String POSIX_FILE_VIEW = "posix";
+    public static final String POSIX_OWNER_RWX = "rwx------";
+    public static final String POSIX_OWNER_RW = "rw-------";
+    /** Upload error codes; each service using common.storage resolves them in its error_messages.properties. */
+    public static final int UPLOAD_ERROR_CONVERT = 1513;
+    public static final int UPLOAD_ERROR_STORAGE = 1514;
+    public static final int UPLOAD_ERROR_INVALID_GZIP = 1516;
+    public static final int UPLOAD_ERROR_TOO_LARGE = 1517;
 }

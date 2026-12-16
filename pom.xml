@@ -148,6 +148,25 @@
 			<artifactId>nimbus-jose-jwt</artifactId>
 			<version>9.37.1</version>
 		</dependency>
+		<!--
+			UHIS-3757: object storage clients for the shared upload code in common.storage.
+			Optional so they are not pulled into every service that depends on common-service:
+			only services that upload files (spice-service, user-service) declare them.
+		-->
+		<dependency>
+			<groupId>com.amazonaws</groupId>
+			<artifactId>aws-java-sdk-s3</artifactId>
+			<version>1.12.331</version>
+			<optional>true</optional>
+		</dependency>
+
+		<dependency>
+			<groupId>com.google.cloud</groupId>
+			<artifactId>google-cloud-storage</artifactId>
+			<version>2.45.0</version>
+			<optional>true</optional>
+		</dependency>
+
 		<!-- 9.37.1 -->
 		<dependency>
 			<groupId>redis.clients</groupId>

@@ -292,23 +292,32 @@ public class AuditLogListener
         if (session == null) {
             return null;
         }
+        Object contextIdentifier = contextIdentifier(value, session);
+        return contextIdentifier != null ? contextIdentifier : metamodelIdentifier(value, session);
+    }
+
+    /**
+     * @return the identifier of a managed instance, or {@code null} when the instance is not in
+     * the persistence context (Hibernate returns null there, despite its non-null annotation)
+     */
+    private Object contextIdentifier(Object value, SharedSessionContractImplementor session) {
         try {
-            Object identifier = session.getContextEntityIdentifier(value);
-            if (identifier != null) {
-                return identifier;
-            }
+            return session.getContextEntityIdentifier(value);
         } catch (Exception _) {
-            // Not in the persistence context; fall through to the metamodel.
+            return null;
         }
+    }
+
+    /**
+     * @return the identifier read through the mapping metamodel, or {@code null} when the value is
+     * not a mapped entity or has no id set
+     */
+    private Object metamodelIdentifier(Object value, SharedSessionContractImplementor session) {
         try {
-            Object identifier = session.getFactory().getPersistenceUnitUtil().getIdentifier(value);
-            if (identifier != null) {
-                return identifier;
-            }
+            return session.getFactory().getPersistenceUnitUtil().getIdentifier(value);
         } catch (Exception _) {
-            // Not a mapped entity, or no id set.
+            return null;
         }
-        return null;
     }
 
     private boolean isRestricted(Object entity) {
