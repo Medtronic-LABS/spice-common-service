@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 import lombok.Data;
 import org.junit.jupiter.api.Test;
 import org.modelmapper.ModelMapper;
@@ -33,7 +33,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.User;
  */
 class UserRequestDTOTest {
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final JsonMapper objectMapper = JsonMapper.builder().build();
 
     /** Mirrors admin-service's {@code HealthFacilityUserAddRequestDTO}, which unwraps the user fields. */
     @Data

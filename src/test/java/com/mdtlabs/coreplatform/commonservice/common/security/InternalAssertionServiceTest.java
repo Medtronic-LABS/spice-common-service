@@ -188,7 +188,7 @@ class InternalAssertionServiceTest {
     void verifyIgnoresFieldsAddedByANewerBuild() throws Exception {
         // UHIS-3588 (review P2-2): an assertion minted by a newer build can carry fields this build
         // doesn't know (top-level or on a role); it must still verify instead of being dropped.
-        java.util.Map<String, Object> userData = new com.fasterxml.jackson.databind.ObjectMapper()
+        java.util.Map<String, Object> userData = new tools.jackson.databind.ObjectMapper()
                 .convertValue(buildFullUserContext(), java.util.Map.class);
         userData.put("someFutureField", "x");
         java.util.Map<String, Object> role = new java.util.HashMap<>(
@@ -219,7 +219,7 @@ class InternalAssertionServiceTest {
         JWTClaimsSet claims = new JWTClaimsSet.Builder()
                 .issuer(Constants.TOKEN_ISSUER)
                 .subject(Constants.INTERNAL_ASSERTION_SUBJECT)
-                .claim(Constants.USER_DATA, new com.fasterxml.jackson.databind.ObjectMapper()
+                .claim(Constants.USER_DATA, new tools.jackson.databind.ObjectMapper()
                         .convertValue(buildFullUserContext(), Object.class))
                 .issueTime(Date.from(issuedInThePast))
                 .expirationTime(Date.from(issuedInThePast.plusSeconds(60)))
@@ -244,7 +244,7 @@ class InternalAssertionServiceTest {
         JWTClaimsSet claims = new JWTClaimsSet.Builder()
                 .issuer(Constants.TOKEN_ISSUER)
                 .subject(Constants.INTERNAL_ASSERTION_SUBJECT)
-                .claim(Constants.USER_DATA, new com.fasterxml.jackson.databind.ObjectMapper()
+                .claim(Constants.USER_DATA, new tools.jackson.databind.ObjectMapper()
                         .convertValue(buildFullUserContext(), Object.class))
                 .issueTime(Date.from(now))
                 .expirationTime(Date.from(now.plusSeconds(60)))

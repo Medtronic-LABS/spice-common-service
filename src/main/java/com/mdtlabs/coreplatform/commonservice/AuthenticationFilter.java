@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -727,7 +726,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     private static void proceedWithoutToken(FilterChain filterChain, HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         UserSelectedTenantContextHolder.set(Constants.LONG_ZERO);
-        UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(null, null, null);
+        UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(Constants.EMPTY, null, List.of());
         SecurityContextHolder.getContext().setAuthentication(auth);
         try {
             filterChain.doFilter(request, response);
@@ -770,7 +769,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         if (null != userDto.getAuthorization()) {
             String username = userDto.getUsername();
             if (username != null) {
-                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(username, null, null);
+                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(username, null, List.of());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
         }
@@ -808,7 +807,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 apiPermissionMap.put(api.getMethod(), apiRoleMap);
             });
             hashOps.putAll(Constants.API_PERMISSION_KEY, Map.of(this.getServiceName(), apiPermissionMap));
-            redisApiPermissionTemplate.expire(Constants.API_PERMISSION_KEY, Constants.ONE, TimeUnit.HOURS);
+            redisApiPermissionTemplate.expire(Constants.API_PERMISSION_KEY, Duration.ofHours(Constants.ONE));
             return apiPermissionMap;
         } else {
             return apiPermission.get(this.getServiceName());
@@ -848,7 +847,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                 }
 
                 hashOps.putAll(Constants.OPEN_URI_KEY, Map.of(this.getServiceName(), openUriMap));
-                redisOpenUriTemplate.expire(Constants.OPEN_URI_KEY, Constants.ONE, TimeUnit.HOURS);
+                redisOpenUriTemplate.expire(Constants.OPEN_URI_KEY, Duration.ofHours(Constants.ONE));
             } catch (Exception e) {
                 log.error("Error querying database for open URI for serviceName: {}, type: {}", serviceName, Constants.OPEN_URI, e);
             }

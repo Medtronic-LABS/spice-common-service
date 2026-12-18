@@ -1,13 +1,12 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
-import java.io.IOException;
 import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.mock;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.SerializerProvider;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -30,10 +29,10 @@ class CustomDateSerializerTest {
     }
 
     @Test
-    void serialize() throws IOException {
+    void serialize() {
         //given
         JsonGenerator jsonGenerator = mock(JsonGenerator.class);
-        SerializerProvider serializerProvider = mock(SerializerProvider.class);
+        SerializationContext serializerProvider = mock(SerializationContext.class);
 
         //then
         customDateSerializer.serialize(new Date(), jsonGenerator, serializerProvider);

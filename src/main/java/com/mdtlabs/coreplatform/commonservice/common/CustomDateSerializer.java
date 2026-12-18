@@ -1,13 +1,12 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ser.std.StdSerializer;
 
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.boot.jackson.JsonComponent;
+import org.springframework.boot.jackson.JacksonComponent;
 
-import java.io.IOException;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
@@ -22,7 +21,7 @@ import java.util.Date;
  *
  * @author Karthick Murugesan Created on Jan 11, 2024
  */
-@JsonComponent
+@JacksonComponent
 public class CustomDateSerializer extends StdSerializer<Date> {
 
     public static String USER_ZONE_ID;
@@ -43,11 +42,10 @@ public class CustomDateSerializer extends StdSerializer<Date> {
      * @param date The Date object to be serialized.
      * @param gen The JsonGenerator that is used to output the serialized data.
      * @param arg2 The SerializerProvider that can be used to find serializers for the types that this serializer instance does not handle.
-     * @throws IOException If an input or output exception occurred.
+     * @throws tools.jackson.core.JacksonException on write failure.
      */
     @Override
-    public void serialize(Date date, JsonGenerator gen, SerializerProvider arg2)
-            throws IOException {
+    public void serialize(Date date, JsonGenerator gen, SerializationContext arg2) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(Constants.DATE_FORMAT_TIMEZONE);
         Instant timeStamp = date.toInstant();
         String zoneId = String.valueOf(ZoneId.of(FieldConstants.UTC));

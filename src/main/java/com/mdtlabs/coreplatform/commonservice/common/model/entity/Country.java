@@ -1,18 +1,17 @@
 package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
-import com.vladmihalcea.hibernate.type.array.ListArrayType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
-import org.hibernate.annotations.Type;
 
 import java.util.List;
 import java.util.Map;
@@ -48,7 +47,7 @@ public class Country extends TenantBaseEntity {
     private List<String> appTypes;
 
     @Column(name = FieldConstants.DISPLAY_VALUES)
-    @Type(value = JsonBinaryType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     private Map<String, Object> displayValues;
 
     public Country(String name) {

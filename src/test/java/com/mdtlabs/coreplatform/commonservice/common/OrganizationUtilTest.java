@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -153,14 +152,14 @@ class OrganizationUtilTest {
                 .thenReturn(new ArrayList<>())
                 .thenReturn(redisAfterLoad);
         when(listOperations.leftPush(eq(Constants.ORGANIZATION_REDIS_KEY), any())).thenReturn(1L);
-        when(redisTemplate.expire(Constants.ORGANIZATION_REDIS_KEY, Constants.ONE, TimeUnit.HOURS)).thenReturn(Boolean.TRUE);
+        when(redisTemplate.expire(Constants.ORGANIZATION_REDIS_KEY, Duration.ofHours(Constants.ONE))).thenReturn(Boolean.TRUE);
 
         Map<Long, List<Long>> response = organizationUtil.getParentChildTenantMap();
 
         Assertions.assertNotNull(response);
         Assertions.assertEquals(loadedMap, response);
         verify(listOperations).leftPush(eq(Constants.ORGANIZATION_REDIS_KEY), any());
-        verify(redisTemplate).expire(Constants.ORGANIZATION_REDIS_KEY, Constants.ONE, TimeUnit.HOURS);
+        verify(redisTemplate).expire(Constants.ORGANIZATION_REDIS_KEY, Duration.ofHours(Constants.ONE));
     }
 
     @Test
@@ -176,7 +175,7 @@ class OrganizationUtilTest {
                 .thenThrow(new RuntimeException("redis unavailable"))
                 .thenReturn(redisAfterLoad);
         when(listOperations.leftPush(anyString(), any())).thenReturn(1L);
-        when(redisTemplate.expire(anyString(), anyLong(), any(TimeUnit.class))).thenReturn(Boolean.TRUE);
+        when(redisTemplate.expire(anyString(), any(Duration.class))).thenReturn(Boolean.TRUE);
 
         Map<Long, List<Long>> response = organizationUtil.getParentChildTenantMap();
 

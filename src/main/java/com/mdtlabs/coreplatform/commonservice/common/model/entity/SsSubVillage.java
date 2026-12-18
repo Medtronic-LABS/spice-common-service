@@ -3,8 +3,6 @@ package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import java.util.Date;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -51,15 +49,12 @@ public class SsSubVillage extends TenantBaseEntity {
      * </p>
      */
     @Column(name = FieldConstants.EFFECTIVE_FROM, nullable = false)
-    @Temporal(TemporalType.TIMESTAMP)
     private Date effectiveFrom = new Date();
 
     @Column(name = FieldConstants.EFFECTIVE_TO)
-    @Temporal(TemporalType.TIMESTAMP)
     private Date effectiveTo;
 
     @Column(name = FieldConstants.DELETED_AT)
-    @Temporal(TemporalType.TIMESTAMP)
     private Date deletedAt;
 
     // Note: Unique constraint is enforced at database level via a partial unique index,

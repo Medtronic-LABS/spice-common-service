@@ -1,15 +1,12 @@
 package com.mdtlabs.coreplatform.commonservice.common;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.JsonNode;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
-import java.io.IOException;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -20,7 +17,7 @@ import java.util.List;
  *
  * @author Karthick Murugesan Created on Jan 11, 2024
  */
-public class CustomAuthorityDeserializer extends JsonDeserializer<Object> {
+public class CustomAuthorityDeserializer extends ValueDeserializer<Object> {
 
 	/**
 	 * <p>
@@ -30,19 +27,15 @@ public class CustomAuthorityDeserializer extends JsonDeserializer<Object> {
 	 * @param jsonParser The JsonParser that provides access to the JSON data.
 	 * @param deserializationContext The DeserializationContext that provides contextual information during deserialization.
 	 * @return A list of GrantedAuthority objects that represent the authorities granted to a user.
-	 * @throws IOException If an input or output exception occurred.
-	 */
+	 * 	 */
 	@Override
-	public Object deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-		ObjectMapper mapper = (ObjectMapper) jsonParser.getCodec();
-		JsonNode jsonNode = mapper.readTree(jsonParser);
+	public Object deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) {
+		JsonNode jsonNode = deserializationContext.readTree(jsonParser);
 		List<GrantedAuthority> grantedAuthorities = new LinkedList<>();
 
-		Iterator<JsonNode> elements = jsonNode.elements();
-		while (elements.hasNext()) {
-			JsonNode next = elements.next();
+		for (JsonNode next : jsonNode) {
 			JsonNode authority = next.get(Constants.AUTHORITY);
-			grantedAuthorities.add(new SimpleGrantedAuthority(authority.asText()));
+			grantedAuthorities.add(new SimpleGrantedAuthority(authority.asString()));
 		}
 		return grantedAuthorities;
 	}

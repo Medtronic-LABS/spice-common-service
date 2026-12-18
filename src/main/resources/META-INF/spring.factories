@@ -1,2 +1,2 @@
-org.springframework.boot.env.EnvironmentPostProcessor=\
+org.springframework.boot.EnvironmentPostProcessor=\
 com.mdtlabs.coreplatform.commonservice.common.logger.LoggingDefaultsEnvironmentPostProcessor

@@ -3,7 +3,8 @@ package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,7 +12,6 @@ import jakarta.persistence.Table;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.hibernate.annotations.Type;
 
 /**
  * This class is for user preferences entity
@@ -30,7 +30,7 @@ public class UserPreferences extends BaseEntity {
     @Column(name = FieldConstants.USER_ID)
     private Long userId;
 
-    @Type(value = JsonBinaryType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = FieldConstants.PREFERENCE, columnDefinition = "jsonb")
     private Object preference;
 
