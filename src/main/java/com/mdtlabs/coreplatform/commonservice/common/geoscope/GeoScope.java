@@ -50,8 +50,9 @@ public class GeoScope {
 
     /**
      * Scope for a {@code DIVISION}-level role: every active district in the user's assigned divisions
-     * ({@code user_division}); {@code user_district} is not read. Used by the telecounselor roles
-     * (V2026_12_04_000) until UHIS-3896 moves them to {@code DISTRICT}, after which no role uses it.
+     * ({@code user_division}); {@code user_district} is not read. The telecounselor roles used this
+     * (V2026_12_04_000) until UHIS-3896 moved them to {@code DISTRICT}. No role is DIVISION-scoped now;
+     * the level is kept for a future role that needs it.
      * The DSO ({@code MULTI_DISTRICT_ADMIN}) is {@code DISTRICT}-scoped and does not use this.
      */
     public static GeoScope divisionScoped(List<Long> divisionIds, List<Long> districtIds) {
