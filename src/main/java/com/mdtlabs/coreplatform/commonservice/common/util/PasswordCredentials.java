@@ -20,7 +20,8 @@ public final class PasswordCredentials {
     }
 
     public static boolean hasPassword(User user) {
-        return user.getPasswordHash() != null || (user.getPassword() != null && !user.getPassword().isBlank());
+        String password = user.getPassword();
+        return user.getPasswordHash() != null || (password != null && !password.isBlank());
     }
 
     public static boolean isAcceptable(String submitted) {

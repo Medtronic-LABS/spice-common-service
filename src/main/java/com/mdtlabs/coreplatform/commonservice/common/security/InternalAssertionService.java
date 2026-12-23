@@ -18,8 +18,10 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.UserContextDTO;
@@ -139,11 +141,11 @@ public class InternalAssertionService {
             // UHIS-3588 (review P2-2): ignore fields this build doesn't know, so a token or assertion
             // issued by a newer build (e.g. one that added a role flag) still parses after a rollback
             // or while two versions run side by side.
-            UserContextDTO userContextDTO = new ObjectMapper()
-                    .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+            UserContextDTO userContextDTO = JsonMapper.builder()
+                    .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build()
                     .convertValue(rawUserData, UserContextDTO.class);
             return Optional.of(userContextDTO);
-        } catch (ParseException | JOSEException | IllegalArgumentException _) {
+        } catch (ParseException | JOSEException | IllegalArgumentException | JacksonException _) {
             return Optional.empty();
         }
     }

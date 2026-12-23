@@ -1,6 +1,6 @@
 package com.mdtlabs.coreplatform.commonservice.common.util;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.User;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

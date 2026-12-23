@@ -105,6 +105,14 @@ public class UserResponseDTO {
 
     private List<BranchDTO> branches;
 
+    /**
+     * UHIS-3797: the web permission keys of the logged-in user (from {@code role_ui_permission}, merged over
+     * all the user's roles), filled only by the user profile call. They decide which screens and actions
+     * the web app shows, never API access, which stays with {@code api_role_permission}. Null elsewhere,
+     * so other responses are unchanged.
+     */
+    private List<String> permissions;
+
 //    private boolean isDhisPushed;
 //
 //    private String userUnitId;

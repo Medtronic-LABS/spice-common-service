@@ -8,12 +8,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import org.hibernate.annotations.Type;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import com.mdtlabs.coreplatform.commonservice.common.CommonUtil;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
@@ -48,7 +46,7 @@ public class ClinicalWorkflow extends BaseEntity {
 	@Column(name = FieldConstants.CONDITIONS, columnDefinition = "jsonb")
 	private List<Map<String, Object>> conditions;
 
-    @Type(value = JsonBinaryType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = FieldConstants.JSON_DISPLAY_VALUES, columnDefinition = "jsonb")
     private Map<String, List<Map<String, Object>>> jsonDisplayValues;
 
@@ -65,7 +63,7 @@ public class ClinicalWorkflow extends BaseEntity {
     private List<String> appTypes;
 
     @Column(name = FieldConstants.DISPLAY_VALUES) 
-    @Type(value = JsonBinaryType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     private Map<String, String> displayValues;
 
     public List<Map<String, Object>> getConditions() {

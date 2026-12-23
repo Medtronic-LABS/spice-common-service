@@ -6,16 +6,16 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 import com.mdtlabs.coreplatform.commonservice.common.CustomDateSerializer;
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 import com.mdtlabs.coreplatform.commonservice.common.audit.RestrictAudit;
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.Type;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,8 +23,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 
 /**
  * <p>
@@ -83,13 +81,12 @@ public class AuditLog implements Serializable {
      * Field-level diff: {@code { "field": { "old": <value>, "new": <value> } }}.
      * LinkedHashMap preserves the entity's property order for readable history.
      */
-    @Type(value = JsonBinaryType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = FieldConstants.CHANGES, columnDefinition = "jsonb", nullable = false)
     private Map<String, Map<String, Object>> changes = new LinkedHashMap<>();
 
     @Column(name = FieldConstants.CHANGED_AT, columnDefinition = "TIMESTAMP", nullable = false, updatable = false)
     @CreationTimestamp
-    @Temporal(TemporalType.TIMESTAMP)
     @JsonSerialize(using = CustomDateSerializer.class)
     private Date changedAt;
 }

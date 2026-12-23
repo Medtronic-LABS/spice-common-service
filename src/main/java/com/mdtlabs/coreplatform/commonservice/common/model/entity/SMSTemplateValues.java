@@ -14,8 +14,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import java.util.Date;
 
 @Data
@@ -30,12 +28,10 @@ public class SMSTemplateValues {
 
 	@Column(name = FieldConstants.CREATED_AT, columnDefinition = "TIMESTAMP", nullable = false, updatable = false)
 	@CreationTimestamp
-	@Temporal(TemporalType.TIMESTAMP)
 	private Date createdAt;
 
 	@Column(name = FieldConstants.UPDATED_AT, columnDefinition = "TIMESTAMP")
 	@UpdateTimestamp
-	@Temporal(TemporalType.TIMESTAMP)
 	private Date updatedAt;
 
 	@Column(name = FieldConstants.KEY)

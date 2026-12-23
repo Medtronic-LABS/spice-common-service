@@ -79,7 +79,7 @@ class RestTemplateConfigTest {
 
         MockClientHttpRequest request = interceptOutboundCall();
 
-        Assertions.assertFalse(request.getHeaders().containsKey(MdcFilter.HEADER_REQUEST_ID));
+        Assertions.assertNull(request.getHeaders().getFirst(MdcFilter.HEADER_REQUEST_ID));
     }
 
     private MockClientHttpRequest interceptOutboundCall() throws Exception {

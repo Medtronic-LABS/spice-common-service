@@ -10,7 +10,7 @@ import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonDeserialize;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,8 +20,6 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -95,7 +93,6 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private Boolean isBlocked = false;
 
     @Column(name = FieldConstants.BLOCKED_DATE, columnDefinition = "TIMESTAMP")
-    @Temporal(TemporalType.TIMESTAMP)
     private Date blockedDate;
 
     @Column(name = FieldConstants.FORGET_PASSWORD_TOKEN)
@@ -105,18 +102,15 @@ public class User extends TenantBaseEntity implements Serializable, UserDetails 
     private String forgetPasswordShortToken;
 
     @Column(name = FieldConstants.FORGET_PASSWORD_TOKEN_EXPIRES_AT, columnDefinition = "TIMESTAMP")
-    @Temporal(TemporalType.TIMESTAMP)
     private Date forgetPasswordTokenExpiresAt;
 
     @Column(name = FieldConstants.FORGET_PASSWORD_TIME, columnDefinition = "TIMESTAMP")
-    @Temporal(TemporalType.TIMESTAMP)
     private Date forgetPasswordTime;
 
     @Column(name = FieldConstants.FORGET_PASSWORD_COUNT)
     private int forgetPasswordCount = 0;
 
     @Column(name = FieldConstants.INVALID_LOGIN_TIME, columnDefinition = "TIMESTAMP")
-    @Temporal(TemporalType.TIMESTAMP)
     private Date invalidLoginTime;
 
     @Column(name = FieldConstants.INVALID_LOGIN_ATTEMPTS)

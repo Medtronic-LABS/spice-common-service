@@ -2,13 +2,13 @@ package com.mdtlabs.coreplatform.commonservice.common.model.entity;
 
 import java.util.Map;
 
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.hibernate.annotations.Type;
 
 import com.mdtlabs.coreplatform.commonservice.common.FieldConstants;
 import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
@@ -27,7 +27,7 @@ public class InAppNotification extends BaseEntity {
     @Column(name = FieldConstants.FORM_DATA_ID)
     private String formDataId;
 
-    @Type(value = JsonBinaryType.class)
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = FieldConstants.FORM_DATA, columnDefinition = "jsonb")
     private Map<String, Object> formData;
 

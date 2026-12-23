@@ -8,8 +8,6 @@ import com.mdtlabs.coreplatform.commonservice.common.TableConstants;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -79,7 +77,6 @@ public class SkProgramOrganizer extends BaseEntity {
      * </p>
      */
     @Column(name = FieldConstants.EFFECTIVE_FROM, nullable = false)
-    @Temporal(TemporalType.TIMESTAMP)
     private Date effectiveFrom = new Date();
 
     /**
@@ -88,11 +85,9 @@ public class SkProgramOrganizer extends BaseEntity {
      * definition of "currently mapped" used by the API, the UI and the reporting ETL.
      */
     @Column(name = FieldConstants.EFFECTIVE_TO)
-    @Temporal(TemporalType.TIMESTAMP)
     private Date effectiveTo;
 
     @Column(name = FieldConstants.DELETED_AT)
-    @Temporal(TemporalType.TIMESTAMP)
     private Date deletedAt;
 
     /**
