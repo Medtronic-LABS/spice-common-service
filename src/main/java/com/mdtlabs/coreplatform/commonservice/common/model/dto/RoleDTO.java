@@ -26,6 +26,8 @@ public class RoleDTO {
 
     private boolean telecounselor;
 
+    private boolean teleSupport;
+
     private boolean hierarchyVisibilityScoped;
 
     private List<String> appTypes;

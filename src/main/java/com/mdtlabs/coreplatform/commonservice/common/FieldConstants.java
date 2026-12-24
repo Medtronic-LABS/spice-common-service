@@ -118,6 +118,7 @@ public final class FieldConstants {
     public static final String IS_CHIEFDOM_SCOPED = "is_chiefdom_scoped";
     public static final String IS_NON_COMMUNITY = "is_non_community";
     public static final String IS_TELECOUNSELOR = "is_telecounselor";
+    public static final String IS_TELE_SUPPORT = "is_tele_support";
     public static final String IS_HIERARCHY_VISIBILITY_SCOPED = "is_hierarchy_visibility_scoped";
     public static final String GENDER = "gender";
     public static final String ENTITY_ID = "entity_id";
