@@ -66,6 +66,10 @@ public class Role extends BaseEntity implements Serializable, GrantedAuthority {
 	@Column(name = FieldConstants.IS_TELECOUNSELOR)
 	private boolean telecounselor;
 
+	/** UHIS-3838: the role sees the Tele Support KPIs on the dashboard. */
+	@Column(name = FieldConstants.IS_TELE_SUPPORT)
+	private boolean teleSupport;
+
 	@Column(name = FieldConstants.IS_HIERARCHY_VISIBILITY_SCOPED)
 	private boolean hierarchyVisibilityScoped;
 
