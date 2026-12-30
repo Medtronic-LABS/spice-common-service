@@ -1,7 +1,7 @@
 # Common Service
 
 ## Overview
-The Common Service is a core module that provides shared functionality, utilities, and components used across the MDT Labs platform. It serves as a foundation for other microservices by providing common DTOs, entities, utilities, and reusable components.
+The Common Service is a core module that provides shared functionality, utilities, and components used across the SPICE platform. It serves as a foundation for other microservices by providing common DTOs, entities, utilities, and reusable components.
 
 ## Technologies Used
 - Java 25
@@ -132,7 +132,7 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first;
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Support
-For support and questions, please contact the MDT Labs team. 
+For support and questions, please open an issue in this repository. 
 ## Releases and building
 
 - **Build and install locally** (what the other services need):
